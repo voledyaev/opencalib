@@ -1,0 +1,44 @@
+[project]
+name = "opencalib"
+version = "0.1.0"
+description = "Calibration editor for VAZ engine controllers: verified markup, safe edits, checksum recalculation"
+readme = "README.ru.md"
+requires-python = ">=3.9"
+keywords = ["ecu", "calibration", "m74", "me17", "vaz", "checksum", "automotive"]
+
+# Zero runtime dependencies, on purpose.  This edits the flash of an engine controller
+# someone drives home in; a short dependency list is what makes "read it yourself before
+# you trust it" a realistic answer.  Tk ships with the interpreter, everything else is
+# standard library.
+dependencies = []
+
+[project.scripts]
+opencalib = "opencalib.cli:main"
+
+[project.gui-scripts]
+opencalib-gui = "opencalib.gui:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opencalib"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The map catalogue travels with the package.  A tool that edits an ECU by addresses
+# it cannot show you is the thing this project exists to replace.  markup.json needs no
+# entry here: tools/build_db.py writes a tracked copy into src/opencalib/data/, and listing
+# it again made hatchling refuse to build ("second file ... at the same path").
+"data/maps" = "opencalib/data/maps"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

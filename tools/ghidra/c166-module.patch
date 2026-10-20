@@ -1,0 +1,52 @@
+Правки модуля keyhana/c166-ghidra-module v1.2.0 (data/languages/c166.sinc):
+- регистр CP, на который ссылается c166.cspec;
+- JMPA/CALLA с битом предсказания (второй байт cc<<4 | p).
+Применение: patch -p1 -d "$GH/Ghidra/Extensions/c166-ghidra-module" < tools/ghidra/c166-module.patch
+Лицензия модуля — MIT, Copyright (c) 2024 Keyhan Asadi; строки его кода в контексте
+патча распространяются на тех же условиях.
+
+--- a/data/languages/c166.sinc
++++ b/data/languages/c166.sinc
+@@ -22,6 +22,7 @@
+ define ram offset=0xFF0E size=2 [ MDC ];
+ 
+ define register offset=0xFE08 size=2 [ CSP ];
++define register offset=0xFE10 size=2 [ CP ];
+ define register offset=0xFF10 size=2 [ PSW ];
+ 
+ define register offset=0x50 size=8 contextreg;
+@@ -153,6 +154,8 @@
+ 	rbn          = (12,15)
+ 	cond            = (12,15)
+ 	rwm          = ( 8,11)
++	jpred        = ( 8, 8)
++	jrsv         = ( 9,11)
+ 	rbm          = ( 8,11)
+ 	idx_imm 	 = (11,11)
+ 	idx_mode	 = (10,10)
+@@ -1549,7 +1552,13 @@
+ # ------
+ 
+ # JMPA cc, caddr
+-:jmpa cc1215, absCaddr is ExtCountDec & op=0xEA & rwm = 0 & cc1215; absCaddr {
++# C166SV2/XC2000: second byte is cc<<4 | p, bit 0 (p) is a static branch
++# prediction hint only; the jump itself is the same. p=0 -> jmpa,
++# p=1 -> jmpa- (predicted not taken). Bits 9..11 are reserved (0).
++JPred: ""  is jpred=0 { }
++JPred: "-" is jpred=1 { }
++
++:jmpa^JPred cc1215, absCaddr is ExtCountDec & op=0xEA & jrsv=0 & JPred & cc1215; absCaddr {
+ 	build cc1215;
+ 	goto absCaddr;
+ }
+@@ -1581,8 +1590,8 @@
+ 
+ # ------
+ 
+-# CALLA cc, caddr
+-:calla cc1215, absCaddr is ExtCountDec & op=0xCA & rwm = 0 & cc1215; absCaddr {
++# CALLA cc, caddr (same prediction bit as JMPA, see JPred)
++:calla^JPred cc1215, absCaddr is ExtCountDec & op=0xCA & jrsv=0 & JPred & cc1215; absCaddr {
+ 	build cc1215;
+ 	Push(IP);
+ 	call absCaddr;

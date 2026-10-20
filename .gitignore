@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Образы прошивок в репозиторий не кладём: это чужие файлы, и место им
+# не в истории git.
+*.bin
+*.rar
+
+# Проекты Ghidra: двоичная база анализа, пересоздаётся по docs/REVERSE.md
+ghidra_proj/
+ghidra_work/
+
+# Служебные подпапки каталогов образов: чужие файлы
+images/*/_*/
