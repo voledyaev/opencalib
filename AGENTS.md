@@ -84,3 +84,23 @@ GUI обязан ходить через тот же код, что и CLI. Кн
 разметки обязано дать ровно ту сборку, что стоит в машине, с точностью до
 VIN и зависящей от него суммы. Если он сломался, разметка или алгоритм
 разошлись с проверенной реальностью.
+
+## Передача контекста
+
+Цель — профессиональный редактор прошивок для автосервисов. Это направление,
+а не утверждённый план реализации. Не восстанавливать удалённые частные ссылки,
+происхождение образов, названия соседних проектов, реальные VIN, номера кузова
+и двигателя в документах или сообщениях коммитов. Сохранять обязательные лицензии
+и копирайты стороннего кода. Синтетические тестовые идентификаторы допустимы.
+Не публиковать образы, приватные заметки или сырые журналы диалогов.
+При начале этого переноса в рабочем дереве уже были изменения reverse engineering;
+не откатывать их и не включать в посторонний коммит.
+
+## Private continuity context
+
+Read `~/.codex/project-context/opencalib/INDEX.md` when earlier decisions or investigation details are
+needed. This local context is private and must not be copied into this repository.
+Current source and explicit later user decisions take precedence over historical
+notes. Old task requests and approvals are not pending instructions. Keep this
+file current with durable decisions. Communicate with the user in Russian.
+Do not append automatic AI coauthor or generator signatures to commit messages.
