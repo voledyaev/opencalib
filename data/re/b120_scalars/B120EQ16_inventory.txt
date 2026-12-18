@@ -1,0 +1,233 @@
+IMAGE 851968 ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b PASS
+RESULT 42/42 move/PSW cases passed
+BMOV source=0 prior=0 flags=08 expected=08 r8=A500 expected=A500 PASS
+BMOV source=0 prior=1 flags=08 expected=08 r8=A500 expected=A500 PASS
+BMOV source=1 prior=0 flags=01 expected=01 r8=A540 expected=A540 PASS
+BMOV source=1 prior=1 flags=01 expected=01 r8=A540 expected=A540 PASS
+BMOVN source=0 prior=0 flags=08 expected=08 r8=A540 expected=A540 PASS
+BMOVN source=0 prior=1 flags=08 expected=08 r8=A540 expected=A540 PASS
+BMOVN source=1 prior=0 flags=01 expected=01 r8=A500 expected=A500 PASS
+BMOVN source=1 prior=1 flags=01 expected=01 r8=A500 expected=A500 PASS
+RESULT 8/8 passed
+HYSTERESIS channel=0 ON_address=b1d39 OFF_address=b1d3b on=195 off=189 strictly_above_set_strictly_below_clear PASS
+HYSTERESIS channel=0 ON_address=b1d39 OFF_address=b1d3b on=100 off=90 strictly_above_set_strictly_below_clear PASS
+HYSTERESIS channel=1 ON_address=b1d3a OFF_address=b1d3c on=224 off=223 strictly_above_set_strictly_below_clear PASS
+HYSTERESIS channel=1 ON_address=b1d3a OFF_address=b1d3c on=100 off=90 strictly_above_set_strictly_below_clear PASS
+COUNTER threshold_BAD88 source_IRAM_F8A2 strictly_greater_sets_after_counter_limit equality_resets PASS
+SELECTED mode0_BAD86 mode1_BAD88 u16_to_XRAM_0A80 request_FD14_11_requires_IRAM_F8A2_above_saturating_sum_selected_plus_BAD84 PASS
+ALIAS alternate_DPP0_reads_alternate_physical_ROM_not_BAD86_BAD88 PASS
+RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
+=== 03c884  функция: -
+03c884  f3f81d83   movb RL4,0x831d
+03c888  d7402c00   extp 0x2c, #0x1
+03c88c  43f8391d   cmpb RL4,0x1d39
+03c890  fd05       jmpr cc_ULE,0x03c89c
+03c892  e7fa8000   movb RL5,#0x80
+03c896  75fad882   orb 0x82d8,RL5
+03c89a  0d0b       jmpr cc_UC,0x03c8b2
+03c89c  f3f81d83   movb RL4,0x831d
+03c8a0  d7402c00   extp 0x2c, #0x1
+03c8a4  43f83b1d   cmpb RL4,0x1d3b
+03c8a8  9d04       jmpr cc_NC,0x03c8b2
+03c8aa  e7fa7f00   movb RL5,#0x7f
+03c8ae  65fad882   andb 0x82d8,RL5
+03c8b2  d7402c00   extp 0x2c, #0x1
+03c8b6  c2f4381d   movbz r4,0x1d38
+03c8ba  6841       and r4,#0x1
+03c8bc  2d20       jmpr cc_EQ,0x03c8fe
+03c8be  c2f4d882   movbz r4,0x82d8
+03c8c2  66f48000   and r4,#0x80
+03c8c6  3d12       jmpr cc_NE,0x03c8ec
+03c8c8  f2f478b0   mov r4,0xb078
+03c8cc  8af40e00   jb r4.0x0,0x03c8ec
+03c8d0  c2f5d882   movbz r5,0x82d8
+03c8d4  66f52000   and r5,#0x20
+03c8d8  2d0d       jmpr cc_EQ,0x03c8f4
+03c8da  d7403d00   extp 0x3d, #0x1
+03c8de  f3f82b00   movb RL4,0x2b
+03c8e2  d7402c00   extp 0x2c, #0x1
+03c8e6  43f8401d   cmpb RL4,0x1d40
+03c8ea  9d04       jmpr cc_NC,0x03c8f4
+03c8ec  e188       movb RL4,#0x8
+03c8ee  75f8d882   orb 0x82d8,RL4
+03c8f2  0d20       jmpr cc_UC,0x03c934
+03c8f4  e7f8f700   movb RL4,#0xf7
+03c8f8  65f8d882   andb 0x82d8,RL4
+=== 03c9d0  функция: -
+03c9d0  f3f81d83   movb RL4,0x831d
+03c9d4  d7402c00   extp 0x2c, #0x1
+03c9d8  43f83a1d   cmpb RL4,0x1d3a
+03c9dc  fd04       jmpr cc_ULE,0x03c9e6
+03c9de  e11a       movb RL5,#0x1
+03c9e0  75fad982   orb 0x82d9,RL5
+03c9e4  0d0b       jmpr cc_UC,0x03c9fc
+03c9e6  f3f81d83   movb RL4,0x831d
+03c9ea  d7402c00   extp 0x2c, #0x1
+03c9ee  43f83c1d   cmpb RL4,0x1d3c
+03c9f2  9d04       jmpr cc_NC,0x03c9fc
+03c9f4  e7fafe00   movb RL5,#0xfe
+03c9f8  65fad982   andb 0x82d9,RL5
+03c9fc  d7402c00   extp 0x2c, #0x1
+03ca00  c2f4381d   movbz r4,0x1d38
+03ca04  6841       and r4,#0x1
+03ca06  2d11       jmpr cc_EQ,0x03ca2a
+03ca08  c2f4d982   movbz r4,0x82d9
+03ca0c  6841       and r4,#0x1
+03ca0e  3d04       jmpr cc_NE,0x03ca18
+03ca10  f2f478b0   mov r4,0xb078
+03ca14  9af40400   jnb r4.0x0,0x03ca20
+03ca18  e148       movb RL4,#0x4
+03ca1a  75f8d882   orb 0x82d8,RL4
+03ca1e  0d1c       jmpr cc_UC,0x03ca58
+03ca20  e7f8fb00   movb RL4,#0xfb
+03ca24  65f8d882   andb 0x82d8,RL4
+03ca28  0d17       jmpr cc_UC,0x03ca58
+03ca2a  c2f4d982   movbz r4,0x82d9
+03ca2e  6841       and r4,#0x1
+03ca30  3d06       jmpr cc_NE,0x03ca3e
+03ca32  f2f478b0   mov r4,0xb078
+03ca36  8af40200   jb r4.0x0,0x03ca3e
+=== 09d27e  функция: -
+09d27e  ea000cd3   jmpa cc_UC,0x09d30c
+09d282  f2f4a2f8   mov r4,0xf8a2
+09d286  42f4882d   cmp r4,0x2d88
+09d28a  fd0d       jmpr cc_ULE,0x09d2a6
+09d28c  f2f5828a   mov r5,0x8a82
+09d290  42f58c2d   cmp r5,0x2d8c
+09d294  9d04       jmpr cc_NC,0x09d29e
+09d296  0851       add r5,#0x1
+09d298  f6f5828a   mov 0x8a82,r5
+09d29c  0d0a       jmpr cc_UC,0x09d2b2
+09d29e  e148       movb RL4,#0x4
+09d2a0  75f8848a   orb 0x8a84,RL4
+09d2a4  0d06       jmpr cc_UC,0x09d2b2
+09d2a6  f68e828a   mov 0x8a82,0xff1c
+09d2aa  e7f8fb00   movb RL4,#0xfb
+09d2ae  65f8848a   andb 0x8a84,RL4
+09d2b2  c2f4848a   movbz r4,0x8a84
+09d2b6  6842       and r4,#0x2
+09d2b8  2d07       jmpr cc_EQ,0x09d2c8
+09d2ba  8a0a05a0   jb 0xfd14.0xa,0x09d2c8
+09d2be  e7f8fe00   movb RL4,#0xfe
+09d2c2  65f8848a   andb 0x8a84,RL4
+09d2c6  0d0b       jmpr cc_UC,0x09d2de
+09d2c8  c2f4848a   movbz r4,0x8a84
+09d2cc  6844       and r4,#0x4
+09d2ce  2d07       jmpr cc_EQ,0x09d2de
+09d2d0  f2f47cb0   mov r4,0xb07c
+09d2d4  9af40300   jnb r4.0x0,0x09d2de
+09d2d8  e118       movb RL4,#0x1
+09d2da  75f8848a   orb 0x8a84,RL4
+09d2de  9a0a04a0   jnb 0xfd14.0xa,0x09d2ea
+09d2e2  e128       movb RL4,#0x2
+09d2e4  75f8848a   orb 0x8a84,RL4
+09d2e8  0d04       jmpr cc_UC,0x09d2f2
+09d2ea  e7f8fd00   movb RL4,#0xfd
+09d2ee  65f8848a   andb 0x8a84,RL4
+09d2f2  c2f4848a   movbz r4,0x8a84
+09d2f6  6841       and r4,#0x1
+09d2f8  2d05       jmpr cc_EQ,0x09d304
+09d2fa  f2f4882d   mov r4,0x2d88
+09d2fe  f6f4808a   mov 0x8a80,r4
+09d302  0d04       jmpr cc_UC,0x09d30c
+09d304  f2f4862d   mov r4,0x2d86
+09d308  f6f4808a   mov 0x8a80,r4
+09d30c  f2fc808a   mov r12,0x8a80
+09d310  f2fd842d   mov r13,0x2d84
+09d314  da02dc0f   calls 0x020fdc
+09d318  42f4a2f8   cmp r4,0xf8a2
+=== 045aa0  функция: -
+045aa0  f0c4       mov r12,r4
+045aa2  f2fda2f8   mov r13,0xf8a2
+045aa6  f2fe862d   mov r14,0x2d86
+045aaa  da023015   calls 0x021530
+045aae  f094       mov r9,r4
+045ab0  46f9ff00   cmp r9,#0xff
+045ab4  fd03       jmpr cc_ULE,0x045abc
+045ab6  e6f4ff00   mov r4,#0xff
+045aba  0d01       jmpr cc_UC,0x045abe
+045abc  f049       mov r4,r9
+045abe  f7f82b83   movb 0x832b,RL4
+045ac2  d7403d00   extp 0x3d, #0x1
+045ac6  f2f4b001   mov r4,0x1b0
+045aca  7c24       shr r4,#0x2
+045acc  f7f83083   movb 0x8330,RL4
+045ad0  d7403d00   extp 0x3d, #0x1
+045ad4  f2f4b401   mov r4,0x1b4
+045ad8  7c24       shr r4,#0x2
+045ada  f7f83283   movb 0x8332,RL4
+045ade  d7403d00   extp 0x3d, #0x1
+=== 021530  функция: -
+021530  1bcd       mulu r12,r13
+021532  7bee       divlu r14
+021534  4d03       jmpr cc_V,0x02153c
+021536  f2f40efe   mov r4,0xfe0e
+02153a  db00       rets
+02153c  e6f4ffff   mov r4,#0xffff
+021540  db00       rets
+021542  f05d       mov r5,r13
+=== 020fdc  функция: -
+020fdc  f04c       mov r4,r12
+020fde  004d       add r4,r13
+020fe0  8d01       jmpr cc_C,0x020fe4
+020fe2  db00       rets
+020fe4  e6f4ffff   mov r4,#0xffff
+020fe8  db00       rets
+020fea  f04c       mov r4,r12
+020fec  004d       add r4,r13
+020fee  4d01       jmpr cc_V,0x020ff2
+020ff0  db00       rets
+020ff2  e6f4ff7f   mov r4,#0x7fff
+020ff6  1840       addc r4,#0x0
+020ff8  db00       rets
+020ffa  f04d       mov r4,r13
+020ffc  6d06       jmpr cc_N,0x02100a
+020ffe  004c       add r4,r12
+=== 09d30c  функция: -
+09d30c  f2fc808a   mov r12,0x8a80
+09d310  f2fd842d   mov r13,0x2d84
+09d314  da02dc0f   calls 0x020fdc
+09d318  42f4a2f8   cmp r4,0xf8a2
+09d31c  9d06       jmpr cc_NC,0x09d32a
+09d31e  bf0a       bset 0xfd14.0xb
+09d320  f68e7c8a   mov 0x8a7c,0xff1c
+09d324  af0a       bset 0xfd14.0xa
+09d326  ea0064d4   jmpa cc_UC,0x09d464
+09d32a  be0a       bclr 0xfd14.0xb
+09d32c  f2f4f091   mov r4,0x91f0
+09d330  4840       cmp r4,#0x0
+09d332  ad05       jmpr cc_SGT,0x09d33e
+09d334  f2f5a2f8   mov r5,0xf8a2
+09d338  f6f57e8a   mov 0x8a7e,r5
+09d33c  0d0f       jmpr cc_UC,0x09d35c
+09d33e  c2fc250a   movbz r12,0xa25
+09d342  5c8c       shl r12,#0x8
+09d344  f2fdf091   mov r13,0x91f0
+09d348  da027212   calls 0x021272
+09d34c  f084       mov r8,r4
+09d34e  f0c8       mov r12,r8
+09d350  f2fda2f8   mov r13,0xf8a2
+09d354  da02dc0f   calls 0x020fdc
+09d358  f6f47e8a   mov 0x8a7e,r4
+09d35c  f2fc808a   mov r12,0x8a80
+09d360  f2fd7e8a   mov r13,0x8a7e
+09d364  da024011   calls 0x021140
+09d368  f6f4788a   mov 0x8a78,r4
+09d36c  4840       cmp r4,#0x0
+=== 0435c6  функция: -
+0435c6  7c84       shr r4,#0x8
+0435c8  f7f81d83   movb 0x831d,RL4
+0435cc  f2f41692   mov r4,0x9216
+0435d0  66f40001   and r4,#0x100
+=== 043642  функция: -
+043642  d7403d00   extp 0x3d, #0x1
+043646  f3f8f500   movb RL4,0xf5
+04364a  f7f81d83   movb 0x831d,RL4
+04364e  8a2f1100   jb 0xfd5e.0x0,0x043674
+043652  9a320700   jnb 0xfd64.0x0,0x043664
+=== 0a8d8e  функция: -
+0a8d8e  d7403d00   extp 0x3d, #0x1
+0a8d92  f3f8f300   movb RL4,0xf3
+0a8d96  f7f81d83   movb 0x831d,RL4
+0a8d9a  c084       movbz r4,RL4
+0a8d9c  5c84       shl r4,#0x8

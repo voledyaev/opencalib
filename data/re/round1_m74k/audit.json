@@ -1,0 +1,166 @@
+{
+  "scope": "bounded static evidence audit; no new firmware execution",
+  "listing_sha256": "cce7a193f726a62e5baf1c4f43adca1ebfcc0e87dd01bbf5a3e8cef4847900b0",
+  "samples": "L1 and L2 are separate reads of F4068; equality not proven",
+  "necessary_curve_conditions": "L1 <= upper_curve AND L2 > lower_curve",
+  "constant_sample_special_case": "If L1 == L2, lower_curve < L1 <= upper_curve",
+  "zero_curve_control": "For upper=lower=0, L1=0,L2=1 is a logical witness only; not runtime reachability",
+  "original_recipe_witness": "At first-curve input 125, upper=2560, lower=0; L1=L2=1 permits these two curve conditions only",
+  "images": {
+    "I428RF09": {
+      "sha256": "daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece",
+      "size": 589824,
+      "checked": true,
+      "continuous_span": [
+        "0x444f4",
+        "0x447f4"
+      ],
+      "instructions_checked": 241,
+      "bytes_equal_except_validated_calls_and_descriptor_relocations": true,
+      "relocated_descriptors": [],
+      "direct_calls": [
+        {
+          "address": "0x4454e",
+          "target": "0x4b2be",
+          "bytes": "da04beb2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x44582",
+          "target": "0x3c296",
+          "bytes": "da0396c2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x446d8",
+          "target": "0x4b2be",
+          "bytes": "da04beb2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x4473a",
+          "target": "0x30924",
+          "bytes": "da032409",
+          "body_audited_this_round": false
+        }
+      ],
+      "first_load_read": "0x444f8: CMP r4,[EXTP 0x3d:0x68]",
+      "second_load_read": "0x44742: CMP r4,[EXTP 0x3d:0x68]",
+      "F4068_unchanged_between_reads_proven": false,
+      "interrupt_interference_excluded": false,
+      "functions": {
+        "dk2": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "current_error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора",
+          "prior_byte_pipeline": "blocked",
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "parameter_keys": [
+        "Ind_FuelOff",
+        "Ind_Vent"
+      ],
+      "hardware_executed": false
+    },
+    "I429RF02": {
+      "sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+      "size": 589824,
+      "checked": true,
+      "continuous_span": [
+        "0x444f4",
+        "0x447f4"
+      ],
+      "instructions_checked": 241,
+      "bytes_equal_except_validated_calls_and_descriptor_relocations": true,
+      "relocated_descriptors": [
+        {
+          "address": "0x4453e",
+          "bytes": "e6fc5a3f"
+        },
+        {
+          "address": "0x44572",
+          "bytes": "e6fc823f"
+        },
+        {
+          "address": "0x446c8",
+          "bytes": "e6fc783f"
+        },
+        {
+          "address": "0x4472a",
+          "bytes": "e6fc6e3f"
+        }
+      ],
+      "direct_calls": [
+        {
+          "address": "0x4454e",
+          "target": "0x4b26a",
+          "bytes": "da046ab2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x44582",
+          "target": "0x3c242",
+          "bytes": "da0342c2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x446d8",
+          "target": "0x4b26a",
+          "bytes": "da046ab2",
+          "body_audited_this_round": false
+        },
+        {
+          "address": "0x4473a",
+          "target": "0x30924",
+          "bytes": "da032409",
+          "body_audited_this_round": false
+        }
+      ],
+      "first_load_read": "0x444f8: CMP r4,[EXTP 0x3d:0x68]",
+      "second_load_read": "0x44742: CMP r4,[EXTP 0x3d:0x68]",
+      "F4068_unchanged_between_reads_proven": false,
+      "interrupt_interference_excluded": false,
+      "functions": {
+        "dk2": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "current_error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора",
+          "prior_byte_pipeline": "blocked",
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "current_error": null,
+          "prior_byte_pipeline": "byte_pipeline_passed",
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "parameter_keys": [
+        "Ind_FuelOff",
+        "Ind_Vent"
+      ],
+      "hardware_executed": false
+    }
+  }
+}

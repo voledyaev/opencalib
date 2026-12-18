@@ -1,0 +1,2 @@
+# Unified diffs need the leading context space even on empty or tab-indented lines.
+tools/ghidra/*.patch text eol=lf -whitespace

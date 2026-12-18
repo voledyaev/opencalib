@@ -1,0 +1,347 @@
+{
+  "scope": "byte pipeline only; no ECU functional certification",
+  "images": [
+    {
+      "software": "I428RF09",
+      "sha256": "daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "18262643707b46b20a12e502f50c5c2f40abeb401181dd90458f689132f25b12",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "blocked",
+          "reason": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 13,
+          "output_sha256": "90107eaec614c1017a84c76f40d76d151434f2537afafcf5f2effea480833f17",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "01945eb975ec56c3bf84e86f4c5ecc32a223a9033ad3855a4adb9ea57b95dcd2",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "I429RF02",
+      "sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 15,
+          "output_sha256": "ac7262158dbe74e0548b38cc30fc83bf2d303cad742e3dc43addee04874c7207",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "blocked",
+          "reason": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 13,
+          "output_sha256": "e26a311e6ee0b20f67538cff2bf8b8c1467bf4566f85b1f671c2406600417d12",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "8b03bb7323461f2576a0a9f9143469feb3372d5033e97ad419d4d1323680dad8",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "I303CD04",
+      "sha256": "e6a0b8ca0cca68dfc82f44ff91c86082508f2c5cdf04decc6ec6b89027304f49",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "b710dd60dc0cd9b22385d28398d42c076b62c9bf708bbdf0a3715d729f69a0f4",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 63,
+          "output_sha256": "2f198c0e1d47229138e3dccf49d18d4ec94d5695fb55cc516be1f0e31b7d813b",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 11,
+          "output_sha256": "d083f0b1fe8a8a8b17a8fc9a67789ab347316f22098fa833acbb533ffdd86820",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "273b9aa8fef9132659e297c53d2e114d135e14ad86cf189ba1ebd267ecf4084d",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "I303CE05",
+      "sha256": "fd78740a0ef67abd49572a239b22b07cbe7448dd4fd07cf0d8c8ba2391bf7f6c",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "aa37f4e7b3df6286213f1941572c8c4b95e78e07582d2b5405929842eefef6b5",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 63,
+          "output_sha256": "0ad26cf8272fbe7678cd345b7a6d12d51dc6aa095f4f8813f4e38fc2a7cc51ad",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 11,
+          "output_sha256": "2caa3c13181d635cf864b4a99e2a79047af746ad8e556bc85566949d581271ad",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "9bbbf38492c009e2a6baec304cd813d8d6482877acb270ae0e8933f230d9f32a",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "I303CF06",
+      "sha256": "50721d153073dff681a85734768ecdfce9790b496e338269d5cf3f7a33a8c602",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "5efb630155fa63aa71a9de8d864d54003cb1be935db5c2578eccfbf45b2450d2",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 64,
+          "output_sha256": "c921d2f2192ccd5193237f682dcadd0a70d5ebae4ed2a6351dca4fd234ae1c35",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 13,
+          "output_sha256": "d433383b8e9eeefd7a9d6ebf46b902523e85535fef6f18119645b4ab93430fbe",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "6ada9b339e789fa0ce5d8d4ebf9efbcda5790462f759947e07949f1bb279d04a",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "A303CD04",
+      "sha256": "0e52bd113955c07759c30dc12a6395bcceb8bd99fd799308b62966ff0b0d8365",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "a731a5f73a26f1bd38279a559d740a701da28d95841c1a53cad689bc2fa9131c",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 63,
+          "output_sha256": "2ca256e9c58d59f6f6ee8795df30889528ff415f671e8086e5d86ba16e5ba31c",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 11,
+          "output_sha256": "d15e1dd091ed2897e7001ad84430445beb823767978f050d1942ede5860e15a5",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "dc8c8bd83e7704ef5a4f09e91249aef710267c7e42fa2073968c82b45d6aeee1",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "A303CE05",
+      "sha256": "3cd43f4cb44e36289e622219bcd040eb9d5263a7637c5ed0cdb49728f5832756",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "0a196abf4f019f1b40cff15a34b38f276437a6545c9241a2f74e5462c90fec79",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 63,
+          "output_sha256": "fcd9516e208f208a0ef1c7da5c4f3a0db18f3f0f625a5c555ee0b80f070c822e",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 11,
+          "output_sha256": "b30bd188048541ad3fe365585b2d7d402aea9caeb5212f23c3f43474a743653d",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "f462dd778dda2f535e822d8d1fc4be76dc416b40f3dbe9f14f1b9a8e4993aa4c",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    },
+    {
+      "software": "A303CF06",
+      "sha256": "4812807b7076465608eea2c0cbeee8f2744a3987a25edc95afc9651a471f51c6",
+      "stock_checksum_valid": true,
+      "functions": {
+        "dk2": {
+          "status": "byte_pipeline_passed",
+          "edits": 13,
+          "changed_bytes": 17,
+          "output_sha256": "e914a89617f145245f14c73cc014673edbec133bc41b1dadabd55931a430ad35",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "dk1": {
+          "status": "byte_pipeline_passed",
+          "edits": 60,
+          "changed_bytes": 64,
+          "output_sha256": "a94a6c9889b190ba29c8605e2f222fe50b5f5f3105cd5846d9f650e427e98db3",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "misfire": {
+          "status": "byte_pipeline_passed",
+          "edits": 9,
+          "changed_bytes": 11,
+          "output_sha256": "537fa6f23570a43b185abe419878e5310c6e0cb80a86d8e3ae1d880612d2994a",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        },
+        "adsorber": {
+          "status": "byte_pipeline_passed",
+          "edits": 61,
+          "changed_bytes": 65,
+          "output_sha256": "ed4d73acdcae8569be54db50fb9fc3c53684c24fdc53e4c964606bcdf691f560",
+          "mismatch_rejected_atomically": true,
+          "saved_checksum_valid": true,
+          "ecu_functional_effect_verified": false
+        }
+      },
+      "hardware_executed": false
+    }
+  ]
+}

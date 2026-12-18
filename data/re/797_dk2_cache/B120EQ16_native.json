@@ -1,0 +1,114 @@
+{
+  "software": "B120EQ16",
+  "module_cases": [
+    {
+      "module": "Capacity",
+      "variant": 0,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 0,
+      "cases": 384
+    },
+    {
+      "module": "Hold",
+      "variant": 0,
+      "cases": 1248
+    },
+    {
+      "module": "Capacity",
+      "variant": 1,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 1,
+      "cases": 384
+    },
+    {
+      "module": "Hold",
+      "variant": 1,
+      "cases": 1248
+    },
+    {
+      "module": "ClassZero",
+      "variant": 1,
+      "cases": 1032
+    },
+    {
+      "module": "Capacity",
+      "variant": 2,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 2,
+      "cases": 384
+    },
+    {
+      "module": "Hold",
+      "variant": 2,
+      "cases": 1248
+    },
+    {
+      "module": "ClassZero",
+      "variant": 2,
+      "cases": 1032
+    }
+  ],
+  "source_sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "variants": [
+    "stock",
+    "classes_only",
+    "full_existing22"
+  ],
+  "indices": [
+    15,
+    16,
+    19,
+    31
+  ],
+  "observations": [
+    "MODULE Capacity variant=0 cases=96",
+    "MODULE Update variant=0 cases=384",
+    "OUTCOMES Hold variant=0 cleared=1416 selected3=8568 selected7=0",
+    "MODULE Hold variant=0 cases=1248",
+    "VARIANT 0 completed",
+    "MODULE Capacity variant=1 cases=96",
+    "MODULE Update variant=1 cases=384",
+    "OUTCOMES Hold variant=1 cleared=1416 selected3=8568 selected7=0",
+    "MODULE Hold variant=1 cases=1248",
+    "EXAMPLE variant=1 index=15 cachedClass=3 status=2 mode=7 selected=1 cacheCount=1 serialized=014100000000",
+    "EXAMPLE variant=1 index=15 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=014100000000",
+    "EXAMPLE variant=1 index=16 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=114100000000",
+    "EXAMPLE variant=1 index=19 cachedClass=3 status=2 mode=7 selected=0 cacheCount=1 serialized=000000000000",
+    "EXAMPLE variant=1 index=19 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=042200000000",
+    "EXAMPLE variant=1 index=31 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=013600000000",
+    "CLASS_ZERO scenarios=1024 reply_runs=3072",
+    "REPORT_BIT 8 passed; own class0/3 descriptor leaf",
+    "MODULE ClassZero variant=1 cases=1032",
+    "VARIANT 1 completed",
+    "MODULE Capacity variant=2 cases=96",
+    "MODULE Update variant=2 cases=384",
+    "OUTCOMES Hold variant=2 cleared=1416 selected3=8568 selected7=0",
+    "MODULE Hold variant=2 cases=1248",
+    "EXAMPLE variant=2 index=15 cachedClass=3 status=2 mode=7 selected=1 cacheCount=1 serialized=014100000000",
+    "EXAMPLE variant=2 index=15 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=014100000000",
+    "EXAMPLE variant=2 index=16 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=114100000000",
+    "EXAMPLE variant=2 index=19 cachedClass=3 status=2 mode=7 selected=0 cacheCount=1 serialized=000000000000",
+    "EXAMPLE variant=2 index=19 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=042200000000",
+    "EXAMPLE variant=2 index=31 cachedClass=3 status=3 mode=3 selected=1 cacheCount=1 serialized=013600000000",
+    "CLASS_ZERO scenarios=1024 reply_runs=3072",
+    "REPORT_BIT 8 passed; own class0/3 descriptor leaf",
+    "MODULE ClassZero variant=2 cases=1032",
+    "VARIANT 2 completed",
+    "RESULT 7248 two-image-profile DK2 cache scenarios passed; software=B120EQ16"
+  ],
+  "errors": [],
+  "hardware_executed": false,
+  "transport_executed": false,
+  "source_program_modified": false,
+  "source_program_unchanged_verified": true,
+  "source_file_sha256_after": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b"
+}

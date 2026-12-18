@@ -1,0 +1,22 @@
+{
+  "I428RF09": {
+    "project": "ghidra_work/M74K_followup/audit",
+    "script": "ListAt.java",
+    "arguments": [
+      "0x4be78",
+      "209"
+    ],
+    "instructions": 209,
+    "end": 311524
+  },
+  "I429RF02": {
+    "project": "ghidra_work/M74K_followup/audit",
+    "script": "ListAt.java",
+    "arguments": [
+      "0x4be14",
+      "209"
+    ],
+    "instructions": 209,
+    "end": 311424
+  }
+}

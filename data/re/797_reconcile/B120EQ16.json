@@ -1,0 +1,268 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "size": 851968,
+  "crc32_matches_archive_bin_entry": "ae7f0e8e",
+  "identifier_offset": 754487,
+  "processor_configuration": "C166:LE:16:default",
+  "exact_mcu_verified": false,
+  "mapping_base": 0,
+  "mapping_status": "startup DPP stores executed; table/cache pointers mapped; direct isolated stack",
+  "functions": {
+    "dk2": {
+      "stock_bytes_matched": 22,
+      "target_effect_verified": false
+    },
+    "dk1": {
+      "stock_bytes_matched": 117,
+      "target_effect_verified": false
+    },
+    "misfire": {
+      "stock_bytes_matched": 13,
+      "target_effect_verified": false
+    },
+    "adsorber": {
+      "stock_bytes_matched": 2,
+      "target_effect_verified": false
+    }
+  },
+  "checksum_supported": false,
+  "reconcile_entry": 693646,
+  "reconcile_stop": 693870,
+  "reset_entry": 694844,
+  "reset_stop": 694872,
+  "startup_dpp_mapping_executed": true,
+  "runtime_dpp_context_verified": false,
+  "calls_executed": false,
+  "final_rets_executed": false,
+  "state_base_under_startup_dpp": 995332,
+  "cache_base_under_startup_dpp": 994572,
+  "stack_mapping": "isolated direct r0 locals",
+  "recipe_class_edits": {
+    "dk2": [
+      {
+        "index": 15,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 16,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 19,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 31,
+        "stock": 3,
+        "target": 0
+      }
+    ],
+    "dk1": [
+      {
+        "index": 46,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 32,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 27,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 17,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 18,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 11,
+        "stock": 3,
+        "target": 0
+      },
+      {
+        "index": 12,
+        "stock": 3,
+        "target": 0
+      }
+    ],
+    "misfire": [
+      {
+        "index": 35,
+        "stock": 2,
+        "target": 0
+      },
+      {
+        "index": 36,
+        "stock": 2,
+        "target": 0
+      },
+      {
+        "index": 37,
+        "stock": 2,
+        "target": 0
+      },
+      {
+        "index": 38,
+        "stock": 2,
+        "target": 0
+      },
+      {
+        "index": 39,
+        "stock": 2,
+        "target": 0
+      }
+    ],
+    "adsorber": [
+      {
+        "index": 46,
+        "stock": 3,
+        "target": 0
+      }
+    ]
+  },
+  "tested_indices": [
+    1,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    27,
+    31,
+    32,
+    35,
+    36,
+    37,
+    38,
+    39,
+    46,
+    61
+  ],
+  "case_counts": {
+    "reconcile": 10368,
+    "reset": 3,
+    "cpu": 42,
+    "bfldl": 1168
+  },
+  "emulation_executed": true,
+  "cases": 11581,
+  "dpp_mapping_verified": false,
+  "operands_injected": true,
+  "full_recipes_executed": false,
+  "hardware_executed": false,
+  "decoded_instructions": 82,
+  "observations": [
+    "RESULT 42/42 move/PSW cases passed",
+    "RESULT 1168/1168 BFLDL cases passed",
+    "RECONCILE 10368/10368 passed; class0 clears bit12; nonzero search bound differs with prior bit12",
+    "STATE_RESET 3/3 passed; clears records1..61, whole RAM page checked",
+    "RESULT 10371/10371 797-reconcile cases passed",
+    "=== 0a958e  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "0a958e  c2f421a9   movbz r4,0xa921",
+    "0a9592  5c14       shl r4,#0x1",
+    "0a9594  d45404b0   mov r5,[r4+#0xb004]",
+    "0a9598  9af53ec0   jnb r5.0xc,0x0a9618",
+    "0a959c  c2f421a9   movbz r4,0xa921",
+    "0a95a0  f4a4fe19   movb RL5,[r4+#0x19fe]",
+    "0a95a4  2d2e       jmpr cc_EQ,0x0a9602",
+    "0a95a6  e108       movb RL4,#0x0",
+    "0a95a8  e4803400   movb [r0+#0x34],RL4",
+    "0a95ac  0d24       jmpr cc_UC,0x0a95f6",
+    "0a95ae  f4803400   movb RL4,[r0+#0x34]",
+    "0a95b2  c084       movbz r4,RL4",
+    "0a95b4  e6f52600   mov r5,#0x26",
+    "0a95b8  1b45       mulu r4,r5",
+    "0a95ba  f2f40efe   mov r4,0xfe0e",
+    "=== 0a95ae  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "0a95ae  f4803400   movb RL4,[r0+#0x34]",
+    "0a95b2  c084       movbz r4,RL4",
+    "0a95b4  e6f52600   mov r5,#0x26",
+    "0a95b8  1b45       mulu r4,r5",
+    "0a95ba  f2f40efe   mov r4,0xfe0e",
+    "0a95be  f4a40cad   movb RL5,[r4+#0xad0c]",
+    "0a95c2  43fa21a9   cmpb RL5,0xa921",
+    "0a95c6  ea206e96   jmpa cc_EQ,0x0a966e",
+    "0a95ca  f4803400   movb RL4,[r0+#0x34]",
+    "0a95ce  43f823a9   cmpb RL4,0xa923",
+    "0a95d2  3d0c       jmpr cc_NE,0x0a95ec",
+    "0a95d4  e6f404b0   mov r4,#0xb004",
+    "0a95d8  c2f521a9   movbz r5,0xa921",
+    "0a95dc  5c15       shl r5,#0x1",
+    "0a95de  0045       add r4,r5",
+    "0a95e0  a854       mov r5,[r4]",
+    "0a95e2  66f5ffef   and r5,#0xefff",
+    "0a95e6  b854       mov [r4],r5",
+    "0a95e8  ea006e96   jmpa cc_UC,0x0a966e",
+    "0a95ec  f4803400   movb RL4,[r0+#0x34]",
+    "0a95f0  0981       addb RL4,#0x1",
+    "0a95f2  e4803400   movb [r0+#0x34],RL4",
+    "0a95f6  f4803400   movb RL4,[r0+#0x34]",
+    "=== 0a9602  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "0a9602  e6f404b0   mov r4,#0xb004",
+    "0a9606  c2f521a9   movbz r5,0xa921",
+    "0a960a  5c15       shl r5,#0x1",
+    "0a960c  0045       add r4,r5",
+    "0a960e  a854       mov r5,[r4]",
+    "0a9610  66f5ffef   and r5,#0xefff",
+    "0a9614  b854       mov [r4],r5",
+    "0a9616  0d2b       jmpr cc_UC,0x0a966e",
+    "0a9618  c2f421a9   movbz r4,0xa921",
+    "0a961c  f4a4fe19   movb RL5,[r4+#0x19fe]",
+    "0a9620  2d26       jmpr cc_EQ,0x0a966e",
+    "0a9622  e108       movb RL4,#0x0",
+    "=== 0a962a  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "0a962a  f4803600   movb RL4,[r0+#0x36]",
+    "0a962e  c084       movbz r4,RL4",
+    "0a9630  e6f52600   mov r5,#0x26",
+    "0a9634  1b45       mulu r4,r5",
+    "0a9636  f2f40efe   mov r4,0xfe0e",
+    "0a963a  f4a40cad   movb RL5,[r4+#0xad0c]",
+    "0a963e  43fa21a9   cmpb RL5,0xa921",
+    "0a9642  3d0b       jmpr cc_NE,0x0a965a",
+    "0a9644  e6f504b0   mov r5,#0xb004",
+    "0a9648  c2f221a9   movbz r2,0xa921",
+    "0a964c  5c12       shl r2,#0x1",
+    "0a964e  0052       add r5,r2",
+    "0a9650  a825       mov r2,[r5]",
+    "0a9652  1af21010   bfldh r2,#0x10,#0x10",
+    "0a9656  b825       mov [r5],r2",
+    "0a9658  0d0a       jmpr cc_UC,0x0a966e",
+    "0a965a  f4803600   movb RL4,[r0+#0x36]",
+    "0a965e  0981       addb RL4,#0x1",
+    "0a9660  e4803600   movb [r0+#0x36],RL4",
+    "0a9664  f4803600   movb RL4,[r0+#0x36]",
+    "=== 0a9a3c  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "0a9a3c  e01d       mov r13,#0x1",
+    "0a9a3e  e004       mov r4,#0x0",
+    "0a9a40  f05d       mov r5,r13",
+    "0a9a42  c0a5       movbz r5,RL5",
+    "0a9a44  5c15       shl r5,#0x1",
+    "0a9a46  c44504b0   mov [r5+#0xb004],r4",
+    "0a9a4a  f04d       mov r4,r13",
+    "0a9a4c  0981       addb RL4,#0x1",
+    "0a9a4e  f0d4       mov r13,r4",
+    "0a9a50  c084       movbz r4,RL4",
+    "0a9a52  46f43d00   cmp r4,#0x3d",
+    "0a9a56  bdf3       jmpr cc_SLE,0x0a9a3e"
+  ],
+  "clear_routine_pointer_candidate": {
+    "file_offset": 763290,
+    "encoded_target": 694770,
+    "use_verified": false
+  }
+}

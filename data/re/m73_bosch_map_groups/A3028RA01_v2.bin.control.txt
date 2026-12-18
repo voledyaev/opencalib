@@ -1,0 +1,2 @@
+IMAGE 589824 b1d96bdbaf1a0835a2536298fe9e384992d710c253656e4ab5e51c9f3284f51f PASS
+GROUP_AXIS_SOURCE_CONTROL cases=2 mirror_change_no_effect inline_change_changes_packed PASS

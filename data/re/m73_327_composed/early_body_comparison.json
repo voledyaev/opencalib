@@ -1,0 +1,377 @@
+{
+  "I327RA01": {
+    "reference": "I327RA01",
+    "length": 350,
+    "reference_entry": 181506,
+    "own_entry": 181506,
+    "byte_differences": []
+  },
+  "I327RA02": {
+    "reference": "I327RA01",
+    "length": 350,
+    "reference_entry": 181506,
+    "own_entry": 181746,
+    "byte_differences": [
+      {
+        "offset": 22,
+        "reference": 94,
+        "own": 78,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 23,
+        "reference": 49,
+        "own": 50,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 38,
+        "reference": 238,
+        "own": 222,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 39,
+        "reference": 253,
+        "own": 254,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 144,
+        "reference": 84,
+        "own": 68,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 145,
+        "reference": 49,
+        "own": 50,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 160,
+        "reference": 80,
+        "own": 140,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 237,
+        "reference": 48,
+        "own": 96,
+        "role": "old_state_barrier_bit"
+      },
+      {
+        "offset": 324,
+        "reference": 46,
+        "own": 94,
+        "role": "inhibit_clear_bit"
+      },
+      {
+        "offset": 332,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_counter_bit"
+      },
+      {
+        "offset": 336,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_reject_bit"
+      },
+      {
+        "offset": 345,
+        "reference": 44,
+        "own": 92,
+        "role": "inhibit_copy_source_bit"
+      },
+      {
+        "offset": 349,
+        "reference": 227,
+        "own": 230,
+        "role": "old_state_mirror_destination_bit"
+      }
+    ]
+  },
+  "I327RB06": {
+    "reference": "I327RA01",
+    "length": 350,
+    "reference_entry": 181506,
+    "own_entry": 182178,
+    "byte_differences": [
+      {
+        "offset": 22,
+        "reference": 94,
+        "own": 254,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 23,
+        "reference": 49,
+        "own": 51,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 37,
+        "reference": 2,
+        "own": 3,
+        "role": "source_CALL_segment"
+      },
+      {
+        "offset": 38,
+        "reference": 238,
+        "own": 108,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 39,
+        "reference": 253,
+        "own": 8,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 144,
+        "reference": 84,
+        "own": 244,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 145,
+        "reference": 49,
+        "own": 51,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 160,
+        "reference": 80,
+        "own": 12,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 161,
+        "reference": 81,
+        "own": 84,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 237,
+        "reference": 48,
+        "own": 96,
+        "role": "old_state_barrier_bit"
+      },
+      {
+        "offset": 324,
+        "reference": 46,
+        "own": 94,
+        "role": "inhibit_clear_bit"
+      },
+      {
+        "offset": 332,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_counter_bit"
+      },
+      {
+        "offset": 336,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_reject_bit"
+      },
+      {
+        "offset": 345,
+        "reference": 44,
+        "own": 92,
+        "role": "inhibit_copy_source_bit"
+      },
+      {
+        "offset": 349,
+        "reference": 227,
+        "own": 230,
+        "role": "old_state_mirror_destination_bit"
+      }
+    ]
+  },
+  "A327RA02": {
+    "reference": "I327RA01",
+    "length": 350,
+    "reference_entry": 181506,
+    "own_entry": 181746,
+    "byte_differences": [
+      {
+        "offset": 22,
+        "reference": 94,
+        "own": 78,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 23,
+        "reference": 49,
+        "own": 50,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 38,
+        "reference": 238,
+        "own": 222,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 39,
+        "reference": 253,
+        "own": 254,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 144,
+        "reference": 84,
+        "own": 68,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 145,
+        "reference": 49,
+        "own": 50,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 160,
+        "reference": 80,
+        "own": 140,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 237,
+        "reference": 48,
+        "own": 96,
+        "role": "old_state_barrier_bit"
+      },
+      {
+        "offset": 324,
+        "reference": 46,
+        "own": 94,
+        "role": "inhibit_clear_bit"
+      },
+      {
+        "offset": 332,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_counter_bit"
+      },
+      {
+        "offset": 336,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_reject_bit"
+      },
+      {
+        "offset": 345,
+        "reference": 44,
+        "own": 92,
+        "role": "inhibit_copy_source_bit"
+      },
+      {
+        "offset": 349,
+        "reference": 227,
+        "own": 230,
+        "role": "old_state_mirror_destination_bit"
+      }
+    ]
+  },
+  "A327RB06": {
+    "reference": "I327RA01",
+    "length": 350,
+    "reference_entry": 181506,
+    "own_entry": 182178,
+    "byte_differences": [
+      {
+        "offset": 22,
+        "reference": 94,
+        "own": 254,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 23,
+        "reference": 49,
+        "own": 51,
+        "role": "source_descriptor_operand"
+      },
+      {
+        "offset": 37,
+        "reference": 2,
+        "own": 3,
+        "role": "source_CALL_segment"
+      },
+      {
+        "offset": 38,
+        "reference": 238,
+        "own": 108,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 39,
+        "reference": 253,
+        "own": 8,
+        "role": "source_CALL_operand"
+      },
+      {
+        "offset": 144,
+        "reference": 84,
+        "own": 244,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 145,
+        "reference": 49,
+        "own": 51,
+        "role": "gap_descriptor_operand"
+      },
+      {
+        "offset": 160,
+        "reference": 80,
+        "own": 12,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 161,
+        "reference": 81,
+        "own": 84,
+        "role": "gap_CALL_operand"
+      },
+      {
+        "offset": 237,
+        "reference": 48,
+        "own": 96,
+        "role": "old_state_barrier_bit"
+      },
+      {
+        "offset": 324,
+        "reference": 46,
+        "own": 94,
+        "role": "inhibit_clear_bit"
+      },
+      {
+        "offset": 332,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_counter_bit"
+      },
+      {
+        "offset": 336,
+        "reference": 47,
+        "own": 95,
+        "role": "inhibit_set_reject_bit"
+      },
+      {
+        "offset": 345,
+        "reference": 44,
+        "own": 92,
+        "role": "inhibit_copy_source_bit"
+      },
+      {
+        "offset": 349,
+        "reference": 227,
+        "own": 230,
+        "role": "old_state_mirror_destination_bit"
+      }
+    ]
+  }
+}

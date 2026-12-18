@@ -1,0 +1,11 @@
+--- a/data/languages/c166.sinc
++++ b/data/languages/c166.sinc
+@@ -1455,7 +1455,7 @@
+ 	$(PSW_V) = 0;
+ 	$(PSW_C) = 0;
+ 	local tmp = BitoffAddr;
+-	local lbyte:2 = tmp & 0xFF00;
++	local lbyte:2 = tmp & 0x00FF;
+ 	lbyte = ((lbyte & (~zext(mask8:1))) | zext(DataImmB));
+ 	tmp = (tmp & 0xFF00) | lbyte;
+ 	BitoffAddr = tmp;

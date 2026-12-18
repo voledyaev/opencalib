@@ -1,0 +1,378 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "size": 851968,
+  "crc32_matches_archive_bin_entry": "ae7f0e8e",
+  "identifier_offset": 754487,
+  "processor_configuration": "C166:LE:16:default",
+  "exact_mcu_verified": false,
+  "mapping_base": 0,
+  "mapping_status": "executed startup DPP; isolated direct r0 stack; runtime DPP context unverified",
+  "functions": {
+    "dk2": {
+      "stock_bytes_matched": 22,
+      "target_effect_verified": false
+    },
+    "dk1": {
+      "stock_bytes_matched": 117,
+      "target_effect_verified": false
+    },
+    "misfire": {
+      "stock_bytes_matched": 13,
+      "target_effect_verified": false
+    },
+    "adsorber": {
+      "stock_bytes_matched": 2,
+      "target_effect_verified": false
+    }
+  },
+  "checksum_supported": false,
+  "activation_entry": 280746,
+  "activation_stop": 281906,
+  "calls_executed": "actual snapshot/constant leaf/notification/copy/cache/exclusion bodies, explicit PC bridges",
+  "hardware_call_stack_executed": false,
+  "final_rets_executed": false,
+  "case_counts": {
+    "composed_update_scenarios": 5184,
+    "selection_and_serializer_runs_each_inside_scenarios": 10368,
+    "cpu": 42,
+    "bfldl": 1168
+  },
+  "tested_indices": [
+    1,
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    27,
+    31,
+    32,
+    35,
+    36,
+    37,
+    38,
+    39,
+    46,
+    61
+  ],
+  "initial_cache_counts": [
+    1,
+    10,
+    20
+  ],
+  "matching_slots": [
+    0,
+    9,
+    19
+  ],
+  "class_variants": [
+    0,
+    2,
+    3
+  ],
+  "source_values": [
+    0,
+    1
+  ],
+  "argument_variants": [
+    0,
+    1795
+  ],
+  "old_state_bit0": [
+    0,
+    1
+  ],
+  "counter_variants": [
+    0,
+    1
+  ],
+  "snapshot_count_variants": [
+    0,
+    3
+  ],
+  "ram_patterns": [
+    "00",
+    "ff"
+  ],
+  "calibration_b9afa_variants": [
+    0
+  ],
+  "startup_dpp_mapping_executed": true,
+  "runtime_dpp_context_verified": false,
+  "physical_ram_compared": [
+    983040,
+    1015807
+  ],
+  "injected_low_ram_inputs": [
+    63580,
+    63581,
+    63648
+  ],
+  "snapshot_selectors_by_index": {
+    "1": [
+      10,
+      3
+    ],
+    "11": [
+      10,
+      26
+    ],
+    "12": [
+      10,
+      26
+    ],
+    "15": [
+      41,
+      51
+    ],
+    "16": [
+      20,
+      10
+    ],
+    "17": [
+      41,
+      49
+    ],
+    "18": [
+      20,
+      10
+    ],
+    "19": [
+      6,
+      43
+    ],
+    "27": [
+      10,
+      26
+    ],
+    "31": [
+      51,
+      10
+    ],
+    "32": [
+      49,
+      10
+    ],
+    "35": [
+      10,
+      18
+    ],
+    "36": [
+      10,
+      18
+    ],
+    "37": [
+      10,
+      18
+    ],
+    "38": [
+      10,
+      18
+    ],
+    "39": [
+      10,
+      18
+    ],
+    "46": [
+      10,
+      26
+    ],
+    "61": [
+      10,
+      3
+    ]
+  },
+  "existing_record_executed": true,
+  "eviction_executed": false,
+  "transport_executed": false,
+  "full_dtc_behavior_verified": false,
+  "emulation_executed": true,
+  "cases": 6394,
+  "dpp_mapping_verified": false,
+  "operands_injected": true,
+  "full_recipes_executed": false,
+  "hardware_executed": false,
+  "decoded_instructions": 170,
+  "observations": [
+    "RESULT 42/42 move/PSW cases passed",
+    "RESULT 1168/1168 BFLDL cases passed",
+    "RESULT 5184/5184 797-lateslot cases passed",
+    "=== 044b8a  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "044b8a  a989       movb RL4,[r9]",
+    "044b8c  f4a01200   movb RL5,[r0+#0x12]",
+    "044b90  41a8       cmpb RL5,RL4",
+    "044b92  ea30044d   jmpa cc_NE,0x044d04",
+    "044b96  e6f404b0   mov r4,#0xb004",
+    "044b9a  c0a5       movbz r5,RL5",
+    "044b9c  5c15       shl r5,#0x1",
+    "044b9e  0045       add r4,r5",
+    "044ba0  a854       mov r5,[r4]",
+    "044ba2  1af51010   bfldh r5,#0x10,#0x10",
+    "044ba6  b854       mov [r4],r5",
+    "044ba8  d4490200   mov r4,[r9+#0x2]",
+    "044bac  9af40200   jnb r4.0x0,0x044bb4",
+    "044bb0  ea00164d   jmpa cc_UC,0x044d16",
+    "044bb4  e6f4d415   mov r4,#0x15d4",
+    "044bb8  e6f52d00   mov r5,#0x2d",
+    "044bbc  c0c2       movbz r2,RL6",
+    "044bbe  f032       mov r3,r2",
+    "044bc0  5c33       shl r3,#0x3",
+    "044bc2  2032       sub r3,r2",
+    "044bc4  5c13       shl r3,#0x1",
+    "044bc6  0043       add r4,r3",
+    "044bc8  b840       mov [r0],r4",
+    "044bca  c4500200   mov [r0+#0x2],r5",
+    "044bce  dc55       extp r5, #0x2",
+    "044bd0  f4640600   movb RL3,[r4+#0x6]",
+    "044bd4  cc00       nop",
+    "044bd6  4961       cmpb RL3,#0x1",
+    "044bd8  3d07       jmpr cc_NE,0x044be8",
+    "044bda  f029       mov r2,r9",
+    "044bdc  0824       add r2,#0x4",
+    "044bde  a832       mov r3,[r2]",
+    "044be0  0af30404   bfldl r3,#0x4,#0x4",
+    "044be4  b832       mov [r2],r3",
+    "044be6  0d06       jmpr cc_UC,0x044bf4",
+    "044be8  f049       mov r4,r9",
+    "044bea  0844       add r4,#0x4",
+    "044bec  a854       mov r5,[r4]",
+    "044bee  66f5fbff   and r5,#0xfffb",
+    "044bf2  b854       mov [r4],r5",
+    "044bf4  f0c9       mov r12,r9",
+    "044bf6  da042e45   calls 0x04452e",
+    "044bfa  a840       mov r4,[r0]",
+    "044bfc  d4500200   mov r5,[r0+#0x2]",
+    "044c00  dc55       extp r5, #0x2",
+    "044c02  f4640100   movb RL3,[r4+#0x1]",
+    "044c06  cc00       nop",
+    "044c08  c062       movbz r2,RL3",
+    "044c0a  5c12       shl r2,#0x1",
+    "044c0c  d4320046   mov r3,[r2+#0x4600]",
+    "044c10  a983       movb RL4,[r3]",
+    "044c12  4981       cmpb RL4,#0x1",
+    "044c14  3d0d       jmpr cc_NE,0x044c30",
+    "044c16  d4401400   mov r4,[r0+#0x14]",
+    "044c1a  9af40910   jnb r4.0x1,0x044c30",
+    "044c1e  f4890600   movb RL4,[r9+#0x6]",
+    "044c22  4980       cmpb RL4,#0x0",
+    "044c24  fd05       jmpr cc_ULE,0x044c30",
+    "044c26  f049       mov r4,r9",
+    "044c28  0846       add r4,#0x6",
+    "044c2a  a9a4       movb RL5,[r4]",
+    "044c2c  29a1       subb RL5,#0x1",
+    "044c2e  b9a4       movb [r4],RL5",
+    "044c30  a840       mov r4,[r0]",
+    "044c32  d4500200   mov r5,[r0+#0x2]",
+    "044c36  dc55       extp r5, #0x2",
+    "044c38  f4640500   movb RL3,[r4+#0x5]",
+    "044c3c  cc00       nop",
+    "044c3e  e4690700   movb [r9+#0x7],RL3",
+    "044c42  d4401400   mov r4,[r0+#0x14]",
+    "044c46  66f4ff0f   and r4,#0xfff",
+    "044c4a  d4590200   mov r5,[r9+#0x2]",
+    "044c4e  66f500f0   and r5,#0xf000",
+    "044c52  7045       or r4,r5",
+    "044c54  c4490200   mov [r9+#0x2],r4",
+    "044c58  f4890600   movb RL4,[r9+#0x6]",
+    "044c5c  3d25       jmpr cc_NE,0x044ca8",
+    "044c5e  f049       mov r4,r9",
+    "044c60  0844       add r4,#0x4",
+    "044c62  a854       mov r5,[r4]",
+    "044c64  0af50101   bfldl r5,#0x1,#0x1",
+    "044c68  b854       mov [r4],r5",
+    "044c6a  f049       mov r4,r9",
+    "044c6c  0844       add r4,#0x4",
+    "044c6e  a854       mov r5,[r4]",
+    "044c70  0af50202   bfldl r5,#0x2,#0x2",
+    "044c74  b854       mov [r4],r5",
+    "044c76  a840       mov r4,[r0]",
+    "044c78  d4500200   mov r5,[r0+#0x2]",
+    "044c7c  dc45       extp r5, #0x1",
+    "044c7e  a964       movb RL3,[r4]",
+    "044c80  e4600800   movb [r0+#0x8],RL3",
+    "044c84  4960       cmpb RL3,#0x0",
+    "044c86  2d10       jmpr cc_EQ,0x044ca8",
+    "044c88  f029       mov r2,r9",
+    "044c8a  0824       add r2,#0x4",
+    "044c8c  a832       mov r3,[r2]",
+    "044c8e  0af30808   bfldl r3,#0x8,#0x8",
+    "044c92  b832       mov [r2],r3",
+    "044c94  f4800800   movb RL4,[r0+#0x8]",
+    "044c98  4982       cmpb RL4,#0x2",
+    "044c9a  3d06       jmpr cc_NE,0x044ca8",
+    "044c9c  f049       mov r4,r9",
+    "044c9e  0844       add r4,#0x4",
+    "044ca0  a854       mov r5,[r4]",
+    "044ca2  0af51010   bfldl r5,#0x10,#0x10",
+    "044ca6  b854       mov [r4],r5",
+    "044ca8  d4490400   mov r4,[r9+#0x4]",
+    "044cac  9af40a00   jnb r4.0x0,0x044cc4",
+    "044cb0  a840       mov r4,[r0]",
+    "=== 044ca8  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "044ca8  d4490400   mov r4,[r9+#0x4]",
+    "044cac  9af40a00   jnb r4.0x0,0x044cc4",
+    "044cb0  a840       mov r4,[r0]",
+    "044cb2  d4500200   mov r5,[r0+#0x2]",
+    "044cb6  dc55       extp r5, #0x2",
+    "044cb8  f4640b00   movb RL3,[r4+#0xb]",
+    "044cbc  cc00       nop",
+    "044cbe  e4690800   movb [r9+#0x8],RL3",
+    "044cc2  0d09       jmpr cc_UC,0x044cd6",
+    "044cc4  a840       mov r4,[r0]",
+    "044cc6  d4500200   mov r5,[r0+#0x2]",
+    "044cca  dc55       extp r5, #0x2",
+    "044ccc  f4640800   movb RL3,[r4+#0x8]",
+    "044cd0  cc00       nop",
+    "044cd2  e4690800   movb [r9+#0x8],RL3",
+    "044cd6  f4892400   movb RL4,[r9+#0x24]",
+    "044cda  c084       movbz r4,RL4",
+    "044cdc  46f4ff00   cmp r4,#0xff",
+    "044ce0  dd06       jmpr cc_SGE,0x044cee",
+    "044ce2  f049       mov r4,r9",
+    "044ce4  06f42400   add r4,#0x24",
+    "044ce8  a9a4       movb RL5,[r4]",
+    "044cea  09a1       addb RL5,#0x1",
+    "044cec  b9a4       movb [r4],RL5",
+    "044cee  f049       mov r4,r9",
+    "044cf0  0844       add r4,#0x4",
+    "044cf2  a854       mov r5,[r4]",
+    "044cf4  0af52020   bfldl r5,#0x20,#0x20",
+    "044cf8  b854       mov [r4],r5",
+    "044cfa  f0c9       mov r12,r9",
+    "044cfc  f0d9       mov r13,r9",
+    "044cfe  da041c44   calls 0x04441c",
+    "044d02  0d09       jmpr cc_UC,0x044d16",
+    "044d04  f4800400   movb RL4,[r0+#0x4]",
+    "044d08  0981       addb RL4,#0x1",
+    "=== 04452e  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04452e  8890       mov [-r0],r9",
+    "044530  8860       mov [-r0],r6",
+    "044532  f09c       mov r9,r12",
+    "044534  f4892400   movb RL4,[r9+#0x24]",
+    "044538  4984       cmpb RL4,#0x4",
+    "04453a  9d03       jmpr cc_NC,0x044542",
+    "04453c  f4c92400   movb RL6,[r9+#0x24]",
+    "044540  0d01       jmpr cc_UC,0x044544",
+    "044542  e13c       movb RL6,#0x3",
+    "044544  f0c9       mov r12,r9",
+    "044546  06fc1400   add r12,#0x14",
+    "04454a  c0c4       movbz r4,RL6",
+    "04454c  5c24       shl r4,#0x2",
+    "04454e  00c4       add r12,r4",
+    "044550  da0a18a4   calls 0x0aa418",
+    "044554  f0c9       mov r12,r9",
+    "044556  06fc1600   add r12,#0x16",
+    "04455a  c0c4       movbz r4,RL6",
+    "04455c  5c24       shl r4,#0x2",
+    "04455e  00c4       add r12,r4",
+    "044560  a989       movb RL4,[r9]",
+    "044562  c08d       movbz r13,RL4",
+    "044564  da042044   calls 0x044420",
+    "=== 04441c  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04441c  e014       mov r4,#0x1",
+    "04441e  db00       rets"
+  ]
+}

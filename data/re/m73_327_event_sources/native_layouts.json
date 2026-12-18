@@ -1,0 +1,893 @@
+{
+  "I327RC07": {
+    "factory_sha256": "fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457",
+    "source_entry": 327680,
+    "call_pair": 117880,
+    "phase_entry": 108338,
+    "graphs": [
+      {
+        "role": "source",
+        "entry": 327680,
+        "length": 6182,
+        "instructions": 2096,
+        "rets": 1
+      },
+      {
+        "role": "actual_call_pair",
+        "entry": 117880,
+        "length": 8,
+        "instructions": 2,
+        "rets": 0
+      },
+      {
+        "role": "phase_writer",
+        "entry": 108338,
+        "length": 84,
+        "instructions": 26,
+        "rets": 0
+      },
+      {
+        "role": "callee_30ed8",
+        "entry": 200408,
+        "length": 368,
+        "instructions": 157,
+        "rets": 1
+      },
+      {
+        "role": "callee_51ffa",
+        "entry": 335866,
+        "length": 2156,
+        "instructions": 653,
+        "rets": 1
+      },
+      {
+        "role": "callee_2fe1c",
+        "entry": 196124,
+        "length": 142,
+        "instructions": 62,
+        "rets": 3
+      },
+      {
+        "role": "callee_51826",
+        "entry": 333862,
+        "length": 634,
+        "instructions": 185,
+        "rets": 1
+      },
+      {
+        "role": "callee_186b4",
+        "entry": 100020,
+        "length": 204,
+        "instructions": 72,
+        "rets": 2
+      },
+      {
+        "role": "callee_51aa0",
+        "entry": 334496,
+        "length": 1014,
+        "instructions": 288,
+        "rets": 4
+      },
+      {
+        "role": "callee_51e96",
+        "entry": 335510,
+        "length": 356,
+        "instructions": 94,
+        "rets": 1
+      },
+      {
+        "role": "callee_57794",
+        "entry": 358292,
+        "length": 24,
+        "instructions": 8,
+        "rets": 1
+      },
+      {
+        "role": "callee_577ac",
+        "entry": 358316,
+        "length": 42,
+        "instructions": 18,
+        "rets": 1
+      },
+      {
+        "role": "callee_577d6",
+        "entry": 358358,
+        "length": 130,
+        "instructions": 53,
+        "rets": 2
+      }
+    ],
+    "calls": [
+      {
+        "call": 117880,
+        "target": 327680
+      },
+      {
+        "call": 117884,
+        "target": 335866
+      },
+      {
+        "call": 327830,
+        "target": 200408
+      },
+      {
+        "call": 329998,
+        "target": 358292
+      },
+      {
+        "call": 330038,
+        "target": 358292
+      },
+      {
+        "call": 330218,
+        "target": 358292
+      },
+      {
+        "call": 330736,
+        "target": 358358
+      },
+      {
+        "call": 330788,
+        "target": 358358
+      },
+      {
+        "call": 330828,
+        "target": 358358
+      },
+      {
+        "call": 331014,
+        "target": 358292
+      },
+      {
+        "call": 331042,
+        "target": 358316
+      },
+      {
+        "call": 331134,
+        "target": 358292
+      },
+      {
+        "call": 331162,
+        "target": 358292
+      },
+      {
+        "call": 331564,
+        "target": 358292
+      },
+      {
+        "call": 331602,
+        "target": 358292
+      },
+      {
+        "call": 331868,
+        "target": 358292
+      },
+      {
+        "call": 331904,
+        "target": 358292
+      },
+      {
+        "call": 332458,
+        "target": 358292
+      },
+      {
+        "call": 332490,
+        "target": 358292
+      },
+      {
+        "call": 332700,
+        "target": 358292
+      },
+      {
+        "call": 332732,
+        "target": 358292
+      },
+      {
+        "call": 332936,
+        "target": 358292
+      },
+      {
+        "call": 332968,
+        "target": 358292
+      },
+      {
+        "call": 333172,
+        "target": 358292
+      },
+      {
+        "call": 333204,
+        "target": 358292
+      },
+      {
+        "call": 334388,
+        "target": 100020
+      },
+      {
+        "call": 334422,
+        "target": 100020
+      },
+      {
+        "call": 334456,
+        "target": 100020
+      },
+      {
+        "call": 334490,
+        "target": 100020
+      },
+      {
+        "call": 336054,
+        "target": 334496
+      },
+      {
+        "call": 336846,
+        "target": 335510
+      },
+      {
+        "call": 336894,
+        "target": 196124
+      },
+      {
+        "call": 336916,
+        "target": 196124
+      },
+      {
+        "call": 337160,
+        "target": 333862
+      },
+      {
+        "call": 337606,
+        "target": 333862
+      },
+      {
+        "call": 358340,
+        "target": 358358
+      }
+    ],
+    "source_map": {
+      "callsite": 327806,
+      "descriptor": 261708,
+      "helper": 200408,
+      "kind": "2D_descriptor",
+      "shape": [
+        16,
+        16
+      ],
+      "x": 411474,
+      "y": 411440,
+      "values": 422982
+    },
+    "switch_value_ranges": [
+      [
+        430016,
+        430026
+      ],
+      [
+        430006,
+        430016
+      ]
+    ],
+    "ranges": [
+      {
+        "role": "source",
+        "start": 327680,
+        "length": 6182,
+        "sha256": "b9751038a2ca6b40cbe8f21687baaca726efa88dea9f3a47623884ab6f24cfeb"
+      },
+      {
+        "role": "actual_call_pair",
+        "start": 117880,
+        "length": 8,
+        "sha256": "49b15d4a60be6bef3ad7912d5ae6d3f714d5c67afaec831aaa7c889051d4ebf7"
+      },
+      {
+        "role": "phase_writer",
+        "start": 108338,
+        "length": 84,
+        "sha256": "f972c532f45d3f7df746d5b80f8a0c08ccd9ec58b76232d3bdbe3ce7240ce2ac"
+      },
+      {
+        "role": "callee_30ed8",
+        "start": 200408,
+        "length": 368,
+        "sha256": "b9ccde10fa128d65d45b0341048d1bf678c6755954c5bc463b770459e801165f"
+      },
+      {
+        "role": "callee_51ffa",
+        "start": 335866,
+        "length": 2156,
+        "sha256": "882e2e5f880201ec8df3032779bb0929dfbc08e07233e18c86ef5ec463bbf41c"
+      },
+      {
+        "role": "callee_2fe1c",
+        "start": 196124,
+        "length": 142,
+        "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+      },
+      {
+        "role": "callee_51826",
+        "start": 333862,
+        "length": 634,
+        "sha256": "fb00c21170b1dc6826bc8284f9b894f1b6221fcff68f4eaf53cf9b37d027a61f"
+      },
+      {
+        "role": "callee_186b4",
+        "start": 100020,
+        "length": 204,
+        "sha256": "ddc9ea0cb4a567b8e92f3b4bf020c5ca5a39b991a4b630916cb709aea3b5bad4"
+      },
+      {
+        "role": "callee_51aa0",
+        "start": 334496,
+        "length": 1014,
+        "sha256": "847648e36f21b3b2fe9d142f2a21fe7da716e871710fceb4361f9b4f4648b644"
+      },
+      {
+        "role": "callee_51e96",
+        "start": 335510,
+        "length": 356,
+        "sha256": "7be9b943a69923b48c8a7a3f33ff5cdf69f84d478eb52694437a62c58b7ba510"
+      },
+      {
+        "role": "callee_57794",
+        "start": 358292,
+        "length": 24,
+        "sha256": "547c7b1bebf1e4b56049eef135d2189e97d36efc1dc4ac35e5be7950098ead5d"
+      },
+      {
+        "role": "callee_577ac",
+        "start": 358316,
+        "length": 42,
+        "sha256": "0106342b6a9dcda770baf12c2951e8f7e122851ee9b18b71da795e1366048f1a"
+      },
+      {
+        "role": "callee_577d6",
+        "start": 358358,
+        "length": 130,
+        "sha256": "bb2930299e8bda6b4d3aadd0a95a899831c0a871f3a455f2406fa6423215d04e"
+      },
+      {
+        "role": "map_descriptor",
+        "start": 261708,
+        "length": 16,
+        "sha256": "3d66e0cc2950ec545e736183184f1e7f7ea64d556e41b3c487d7e7dcca90145f"
+      },
+      {
+        "role": "map_x",
+        "start": 411474,
+        "length": 32,
+        "sha256": "05c40f0c184f88b46199933c8b4f157295e3ddf63c43d3dc8e0c9ece6915e6d2"
+      },
+      {
+        "role": "map_y",
+        "start": 411440,
+        "length": 32,
+        "sha256": "fc70b50f4a1a729b3f755ddeb920c151312403c4c0977218c7cd80ff7cf6c395"
+      },
+      {
+        "role": "map_values",
+        "start": 422982,
+        "length": 256,
+        "sha256": "e1ed73e5f5c192d9a3d0cc67322603fe1671eedfb88d95af2338f5b2f9dbee35"
+      },
+      {
+        "role": "curve_descriptor_0x3fe92",
+        "start": 261778,
+        "length": 10,
+        "sha256": "f8e06152ee81cfe085f17f6feae728dbbbaebad59fc01473a224d358e2fb7ebb"
+      },
+      {
+        "role": "curve_axis_0x68fac",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "curve_values_0x68fc0",
+        "start": 430016,
+        "length": 10,
+        "sha256": "4021928c665bea72d444cf25b5bb1a1676fd587cae3afa9d41e89f365dfcd9a8"
+      },
+      {
+        "role": "curve_descriptor_0x3fe9c",
+        "start": 261788,
+        "length": 10,
+        "sha256": "4ca89d4cbc1c39a967f13c3548a53064dbfd008f0b6eae361871f47f3080c57c"
+      },
+      {
+        "role": "curve_axis_0x68fac",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "curve_values_0x68fb6",
+        "start": 430006,
+        "length": 10,
+        "sha256": "93af46085682396ba17c5ad14e620a35e21ed03c9f42ce3d5ddd8d501a0fb46a"
+      },
+      {
+        "role": "cal_601e6",
+        "start": 393702,
+        "length": 2,
+        "sha256": "e00103cf62a081ffa7811018c3e0a690619ef3a97ea5918626fceb99d67bab07"
+      },
+      {
+        "role": "cal_60658",
+        "start": 394840,
+        "length": 2,
+        "sha256": "64092f06dca78a2dfb394a194e56b7222a5d4b3b746c2b6d0bb685e75b712afa"
+      },
+      {
+        "role": "cal_603da",
+        "start": 394202,
+        "length": 6,
+        "sha256": "42cd3cf6314751791534e1d423deca90c4e926fbb61e195b20977cf63c58df8b"
+      },
+      {
+        "role": "cal_60655",
+        "start": 394837,
+        "length": 1,
+        "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+      },
+      {
+        "role": "cal_603f2",
+        "start": 394226,
+        "length": 2,
+        "sha256": "2a15d4eac63eae1438f121e9c012d39b8786708c38e4ea4a5181fe62674c7cdd"
+      },
+      {
+        "role": "cal_60476",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "cal_6047e",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      },
+      {
+        "role": "cal_6047c",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      }
+    ]
+  },
+  "I327RA01": {
+    "factory_sha256": "f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724",
+    "source_entry": 327680,
+    "call_pair": 117162,
+    "phase_entry": 108008,
+    "graphs": [
+      {
+        "role": "source",
+        "entry": 327680,
+        "length": 5972,
+        "instructions": 2027,
+        "rets": 1
+      },
+      {
+        "role": "actual_call_pair",
+        "entry": 117162,
+        "length": 8,
+        "instructions": 2,
+        "rets": 0
+      },
+      {
+        "role": "phase_writer",
+        "entry": 108008,
+        "length": 84,
+        "instructions": 26,
+        "rets": 0
+      },
+      {
+        "role": "callee_30ed8",
+        "entry": 200408,
+        "length": 368,
+        "instructions": 157,
+        "rets": 1
+      },
+      {
+        "role": "callee_51cae",
+        "entry": 335022,
+        "length": 2628,
+        "instructions": 787,
+        "rets": 1
+      },
+      {
+        "role": "callee_186ac",
+        "entry": 100012,
+        "length": 204,
+        "instructions": 72,
+        "rets": 2
+      },
+      {
+        "role": "callee_2fdee",
+        "entry": 196078,
+        "length": 142,
+        "instructions": 62,
+        "rets": 3
+      },
+      {
+        "role": "callee_51754",
+        "entry": 333652,
+        "length": 1014,
+        "instructions": 288,
+        "rets": 4
+      },
+      {
+        "role": "callee_51b4a",
+        "entry": 334666,
+        "length": 356,
+        "instructions": 94,
+        "rets": 1
+      },
+      {
+        "role": "callee_56294",
+        "entry": 352916,
+        "length": 24,
+        "instructions": 8,
+        "rets": 1
+      },
+      {
+        "role": "callee_562ac",
+        "entry": 352940,
+        "length": 42,
+        "instructions": 18,
+        "rets": 1
+      },
+      {
+        "role": "callee_562d6",
+        "entry": 352982,
+        "length": 130,
+        "instructions": 53,
+        "rets": 2
+      }
+    ],
+    "calls": [
+      {
+        "call": 117162,
+        "target": 327680
+      },
+      {
+        "call": 117166,
+        "target": 335022
+      },
+      {
+        "call": 327834,
+        "target": 200408
+      },
+      {
+        "call": 329890,
+        "target": 352916
+      },
+      {
+        "call": 329932,
+        "target": 352916
+      },
+      {
+        "call": 330116,
+        "target": 352916
+      },
+      {
+        "call": 330596,
+        "target": 352982
+      },
+      {
+        "call": 330648,
+        "target": 352982
+      },
+      {
+        "call": 330688,
+        "target": 352982
+      },
+      {
+        "call": 330874,
+        "target": 352916
+      },
+      {
+        "call": 330902,
+        "target": 352940
+      },
+      {
+        "call": 330976,
+        "target": 352916
+      },
+      {
+        "call": 331004,
+        "target": 352916
+      },
+      {
+        "call": 331348,
+        "target": 352916
+      },
+      {
+        "call": 331380,
+        "target": 352916
+      },
+      {
+        "call": 331674,
+        "target": 352916
+      },
+      {
+        "call": 331706,
+        "target": 352916
+      },
+      {
+        "call": 332266,
+        "target": 352916
+      },
+      {
+        "call": 332298,
+        "target": 352916
+      },
+      {
+        "call": 332502,
+        "target": 352916
+      },
+      {
+        "call": 332534,
+        "target": 352916
+      },
+      {
+        "call": 332740,
+        "target": 352916
+      },
+      {
+        "call": 332772,
+        "target": 352916
+      },
+      {
+        "call": 332960,
+        "target": 352916
+      },
+      {
+        "call": 332988,
+        "target": 352916
+      },
+      {
+        "call": 335206,
+        "target": 333652
+      },
+      {
+        "call": 335998,
+        "target": 334666
+      },
+      {
+        "call": 336034,
+        "target": 196078
+      },
+      {
+        "call": 336056,
+        "target": 196078
+      },
+      {
+        "call": 336792,
+        "target": 100012
+      },
+      {
+        "call": 336826,
+        "target": 100012
+      },
+      {
+        "call": 336860,
+        "target": 100012
+      },
+      {
+        "call": 336904,
+        "target": 100012
+      },
+      {
+        "call": 352964,
+        "target": 352982
+      }
+    ],
+    "source_map": {
+      "callsite": 327810,
+      "descriptor": 324888,
+      "helper": 200408,
+      "kind": "2D_descriptor",
+      "shape": [
+        16,
+        16
+      ],
+      "x": 411474,
+      "y": 411440,
+      "values": 422982
+    },
+    "switch_value_ranges": [
+      [
+        430016,
+        430026
+      ],
+      [
+        430006,
+        430016
+      ]
+    ],
+    "ranges": [
+      {
+        "role": "source",
+        "start": 327680,
+        "length": 5972,
+        "sha256": "7d3e2cbfeb08d772706fb89c19902bd2663184dd2fe1ba643640749a396b324b"
+      },
+      {
+        "role": "actual_call_pair",
+        "start": 117162,
+        "length": 8,
+        "sha256": "0d0a8220c31f80830f3db23eb63cb7d598dfeb6ab5adfad3eb1afeff09ac0e25"
+      },
+      {
+        "role": "phase_writer",
+        "start": 108008,
+        "length": 84,
+        "sha256": "f972c532f45d3f7df746d5b80f8a0c08ccd9ec58b76232d3bdbe3ce7240ce2ac"
+      },
+      {
+        "role": "callee_30ed8",
+        "start": 200408,
+        "length": 368,
+        "sha256": "b9ccde10fa128d65d45b0341048d1bf678c6755954c5bc463b770459e801165f"
+      },
+      {
+        "role": "callee_51cae",
+        "start": 335022,
+        "length": 2628,
+        "sha256": "5feab0f51b5129c040a372f7b1026255acacb6bd8dd82874ac3e4a30a461450b"
+      },
+      {
+        "role": "callee_186ac",
+        "start": 100012,
+        "length": 204,
+        "sha256": "ddc9ea0cb4a567b8e92f3b4bf020c5ca5a39b991a4b630916cb709aea3b5bad4"
+      },
+      {
+        "role": "callee_2fdee",
+        "start": 196078,
+        "length": 142,
+        "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+      },
+      {
+        "role": "callee_51754",
+        "start": 333652,
+        "length": 1014,
+        "sha256": "8847bf925f58ccc66448e4bc452068e7b88fc19174a64cab8695d69a0a3b5ed3"
+      },
+      {
+        "role": "callee_51b4a",
+        "start": 334666,
+        "length": 356,
+        "sha256": "d02c2a1a8fcfa5be791e4f2d4cf542d2a5246419b9632f5239efec820e59d4cc"
+      },
+      {
+        "role": "callee_56294",
+        "start": 352916,
+        "length": 24,
+        "sha256": "547c7b1bebf1e4b56049eef135d2189e97d36efc1dc4ac35e5be7950098ead5d"
+      },
+      {
+        "role": "callee_562ac",
+        "start": 352940,
+        "length": 42,
+        "sha256": "ce9234806754c934189de56c78b2fe64549a51fa58f3066e1ad856f6e101052a"
+      },
+      {
+        "role": "callee_562d6",
+        "start": 352982,
+        "length": 130,
+        "sha256": "bb2930299e8bda6b4d3aadd0a95a899831c0a871f3a455f2406fa6423215d04e"
+      },
+      {
+        "role": "map_descriptor",
+        "start": 324888,
+        "length": 16,
+        "sha256": "3d66e0cc2950ec545e736183184f1e7f7ea64d556e41b3c487d7e7dcca90145f"
+      },
+      {
+        "role": "map_x",
+        "start": 411474,
+        "length": 32,
+        "sha256": "05c40f0c184f88b46199933c8b4f157295e3ddf63c43d3dc8e0c9ece6915e6d2"
+      },
+      {
+        "role": "map_y",
+        "start": 411440,
+        "length": 32,
+        "sha256": "fc70b50f4a1a729b3f755ddeb920c151312403c4c0977218c7cd80ff7cf6c395"
+      },
+      {
+        "role": "map_values",
+        "start": 422982,
+        "length": 256,
+        "sha256": "e1ed73e5f5c192d9a3d0cc67322603fe1671eedfb88d95af2338f5b2f9dbee35"
+      },
+      {
+        "role": "curve_descriptor_0x4f55a",
+        "start": 324954,
+        "length": 10,
+        "sha256": "f8e06152ee81cfe085f17f6feae728dbbbaebad59fc01473a224d358e2fb7ebb"
+      },
+      {
+        "role": "curve_axis_0x68fac",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "curve_values_0x68fc0",
+        "start": 430016,
+        "length": 10,
+        "sha256": "4021928c665bea72d444cf25b5bb1a1676fd587cae3afa9d41e89f365dfcd9a8"
+      },
+      {
+        "role": "curve_descriptor_0x4f564",
+        "start": 324964,
+        "length": 10,
+        "sha256": "4ca89d4cbc1c39a967f13c3548a53064dbfd008f0b6eae361871f47f3080c57c"
+      },
+      {
+        "role": "curve_axis_0x68fac",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "curve_values_0x68fb6",
+        "start": 430006,
+        "length": 10,
+        "sha256": "93af46085682396ba17c5ad14e620a35e21ed03c9f42ce3d5ddd8d501a0fb46a"
+      },
+      {
+        "role": "cal_601e6",
+        "start": 393702,
+        "length": 2,
+        "sha256": "e00103cf62a081ffa7811018c3e0a690619ef3a97ea5918626fceb99d67bab07"
+      },
+      {
+        "role": "cal_60658",
+        "start": 394840,
+        "length": 2,
+        "sha256": "64092f06dca78a2dfb394a194e56b7222a5d4b3b746c2b6d0bb685e75b712afa"
+      },
+      {
+        "role": "cal_603da",
+        "start": 394202,
+        "length": 6,
+        "sha256": "42cd3cf6314751791534e1d423deca90c4e926fbb61e195b20977cf63c58df8b"
+      },
+      {
+        "role": "cal_60655",
+        "start": 394837,
+        "length": 1,
+        "sha256": "9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4"
+      },
+      {
+        "role": "cal_603f2",
+        "start": 394226,
+        "length": 2,
+        "sha256": "2a15d4eac63eae1438f121e9c012d39b8786708c38e4ea4a5181fe62674c7cdd"
+      },
+      {
+        "role": "cal_60476",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "cal_6047e",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      },
+      {
+        "role": "cal_6047c",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      }
+    ]
+  }
+}

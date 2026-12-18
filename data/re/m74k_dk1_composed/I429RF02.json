@@ -1,0 +1,29 @@
+{
+  "direct_0068_store_candidates": [
+    "0x1aee4",
+    "0x1b030",
+    "0x24c72",
+    "0x2b944",
+    "0x3a1f0",
+    "0x3f03a"
+  ],
+  "listing_bytes_checked": 0,
+  "sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+  "cases": 28672,
+  "records": [
+    "IMAGE 589824 0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00 PASS",
+    "RESULT 42/42 move/PSW cases passed",
+    "WITNESS variant=stock input=125 load=1 FD04=a558 calls=5 steps=331",
+    "WITNESS variant=original_recipe input=125 load=1 FD04=a558 calls=5 steps=347",
+    "WITNESS variant=research_zero_curve_axis_restored input=125 load=1 FD04=a558 calls=5 steps=348",
+    "WITNESS variant=control_original_thermal_thresholds_restored input=125 load=1 FD04=a55a calls=5 steps=345",
+    "RESULT cases=28672 stock_enabled=2451 original_enabled=0 research_enabled=0 restored_threshold_control_enabled=424 PASS"
+  ],
+  "hardware_executed": false,
+  "interrupts_modelled": false,
+  "calls_rets": "explicit validated PC bridges; hardware stack not executed",
+  "source_writer": "0x2b920",
+  "entry": "0x444c4",
+  "stop_before": "0x4483a",
+  "static_listing": "See matching _followup.json"
+}

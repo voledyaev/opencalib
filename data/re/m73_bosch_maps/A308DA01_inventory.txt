@@ -1,0 +1,498 @@
+IMAGE 589824 18c9c15526a88851f089b785d39fc2db3f0db26f79c398cb004c807b4bb14856 PASS
+ROOT 2d3ea
+INS 02d3ea 5c28 shl r8,#0x2
+INS 02d3ec d7100000 exts 0x0, #0x2
+INS 02d3f0 f2f276e6 mov r2,0xe676
+INS 02d3f4 f2f174e6 mov r1,0xe674
+INS 02d3f8 0018 add r1,r8
+INS 02d3fa dc12 exts r2, #0x2
+INS 02d3fc d4310200 mov r3,[r1+#0x2]
+INS 02d400 a841 mov r4,[r1]
+INS 02d402 db00 rets
+END 2d3ea 9
+ROOT 2d41c
+INS 02d41c da02ead3 calls 0x02d3ea
+CALL 02d41c [02d3ea]
+INS 02d420 dc03 exts r3, #0x1
+INS 02d422 d4140600 mov r1,[r4+#0x6]
+INS 02d426 e0c2 mov r2,#0xc
+INS 02d428 4810 cmp r1,#0x0
+INS 02d42a 2d06 jmpr cc_EQ,0x02d438
+INS 02d438 0024 add r2,r4
+INS 02d42c e6f21a00 mov r2,#0x1a
+INS 02d43a dc13 exts r3, #0x2
+INS 02d430 4811 cmp r1,#0x1
+INS 02d43c 9842 mov r4,[r2+]
+INS 02d432 2d02 jmpr cc_EQ,0x02d438
+INS 02d43e a852 mov r5,[r2]
+INS 02d434 e6f22400 mov r2,#0x24
+INS 02d440 db00 rets
+END 2d41c 15
+ROOT 2e1da
+INS 02e1da da02ead3 calls 0x02d3ea
+CALL 02e1da [02d3ea]
+INS 02e1de f093 mov r9,r3
+INS 02e1e0 f084 mov r8,r4
+INS 02e1e2 0846 add r4,#0x6
+INS 02e1e4 dc19 exts r9, #0x2
+INS 02e1e6 a834 mov r3,[r4]
+INS 02e1e8 4830 cmp r3,#0x0
+INS 02e1ea 2d08 jmpr cc_EQ,0x02e1fc
+INS 02e1fc da0256d5 calls 0x02d556
+CALL 02e1fc [02d556]
+INS 02e1ec 4831 cmp r3,#0x1
+INS 02e200 db00 rets
+INS 02e1ee 2d03 jmpr cc_EQ,0x02e1f6
+INS 02e1f6 da0208dd calls 0x02dd08
+CALL 02e1f6 [02dd08]
+INS 02e1f0 da028cdd calls 0x02dd8c
+CALL 02e1f0 [02dd8c]
+INS 02e1fa db00 rets
+INS 02e1f4 db00 rets
+END 2e1da 16
+ROOT 2dd08
+INS 02dd08 dc19 exts r9, #0x2
+INS 02dd0a d4181600 mov r1,[r8+#0x16]
+INS 02dd0e d4281800 mov r2,[r8+#0x18]
+INS 02dd12 dc02 exts r2, #0x1
+INS 02dd14 a871 mov r7,[r1]
+INS 02dd16 c0f3 movbz r3,RH7
+INS 02dd18 5c13 shl r3,#0x1
+INS 02dd1a dc19 exts r9, #0x2
+INS 02dd1c d4181a00 mov r1,[r8+#0x1a]
+INS 02dd20 d4281c00 mov r2,[r8+#0x1c]
+INS 02dd24 0013 add r1,r3
+INS 02dd26 dc12 exts r2, #0x2
+INS 02dd28 9841 mov r4,[r1+]
+INS 02dd2a a851 mov r5,[r1]
+INS 02dd2c 49e0 cmpb RL7,#0x0
+INS 02dd2e 3d01 jmpr cc_NE,0x02dd32
+INS 02dd32 2054 sub r5,r4
+INS 02dd30 db00 rets
+INS 02dd34 e10f movb RH7,#0x0
+INS 02dd36 0b57 mul r5,r7
+INS 02dd38 f2f50efe mov r5,0xfe0e
+INS 02dd3c f2f60cfe mov r6,0xfe0c
+INS 02dd40 7c85 shr r5,#0x8
+INS 02dd42 f1bc movb RH5,RL6
+INS 02dd44 0045 add r4,r5
+INS 02dd46 db00 rets
+END 2dd08 26
+ROOT 2dd8c
+INS 02dd8c dc19 exts r9, #0x2
+INS 02dd8e d4781e00 mov r7,[r8+#0x1e]
+INS 02dd92 d4381c00 mov r3,[r8+#0x1c]
+INS 02dd96 dc07 exts r7, #0x1
+INS 02dd98 a853 mov r5,[r3]
+INS 02dd9a dc19 exts r9, #0x2
+INS 02dd9c d4782200 mov r7,[r8+#0x22]
+INS 02dda0 d4382000 mov r3,[r8+#0x20]
+INS 02dda4 dc07 exts r7, #0x1
+INS 02dda6 a863 mov r6,[r3]
+INS 02dda8 f048 mov r4,r8
+INS 02ddaa 06f42400 add r4,#0x24
+INS 02ddae dc29 exts r9, #0x3
+INS 02ddb0 d4140200 mov r1,[r4+#0x2]
+INS 02ddb4 a824 mov r2,[r4]
+INS 02ddb6 d4a80e00 mov r10,[r8+#0xe]
+INS 02ddba 5c1a shl r10,#0x1
+INS 02ddbc f04a mov r4,r10
+INS 02ddbe c0d7 movbz r7,RH6
+INS 02ddc0 0ba7 mul r10,r7
+INS 02ddc2 f2fa0efe mov r10,0xfe0e
+INS 02ddc6 c0b3 movbz r3,RH5
+INS 02ddc8 5c13 shl r3,#0x1
+INS 02ddca 00a3 add r10,r3
+INS 02ddcc 00a2 add r10,r2
+INS 02ddce 004a add r4,r10
+INS 02ddd0 dc31 exts r1, #0x4
+INS 02ddd2 983a mov r3,[r10+]
+INS 02ddd4 a87a mov r7,[r10]
+INS 02ddd6 98a4 mov r10,[r4+]
+INS 02ddd8 a844 mov r4,[r4]
+INS 02ddda 49a0 cmpb RL5,#0x0
+INS 02dddc 3d02 jmpr cc_NE,0x02dde2
+INS 02dde2 2073 sub r7,r3
+INS 02ddde f04a mov r4,r10
+INS 02dde4 c0ab movbz r11,RL5
+INS 02dde0 0d12 jmpr cc_UC,0x02de06
+INS 02dde6 0b7b mul r7,r11
+INS 02de06 49c0 cmpb RL6,#0x0
+INS 02dde8 f2f70efe mov r7,0xfe0e
+INS 02de08 3d02 jmpr cc_NE,0x02de0e
+INS 02ddec 7c87 shr r7,#0x8
+INS 02de0e 2043 sub r4,r3
+INS 02de0a f043 mov r4,r3
+INS 02ddee f3ff0cfe movb RH7,0xfe0c
+INS 02de10 c0cb movbz r11,RL6
+INS 02de0c db00 rets
+INS 02ddf2 0037 add r3,r7
+INS 02de12 0b4b mul r4,r11
+INS 02ddf4 204a sub r4,r10
+INS 02de14 f2f40efe mov r4,0xfe0e
+INS 02ddf6 c0ab movbz r11,RL5
+INS 02de18 7c84 shr r4,#0x8
+INS 02ddf8 0b4b mul r4,r11
+INS 02de1a f3f90cfe movb RH4,0xfe0c
+INS 02ddfa f2f40efe mov r4,0xfe0e
+INS 02de1e 0043 add r4,r3
+INS 02ddfe 7c84 shr r4,#0x8
+INS 02de20 db00 rets
+INS 02de00 f3f90cfe movb RH4,0xfe0c
+INS 02de04 004a add r4,r10
+END 2dd8c 61
+ROOT 2d5a6
+INS 02d5a6 da02ead3 calls 0x02d3ea
+CALL 02d5a6 [02d3ea]
+INS 02d5aa f084 mov r8,r4
+INS 02d5ac f049 mov r4,r9
+INS 02d5ae ecf4 push r4
+INS 02d5b0 f093 mov r9,r3
+INS 02d5b2 dc29 exts r9, #0x3
+INS 02d5b4 d4381000 mov r3,[r8+#0x10]
+INS 02d5b8 d4281800 mov r2,[r8+#0x18]
+INS 02d5bc d4181400 mov r1,[r8+#0x14]
+INS 02d5c0 4148 cmpb RL2,RL4
+INS 02d5c2 bd2a jmpr cc_SLE,0x02d618
+INS 02d618 e104 movb RL2,#0x0
+INS 02d5c4 4128 cmpb RL1,RL4
+INS 02d61a e6f11c00 mov r1,#0x1c
+INS 02d5c6 dd26 jmpr cc_SGE,0x02d614
+INS 02d61e 0018 add r1,r8
+INS 02d614 e002 mov r2,#0x0
+INS 02d5c8 f6f40efe mov 0xfe0e,r4
+INS 02d620 dc09 exts r9, #0x1
+INS 02d616 0d06 jmpr cc_UC,0x02d624
+INS 02d5cc 24f10efe sub 0xfe0e,r1
+INS 02d622 a951 movb RH2,[r1]
+INS 02d624 dc19 exts r9, #0x2
+INS 02d5d0 e6060000 mov 0xfe0c,#0x0
+INS 02d626 d4180e00 mov r1,[r8+#0xe]
+INS 02d5d4 7b33 divlu r3
+INS 02d62a d4380c00 mov r3,[r8+#0xc]
+INS 02d5d6 f2f10efe mov r1,0xfe0e
+INS 02d62e fcf9 pop r9
+INS 02d5da e0a3 mov r3,#0xa
+INS 02d630 dc11 exts r1, #0x2
+INS 02d5dc 0038 add r3,r8
+INS 02d632 b823 mov [r3],r2
+INS 02d5de dc29 exts r9, #0x3
+INS 02d634 c4930200 mov [r3+#0x2],r9
+INS 02d5e0 081b add r1,[r3]
+INS 02d638 db00 rets
+INS 02d5e2 0018 add r1,r8
+INS 02d5e4 a951 movb RH2,[r1]
+INS 02d5e6 f145 movb RL2,RH2
+INS 02d5e8 c051 movbz r1,RH2
+INS 02d5ea e063 mov r3,#0x6
+INS 02d5ec 0038 add r3,r8
+INS 02d5ee dc39 exts r9, #0x4
+INS 02d5f0 081b add r1,[r3]
+INS 02d5f2 0018 add r1,r8
+INS 02d5f4 f4610100 movb RL3,[r1+#0x1]
+INS 02d5f8 a921 movb RL1,[r1]
+INS 02d5fa d063 movbs r3,RL3
+INS 02d5fc d021 movbs r1,RL1
+INS 02d5fe 2041 sub r4,r1
+INS 02d600 2031 sub r3,r1
+INS 02d602 c5f90cfe movbz 0xfe0c,RH4
+INS 02d606 5c84 shl r4,#0x8
+INS 02d608 f6f40efe mov 0xfe0e,r4
+INS 02d60c 6b33 divl r3
+INS 02d60e f3f40efe movb RL2,0xfe0e
+INS 02d612 0d08 jmpr cc_UC,0x02d624
+END 2d5a6 58
+ROOT 2d7e6
+INS 02d7e6 da02ead3 calls 0x02d3ea
+CALL 02d7e6 [02d3ea]
+INS 02d7ea f084 mov r8,r4
+INS 02d7ec f049 mov r4,r9
+INS 02d7ee ecf4 push r4
+INS 02d7f0 f093 mov r9,r3
+INS 02d7f2 dc29 exts r9, #0x3
+INS 02d7f4 d4381000 mov r3,[r8+#0x10]
+INS 02d7f8 d4281800 mov r2,[r8+#0x18]
+INS 02d7fc d4181400 mov r1,[r8+#0x14]
+INS 02d800 4024 cmp r2,r4
+INS 02d802 bd29 jmpr cc_SLE,0x02d856
+INS 02d856 e104 movb RL2,#0x0
+INS 02d804 4014 cmp r1,r4
+INS 02d858 e6f11c00 mov r1,#0x1c
+INS 02d806 dd25 jmpr cc_SGE,0x02d852
+INS 02d85c 0018 add r1,r8
+INS 02d852 e002 mov r2,#0x0
+INS 02d808 f6f40efe mov 0xfe0e,r4
+INS 02d85e dc09 exts r9, #0x1
+INS 02d854 0d06 jmpr cc_UC,0x02d862
+INS 02d80c 24f10efe sub 0xfe0e,r1
+INS 02d860 a951 movb RH2,[r1]
+INS 02d862 dc19 exts r9, #0x2
+INS 02d810 e6060000 mov 0xfe0c,#0x0
+INS 02d864 d4180e00 mov r1,[r8+#0xe]
+INS 02d814 7b33 divlu r3
+INS 02d868 d4380c00 mov r3,[r8+#0xc]
+INS 02d816 f2f10efe mov r1,0xfe0e
+INS 02d86c fcf9 pop r9
+INS 02d81a e0a3 mov r3,#0xa
+INS 02d86e dc11 exts r1, #0x2
+INS 02d81c 0038 add r3,r8
+INS 02d870 b823 mov [r3],r2
+INS 02d81e dc29 exts r9, #0x3
+INS 02d872 c4930200 mov [r3+#0x2],r9
+INS 02d820 081b add r1,[r3]
+INS 02d876 db00 rets
+INS 02d822 0018 add r1,r8
+INS 02d824 a951 movb RH2,[r1]
+INS 02d826 f145 movb RL2,RH2
+INS 02d828 c051 movbz r1,RH2
+INS 02d82a 5c11 shl r1,#0x1
+INS 02d82c e063 mov r3,#0x6
+INS 02d82e 0038 add r3,r8
+INS 02d830 dc39 exts r9, #0x4
+INS 02d832 081b add r1,[r3]
+INS 02d834 0018 add r1,r8
+INS 02d836 d4310200 mov r3,[r1+#0x2]
+INS 02d83a a811 mov r1,[r1]
+INS 02d83c 2041 sub r4,r1
+INS 02d83e 2031 sub r3,r1
+INS 02d840 c5f90cfe movbz 0xfe0c,RH4
+INS 02d844 5c84 shl r4,#0x8
+INS 02d846 f6f40efe mov 0xfe0e,r4
+INS 02d84a 6b33 divl r3
+INS 02d84c f3f40efe movb RL2,0xfe0e
+INS 02d850 0d08 jmpr cc_UC,0x02d862
+END 2d7e6 57
+ROOT 2ee80
+INS 02ee80 da02ead3 calls 0x02d3ea
+CALL 02ee80 [02d3ea]
+INS 02ee84 dc03 exts r3, #0x1
+INS 02ee86 d4140600 mov r1,[r4+#0x6]
+INS 02ee8a e0c2 mov r2,#0xc
+INS 02ee8c 4810 cmp r1,#0x0
+INS 02ee8e 2d06 jmpr cc_EQ,0x02ee9c
+INS 02ee9c 0024 add r2,r4
+INS 02ee90 e6f21a00 mov r2,#0x1a
+INS 02ee9e dc03 exts r3, #0x1
+INS 02ee94 4811 cmp r1,#0x1
+INS 02eea0 a8a2 mov r10,[r2]
+INS 02ee96 2d02 jmpr cc_EQ,0x02ee9c
+INS 02eea2 f089 mov r8,r9
+INS 02ee98 e6f22400 mov r2,#0x24
+INS 02eea4 da02ead3 calls 0x02d3ea
+CALL 02eea4 [02d3ea]
+INS 02eea8 dc23 exts r3, #0x3
+INS 02eeaa d4140800 mov r1,[r4+#0x8]
+INS 02eeae f4440400 movb RL2,[r4+#0x4]
+INS 02eeb2 f4540600 movb RH2,[r4+#0x6]
+INS 02eeb6 c04c movbz r12,RL2
+INS 02eeb8 e015 mov r5,#0x1
+INS 02eeba e0a7 mov r7,#0xa
+INS 02eebc e0c8 mov r8,#0xc
+INS 02eebe 4950 cmpb RH2,#0x0
+INS 02eec0 2d16 jmpr cc_EQ,0x02eeee
+INS 02eeee 66f11800 and r1,#0x18
+INS 02eec2 e6f71000 mov r7,#0x10
+INS 02eef2 2d06 jmpr cc_EQ,0x02ef00
+INS 02eec6 e6f81a00 mov r8,#0x1a
+INS 02ef00 0048 add r4,r8
+INS 02eef4 0074 add r7,r4
+INS 02eeca 4951 cmpb RH2,#0x1
+INS 02ef02 dc13 exts r3, #0x2
+INS 02eef6 dc03 exts r3, #0x1
+INS 02eecc 2d0a jmpr cc_EQ,0x02eee2
+INS 02ef04 d4940200 mov r9,[r4+#0x2]
+INS 02eef8 a817 mov r1,[r7]
+INS 02eee2 dc03 exts r3, #0x1
+INS 02eece e6f71200 mov r7,#0x12
+INS 02ef08 a884 mov r8,[r4]
+INS 02eefa 1b51 mulu r5,r1
+INS 02eee4 d4640e00 mov r6,[r4+#0xe]
+INS 02eed2 e6f82400 mov r8,#0x24
+INS 02ef0a f0b5 mov r11,r5
+INS 02eefc f2f50efe mov r5,0xfe0e
+INS 02eee8 1b56 mulu r5,r6
+INS 02eed6 dc03 exts r3, #0x1
+INS 02ef0c da050c99 calls 0x05990c
+CALL 02ef0c [05990c]
+INS 02eeea f2f50efe mov r5,0xfe0e
+INS 02eed8 d4641000 mov r6,[r4+#0x10]
+INS 02ef10 db00 rets
+INS 02eedc 1b56 mulu r5,r6
+INS 02eede f2f50efe mov r5,0xfe0e
+END 2ee80 53
+ROOT 1935e
+INS 01935e e6f44825 mov r4,#0x2548
+INS 019362 e6f50600 mov r5,#0x6
+INS 019366 d7300000 exts 0x0, #0x4
+INS 01936a f6f474e6 mov 0xe674,r4
+INS 01936e f6f576e6 mov 0xe676,r5
+INS 019372 f2f576e6 mov r5,0xe676
+INS 019376 f2f474e6 mov r4,0xe674
+INS 01937a f6f406e2 mov 0xe206,r4
+INS 01937e f6f508e2 mov 0xe208,r5
+INS 019382 9e09 bclr 0xfd12.0x9
+INS 019384 e6f40000 mov r4,#0x0
+INS 019388 e6f50800 mov r5,#0x8
+INS 01938c f6f456e3 mov 0xe356,r4
+INS 019390 f6f558e3 mov 0xe358,r5
+INS 019394 e6f40000 mov r4,#0x0
+INS 019398 e6f50800 mov r5,#0x8
+INS 01939c f065 mov r6,r5
+INS 01939e 7ce4 shr r4,#0xe
+INS 0193a0 5c26 shl r6,#0x2
+INS 0193a2 7046 or r4,r6
+INS 0193a4 f6f402fe mov 0xfe02,r4
+INS 0193a8 db00 rets
+END 1935e 22
+ROOT 189b8
+INS 0189b8 f2fb58e3 mov r11,0xe358
+INS 0189bc f2fa56e3 mov r10,0xe356
+INS 0189c0 f04a mov r4,r10
+INS 0189c2 f05b mov r5,r11
+INS 0189c4 26f40000 sub r4,#0x0
+INS 0189c8 36f50800 subc r5,#0x8
+INS 0189cc 3d0c jmpr cc_NE,0x0189e6
+INS 0189e6 26fa0000 sub r10,#0x0
+INS 0189ce e6f44825 mov r4,#0x2548
+INS 0189ea 36fb1000 subc r11,#0x10
+INS 0189d2 e6f50600 mov r5,#0x6
+INS 0189ee 3d0c jmpr cc_NE,0x018a08
+INS 0189d6 d7100000 exts 0x0, #0x2
+INS 018a08 e7f83200 movb RL4,#0x32
+INS 0189f0 e6f4184d mov r4,#0x4d18
+INS 0189da f6f474e6 mov 0xe674,r4
+INS 018a0c f7f83de3 movb 0xe33d,RL4
+INS 0189f4 e6f50600 mov r5,#0x6
+INS 0189de f6f576e6 mov 0xe676,r5
+INS 018a10 f78f3ce3 movb 0xe33c,0xff1e
+INS 0189f8 d7100000 exts 0x0, #0x2
+INS 0189e2 9e09 bclr 0xfd12.0x9
+INS 018a14 f3f847e3 movb RL4,0xe347
+INS 0189fc f6f474e6 mov 0xe674,r4
+INS 0189e4 0d15 jmpr cc_UC,0x018a10
+INS 018a18 f7f83ee3 movb 0xe33e,RL4
+INS 018a00 f6f576e6 mov 0xe676,r5
+INS 018a1c 9a090a90 jnb 0xfd12.0x9,0x018a34
+INS 018a04 9f09 bset 0xfd12.0x9
+INS 018a34 e6f40000 mov r4,#0x0
+INS 018a20 e6f40000 mov r4,#0x0
+INS 018a06 0d04 jmpr cc_UC,0x018a10
+INS 018a38 e6f50800 mov r5,#0x8
+INS 018a24 e6f51000 mov r5,#0x10
+INS 018a3c f065 mov r6,r5
+INS 018a28 f065 mov r6,r5
+INS 018a3e 7ce4 shr r4,#0xe
+INS 018a2a 7ce4 shr r4,#0xe
+INS 018a40 5c26 shl r6,#0x2
+INS 018a2c 5c26 shl r6,#0x2
+INS 018a42 7046 or r4,r6
+INS 018a2e 7046 or r4,r6
+INS 018a44 f084 mov r8,r4
+INS 018a30 f084 mov r8,r4
+INS 018a46 f6f802fe mov 0xfe02,r8
+INS 018a32 0d09 jmpr cc_UC,0x018a46
+INS 018a4a cb00 ret
+END 189b8 47
+ROOT 69d6
+INS 0069d6 da051ae2 calls 0x05e21a
+CALL 0069d6 [05e21a]
+INS 0069da f2f5d2e3 mov r5,0xe3d2
+INS 0069de f2f4ae64 mov r4,0x64ae
+INS 0069e2 0b45 mul r4,r5
+INS 0069e4 e6f60008 mov r6,#0x800
+INS 0069e8 6b66 divl r6
+INS 0069ea f2f90efe mov r9,0xfe0e
+INS 0069ee f6f90684 mov 0x8406,r9
+INS 0069f2 e6f81400 mov r8,#0x14
+INS 0069f6 da02e6d7 calls 0x02d7e6
+CALL 0069f6 [02d7e6]
+INS 0069fa e6f82601 mov r8,#0x126
+INS 0069fe da02dae1 calls 0x02e1da
+CALL 0069fe [02e1da]
+INS 006a02 f084 mov r8,r4
+INS 006a04 f6f4baaa mov 0xaaba,r4
+INS 006a08 f2f71884 mov r7,0x8418
+INS 006a0c f6f778aa mov 0xaa78,r7
+INS 006a10 f064 mov r6,r4
+INS 006a12 22f678aa sub r6,0xaa78
+INS 006a16 f6f69aaa mov 0xaa9a,r6
+INS 006a1a f2f4b064 mov r4,0x64b0
+INS 006a1e 0b46 mul r4,r6
+INS 006a20 e6f60020 mov r6,#0x2000
+INS 006a24 6b66 divl r6
+INS 006a26 f607c2aa mov 0xaac2,0xfe0e
+INS 006a2a f057 mov r5,r7
+INS 006a2c 02f5c2aa add r5,0xaac2
+INS 006a30 f6f53aab mov 0xab3a,r5
+INS 006a34 f6f51884 mov 0x8418,r5
+INS 006a38 f6f51a84 mov 0x841a,r5
+INS 006a3c f6f80884 mov 0x8408,r8
+INS 006a40 db00 rets
+END 69d6 31
+ROOT 201d2
+INS 0201d2 f3f8e467 movb RL4,0x67e4
+INS 0201d6 3d05 jmpr cc_NE,0x0201e2
+INS 0201e2 f68e0e9d mov 0x9d0e,0xff1c
+INS 0201d8 f2f4888e mov r4,0x8e88
+INS 0201e6 e6f84e06 mov r8,#0x64e
+INS 0201dc f6f40e9d mov 0x9d0e,r4
+INS 0201ea da02dae1 calls 0x02e1da
+CALL 0201ea [02e1da]
+INS 0201e0 0d02 jmpr cc_UC,0x0201e6
+INS 0201ee 02f40e9d add r4,0x9d0e
+INS 0201f2 f6f4ae9a mov 0x9aae,r4
+INS 0201f6 f2f4d48c mov r4,0x8cd4
+INS 0201fa f6f4189e mov 0x9e18,r4
+INS 0201fe f3f8d68c movb RL4,0x8cd6
+INS 020202 3d05 jmpr cc_NE,0x02020e
+INS 02020e f68e989e mov 0x9e98,0xff1c
+INS 020204 f2f4ae9a mov r4,0x9aae
+INS 020212 f2f4989e mov r4,0x9e98
+INS 020208 f6f4989e mov 0x9e98,r4
+INS 020216 42f4189e cmp r4,0x9e18
+INS 02020c 0d02 jmpr cc_UC,0x020212
+INS 02021a ad05 jmpr cc_SGT,0x020226
+INS 020226 f2f6eee0 mov r6,0xe0ee
+INS 02021c e009 mov r9,#0x0
+INS 02022a f046 mov r4,r6
+INS 02021e e008 mov r8,#0x0
+INS 02022c 02f4d48c add r4,0x8cd4
+INS 020220 da020207 calls 0x020702
+CALL 020220 [020702]
+INS 020230 f6f4c49d mov 0x9dc4,r4
+INS 020224 0d20 jmpr cc_UC,0x020266
+INS 020234 f056 mov r5,r6
+INS 020266 f2f4ae9a mov r4,0x9aae
+INS 020236 42f5c49d cmp r5,0x9dc4
+INS 02026a f6f47c8f mov 0x8f7c,r4
+INS 02023a bd03 jmpr cc_SLE,0x020242
+INS 02026e db00 rets
+INS 020242 f2f4c49d mov r4,0x9dc4
+INS 02023c f6f57c9c mov 0x9c7c,r5
+INS 020246 46f42c01 cmp r4,#0x12c
+INS 020240 0d0e jmpr cc_UC,0x02025e
+INS 02024a bd05 jmpr cc_SLE,0x020256
+INS 02025e f2f47c9c mov r4,0x9c7c
+INS 020256 f2f4c49d mov r4,0x9dc4
+INS 02024c e6f42c01 mov r4,#0x12c
+INS 020262 f6f4d48c mov 0x8cd4,r4
+INS 02025a f6f47c9c mov 0x9c7c,r4
+INS 020250 f6f47c9c mov 0x9c7c,r4
+INS 020254 0d04 jmpr cc_UC,0x02025e
+END 201d2 47
+ROOT 6013c
+INS 06013c 1b56 mulu r5,r6
+INS 06013e f2f50efe mov r5,0xfe0e
+INS 060142 1b74 mulu r7,r4
+INS 060144 02f50efe add r5,0xfe0e
+INS 060148 1b46 mulu r4,r6
+INS 06014a 02f50cfe add r5,0xfe0c
+INS 06014e f2f40efe mov r4,0xfe0e
+INS 060152 db00 rets
+END 6013c 8
+RESULT 42/42 move/PSW cases passed
+NATIVE_MAP kind=1 caller=69fa descriptor=6be7e PASS
+NATIVE_MAP kind=2 caller=201e6 descriptor=7341c PASS
+NATIVE_DONE cases=120 explicit_CALLS_RETS_bridge injected_axis_packed_RAM no_hardware
+NATIVE_AXIS_MAP_SCOPE_V2 cases=51 signed_word_input actual_axis_call=69f2 continuous_axis_and_map PASS
+NATIVE_2D_AXIS_MAP cases=81 real_signed_axis_calls=27f8e,2a766 map=201e6 explicit_PC_gaps exact_8byte_RAM_scope PASS

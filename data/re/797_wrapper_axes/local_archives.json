@@ -1,0 +1,172 @@
+{
+  "native_sha256": {
+    "c166.sla": "5315e7cdb409c02eeb8128bb707baf0dd7bed6d314e60dd9a9fafbccc73cf366",
+    "Compare797SignedGridAbi.java": "fa2f923c5cef4a269137e7cb5f207bf909b6a5117daf90d264f71388902d1aed",
+    "Probe797NearSignedGrid.java": "4bf1f23f4b4919b4fc81ef91f394d17a44bbf28291b2b6426b419063d6b75d5c",
+    "Probe797Maps2d.java": "6b4f1249dd8da39743df36f4231072aee6cb18dd76c7f23b8fd485b295dfceab",
+    "VerifyImage.java": "eadda79ef9798501688f2a5838597ede3614a966fe11b51c855dad741a797537"
+  },
+  "baseline": 213,
+  "loose_copies": 406,
+  "loose_unique": 227,
+  "rar_files": 213,
+  "rar_member_types": {
+    "(none)": 1,
+    ".bin": 219,
+    ".eep": 113,
+    ".jpg": 33,
+    ".txt": 176
+  },
+  "rar_unique_images": 214,
+  "package_counts": {
+    "opencalib": 2,
+    "loader": 10
+  },
+  "distinct_packaged_stage_payloads": 3,
+  "loose_new": {
+    "same_boot_and_two_software_ids": 13,
+    "unclassified_no_anchors": 1
+  },
+  "new_archived": [
+    {
+      "source": [
+        "b13kss02.rar",
+        "B13KSS02-ver.2.bin"
+      ],
+      "sha256": "9d877dec2244264d0899bf6df12f5686a6421e63c22a81f3760d5e45db52cba5",
+      "canonical_sha256": "0486dac80f4d1f1ef66cdc55134b109c8013b2d2b7f878c7f16c331ab2aba076",
+      "changed_bytes_per_64k_block": {
+        "2": 4,
+        "11": 30,
+        "12": 6
+      },
+      "descriptor_and_cells_match": true,
+      "signatures": {
+        "helpers": {
+          "s8": [
+            138536
+          ],
+          "u8": [
+            138472
+          ],
+          "u16": [
+            138600
+          ],
+          "lookup": [
+            144826
+          ]
+        },
+        "signed_compare_motifs": [
+          138544,
+          139244,
+          140984
+        ],
+        "far_wrapper_shapes": [
+          143956,
+          144014,
+          144136
+        ],
+        "near_helpers": {
+          "s8": [
+            138296
+          ],
+          "u8": [
+            138244
+          ],
+          "lookup": [
+            144376
+          ]
+        },
+        "near_wrapper_shapes": [
+          143368,
+          143418,
+          143636,
+          143788
+        ]
+      },
+      "binding": {
+        "desc": 770856,
+        "setup": 251146,
+        "call": 251158,
+        "entry": 143418,
+        "helpers": [
+          138296,
+          138244,
+          144376
+        ],
+        "axes": [
+          [
+            -128,
+            -51,
+            0,
+            51,
+            127
+          ],
+          [
+            20,
+            35,
+            65,
+            125
+          ]
+        ],
+        "same_instructions": [
+          [
+            143368,
+            138244,
+            138244,
+            144464
+          ],
+          [
+            143418,
+            138296,
+            138244,
+            144376
+          ],
+          [
+            143636,
+            138350,
+            138244,
+            144376
+          ],
+          [
+            143788,
+            138350,
+            138296,
+            144464
+          ]
+        ]
+      },
+      "native": {
+        "software": "B13KSS02-ver.2",
+        "sha256": "9d877dec2244264d0899bf6df12f5686a6421e63c22a81f3760d5e45db52cba5",
+        "call": 251158,
+        "descriptor": 770856,
+        "stock_nodes": 20,
+        "changed_nodes": 20,
+        "interiors": [
+          [
+            0,
+            51,
+            141,
+            96
+          ],
+          [
+            1,
+            165,
+            57,
+            110
+          ]
+        ]
+      },
+      "far_direct_entrances": [],
+      "abi_control": {
+        "software": "B13KSS02-ver.2",
+        "sha256": "9d877dec2244264d0899bf6df12f5686a6421e63c22a81f3760d5e45db52cba5",
+        "desc": 770856,
+        "near_call": 251158,
+        "far_entry": 143956,
+        "comparisons": 42
+      }
+    }
+  ]
+}

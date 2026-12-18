@@ -1,0 +1,5687 @@
+{
+  "software": "B120EQ16",
+  "source_sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "observations": [
+    "FUNCTION_CALL index31 2f826 21124",
+    "FUNCTION_CALL index31 2fc1a 4559c",
+    "FUNCTION_CALL index31 2f8d6 20fdc",
+    "FUNCTION_CALL index31 2f9ae 20fdc",
+    "CODE index31 2f80e 8890 mov [-r0],r9",
+    "CODE index31 2f810 2802 sub r0,#0x2",
+    "CODE index31 2f812 840042b0 mov [r0],0xb042",
+    "CODE index31 2f816 9a080b80 jnb 0xfd10.0x8,0x02f830",
+    "CODE index31 2f81a e6fc0010 mov r12,#0x1000",
+    "CODE index31 2f81e d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f822 f2fd3c3f mov r13,0x3f3c",
+    "CODE index31 2f826 da022411 calls 0x021124",
+    "CODE index31 2f82a f6f4a88c mov 0x8ca8,r4",
+    "CODE index31 2f82e 0d04 jmpr cc_UC,0x02f838",
+    "CODE index31 2f830 e6f40010 mov r4,#0x1000",
+    "CODE index31 2f834 f6f4a88c mov 0x8ca8,r4",
+    "CODE index31 2f838 9a080980 jnb 0xfd10.0x8,0x02f84e",
+    "CODE index31 2f83c d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f840 f2f43e3f mov r4,0x3f3e",
+    "CODE index31 2f844 d7403d00 extp 0x3d, #0x1",
+    "CODE index31 2f848 f6f44a02 mov 0x24a,r4",
+    "CODE index31 2f84c 0d04 jmpr cc_UC,0x02f856",
+    "CODE index31 2f84e d7403d00 extp 0x3d, #0x1",
+    "CODE index31 2f852 f68e4a02 mov 0x24a,0xff1c",
+    "CODE index31 2f856 f2f4f087 mov r4,0x87f0",
+    "CODE index31 2f85a 66f41000 and r4,#0x10",
+    "CODE index31 2f85e 3d0c jmpr cc_NE,0x02f878",
+    "CODE index31 2f860 a840 mov r4,[r0]",
+    "CODE index31 2f862 66f4feff and r4,#0xfffe",
+    "CODE index31 2f866 b840 mov [r0],r4",
+    "CODE index31 2f868 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2f86c b840 mov [r0],r4",
+    "CODE index31 2f86e 76f40260 or r4,#0x6002",
+    "CODE index31 2f872 b840 mov [r0],r4",
+    "CODE index31 2f874 ea0012fc jmpa cc_UC,0x02fc12",
+    "CODE index31 2f878 8a050270 jb 0xfd0a.0x7,0x02f880",
+    "CODE index31 2f87c ea00fefb jmpa cc_UC,0x02fbfe",
+    "CODE index31 2f880 9a1811c0 jnb 0xfd30.0xc,0x02f8a6",
+    "CODE index31 2f884 d7403d00 extp 0x3d, #0x1",
+    "CODE index31 2f888 f2f44c02 mov r4,0x24c",
+    "CODE index31 2f88c d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f890 42f4463f cmp r4,0x3f46",
+    "CODE index31 2f894 8d08 jmpr cc_C,0x02f8a6",
+    "CODE index31 2f896 f2f5ae8c mov r5,0x8cae",
+    "CODE index31 2f89a 3d02 jmpr cc_NE,0x02f8a0",
+    "CODE index31 2f89c 6f13 bset 0xfd26.0x6",
+    "CODE index31 2f89e 0d0a jmpr cc_UC,0x02f8b4",
+    "CODE index31 2f8a0 048fae8c add 0x8cae,0xff1e",
+    "CODE index31 2f8a4 0d07 jmpr cc_UC,0x02f8b4",
+    "CODE index31 2f8a6 6e13 bclr 0xfd26.0x6",
+    "CODE index31 2f8a8 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f8ac f2f44e3f mov r4,0x3f4e",
+    "CODE index31 2f8b0 f6f4ae8c mov 0x8cae,r4",
+    "CODE index31 2f8b4 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f8b8 c2f46f09 movbz r4,0x96f",
+    "CODE index31 2f8bc 6841 and r4,#0x1",
+    "CODE index31 2f8be ea3040f9 jmpa cc_NE,0x02f940",
+    "CODE index31 2f8c2 f2f4c08c mov r4,0x8cc0",
+    "CODE index31 2f8c6 42f4c83d cmp r4,0x3dc8",
+    "CODE index31 2f8ca 9d1f jmpr cc_NC,0x02f90a",
+    "CODE index31 2f8cc 9a121db0 jnb 0xfd24.0xb,0x02f90a",
+    "CODE index31 2f8d0 f2fcb08c mov r12,0x8cb0",
+    "CODE index31 2f8d4 e01d mov r13,#0x1",
+    "CODE index31 2f8d6 da02dc0f calls 0x020fdc",
+    "CODE index31 2f8da f6f4b08c mov 0x8cb0,r4",
+    "CODE index31 2f8de 9a080980 jnb 0xfd10.0x8,0x02f8f4",
+    "CODE index31 2f8e2 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f8e6 42f4503f cmp r4,0x3f50",
+    "CODE index31 2f8ea 8d15 jmpr cc_C,0x02f916",
+    "CODE index31 2f8ec e118 movb RL4,#0x1",
+    "CODE index31 2f8ee 75f8a281 orb 0x81a2,RL4",
+    "CODE index31 2f8f2 0d11 jmpr cc_UC,0x02f916",
+    "CODE index31 2f8f4 f2f4b08c mov r4,0x8cb0",
+    "CODE index31 2f8f8 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f8fc 42f4523f cmp r4,0x3f52",
+    "CODE index31 2f900 8d0a jmpr cc_C,0x02f916",
+    "CODE index31 2f902 e118 movb RL4,#0x1",
+    "CODE index31 2f904 75f8a281 orb 0x81a2,RL4",
+    "CODE index31 2f908 0d06 jmpr cc_UC,0x02f916",
+    "CODE index31 2f90a e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2f90e 65f8a281 andb 0x81a2,RL4",
+    "CODE index31 2f912 f68eb08c mov 0x8cb0,0xff1c",
+    "CODE index31 2f916 c2f49d81 movbz r4,0x819d",
+    "CODE index31 2f91a 6842 and r4,#0x2",
+    "CODE index31 2f91c 2d05 jmpr cc_EQ,0x02f928",
+    "CODE index31 2f91e e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2f922 65f89c81 andb 0x819c,RL4",
+    "CODE index31 2f926 0d1c jmpr cc_UC,0x02f960",
+    "CODE index31 2f928 c2f4a281 movbz r4,0x81a2",
+    "CODE index31 2f92c 6841 and r4,#0x1",
+    "CODE index31 2f92e 3d04 jmpr cc_NE,0x02f938",
+    "CODE index31 2f930 c2f4a181 movbz r4,0x81a1",
+    "CODE index31 2f934 6842 and r4,#0x2",
+    "CODE index31 2f936 2d14 jmpr cc_EQ,0x02f960",
+    "CODE index31 2f938 e118 movb RL4,#0x1",
+    "CODE index31 2f93a 75f89c81 orb 0x819c,RL4",
+    "CODE index31 2f93e 0d10 jmpr cc_UC,0x02f960",
+    "CODE index31 2f940 c2f49d81 movbz r4,0x819d",
+    "CODE index31 2f944 6842 and r4,#0x2",
+    "CODE index31 2f946 2d05 jmpr cc_EQ,0x02f952",
+    "CODE index31 2f948 e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2f94c 65f89c81 andb 0x819c,RL4",
+    "CODE index31 2f950 0d07 jmpr cc_UC,0x02f960",
+    "CODE index31 2f952 c2f4a181 movbz r4,0x81a1",
+    "CODE index31 2f956 6842 and r4,#0x2",
+    "CODE index31 2f958 2d03 jmpr cc_EQ,0x02f960",
+    "CODE index31 2f95a e118 movb RL4,#0x1",
+    "CODE index31 2f95c 75f89c81 orb 0x819c,RL4",
+    "CODE index31 2f960 c2f49c81 movbz r4,0x819c",
+    "CODE index31 2f964 6841 and r4,#0x1",
+    "CODE index31 2f966 2d03 jmpr cc_EQ,0x02f96e",
+    "CODE index31 2f968 e128 movb RL4,#0x2",
+    "CODE index31 2f96a 75f89c81 orb 0x819c,RL4",
+    "CODE index31 2f96e c2f49c81 movbz r4,0x819c",
+    "CODE index31 2f972 6842 and r4,#0x2",
+    "CODE index31 2f974 2d0a jmpr cc_EQ,0x02f98a",
+    "CODE index31 2f976 f2f4b48c mov r4,0x8cb4",
+    "CODE index31 2f97a 3d04 jmpr cc_NE,0x02f984",
+    "CODE index31 2f97c e148 movb RL4,#0x4",
+    "CODE index31 2f97e 75f8a281 orb 0x81a2,RL4",
+    "CODE index31 2f982 0d0d jmpr cc_UC,0x02f99e",
+    "CODE index31 2f984 048fb48c add 0x8cb4,0xff1e",
+    "CODE index31 2f988 0d0a jmpr cc_UC,0x02f99e",
+    "CODE index31 2f98a e7f8fb00 movb RL4,#0xfb",
+    "CODE index31 2f98e 65f8a281 andb 0x81a2,RL4",
+    "CODE index31 2f992 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f996 f2f4563f mov r4,0x3f56",
+    "CODE index31 2f99a f6f4b48c mov 0x8cb4,r4",
+    "CODE index31 2f99e c2f49d81 movbz r4,0x819d",
+    "CODE index31 2f9a2 66f40800 and r4,#0x8",
+    "CODE index31 2f9a6 2d1d jmpr cc_EQ,0x02f9e2",
+    "CODE index31 2f9a8 f2fcac8c mov r12,0x8cac",
+    "CODE index31 2f9ac e01d mov r13,#0x1",
+    "CODE index31 2f9ae da02dc0f calls 0x020fdc",
+    "CODE index31 2f9b2 f6f4ac8c mov 0x8cac,r4",
+    "CODE index31 2f9b6 9a080980 jnb 0xfd10.0x8,0x02f9cc",
+    "CODE index31 2f9ba d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f9be 42f44a3f cmp r4,0x3f4a",
+    "CODE index31 2f9c2 8d15 jmpr cc_C,0x02f9ee",
+    "CODE index31 2f9c4 e118 movb RL4,#0x1",
+    "CODE index31 2f9c6 75f89981 orb 0x8199,RL4",
+    "CODE index31 2f9ca 0d11 jmpr cc_UC,0x02f9ee",
+    "CODE index31 2f9cc f2f4ac8c mov r4,0x8cac",
+    "CODE index31 2f9d0 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f9d4 42f44c3f cmp r4,0x3f4c",
+    "CODE index31 2f9d8 8d0a jmpr cc_C,0x02f9ee",
+    "CODE index31 2f9da e118 movb RL4,#0x1",
+    "CODE index31 2f9dc 75f89981 orb 0x8199,RL4",
+    "CODE index31 2f9e0 0d06 jmpr cc_UC,0x02f9ee",
+    "CODE index31 2f9e2 e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2f9e6 65f89981 andb 0x8199,RL4",
+    "CODE index31 2f9ea f68eac8c mov 0x8cac,0xff1c",
+    "CODE index31 2f9ee 9a130560 jnb 0xfd26.0x6,0x02f9fc",
+    "CODE index31 2f9f2 d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2f9f6 f2f9583f mov r9,0x3f58",
+    "CODE index31 2f9fa 0d04 jmpr cc_UC,0x02fa04",
+    "CODE index31 2f9fc d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa00 f2f95a3f mov r9,0x3f5a",
+    "CODE index31 2fa04 9a1815c0 jnb 0xfd30.0xc,0x02fa32",
+    "CODE index31 2fa08 f2f4c08c mov r4,0x8cc0",
+    "CODE index31 2fa0c 42f4ca3d cmp r4,0x3dca",
+    "CODE index31 2fa10 fd06 jmpr cc_ULE,0x02fa1e",
+    "CODE index31 2fa12 42f9c08c cmp r9,0x8cc0",
+    "CODE index31 2fa16 ed0d jmpr cc_UGT,0x02fa32",
+    "CODE index31 2fa18 42f4c63d cmp r4,0x3dc6",
+    "CODE index31 2fa1c ed0a jmpr cc_UGT,0x02fa32",
+    "CODE index31 2fa1e f3f8a981 movb RL4,0x81a9",
+    "CODE index31 2fa22 3d04 jmpr cc_NE,0x02fa2c",
+    "CODE index31 2fa24 e12a movb RL5,#0x2",
+    "CODE index31 2fa26 75faa281 orb 0x81a2,RL5",
+    "CODE index31 2fa2a 0d0d jmpr cc_UC,0x02fa46",
+    "CODE index31 2fa2c 058fa981 addb 0x81a9,0xff1e",
+    "CODE index31 2fa30 0d0a jmpr cc_UC,0x02fa46",
+    "CODE index31 2fa32 e7f8fd00 movb RL4,#0xfd",
+    "CODE index31 2fa36 65f8a281 andb 0x81a2,RL4",
+    "CODE index31 2fa3a d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa3e f3f87209 movb RL4,0x972",
+    "CODE index31 2fa42 f7f8a981 movb 0x81a9,RL4",
+    "CODE index31 2fa46 f2f4b68c mov r4,0x8cb6",
+    "CODE index31 2fa4a d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa4e 42f4423f cmp r4,0x3f42",
+    "CODE index31 2fa52 9d02 jmpr cc_NC,0x02fa58",
+    "CODE index31 2fa54 4e13 bclr 0xfd26.0x4",
+    "CODE index31 2fa56 0d11 jmpr cc_UC,0x02fa7a",
+    "CODE index31 2fa58 f2f4b68c mov r4,0x8cb6",
+    "CODE index31 2fa5c d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa60 42f4403f cmp r4,0x3f40",
+    "CODE index31 2fa64 fd0a jmpr cc_ULE,0x02fa7a",
+    "CODE index31 2fa66 d7403d00 extp 0x3d, #0x1",
+    "CODE index31 2fa6a f2f54c02 mov r5,0x24c",
+    "CODE index31 2fa6e d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa72 42f5483f cmp r5,0x3f48",
+    "CODE index31 2fa76 fd01 jmpr cc_ULE,0x02fa7a",
+    "CODE index31 2fa78 4f13 bset 0xfd26.0x4",
+    "CODE index31 2fa7a 9a120aa0 jnb 0xfd24.0xa,0x02fa92",
+    "CODE index31 2fa7e f2f4b28c mov r4,0x8cb2",
+    "CODE index31 2fa82 3d04 jmpr cc_NE,0x02fa8c",
+    "CODE index31 2fa84 e188 movb RL4,#0x8",
+    "CODE index31 2fa86 75f8a281 orb 0x81a2,RL4",
+    "CODE index31 2fa8a 0d0d jmpr cc_UC,0x02faa6",
+    "CODE index31 2fa8c 048fb28c add 0x8cb2,0xff1e",
+    "CODE index31 2fa90 0d0a jmpr cc_UC,0x02faa6",
+    "CODE index31 2fa92 e7f8f700 movb RL4,#0xf7",
+    "CODE index31 2fa96 65f8a281 andb 0x81a2,RL4",
+    "CODE index31 2fa9a d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2fa9e f2f4543f mov r4,0x3f54",
+    "CODE index31 2faa2 f6f4b28c mov 0x8cb2,r4",
+    "CODE index31 2faa6 c2f4a181 movbz r4,0x81a1",
+    "CODE index31 2faaa 6841 and r4,#0x1",
+    "CODE index31 2faac 2d0a jmpr cc_EQ,0x02fac2",
+    "CODE index31 2faae f3f8aa81 movb RL4,0x81aa",
+    "CODE index31 2fab2 3d04 jmpr cc_NE,0x02fabc",
+    "CODE index31 2fab4 e14a movb RL5,#0x4",
+    "CODE index31 2fab6 75fa9c81 orb 0x819c,RL5",
+    "CODE index31 2faba 0d0d jmpr cc_UC,0x02fad6",
+    "CODE index31 2fabc 058faa81 addb 0x81aa,0xff1e",
+    "CODE index31 2fac0 0d0a jmpr cc_UC,0x02fad6",
+    "CODE index31 2fac2 e7f8fb00 movb RL4,#0xfb",
+    "CODE index31 2fac6 65f89c81 andb 0x819c,RL4",
+    "CODE index31 2faca d7402c00 extp 0x2c, #0x1",
+    "CODE index31 2face f3f87309 movb RL4,0x973",
+    "CODE index31 2fad2 f7f8aa81 movb 0x81aa,RL4",
+    "CODE index31 2fad6 9a123de0 jnb 0xfd24.0xe,0x02fb54",
+    "CODE index31 2fada c2f49c81 movbz r4,0x819c",
+    "CODE index31 2fade 6844 and r4,#0x4",
+    "CODE index31 2fae0 2d04 jmpr cc_EQ,0x02faea",
+    "CODE index31 2fae2 e118 movb RL4,#0x1",
+    "CODE index31 2fae4 75f89b81 orb 0x819b,RL4",
+    "CODE index31 2fae8 0d04 jmpr cc_UC,0x02faf2",
+    "CODE index31 2faea e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2faee 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2faf2 c2f49c81 movbz r4,0x819c",
+    "CODE index31 2faf6 6841 and r4,#0x1",
+    "CODE index31 2faf8 2d0e jmpr cc_EQ,0x02fb16",
+    "CODE index31 2fafa c2f4a281 movbz r4,0x81a2",
+    "CODE index31 2fafe 6844 and r4,#0x4",
+    "CODE index31 2fb00 3d06 jmpr cc_NE,0x02fb0e",
+    "CODE index31 2fb02 c2f467a8 movbz r4,0xa867",
+    "CODE index31 2fb06 6841 and r4,#0x1",
+    "CODE index31 2fb08 3d06 jmpr cc_NE,0x02fb16",
+    "CODE index31 2fb0a 9a190470 jnb 0xfd32.0x7,0x02fb16",
+    "CODE index31 2fb0e e148 movb RL4,#0x4",
+    "CODE index31 2fb10 75f89b81 orb 0x819b,RL4",
+    "CODE index31 2fb14 0d04 jmpr cc_UC,0x02fb1e",
+    "CODE index31 2fb16 e7f8fb00 movb RL4,#0xfb",
+    "CODE index31 2fb1a 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb1e 9a1205f0 jnb 0xfd24.0xf,0x02fb2c",
+    "CODE index31 2fb22 e7f84000 movb RL4,#0x40",
+    "CODE index31 2fb26 75f89b81 orb 0x819b,RL4",
+    "CODE index31 2fb2a 0d04 jmpr cc_UC,0x02fb34",
+    "CODE index31 2fb2c e7f8bf00 movb RL4,#0xbf",
+    "CODE index31 2fb30 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb34 8a130440 jb 0xfd26.0x4,0x02fb40",
+    "CODE index31 2fb38 c2f49981 movbz r4,0x8199",
+    "CODE index31 2fb3c 6841 and r4,#0x1",
+    "CODE index31 2fb3e 2d05 jmpr cc_EQ,0x02fb4a",
+    "CODE index31 2fb40 e7f81000 movb RL4,#0x10",
+    "CODE index31 2fb44 75f89b81 orb 0x819b,RL4",
+    "CODE index31 2fb48 0d15 jmpr cc_UC,0x02fb74",
+    "CODE index31 2fb4a e7f8ef00 movb RL4,#0xef",
+    "CODE index31 2fb4e 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb52 0d10 jmpr cc_UC,0x02fb74",
+    "CODE index31 2fb54 e7f8fe00 movb RL4,#0xfe",
+    "CODE index31 2fb58 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb5c e7f8fb00 movb RL4,#0xfb",
+    "CODE index31 2fb60 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb64 e7f8ef00 movb RL4,#0xef",
+    "CODE index31 2fb68 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb6c e7f8bf00 movb RL4,#0xbf",
+    "CODE index31 2fb70 65f89b81 andb 0x819b,RL4",
+    "CODE index31 2fb74 9a130930 jnb 0xfd26.0x3,0x02fb8a",
+    "CODE index31 2fb78 a840 mov r4,[r0]",
+    "CODE index31 2fb7a 66f4fef0 and r4,#0xf0fe",
+    "CODE index31 2fb7e b840 mov [r0],r4",
+    "CODE index31 2fb80 76f40260 or r4,#0x6002",
+    "CODE index31 2fb84 b840 mov [r0],r4",
+    "CODE index31 2fb86 ea0012fc jmpa cc_UC,0x02fc12",
+    "CODE index31 2fb8a c2f49b81 movbz r4,0x819b",
+    "CODE index31 2fb8e 6841 and r4,#0x1",
+    "CODE index31 2fb90 2d0a jmpr cc_EQ,0x02fba6",
+    "CODE index31 2fb92 a840 mov r4,[r0]",
+    "CODE index31 2fb94 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2fb98 76f40101 or r4,#0x101",
+    "CODE index31 2fb9c b840 mov [r0],r4",
+    "CODE index31 2fb9e 76f40260 or r4,#0x6002",
+    "CODE index31 2fba2 b840 mov [r0],r4",
+    "CODE index31 2fba4 0d36 jmpr cc_UC,0x02fc12",
+    "CODE index31 2fba6 c2f49b81 movbz r4,0x819b",
+    "CODE index31 2fbaa 6844 and r4,#0x4",
+    "CODE index31 2fbac 2d0a jmpr cc_EQ,0x02fbc2",
+    "CODE index31 2fbae a840 mov r4,[r0]",
+    "CODE index31 2fbb0 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2fbb4 76f40102 or r4,#0x201",
+    "CODE index31 2fbb8 b840 mov [r0],r4",
+    "CODE index31 2fbba 76f40260 or r4,#0x6002",
+    "CODE index31 2fbbe b840 mov [r0],r4",
+    "CODE index31 2fbc0 0d28 jmpr cc_UC,0x02fc12",
+    "CODE index31 2fbc2 c2f49b81 movbz r4,0x819b",
+    "CODE index31 2fbc6 66f41000 and r4,#0x10",
+    "CODE index31 2fbca 2d0a jmpr cc_EQ,0x02fbe0",
+    "CODE index31 2fbcc a840 mov r4,[r0]",
+    "CODE index31 2fbce 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2fbd2 76f40104 or r4,#0x401",
+    "CODE index31 2fbd6 b840 mov [r0],r4",
+    "CODE index31 2fbd8 76f40260 or r4,#0x6002",
+    "CODE index31 2fbdc b840 mov [r0],r4",
+    "CODE index31 2fbde 0d19 jmpr cc_UC,0x02fc12",
+    "CODE index31 2fbe0 c2f49b81 movbz r4,0x819b",
+    "CODE index31 2fbe4 66f44000 and r4,#0x40",
+    "CODE index31 2fbe8 2d14 jmpr cc_EQ,0x02fc12",
+    "CODE index31 2fbea a840 mov r4,[r0]",
+    "CODE index31 2fbec 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2fbf0 76f40108 or r4,#0x801",
+    "CODE index31 2fbf4 b840 mov [r0],r4",
+    "CODE index31 2fbf6 76f40260 or r4,#0x6002",
+    "CODE index31 2fbfa b840 mov [r0],r4",
+    "CODE index31 2fbfc 0d0a jmpr cc_UC,0x02fc12",
+    "CODE index31 2fbfe a840 mov r4,[r0]",
+    "CODE index31 2fc00 66f4feff and r4,#0xfffe",
+    "CODE index31 2fc04 b840 mov [r0],r4",
+    "CODE index31 2fc06 66f4fff0 and r4,#0xf0ff",
+    "CODE index31 2fc0a b840 mov [r0],r4",
+    "CODE index31 2fc0c 76f40260 or r4,#0x6002",
+    "CODE index31 2fc10 b840 mov [r0],r4",
+    "CODE index31 2fc12 a840 mov r4,[r0]",
+    "CODE index31 2fc14 8840 mov [-r0],r4",
+    "CODE index31 2fc16 e6fc1f00 mov r12,#0x1f",
+    "CODE index31 2fc1a da049c55 calls 0x04559c",
+    "CODE index31 2fc1e 0804 add r0,#0x4",
+    "CODE index31 2fc20 9890 mov r9,[r0+]",
+    "CODE index31 2fc22 db00 rets",
+    "FUNCTION index31 2f80e 2fc24 327 1",
+    "FUNCTION_CALL index19 34190 4559c",
+    "CODE index19 33e86 8860 mov [-r0],r6",
+    "CODE index19 33e88 2802 sub r0,#0x2",
+    "CODE index19 33e8a f3f8a0f8 movb RL4,0xf8a0",
+    "CODE index19 33e8e d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33e92 43f8240a cmpb RL4,0xa24",
+    "CODE index19 33e96 ea909841 jmpa cc_NC,0x034198",
+    "CODE index19 33e9a d7403d00 extp 0x3d, #0x1",
+    "CODE index19 33e9e f3faf800 movb RL5,0xf8",
+    "CODE index19 33ea2 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33ea6 43fa2b0a cmpb RL5,0xa2b",
+    "CODE index19 33eaa eaf09841 jmpa cc_ULE,0x034198",
+    "CODE index19 33eae e7f6df00 movb RL3,#0xdf",
+    "CODE index19 33eb2 65f6d981 andb 0x81d9,RL3",
+    "CODE index19 33eb6 84002ab0 mov [r0],0xb02a",
+    "CODE index19 33eba f2f4f087 mov r4,0x87f0",
+    "CODE index19 33ebe 66f40001 and r4,#0x100",
+    "CODE index19 33ec2 3d11 jmpr cc_NE,0x033ee6",
+    "CODE index19 33ec4 a840 mov r4,[r0]",
+    "CODE index19 33ec6 66f4fef0 and r4,#0xf0fe",
+    "CODE index19 33eca b840 mov [r0],r4",
+    "CODE index19 33ecc 76f40260 or r4,#0x6002",
+    "CODE index19 33ed0 b840 mov [r0],r4",
+    "CODE index19 33ed2 f78e64a8 movb 0xa864,0xff1c",
+    "CODE index19 33ed6 f78e63a8 movb 0xa863,0xff1c",
+    "CODE index19 33eda f78e62a8 movb 0xa862,0xff1c",
+    "CODE index19 33ede f78e61a8 movb 0xa861,0xff1c",
+    "CODE index19 33ee2 ea008841 jmpa cc_UC,0x034188",
+    "CODE index19 33ee6 c2f4d181 movbz r4,0x81d1",
+    "CODE index19 33eea c084 movbz r4,RL4",
+    "CODE index19 33eec 7c14 shr r4,#0x1",
+    "CODE index19 33eee f1c8 movb RL6,RL4",
+    "CODE index19 33ef0 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33ef4 43fcdf09 cmpb RL6,0x9df",
+    "CODE index19 33ef8 fd07 jmpr cc_ULE,0x033f08",
+    "CODE index19 33efa f3f8d181 movb RL4,0x81d1",
+    "CODE index19 33efe d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f02 43f8e009 cmpb RL4,0x9e0",
+    "CODE index19 33f06 ed0c jmpr cc_UGT,0x033f20",
+    "CODE index19 33f08 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f0c 43fcdf09 cmpb RL6,0x9df",
+    "CODE index19 33f10 fd0b jmpr cc_ULE,0x033f28",
+    "CODE index19 33f12 f3f8d181 movb RL4,0x81d1",
+    "CODE index19 33f16 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f1a 43f8e009 cmpb RL4,0x9e0",
+    "CODE index19 33f1e ed04 jmpr cc_UGT,0x033f28",
+    "CODE index19 33f20 e128 movb RL4,#0x2",
+    "CODE index19 33f22 75f8708d orb 0x8d70,RL4",
+    "CODE index19 33f26 0d04 jmpr cc_UC,0x033f30",
+    "CODE index19 33f28 e7f8fd00 movb RL4,#0xfd",
+    "CODE index19 33f2c 65f8708d andb 0x8d70,RL4",
+    "CODE index19 33f30 9a081650 jnb 0xfd10.0x5,0x033f60",
+    "CODE index19 33f34 9a081440 jnb 0xfd10.0x4,0x033f60",
+    "CODE index19 33f38 f2f43a8d mov r4,0x8d3a",
+    "CODE index19 33f3c d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f40 42f49c3f cmp r4,0x3f9c",
+    "CODE index19 33f44 fd04 jmpr cc_ULE,0x033f4e",
+    "CODE index19 33f46 e148 movb RL4,#0x4",
+    "CODE index19 33f48 75f8708d orb 0x8d70,RL4",
+    "CODE index19 33f4c 0d04 jmpr cc_UC,0x033f56",
+    "CODE index19 33f4e e7f8fb00 movb RL4,#0xfb",
+    "CODE index19 33f52 65f8708d andb 0x8d70,RL4",
+    "CODE index19 33f56 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f5a f3fce109 movb RL6,0x9e1",
+    "CODE index19 33f5e 0d13 jmpr cc_UC,0x033f86",
+    "CODE index19 33f60 f2f43a8d mov r4,0x8d3a",
+    "CODE index19 33f64 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f68 42f49a3f cmp r4,0x3f9a",
+    "CODE index19 33f6c fd04 jmpr cc_ULE,0x033f76",
+    "CODE index19 33f6e e148 movb RL4,#0x4",
+    "CODE index19 33f70 75f8708d orb 0x8d70,RL4",
+    "CODE index19 33f74 0d04 jmpr cc_UC,0x033f7e",
+    "CODE index19 33f76 e7f8fb00 movb RL4,#0xfb",
+    "CODE index19 33f7a 65f8708d andb 0x8d70,RL4",
+    "CODE index19 33f7e d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33f82 f3fcde09 movb RL6,0x9de",
+    "CODE index19 33f86 c2f4d781 movbz r4,0x81d7",
+    "CODE index19 33f8a 6841 and r4,#0x1",
+    "CODE index19 33f8c 2d05 jmpr cc_EQ,0x033f98",
+    "CODE index19 33f8e e7f87f00 movb RL4,#0x7f",
+    "CODE index19 33f92 65f8d781 andb 0x81d7,RL4",
+    "CODE index19 33f96 0d08 jmpr cc_UC,0x033fa8",
+    "CODE index19 33f98 c2f4708d movbz r4,0x8d70",
+    "CODE index19 33f9c 6844 and r4,#0x4",
+    "CODE index19 33f9e 2d04 jmpr cc_EQ,0x033fa8",
+    "CODE index19 33fa0 e7f88000 movb RL4,#0x80",
+    "CODE index19 33fa4 75f8d781 orb 0x81d7,RL4",
+    "CODE index19 33fa8 c2f4d781 movbz r4,0x81d7",
+    "CODE index19 33fac 66f48000 and r4,#0x80",
+    "CODE index19 33fb0 2d0e jmpr cc_EQ,0x033fce",
+    "CODE index19 33fb2 43fcd181 cmpb RL6,0x81d1",
+    "CODE index19 33fb6 8d07 jmpr cc_C,0x033fc6",
+    "CODE index19 33fb8 f3f8d181 movb RL4,0x81d1",
+    "CODE index19 33fbc d7402c00 extp 0x2c, #0x1",
+    "CODE index19 33fc0 43f8dd09 cmpb RL4,0x9dd",
+    "CODE index19 33fc4 9d04 jmpr cc_NC,0x033fce",
+    "CODE index19 33fc6 e188 movb RL4,#0x8",
+    "CODE index19 33fc8 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 33fcc 0d04 jmpr cc_UC,0x033fd6",
+    "CODE index19 33fce e7f8f700 movb RL4,#0xf7",
+    "CODE index19 33fd2 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 33fd6 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 33fda 66f40800 and r4,#0x8",
+    "CODE index19 33fde 3d0a jmpr cc_NE,0x033ff4",
+    "CODE index19 33fe0 c2f4d781 movbz r4,0x81d7",
+    "CODE index19 33fe4 66f48000 and r4,#0x80",
+    "CODE index19 33fe8 2d05 jmpr cc_EQ,0x033ff4",
+    "CODE index19 33fea e7f82000 movb RL4,#0x20",
+    "CODE index19 33fee 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 33ff2 0d04 jmpr cc_UC,0x033ffc",
+    "CODE index19 33ff4 e7f8df00 movb RL4,#0xdf",
+    "CODE index19 33ff8 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 33ffc e7f84000 movb RL4,#0x40",
+    "CODE index19 34000 75f86f8d orb 0x8d6f,RL4",
+    "CODE index19 34004 f2f43ab0 mov r4,0xb03a",
+    "CODE index19 34008 9af42a10 jnb r4.0x1,0x034060",
+    "CODE index19 3400c 8af42800 jb r4.0x0,0x034060",
+    "CODE index19 34010 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 34014 c2f5e609 movbz r5,0x9e6",
+    "CODE index19 34018 66f50800 and r5,#0x8",
+    "CODE index19 3401c 3d07 jmpr cc_NE,0x03402c",
+    "CODE index19 3401e 43fcd181 cmpb RL6,0x81d1",
+    "CODE index19 34022 8d04 jmpr cc_C,0x03402c",
+    "CODE index19 34024 c2f4708d movbz r4,0x8d70",
+    "CODE index19 34028 6842 and r4,#0x2",
+    "CODE index19 3402a 2d09 jmpr cc_EQ,0x03403e",
+    "CODE index19 3402c c2f46f8d movbz r4,0x8d6f",
+    "CODE index19 34030 66f44000 and r4,#0x40",
+    "CODE index19 34034 2d02 jmpr cc_EQ,0x03403a",
+    "CODE index19 34036 e118 movb RL4,#0x1",
+    "CODE index19 34038 0d01 jmpr cc_UC,0x03403c",
+    "CODE index19 3403a e108 movb RL4,#0x0",
+    "CODE index19 3403c 0d01 jmpr cc_UC,0x034040",
+    "CODE index19 3403e e118 movb RL4,#0x1",
+    "CODE index19 34040 4980 cmpb RL4,#0x0",
+    "CODE index19 34042 2d0e jmpr cc_EQ,0x034060",
+    "CODE index19 34044 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34048 66f40800 and r4,#0x8",
+    "CODE index19 3404c 3d05 jmpr cc_NE,0x034058",
+    "CODE index19 3404e c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34052 66f42000 and r4,#0x20",
+    "CODE index19 34056 2d04 jmpr cc_EQ,0x034060",
+    "CODE index19 34058 e148 movb RL4,#0x4",
+    "CODE index19 3405a 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 3405e 0d04 jmpr cc_UC,0x034068",
+    "CODE index19 34060 e7f8fb00 movb RL4,#0xfb",
+    "CODE index19 34064 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 34068 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 3406c 6844 and r4,#0x4",
+    "CODE index19 3406e 3d0a jmpr cc_NE,0x034084",
+    "CODE index19 34070 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34074 66f40800 and r4,#0x8",
+    "CODE index19 34078 3d0a jmpr cc_NE,0x03408e",
+    "CODE index19 3407a c2f4d781 movbz r4,0x81d7",
+    "CODE index19 3407e 66f48000 and r4,#0x80",
+    "CODE index19 34082 2d05 jmpr cc_EQ,0x03408e",
+    "CODE index19 34084 e7f81000 movb RL4,#0x10",
+    "CODE index19 34088 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 3408c 0d04 jmpr cc_UC,0x034096",
+    "CODE index19 3408e e7f8ef00 movb RL4,#0xef",
+    "CODE index19 34092 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 34096 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 3409a 66f42000 and r4,#0x20",
+    "CODE index19 3409e 2d08 jmpr cc_EQ,0x0340b0",
+    "CODE index19 340a0 c2f4708d movbz r4,0x8d70",
+    "CODE index19 340a4 6842 and r4,#0x2",
+    "CODE index19 340a6 2d04 jmpr cc_EQ,0x0340b0",
+    "CODE index19 340a8 e118 movb RL4,#0x1",
+    "CODE index19 340aa 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 340ae 0d04 jmpr cc_UC,0x0340b8",
+    "CODE index19 340b0 e7f8fe00 movb RL4,#0xfe",
+    "CODE index19 340b4 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 340b8 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 340bc 6844 and r4,#0x4",
+    "CODE index19 340be ea203841 jmpa cc_EQ,0x034138",
+    "CODE index19 340c2 e7f84000 movb RL4,#0x40",
+    "CODE index19 340c6 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 340ca a840 mov r4,[r0]",
+    "CODE index19 340cc 76f40260 or r4,#0x6002",
+    "CODE index19 340d0 b840 mov [r0],r4",
+    "CODE index19 340d2 9a080750 jnb 0xfd10.0x5,0x0340e4",
+    "CODE index19 340d6 9a080540 jnb 0xfd10.0x4,0x0340e4",
+    "CODE index19 340da d7402c00 extp 0x2c, #0x1",
+    "CODE index19 340de f3fce109 movb RL6,0x9e1",
+    "CODE index19 340e2 0d04 jmpr cc_UC,0x0340ec",
+    "CODE index19 340e4 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 340e8 f3fcde09 movb RL6,0x9de",
+    "CODE index19 340ec 43fcd181 cmpb RL6,0x81d1",
+    "CODE index19 340f0 9d05 jmpr cc_NC,0x0340fc",
+    "CODE index19 340f2 c2f4d781 movbz r4,0x81d7",
+    "CODE index19 340f6 66f48000 and r4,#0x80",
+    "CODE index19 340fa 3d04 jmpr cc_NE,0x034104",
+    "CODE index19 340fc c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34100 6841 and r4,#0x1",
+    "CODE index19 34102 2d04 jmpr cc_EQ,0x03410c",
+    "CODE index19 34104 e128 movb RL4,#0x2",
+    "CODE index19 34106 75f8d881 orb 0x81d8,RL4",
+    "CODE index19 3410a 0d04 jmpr cc_UC,0x034114",
+    "CODE index19 3410c e7f8fd00 movb RL4,#0xfd",
+    "CODE index19 34110 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 34114 c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34118 6842 and r4,#0x2",
+    "CODE index19 3411a 2d09 jmpr cc_EQ,0x03412e",
+    "CODE index19 3411c a840 mov r4,[r0]",
+    "CODE index19 3411e 66f4fff0 and r4,#0xf0ff",
+    "CODE index19 34122 76f40001 or r4,#0x100",
+    "CODE index19 34126 b840 mov [r0],r4",
+    "CODE index19 34128 7841 or r4,#0x1",
+    "CODE index19 3412a b840 mov [r0],r4",
+    "CODE index19 3412c 0d0d jmpr cc_UC,0x034148",
+    "CODE index19 3412e a840 mov r4,[r0]",
+    "CODE index19 34130 66f4fef0 and r4,#0xf0fe",
+    "CODE index19 34134 b840 mov [r0],r4",
+    "CODE index19 34136 0d08 jmpr cc_UC,0x034148",
+    "CODE index19 34138 e7f8fd00 movb RL4,#0xfd",
+    "CODE index19 3413c 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 34140 e7f8bf00 movb RL4,#0xbf",
+    "CODE index19 34144 65f8d881 andb 0x81d8,RL4",
+    "CODE index19 34148 e118 movb RL4,#0x1",
+    "CODE index19 3414a f7f861a8 movb 0xa861,RL4",
+    "CODE index19 3414e c2f4d881 movbz r4,0x81d8",
+    "CODE index19 34152 6844 and r4,#0x4",
+    "CODE index19 34154 2d19 jmpr cc_EQ,0x034188",
+    "CODE index19 34156 f3f8d181 movb RL4,0x81d1",
+    "CODE index19 3415a f7f864a8 movb 0xa864,RL4",
+    "CODE index19 3415e 9a080a50 jnb 0xfd10.0x5,0x034176",
+    "CODE index19 34162 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 34166 f3fae109 movb RL5,0x9e1",
+    "CODE index19 3416a f7fa63a8 movb 0xa863,RL5",
+    "CODE index19 3416e e1a6 movb RL3,#0xa",
+    "CODE index19 34170 f7f662a8 movb 0xa862,RL3",
+    "CODE index19 34174 0d09 jmpr cc_UC,0x034188",
+    "CODE index19 34176 d7402c00 extp 0x2c, #0x1",
+    "CODE index19 3417a f3f8de09 movb RL4,0x9de",
+    "CODE index19 3417e f7f863a8 movb 0xa863,RL4",
+    "CODE index19 34182 e15a movb RL5,#0x5",
+    "CODE index19 34184 f7fa62a8 movb 0xa862,RL5",
+    "CODE index19 34188 a840 mov r4,[r0]",
+    "CODE index19 3418a 8840 mov [-r0],r4",
+    "CODE index19 3418c e6fc1300 mov r12,#0x13",
+    "CODE index19 34190 da049c55 calls 0x04559c",
+    "CODE index19 34194 0802 add r0,#0x2",
+    "CODE index19 34196 0d04 jmpr cc_UC,0x0341a0",
+    "CODE index19 34198 e7f82000 movb RL4,#0x20",
+    "CODE index19 3419c 75f8d981 orb 0x81d9,RL4",
+    "CODE index19 341a0 0802 add r0,#0x2",
+    "CODE index19 341a2 9860 mov r6,[r0+]",
+    "CODE index19 341a4 db00 rets",
+    "FUNCTION index19 33e86 341a6 247 1",
+    "FUNCTION_CALL index15 a09c4 2267c",
+    "FUNCTION_CALL index15 a0b28 4559c",
+    "FUNCTION_CALL index15 a09e6 21550",
+    "FUNCTION_CALL index15 a0b6e 2267c",
+    "FUNCTION_CALL index15 a0a1c 21580",
+    "FUNCTION_CALL index15 a0cce 4559c",
+    "FUNCTION_CALL index15 a0b90 21550",
+    "FUNCTION_CALL index15 a0a40 2326a",
+    "FUNCTION_CALL index15 a0bc6 21580",
+    "FUNCTION_CALL index15 a0a5c 22858",
+    "FUNCTION_CALL index15 a0a6a 211fe",
+    "FUNCTION_CALL index15 a0bea 2326a",
+    "FUNCTION_CALL index15 a0c06 22858",
+    "FUNCTION_CALL index15 a0c14 211fe",
+    "CODE index15 a0980 8890 mov [-r0],r9",
+    "CODE index15 a0982 2802 sub r0,#0x2",
+    "CODE index15 a0984 840026b0 mov [r0],0xb026",
+    "CODE index15 a0988 f2f4f087 mov r4,0x87f0",
+    "CODE index15 a098c 66f44000 and r4,#0x40",
+    "CODE index15 a0990 ea20120b jmpa cc_EQ,0x0a0b12",
+    "CODE index15 a0994 f2f4de8c mov r4,0x8cde",
+    "CODE index15 a0998 8af40ec0 jb r4.0xc,0x0a09b8",
+    "CODE index15 a099c 9a070ce0 jnb 0xfd0e.0xe,0x0a09b8",
+    "CODE index15 a09a0 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a09a4 f2f45a02 mov r4,0x25a",
+    "CODE index15 a09a8 f054 mov r5,r4",
+    "CODE index15 a09aa f2f41cff mov r4,0xff1c",
+    "CODE index15 a09ae f6f4e88c mov 0x8ce8,r4",
+    "CODE index15 a09b2 f6f5ea8c mov 0x8cea,r5",
+    "CODE index15 a09b6 0d1d jmpr cc_UC,0x0a09f2",
+    "CODE index15 a09b8 e6fcb806 mov r12,#0x6b8",
+    "CODE index15 a09bc e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a09c0 f2fe04f7 mov r14,0xf704",
+    "CODE index15 a09c4 da027c26 calls 0x02267c",
+    "CODE index15 a09c8 f0c4 mov r12,r4",
+    "CODE index15 a09ca d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a09ce f2fd5a02 mov r13,0x25a",
+    "CODE index15 a09d2 f2f4e88c mov r4,0x8ce8",
+    "CODE index15 a09d6 f2f5ea8c mov r5,0x8cea",
+    "CODE index15 a09da f045 mov r4,r5",
+    "CODE index15 a09dc f2f51cff mov r5,0xff1c",
+    "CODE index15 a09e0 f0e4 mov r14,r4",
+    "CODE index15 a09e2 f2ffe88c mov r15,0x8ce8",
+    "CODE index15 a09e6 da025015 calls 0x021550",
+    "CODE index15 a09ea f6f4e88c mov 0x8ce8,r4",
+    "CODE index15 a09ee f6f5ea8c mov 0x8cea,r5",
+    "CODE index15 a09f2 f2f4e88c mov r4,0x8ce8",
+    "CODE index15 a09f6 f2f5ea8c mov r5,0x8cea",
+    "CODE index15 a09fa f045 mov r4,r5",
+    "CODE index15 a09fc f2f51cff mov r5,0xff1c",
+    "CODE index15 a0a00 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a04 f6f46c02 mov 0x26c,r4",
+    "CODE index15 a0a08 d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0a0c f2fce606 mov r12,0x6e6",
+    "CODE index15 a0a10 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a14 c2fd8800 movbz r13,0x88",
+    "CODE index15 a0a18 f2fef08c mov r14,0x8cf0",
+    "CODE index15 a0a1c da028015 calls 0x021580",
+    "CODE index15 a0a20 f6f4f08c mov 0x8cf0,r4",
+    "CODE index15 a0a24 7c84 shr r4,#0x8",
+    "CODE index15 a0a26 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a2a f7f87700 movb 0x77,RL4",
+    "CODE index15 a0a2e e6fc6806 mov r12,#0x668",
+    "CODE index15 a0a32 e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a0a36 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a3a f2fe6c02 mov r14,0x26c",
+    "CODE index15 a0a3e c08f movbz r15,RL4",
+    "CODE index15 a0a40 da026a32 calls 0x02326a",
+    "CODE index15 a0a44 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a48 f7f87900 movb 0x79,RL4",
+    "CODE index15 a0a4c e6fc3806 mov r12,#0x638",
+    "CODE index15 a0a50 e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a0a54 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a58 f2fe6c02 mov r14,0x26c",
+    "CODE index15 a0a5c da025828 calls 0x022858",
+    "CODE index15 a0a60 c08d movbz r13,RL4",
+    "CODE index15 a0a62 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a66 c2fc7900 movbz r12,0x79",
+    "CODE index15 a0a6a da02fe11 calls 0x0211fe",
+    "CODE index15 a0a6e d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a72 f6f46402 mov 0x264,r4",
+    "CODE index15 a0a76 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a7a f2f58402 mov r5,0x284",
+    "CODE index15 a0a7e d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0a82 42f56402 cmp r5,0x264",
+    "CODE index15 a0a86 8d04 jmpr cc_C,0x0a0a90",
+    "CODE index15 a0a88 e012 mov r2,#0x1",
+    "CODE index15 a0a8a 74f2de8c or 0x8cde,r2",
+    "CODE index15 a0a8e 0d09 jmpr cc_UC,0x0a0aa2",
+    "CODE index15 a0a90 e6f4feff mov r4,#0xfffe",
+    "CODE index15 a0a94 64f4de8c and 0x8cde,r4",
+    "CODE index15 a0a98 f2f428b0 mov r4,0xb028",
+    "CODE index15 a0a9c 8af40100 jb r4.0x0,0x0a0aa2",
+    "CODE index15 a0aa0 1e15 bclr 0xfd2a.0x1",
+    "CODE index15 a0aa2 9a121c90 jnb 0xfd24.0x9,0x0a0ade",
+    "CODE index15 a0aa6 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0aaa f2f46c02 mov r4,0x26c",
+    "CODE index15 a0aae d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0ab2 42f48606 cmp r4,0x686",
+    "CODE index15 a0ab6 8d13 jmpr cc_C,0x0a0ade",
+    "CODE index15 a0ab8 d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0abc 42f48a06 cmp r4,0x68a",
+    "CODE index15 a0ac0 ed0e jmpr cc_UGT,0x0a0ade",
+    "CODE index15 a0ac2 9a170c10 jnb 0xfd2e.0x1,0x0a0ade",
+    "CODE index15 a0ac6 9a140a90 jnb 0xfd28.0x9,0x0a0ade",
+    "CODE index15 a0aca f3f8e28c movb RL4,0x8ce2",
+    "CODE index15 a0ace 4980 cmpb RL4,#0x0",
+    "CODE index15 a0ad0 ed06 jmpr cc_UGT,0x0a0ade",
+    "CODE index15 a0ad2 f2f428b0 mov r4,0xb028",
+    "CODE index15 a0ad6 7c14 shr r4,#0x1",
+    "CODE index15 a0ad8 6841 and r4,#0x1",
+    "CODE index15 a0ada f094 mov r9,r4",
+    "CODE index15 a0adc 0d01 jmpr cc_UC,0x0a0ae0",
+    "CODE index15 a0ade e009 mov r9,#0x0",
+    "CODE index15 a0ae0 4890 cmp r9,#0x0",
+    "CODE index15 a0ae2 3a88143b bmovn 0xfd28.0xb,0xff10.0x3",
+    "CODE index15 a0ae6 9a1408e0 jnb 0xfd28.0xe,0x0a0afa",
+    "CODE index15 a0aea a840 mov r4,[r0]",
+    "CODE index15 a0aec 66f4fef0 and r4,#0xf0fe",
+    "CODE index15 a0af0 b840 mov [r0],r4",
+    "CODE index15 a0af2 76f40260 or r4,#0x6002",
+    "CODE index15 a0af6 b840 mov [r0],r4",
+    "CODE index15 a0af8 0d13 jmpr cc_UC,0x0a0b20",
+    "CODE index15 a0afa 9a151110 jnb 0xfd2a.0x1,0x0a0b20",
+    "CODE index15 a0afe a840 mov r4,[r0]",
+    "CODE index15 a0b00 66f4fff0 and r4,#0xf0ff",
+    "CODE index15 a0b04 76f40108 or r4,#0x801",
+    "CODE index15 a0b08 b840 mov [r0],r4",
+    "CODE index15 a0b0a 76f40260 or r4,#0x6002",
+    "CODE index15 a0b0e b840 mov [r0],r4",
+    "CODE index15 a0b10 0d07 jmpr cc_UC,0x0a0b20",
+    "CODE index15 a0b12 a840 mov r4,[r0]",
+    "CODE index15 a0b14 66f4fef0 and r4,#0xf0fe",
+    "CODE index15 a0b18 b840 mov [r0],r4",
+    "CODE index15 a0b1a 76f40260 or r4,#0x6002",
+    "CODE index15 a0b1e b840 mov [r0],r4",
+    "CODE index15 a0b20 a840 mov r4,[r0]",
+    "CODE index15 a0b22 8840 mov [-r0],r4",
+    "CODE index15 a0b24 e6fc1100 mov r12,#0x11",
+    "CODE index15 a0b28 da049c55 calls 0x04559c",
+    "CODE index15 a0b2c 0802 add r0,#0x2",
+    "CODE index15 a0b2e 840022b0 mov [r0],0xb022",
+    "CODE index15 a0b32 f2f4f087 mov r4,0x87f0",
+    "CODE index15 a0b36 66f48000 and r4,#0x80",
+    "CODE index15 a0b3a ea20ba0c jmpa cc_EQ,0x0a0cba",
+    "CODE index15 a0b3e f2f4de8c mov r4,0x8cde",
+    "CODE index15 a0b42 8af40ec0 jb r4.0xc,0x0a0b62",
+    "CODE index15 a0b46 9a070ce0 jnb 0xfd0e.0xe,0x0a0b62",
+    "CODE index15 a0b4a d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0b4e f2f44c02 mov r4,0x24c",
+    "CODE index15 a0b52 f054 mov r5,r4",
+    "CODE index15 a0b54 f2f41cff mov r4,0xff1c",
+    "CODE index15 a0b58 f6f4ec8c mov 0x8cec,r4",
+    "CODE index15 a0b5c f6f5ee8c mov 0x8cee,r5",
+    "CODE index15 a0b60 0d1d jmpr cc_UC,0x0a0b9c",
+    "CODE index15 a0b62 e6fc8c06 mov r12,#0x68c",
+    "CODE index15 a0b66 e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a0b6a f2fe04f7 mov r14,0xf704",
+    "CODE index15 a0b6e da027c26 calls 0x02267c",
+    "CODE index15 a0b72 f0c4 mov r12,r4",
+    "CODE index15 a0b74 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0b78 f2fd4c02 mov r13,0x24c",
+    "CODE index15 a0b7c f2f4ec8c mov r4,0x8cec",
+    "CODE index15 a0b80 f2f5ee8c mov r5,0x8cee",
+    "CODE index15 a0b84 f045 mov r4,r5",
+    "CODE index15 a0b86 f2f51cff mov r5,0xff1c",
+    "CODE index15 a0b8a f0e4 mov r14,r4",
+    "CODE index15 a0b8c f2ffec8c mov r15,0x8cec",
+    "CODE index15 a0b90 da025015 calls 0x021550",
+    "CODE index15 a0b94 f6f4ec8c mov 0x8cec,r4",
+    "CODE index15 a0b98 f6f5ee8c mov 0x8cee,r5",
+    "CODE index15 a0b9c f2f4ec8c mov r4,0x8cec",
+    "CODE index15 a0ba0 f2f5ee8c mov r5,0x8cee",
+    "CODE index15 a0ba4 f045 mov r4,r5",
+    "CODE index15 a0ba6 f2f51cff mov r5,0xff1c",
+    "CODE index15 a0baa d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0bae f6f46802 mov 0x268,r4",
+    "CODE index15 a0bb2 d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0bb6 f2fce406 mov r12,0x6e4",
+    "CODE index15 a0bba d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0bbe c2fd8600 movbz r13,0x86",
+    "CODE index15 a0bc2 f2fef28c mov r14,0x8cf2",
+    "CODE index15 a0bc6 da028015 calls 0x021580",
+    "CODE index15 a0bca f6f4f28c mov 0x8cf2,r4",
+    "CODE index15 a0bce 7c84 shr r4,#0x8",
+    "CODE index15 a0bd0 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0bd4 f7f87600 movb 0x76,RL4",
+    "CODE index15 a0bd8 e6fc4a06 mov r12,#0x64a",
+    "CODE index15 a0bdc e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a0be0 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0be4 f2fe6802 mov r14,0x268",
+    "CODE index15 a0be8 c08f movbz r15,RL4",
+    "CODE index15 a0bea da026a32 calls 0x02326a",
+    "CODE index15 a0bee d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0bf2 f7f87800 movb 0x78,RL4",
+    "CODE index15 a0bf6 e6fc2606 mov r12,#0x626",
+    "CODE index15 a0bfa e6fd2d00 mov r13,#0x2d",
+    "CODE index15 a0bfe d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0c02 f2fe6802 mov r14,0x268",
+    "CODE index15 a0c06 da025828 calls 0x022858",
+    "CODE index15 a0c0a c08d movbz r13,RL4",
+    "CODE index15 a0c0c d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0c10 c2fc7800 movbz r12,0x78",
+    "CODE index15 a0c14 da02fe11 calls 0x0211fe",
+    "CODE index15 a0c18 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0c1c f6f46202 mov 0x262,r4",
+    "CODE index15 a0c20 f2f5b68c mov r5,0x8cb6",
+    "CODE index15 a0c24 d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0c28 42f56202 cmp r5,0x262",
+    "CODE index15 a0c2c 8d05 jmpr cc_C,0x0a0c38",
+    "CODE index15 a0c2e e6f21000 mov r2,#0x10",
+    "CODE index15 a0c32 74f2de8c or 0x8cde,r2",
+    "CODE index15 a0c36 0d09 jmpr cc_UC,0x0a0c4a",
+    "CODE index15 a0c38 e6f4efff mov r4,#0xffef",
+    "CODE index15 a0c3c 64f4de8c and 0x8cde,r4",
+    "CODE index15 a0c40 f2f424b0 mov r4,0xb024",
+    "CODE index15 a0c44 8af40100 jb r4.0x0,0x0a0c4a",
+    "CODE index15 a0c48 0e15 bclr 0xfd2a.0x0",
+    "CODE index15 a0c4a 9a121ca0 jnb 0xfd24.0xa,0x0a0c86",
+    "CODE index15 a0c4e d7403d00 extp 0x3d, #0x1",
+    "CODE index15 a0c52 f2f46802 mov r4,0x268",
+    "CODE index15 a0c56 d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0c5a 42f48606 cmp r4,0x686",
+    "CODE index15 a0c5e 8d13 jmpr cc_C,0x0a0c86",
+    "CODE index15 a0c60 d7402d00 extp 0x2d, #0x1",
+    "CODE index15 a0c64 42f48806 cmp r4,0x688",
+    "CODE index15 a0c68 ed0e jmpr cc_UGT,0x0a0c86",
+    "CODE index15 a0c6a 9a140c30 jnb 0xfd28.0x3,0x0a0c86",
+    "CODE index15 a0c6e 9a140a90 jnb 0xfd28.0x9,0x0a0c86",
+    "CODE index15 a0c72 f3f8e18c movb RL4,0x8ce1",
+    "CODE index15 a0c76 4980 cmpb RL4,#0x0",
+    "CODE index15 a0c78 ed06 jmpr cc_UGT,0x0a0c86",
+    "CODE index15 a0c7a f2f424b0 mov r4,0xb024",
+    "CODE index15 a0c7e 7c14 shr r4,#0x1",
+    "CODE index15 a0c80 6841 and r4,#0x1",
+    "CODE index15 a0c82 f094 mov r9,r4",
+    "CODE index15 a0c84 0d01 jmpr cc_UC,0x0a0c88",
+    "CODE index15 a0c86 e009 mov r9,#0x0",
+    "CODE index15 a0c88 4890 cmp r9,#0x0",
+    "CODE index15 a0c8a 3a88143a bmovn 0xfd28.0xa,0xff10.0x3",
+    "CODE index15 a0c8e 9a1408c0 jnb 0xfd28.0xc,0x0a0ca2",
+    "CODE index15 a0c92 a840 mov r4,[r0]",
+    "CODE index15 a0c94 66f4fef0 and r4,#0xf0fe",
+    "CODE index15 a0c98 b840 mov [r0],r4",
+    "CODE index15 a0c9a 76f40260 or r4,#0x6002",
+    "CODE index15 a0c9e b840 mov [r0],r4",
+    "CODE index15 a0ca0 0d13 jmpr cc_UC,0x0a0cc8",
+    "CODE index15 a0ca2 9a151100 jnb 0xfd2a.0x0,0x0a0cc8",
+    "CODE index15 a0ca6 a840 mov r4,[r0]",
+    "CODE index15 a0ca8 66f4fff0 and r4,#0xf0ff",
+    "CODE index15 a0cac 76f40108 or r4,#0x801",
+    "CODE index15 a0cb0 b840 mov [r0],r4",
+    "CODE index15 a0cb2 76f40260 or r4,#0x6002",
+    "CODE index15 a0cb6 b840 mov [r0],r4",
+    "CODE index15 a0cb8 0d07 jmpr cc_UC,0x0a0cc8",
+    "CODE index15 a0cba a840 mov r4,[r0]",
+    "CODE index15 a0cbc 66f4fef0 and r4,#0xf0fe",
+    "CODE index15 a0cc0 b840 mov [r0],r4",
+    "CODE index15 a0cc2 76f40260 or r4,#0x6002",
+    "CODE index15 a0cc6 b840 mov [r0],r4",
+    "CODE index15 a0cc8 a840 mov r4,[r0]",
+    "CODE index15 a0cca 8840 mov [-r0],r4",
+    "CODE index15 a0ccc e0fc mov r12,#0xf",
+    "CODE index15 a0cce da049c55 calls 0x04559c",
+    "CODE index15 a0cd2 0802 add r0,#0x2",
+    "CODE index15 a0cd4 f2f4de8c mov r4,0x8cde",
+    "CODE index15 a0cd8 4a07f4ec bmov r4.0xc,0xfd0e.0xe",
+    "CODE index15 a0cdc f6f4de8c mov 0x8cde,r4",
+    "CODE index15 a0ce0 0802 add r0,#0x2",
+    "CODE index15 a0ce2 9890 mov r9,[r0+]",
+    "CODE index15 a0ce4 db00 rets",
+    "FUNCTION index15 a0980 a0ce6 257 1",
+    "FUNCTION_CALL index16 a75bc 4559c",
+    "FUNCTION_CALL index16 a7576 4559c",
+    "FUNCTION_CALL index16 a7642 4559c",
+    "FUNCTION_CALL index16 a75f8 4559c",
+    "CODE index16 a753e 2802 sub r0,#0x2",
+    "CODE index16 a7540 f2f4f287 mov r4,0x87f2",
+    "CODE index16 a7544 66f48000 and r4,#0x80",
+    "CODE index16 a7548 2d29 jmpr cc_EQ,0x0a759c",
+    "CODE index16 a754a f2f424b0 mov r4,0xb024",
+    "CODE index16 a754e 8af43810 jb r4.0x1,0x0a75c2",
+    "CODE index16 a7552 f2f58091 mov r5,0x9180",
+    "CODE index16 a7556 9af51500 jnb r5.0x0,0x0a7584",
+    "CODE index16 a755a 9af51310 jnb r5.0x1,0x0a7584",
+    "CODE index16 a755e f3f87e91 movb RL4,0x917e",
+    "CODE index16 a7562 3d0d jmpr cc_NE,0x0a757e",
+    "CODE index16 a7564 840024b0 mov [r0],0xb024",
+    "CODE index16 a7568 a840 mov r4,[r0]",
+    "CODE index16 a756a 76f40260 or r4,#0x6002",
+    "CODE index16 a756e b840 mov [r0],r4",
+    "CODE index16 a7570 8840 mov [-r0],r4",
+    "CODE index16 a7572 e6fc1000 mov r12,#0x10",
+    "CODE index16 a7576 da049c55 calls 0x04559c",
+    "CODE index16 a757a 0802 add r0,#0x2",
+    "CODE index16 a757c 0d22 jmpr cc_UC,0x0a75c2",
+    "CODE index16 a757e 058f7e91 addb 0x917e,0xff1e",
+    "CODE index16 a7582 0d1f jmpr cc_UC,0x0a75c2",
+    "CODE index16 a7584 9a2d1df0 jnb 0xfd5a.0xf,0x0a75c2",
+    "CODE index16 a7588 9a1804e0 jnb 0xfd30.0xe,0x0a7594",
+    "CODE index16 a758c e014 mov r4,#0x1",
+    "CODE index16 a758e 74f48091 or 0x9180,r4",
+    "CODE index16 a7592 0d17 jmpr cc_UC,0x0a75c2",
+    "CODE index16 a7594 e024 mov r4,#0x2",
+    "CODE index16 a7596 74f48091 or 0x9180,r4",
+    "CODE index16 a759a 0d13 jmpr cc_UC,0x0a75c2",
+    "CODE index16 a759c f2f424b0 mov r4,0xb024",
+    "CODE index16 a75a0 8af40f10 jb r4.0x1,0x0a75c2",
+    "CODE index16 a75a4 840024b0 mov [r0],0xb024",
+    "CODE index16 a75a8 a850 mov r5,[r0]",
+    "CODE index16 a75aa 76f50260 or r5,#0x6002",
+    "CODE index16 a75ae b850 mov [r0],r5",
+    "CODE index16 a75b0 66f5fef0 and r5,#0xf0fe",
+    "CODE index16 a75b4 b850 mov [r0],r5",
+    "CODE index16 a75b6 8850 mov [-r0],r5",
+    "CODE index16 a75b8 e6fc1000 mov r12,#0x10",
+    "CODE index16 a75bc da049c55 calls 0x04559c",
+    "CODE index16 a75c0 0802 add r0,#0x2",
+    "CODE index16 a75c2 f2f4f287 mov r4,0x87f2",
+    "CODE index16 a75c6 66f40001 and r4,#0x100",
+    "CODE index16 a75ca 2d2b jmpr cc_EQ,0x0a7622",
+    "CODE index16 a75cc f2f428b0 mov r4,0xb028",
+    "CODE index16 a75d0 8af43a10 jb r4.0x1,0x0a7648",
+    "CODE index16 a75d4 f2f58091 mov r5,0x9180",
+    "CODE index16 a75d8 9af51540 jnb r5.0x4,0x0a7606",
+    "CODE index16 a75dc 9af51350 jnb r5.0x5,0x0a7606",
+    "CODE index16 a75e0 f3f87f91 movb RL4,0x917f",
+    "CODE index16 a75e4 3d0d jmpr cc_NE,0x0a7600",
+    "CODE index16 a75e6 840028b0 mov [r0],0xb028",
+    "CODE index16 a75ea a840 mov r4,[r0]",
+    "CODE index16 a75ec 76f40260 or r4,#0x6002",
+    "CODE index16 a75f0 b840 mov [r0],r4",
+    "CODE index16 a75f2 8840 mov [-r0],r4",
+    "CODE index16 a75f4 e6fc1200 mov r12,#0x12",
+    "CODE index16 a75f8 da049c55 calls 0x04559c",
+    "CODE index16 a75fc 0802 add r0,#0x2",
+    "CODE index16 a75fe 0d24 jmpr cc_UC,0x0a7648",
+    "CODE index16 a7600 058f7f91 addb 0x917f,0xff1e",
+    "CODE index16 a7604 0d21 jmpr cc_UC,0x0a7648",
+    "CODE index16 a7606 9a2d1ff0 jnb 0xfd5a.0xf,0x0a7648",
+    "CODE index16 a760a 9a190520 jnb 0xfd32.0x2,0x0a7618",
+    "CODE index16 a760e e6f41000 mov r4,#0x10",
+    "CODE index16 a7612 74f48091 or 0x9180,r4",
+    "CODE index16 a7616 0d18 jmpr cc_UC,0x0a7648",
+    "CODE index16 a7618 e6f42000 mov r4,#0x20",
+    "CODE index16 a761c 74f48091 or 0x9180,r4",
+    "CODE index16 a7620 0d13 jmpr cc_UC,0x0a7648",
+    "CODE index16 a7622 f2f428b0 mov r4,0xb028",
+    "CODE index16 a7626 8af40f10 jb r4.0x1,0x0a7648",
+    "CODE index16 a762a 840028b0 mov [r0],0xb028",
+    "CODE index16 a762e a850 mov r5,[r0]",
+    "CODE index16 a7630 76f50260 or r5,#0x6002",
+    "CODE index16 a7634 b850 mov [r0],r5",
+    "CODE index16 a7636 66f5fef0 and r5,#0xf0fe",
+    "CODE index16 a763a b850 mov [r0],r5",
+    "CODE index16 a763c 8850 mov [-r0],r5",
+    "CODE index16 a763e e6fc1200 mov r12,#0x12",
+    "CODE index16 a7642 da049c55 calls 0x04559c",
+    "CODE index16 a7646 0802 add r0,#0x2",
+    "CODE index16 a7648 0802 add r0,#0x2",
+    "CODE index16 a764a db00 rets",
+    "FUNCTION index16 a753e a764c 85 1"
+  ],
+  "functions": {
+    "index31": {
+      "start": 194574,
+      "end_exclusive": 195620,
+      "instructions": 327,
+      "returns": 1,
+      "sha256": "f561ec9d9546a6b9515805cf56a5275a2b441f35394df5976fc07da164898dad"
+    },
+    "index19": {
+      "start": 212614,
+      "end_exclusive": 213414,
+      "instructions": 247,
+      "returns": 1,
+      "sha256": "f3ec4beeba5514d52b0275d5bfa0fbcd408d536443ef24ef0b06adb7ecc8f336"
+    },
+    "index15": {
+      "start": 657792,
+      "end_exclusive": 658662,
+      "instructions": 257,
+      "returns": 1,
+      "sha256": "abadb2f7d28fc22dd95b896f7560c13e24f604724ebad6f5d3bad2b5953286a0"
+    },
+    "index16": {
+      "start": 685374,
+      "end_exclusive": 685644,
+      "instructions": 85,
+      "returns": 1,
+      "sha256": "23150d7f20c7a3171051533c377d57d128e98810f9c37754f2b6d0fc09247ac7"
+    }
+  },
+  "code": {
+    "index31": [
+      {
+        "address": 194574,
+        "raw": "8890",
+        "text": "mov [-r0],r9"
+      },
+      {
+        "address": 194576,
+        "raw": "2802",
+        "text": "sub r0,#0x2"
+      },
+      {
+        "address": 194578,
+        "raw": "840042b0",
+        "text": "mov [r0],0xb042"
+      },
+      {
+        "address": 194582,
+        "raw": "9a080b80",
+        "text": "jnb 0xfd10.0x8,0x02f830"
+      },
+      {
+        "address": 194586,
+        "raw": "e6fc0010",
+        "text": "mov r12,#0x1000"
+      },
+      {
+        "address": 194590,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194594,
+        "raw": "f2fd3c3f",
+        "text": "mov r13,0x3f3c"
+      },
+      {
+        "address": 194598,
+        "raw": "da022411",
+        "text": "calls 0x021124"
+      },
+      {
+        "address": 194602,
+        "raw": "f6f4a88c",
+        "text": "mov 0x8ca8,r4"
+      },
+      {
+        "address": 194606,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02f838"
+      },
+      {
+        "address": 194608,
+        "raw": "e6f40010",
+        "text": "mov r4,#0x1000"
+      },
+      {
+        "address": 194612,
+        "raw": "f6f4a88c",
+        "text": "mov 0x8ca8,r4"
+      },
+      {
+        "address": 194616,
+        "raw": "9a080980",
+        "text": "jnb 0xfd10.0x8,0x02f84e"
+      },
+      {
+        "address": 194620,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194624,
+        "raw": "f2f43e3f",
+        "text": "mov r4,0x3f3e"
+      },
+      {
+        "address": 194628,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 194632,
+        "raw": "f6f44a02",
+        "text": "mov 0x24a,r4"
+      },
+      {
+        "address": 194636,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02f856"
+      },
+      {
+        "address": 194638,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 194642,
+        "raw": "f68e4a02",
+        "text": "mov 0x24a,0xff1c"
+      },
+      {
+        "address": 194646,
+        "raw": "f2f4f087",
+        "text": "mov r4,0x87f0"
+      },
+      {
+        "address": 194650,
+        "raw": "66f41000",
+        "text": "and r4,#0x10"
+      },
+      {
+        "address": 194654,
+        "raw": "3d0c",
+        "text": "jmpr cc_NE,0x02f878"
+      },
+      {
+        "address": 194656,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 194658,
+        "raw": "66f4feff",
+        "text": "and r4,#0xfffe"
+      },
+      {
+        "address": 194662,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 194664,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 194668,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 194670,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 194674,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 194676,
+        "raw": "ea0012fc",
+        "text": "jmpa cc_UC,0x02fc12"
+      },
+      {
+        "address": 194680,
+        "raw": "8a050270",
+        "text": "jb 0xfd0a.0x7,0x02f880"
+      },
+      {
+        "address": 194684,
+        "raw": "ea00fefb",
+        "text": "jmpa cc_UC,0x02fbfe"
+      },
+      {
+        "address": 194688,
+        "raw": "9a1811c0",
+        "text": "jnb 0xfd30.0xc,0x02f8a6"
+      },
+      {
+        "address": 194692,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 194696,
+        "raw": "f2f44c02",
+        "text": "mov r4,0x24c"
+      },
+      {
+        "address": 194700,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194704,
+        "raw": "42f4463f",
+        "text": "cmp r4,0x3f46"
+      },
+      {
+        "address": 194708,
+        "raw": "8d08",
+        "text": "jmpr cc_C,0x02f8a6"
+      },
+      {
+        "address": 194710,
+        "raw": "f2f5ae8c",
+        "text": "mov r5,0x8cae"
+      },
+      {
+        "address": 194714,
+        "raw": "3d02",
+        "text": "jmpr cc_NE,0x02f8a0"
+      },
+      {
+        "address": 194716,
+        "raw": "6f13",
+        "text": "bset 0xfd26.0x6"
+      },
+      {
+        "address": 194718,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02f8b4"
+      },
+      {
+        "address": 194720,
+        "raw": "048fae8c",
+        "text": "add 0x8cae,0xff1e"
+      },
+      {
+        "address": 194724,
+        "raw": "0d07",
+        "text": "jmpr cc_UC,0x02f8b4"
+      },
+      {
+        "address": 194726,
+        "raw": "6e13",
+        "text": "bclr 0xfd26.0x6"
+      },
+      {
+        "address": 194728,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194732,
+        "raw": "f2f44e3f",
+        "text": "mov r4,0x3f4e"
+      },
+      {
+        "address": 194736,
+        "raw": "f6f4ae8c",
+        "text": "mov 0x8cae,r4"
+      },
+      {
+        "address": 194740,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194744,
+        "raw": "c2f46f09",
+        "text": "movbz r4,0x96f"
+      },
+      {
+        "address": 194748,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 194750,
+        "raw": "ea3040f9",
+        "text": "jmpa cc_NE,0x02f940"
+      },
+      {
+        "address": 194754,
+        "raw": "f2f4c08c",
+        "text": "mov r4,0x8cc0"
+      },
+      {
+        "address": 194758,
+        "raw": "42f4c83d",
+        "text": "cmp r4,0x3dc8"
+      },
+      {
+        "address": 194762,
+        "raw": "9d1f",
+        "text": "jmpr cc_NC,0x02f90a"
+      },
+      {
+        "address": 194764,
+        "raw": "9a121db0",
+        "text": "jnb 0xfd24.0xb,0x02f90a"
+      },
+      {
+        "address": 194768,
+        "raw": "f2fcb08c",
+        "text": "mov r12,0x8cb0"
+      },
+      {
+        "address": 194772,
+        "raw": "e01d",
+        "text": "mov r13,#0x1"
+      },
+      {
+        "address": 194774,
+        "raw": "da02dc0f",
+        "text": "calls 0x020fdc"
+      },
+      {
+        "address": 194778,
+        "raw": "f6f4b08c",
+        "text": "mov 0x8cb0,r4"
+      },
+      {
+        "address": 194782,
+        "raw": "9a080980",
+        "text": "jnb 0xfd10.0x8,0x02f8f4"
+      },
+      {
+        "address": 194786,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194790,
+        "raw": "42f4503f",
+        "text": "cmp r4,0x3f50"
+      },
+      {
+        "address": 194794,
+        "raw": "8d15",
+        "text": "jmpr cc_C,0x02f916"
+      },
+      {
+        "address": 194796,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 194798,
+        "raw": "75f8a281",
+        "text": "orb 0x81a2,RL4"
+      },
+      {
+        "address": 194802,
+        "raw": "0d11",
+        "text": "jmpr cc_UC,0x02f916"
+      },
+      {
+        "address": 194804,
+        "raw": "f2f4b08c",
+        "text": "mov r4,0x8cb0"
+      },
+      {
+        "address": 194808,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194812,
+        "raw": "42f4523f",
+        "text": "cmp r4,0x3f52"
+      },
+      {
+        "address": 194816,
+        "raw": "8d0a",
+        "text": "jmpr cc_C,0x02f916"
+      },
+      {
+        "address": 194818,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 194820,
+        "raw": "75f8a281",
+        "text": "orb 0x81a2,RL4"
+      },
+      {
+        "address": 194824,
+        "raw": "0d06",
+        "text": "jmpr cc_UC,0x02f916"
+      },
+      {
+        "address": 194826,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 194830,
+        "raw": "65f8a281",
+        "text": "andb 0x81a2,RL4"
+      },
+      {
+        "address": 194834,
+        "raw": "f68eb08c",
+        "text": "mov 0x8cb0,0xff1c"
+      },
+      {
+        "address": 194838,
+        "raw": "c2f49d81",
+        "text": "movbz r4,0x819d"
+      },
+      {
+        "address": 194842,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 194844,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x02f928"
+      },
+      {
+        "address": 194846,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 194850,
+        "raw": "65f89c81",
+        "text": "andb 0x819c,RL4"
+      },
+      {
+        "address": 194854,
+        "raw": "0d1c",
+        "text": "jmpr cc_UC,0x02f960"
+      },
+      {
+        "address": 194856,
+        "raw": "c2f4a281",
+        "text": "movbz r4,0x81a2"
+      },
+      {
+        "address": 194860,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 194862,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x02f938"
+      },
+      {
+        "address": 194864,
+        "raw": "c2f4a181",
+        "text": "movbz r4,0x81a1"
+      },
+      {
+        "address": 194868,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 194870,
+        "raw": "2d14",
+        "text": "jmpr cc_EQ,0x02f960"
+      },
+      {
+        "address": 194872,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 194874,
+        "raw": "75f89c81",
+        "text": "orb 0x819c,RL4"
+      },
+      {
+        "address": 194878,
+        "raw": "0d10",
+        "text": "jmpr cc_UC,0x02f960"
+      },
+      {
+        "address": 194880,
+        "raw": "c2f49d81",
+        "text": "movbz r4,0x819d"
+      },
+      {
+        "address": 194884,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 194886,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x02f952"
+      },
+      {
+        "address": 194888,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 194892,
+        "raw": "65f89c81",
+        "text": "andb 0x819c,RL4"
+      },
+      {
+        "address": 194896,
+        "raw": "0d07",
+        "text": "jmpr cc_UC,0x02f960"
+      },
+      {
+        "address": 194898,
+        "raw": "c2f4a181",
+        "text": "movbz r4,0x81a1"
+      },
+      {
+        "address": 194902,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 194904,
+        "raw": "2d03",
+        "text": "jmpr cc_EQ,0x02f960"
+      },
+      {
+        "address": 194906,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 194908,
+        "raw": "75f89c81",
+        "text": "orb 0x819c,RL4"
+      },
+      {
+        "address": 194912,
+        "raw": "c2f49c81",
+        "text": "movbz r4,0x819c"
+      },
+      {
+        "address": 194916,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 194918,
+        "raw": "2d03",
+        "text": "jmpr cc_EQ,0x02f96e"
+      },
+      {
+        "address": 194920,
+        "raw": "e128",
+        "text": "movb RL4,#0x2"
+      },
+      {
+        "address": 194922,
+        "raw": "75f89c81",
+        "text": "orb 0x819c,RL4"
+      },
+      {
+        "address": 194926,
+        "raw": "c2f49c81",
+        "text": "movbz r4,0x819c"
+      },
+      {
+        "address": 194930,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 194932,
+        "raw": "2d0a",
+        "text": "jmpr cc_EQ,0x02f98a"
+      },
+      {
+        "address": 194934,
+        "raw": "f2f4b48c",
+        "text": "mov r4,0x8cb4"
+      },
+      {
+        "address": 194938,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x02f984"
+      },
+      {
+        "address": 194940,
+        "raw": "e148",
+        "text": "movb RL4,#0x4"
+      },
+      {
+        "address": 194942,
+        "raw": "75f8a281",
+        "text": "orb 0x81a2,RL4"
+      },
+      {
+        "address": 194946,
+        "raw": "0d0d",
+        "text": "jmpr cc_UC,0x02f99e"
+      },
+      {
+        "address": 194948,
+        "raw": "048fb48c",
+        "text": "add 0x8cb4,0xff1e"
+      },
+      {
+        "address": 194952,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02f99e"
+      },
+      {
+        "address": 194954,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 194958,
+        "raw": "65f8a281",
+        "text": "andb 0x81a2,RL4"
+      },
+      {
+        "address": 194962,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 194966,
+        "raw": "f2f4563f",
+        "text": "mov r4,0x3f56"
+      },
+      {
+        "address": 194970,
+        "raw": "f6f4b48c",
+        "text": "mov 0x8cb4,r4"
+      },
+      {
+        "address": 194974,
+        "raw": "c2f49d81",
+        "text": "movbz r4,0x819d"
+      },
+      {
+        "address": 194978,
+        "raw": "66f40800",
+        "text": "and r4,#0x8"
+      },
+      {
+        "address": 194982,
+        "raw": "2d1d",
+        "text": "jmpr cc_EQ,0x02f9e2"
+      },
+      {
+        "address": 194984,
+        "raw": "f2fcac8c",
+        "text": "mov r12,0x8cac"
+      },
+      {
+        "address": 194988,
+        "raw": "e01d",
+        "text": "mov r13,#0x1"
+      },
+      {
+        "address": 194990,
+        "raw": "da02dc0f",
+        "text": "calls 0x020fdc"
+      },
+      {
+        "address": 194994,
+        "raw": "f6f4ac8c",
+        "text": "mov 0x8cac,r4"
+      },
+      {
+        "address": 194998,
+        "raw": "9a080980",
+        "text": "jnb 0xfd10.0x8,0x02f9cc"
+      },
+      {
+        "address": 195002,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195006,
+        "raw": "42f44a3f",
+        "text": "cmp r4,0x3f4a"
+      },
+      {
+        "address": 195010,
+        "raw": "8d15",
+        "text": "jmpr cc_C,0x02f9ee"
+      },
+      {
+        "address": 195012,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 195014,
+        "raw": "75f89981",
+        "text": "orb 0x8199,RL4"
+      },
+      {
+        "address": 195018,
+        "raw": "0d11",
+        "text": "jmpr cc_UC,0x02f9ee"
+      },
+      {
+        "address": 195020,
+        "raw": "f2f4ac8c",
+        "text": "mov r4,0x8cac"
+      },
+      {
+        "address": 195024,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195028,
+        "raw": "42f44c3f",
+        "text": "cmp r4,0x3f4c"
+      },
+      {
+        "address": 195032,
+        "raw": "8d0a",
+        "text": "jmpr cc_C,0x02f9ee"
+      },
+      {
+        "address": 195034,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 195036,
+        "raw": "75f89981",
+        "text": "orb 0x8199,RL4"
+      },
+      {
+        "address": 195040,
+        "raw": "0d06",
+        "text": "jmpr cc_UC,0x02f9ee"
+      },
+      {
+        "address": 195042,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 195046,
+        "raw": "65f89981",
+        "text": "andb 0x8199,RL4"
+      },
+      {
+        "address": 195050,
+        "raw": "f68eac8c",
+        "text": "mov 0x8cac,0xff1c"
+      },
+      {
+        "address": 195054,
+        "raw": "9a130560",
+        "text": "jnb 0xfd26.0x6,0x02f9fc"
+      },
+      {
+        "address": 195058,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195062,
+        "raw": "f2f9583f",
+        "text": "mov r9,0x3f58"
+      },
+      {
+        "address": 195066,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02fa04"
+      },
+      {
+        "address": 195068,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195072,
+        "raw": "f2f95a3f",
+        "text": "mov r9,0x3f5a"
+      },
+      {
+        "address": 195076,
+        "raw": "9a1815c0",
+        "text": "jnb 0xfd30.0xc,0x02fa32"
+      },
+      {
+        "address": 195080,
+        "raw": "f2f4c08c",
+        "text": "mov r4,0x8cc0"
+      },
+      {
+        "address": 195084,
+        "raw": "42f4ca3d",
+        "text": "cmp r4,0x3dca"
+      },
+      {
+        "address": 195088,
+        "raw": "fd06",
+        "text": "jmpr cc_ULE,0x02fa1e"
+      },
+      {
+        "address": 195090,
+        "raw": "42f9c08c",
+        "text": "cmp r9,0x8cc0"
+      },
+      {
+        "address": 195094,
+        "raw": "ed0d",
+        "text": "jmpr cc_UGT,0x02fa32"
+      },
+      {
+        "address": 195096,
+        "raw": "42f4c63d",
+        "text": "cmp r4,0x3dc6"
+      },
+      {
+        "address": 195100,
+        "raw": "ed0a",
+        "text": "jmpr cc_UGT,0x02fa32"
+      },
+      {
+        "address": 195102,
+        "raw": "f3f8a981",
+        "text": "movb RL4,0x81a9"
+      },
+      {
+        "address": 195106,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x02fa2c"
+      },
+      {
+        "address": 195108,
+        "raw": "e12a",
+        "text": "movb RL5,#0x2"
+      },
+      {
+        "address": 195110,
+        "raw": "75faa281",
+        "text": "orb 0x81a2,RL5"
+      },
+      {
+        "address": 195114,
+        "raw": "0d0d",
+        "text": "jmpr cc_UC,0x02fa46"
+      },
+      {
+        "address": 195116,
+        "raw": "058fa981",
+        "text": "addb 0x81a9,0xff1e"
+      },
+      {
+        "address": 195120,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02fa46"
+      },
+      {
+        "address": 195122,
+        "raw": "e7f8fd00",
+        "text": "movb RL4,#0xfd"
+      },
+      {
+        "address": 195126,
+        "raw": "65f8a281",
+        "text": "andb 0x81a2,RL4"
+      },
+      {
+        "address": 195130,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195134,
+        "raw": "f3f87209",
+        "text": "movb RL4,0x972"
+      },
+      {
+        "address": 195138,
+        "raw": "f7f8a981",
+        "text": "movb 0x81a9,RL4"
+      },
+      {
+        "address": 195142,
+        "raw": "f2f4b68c",
+        "text": "mov r4,0x8cb6"
+      },
+      {
+        "address": 195146,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195150,
+        "raw": "42f4423f",
+        "text": "cmp r4,0x3f42"
+      },
+      {
+        "address": 195154,
+        "raw": "9d02",
+        "text": "jmpr cc_NC,0x02fa58"
+      },
+      {
+        "address": 195156,
+        "raw": "4e13",
+        "text": "bclr 0xfd26.0x4"
+      },
+      {
+        "address": 195158,
+        "raw": "0d11",
+        "text": "jmpr cc_UC,0x02fa7a"
+      },
+      {
+        "address": 195160,
+        "raw": "f2f4b68c",
+        "text": "mov r4,0x8cb6"
+      },
+      {
+        "address": 195164,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195168,
+        "raw": "42f4403f",
+        "text": "cmp r4,0x3f40"
+      },
+      {
+        "address": 195172,
+        "raw": "fd0a",
+        "text": "jmpr cc_ULE,0x02fa7a"
+      },
+      {
+        "address": 195174,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 195178,
+        "raw": "f2f54c02",
+        "text": "mov r5,0x24c"
+      },
+      {
+        "address": 195182,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195186,
+        "raw": "42f5483f",
+        "text": "cmp r5,0x3f48"
+      },
+      {
+        "address": 195190,
+        "raw": "fd01",
+        "text": "jmpr cc_ULE,0x02fa7a"
+      },
+      {
+        "address": 195192,
+        "raw": "4f13",
+        "text": "bset 0xfd26.0x4"
+      },
+      {
+        "address": 195194,
+        "raw": "9a120aa0",
+        "text": "jnb 0xfd24.0xa,0x02fa92"
+      },
+      {
+        "address": 195198,
+        "raw": "f2f4b28c",
+        "text": "mov r4,0x8cb2"
+      },
+      {
+        "address": 195202,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x02fa8c"
+      },
+      {
+        "address": 195204,
+        "raw": "e188",
+        "text": "movb RL4,#0x8"
+      },
+      {
+        "address": 195206,
+        "raw": "75f8a281",
+        "text": "orb 0x81a2,RL4"
+      },
+      {
+        "address": 195210,
+        "raw": "0d0d",
+        "text": "jmpr cc_UC,0x02faa6"
+      },
+      {
+        "address": 195212,
+        "raw": "048fb28c",
+        "text": "add 0x8cb2,0xff1e"
+      },
+      {
+        "address": 195216,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02faa6"
+      },
+      {
+        "address": 195218,
+        "raw": "e7f8f700",
+        "text": "movb RL4,#0xf7"
+      },
+      {
+        "address": 195222,
+        "raw": "65f8a281",
+        "text": "andb 0x81a2,RL4"
+      },
+      {
+        "address": 195226,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195230,
+        "raw": "f2f4543f",
+        "text": "mov r4,0x3f54"
+      },
+      {
+        "address": 195234,
+        "raw": "f6f4b28c",
+        "text": "mov 0x8cb2,r4"
+      },
+      {
+        "address": 195238,
+        "raw": "c2f4a181",
+        "text": "movbz r4,0x81a1"
+      },
+      {
+        "address": 195242,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 195244,
+        "raw": "2d0a",
+        "text": "jmpr cc_EQ,0x02fac2"
+      },
+      {
+        "address": 195246,
+        "raw": "f3f8aa81",
+        "text": "movb RL4,0x81aa"
+      },
+      {
+        "address": 195250,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x02fabc"
+      },
+      {
+        "address": 195252,
+        "raw": "e14a",
+        "text": "movb RL5,#0x4"
+      },
+      {
+        "address": 195254,
+        "raw": "75fa9c81",
+        "text": "orb 0x819c,RL5"
+      },
+      {
+        "address": 195258,
+        "raw": "0d0d",
+        "text": "jmpr cc_UC,0x02fad6"
+      },
+      {
+        "address": 195260,
+        "raw": "058faa81",
+        "text": "addb 0x81aa,0xff1e"
+      },
+      {
+        "address": 195264,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02fad6"
+      },
+      {
+        "address": 195266,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 195270,
+        "raw": "65f89c81",
+        "text": "andb 0x819c,RL4"
+      },
+      {
+        "address": 195274,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 195278,
+        "raw": "f3f87309",
+        "text": "movb RL4,0x973"
+      },
+      {
+        "address": 195282,
+        "raw": "f7f8aa81",
+        "text": "movb 0x81aa,RL4"
+      },
+      {
+        "address": 195286,
+        "raw": "9a123de0",
+        "text": "jnb 0xfd24.0xe,0x02fb54"
+      },
+      {
+        "address": 195290,
+        "raw": "c2f49c81",
+        "text": "movbz r4,0x819c"
+      },
+      {
+        "address": 195294,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 195296,
+        "raw": "2d04",
+        "text": "jmpr cc_EQ,0x02faea"
+      },
+      {
+        "address": 195298,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 195300,
+        "raw": "75f89b81",
+        "text": "orb 0x819b,RL4"
+      },
+      {
+        "address": 195304,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02faf2"
+      },
+      {
+        "address": 195306,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 195310,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195314,
+        "raw": "c2f49c81",
+        "text": "movbz r4,0x819c"
+      },
+      {
+        "address": 195318,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 195320,
+        "raw": "2d0e",
+        "text": "jmpr cc_EQ,0x02fb16"
+      },
+      {
+        "address": 195322,
+        "raw": "c2f4a281",
+        "text": "movbz r4,0x81a2"
+      },
+      {
+        "address": 195326,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 195328,
+        "raw": "3d06",
+        "text": "jmpr cc_NE,0x02fb0e"
+      },
+      {
+        "address": 195330,
+        "raw": "c2f467a8",
+        "text": "movbz r4,0xa867"
+      },
+      {
+        "address": 195334,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 195336,
+        "raw": "3d06",
+        "text": "jmpr cc_NE,0x02fb16"
+      },
+      {
+        "address": 195338,
+        "raw": "9a190470",
+        "text": "jnb 0xfd32.0x7,0x02fb16"
+      },
+      {
+        "address": 195342,
+        "raw": "e148",
+        "text": "movb RL4,#0x4"
+      },
+      {
+        "address": 195344,
+        "raw": "75f89b81",
+        "text": "orb 0x819b,RL4"
+      },
+      {
+        "address": 195348,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02fb1e"
+      },
+      {
+        "address": 195350,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 195354,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195358,
+        "raw": "9a1205f0",
+        "text": "jnb 0xfd24.0xf,0x02fb2c"
+      },
+      {
+        "address": 195362,
+        "raw": "e7f84000",
+        "text": "movb RL4,#0x40"
+      },
+      {
+        "address": 195366,
+        "raw": "75f89b81",
+        "text": "orb 0x819b,RL4"
+      },
+      {
+        "address": 195370,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x02fb34"
+      },
+      {
+        "address": 195372,
+        "raw": "e7f8bf00",
+        "text": "movb RL4,#0xbf"
+      },
+      {
+        "address": 195376,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195380,
+        "raw": "8a130440",
+        "text": "jb 0xfd26.0x4,0x02fb40"
+      },
+      {
+        "address": 195384,
+        "raw": "c2f49981",
+        "text": "movbz r4,0x8199"
+      },
+      {
+        "address": 195388,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 195390,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x02fb4a"
+      },
+      {
+        "address": 195392,
+        "raw": "e7f81000",
+        "text": "movb RL4,#0x10"
+      },
+      {
+        "address": 195396,
+        "raw": "75f89b81",
+        "text": "orb 0x819b,RL4"
+      },
+      {
+        "address": 195400,
+        "raw": "0d15",
+        "text": "jmpr cc_UC,0x02fb74"
+      },
+      {
+        "address": 195402,
+        "raw": "e7f8ef00",
+        "text": "movb RL4,#0xef"
+      },
+      {
+        "address": 195406,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195410,
+        "raw": "0d10",
+        "text": "jmpr cc_UC,0x02fb74"
+      },
+      {
+        "address": 195412,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 195416,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195420,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 195424,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195428,
+        "raw": "e7f8ef00",
+        "text": "movb RL4,#0xef"
+      },
+      {
+        "address": 195432,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195436,
+        "raw": "e7f8bf00",
+        "text": "movb RL4,#0xbf"
+      },
+      {
+        "address": 195440,
+        "raw": "65f89b81",
+        "text": "andb 0x819b,RL4"
+      },
+      {
+        "address": 195444,
+        "raw": "9a130930",
+        "text": "jnb 0xfd26.0x3,0x02fb8a"
+      },
+      {
+        "address": 195448,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195450,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 195454,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195456,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195460,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195462,
+        "raw": "ea0012fc",
+        "text": "jmpa cc_UC,0x02fc12"
+      },
+      {
+        "address": 195466,
+        "raw": "c2f49b81",
+        "text": "movbz r4,0x819b"
+      },
+      {
+        "address": 195470,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 195472,
+        "raw": "2d0a",
+        "text": "jmpr cc_EQ,0x02fba6"
+      },
+      {
+        "address": 195474,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195476,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 195480,
+        "raw": "76f40101",
+        "text": "or r4,#0x101"
+      },
+      {
+        "address": 195484,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195486,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195490,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195492,
+        "raw": "0d36",
+        "text": "jmpr cc_UC,0x02fc12"
+      },
+      {
+        "address": 195494,
+        "raw": "c2f49b81",
+        "text": "movbz r4,0x819b"
+      },
+      {
+        "address": 195498,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 195500,
+        "raw": "2d0a",
+        "text": "jmpr cc_EQ,0x02fbc2"
+      },
+      {
+        "address": 195502,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195504,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 195508,
+        "raw": "76f40102",
+        "text": "or r4,#0x201"
+      },
+      {
+        "address": 195512,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195514,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195518,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195520,
+        "raw": "0d28",
+        "text": "jmpr cc_UC,0x02fc12"
+      },
+      {
+        "address": 195522,
+        "raw": "c2f49b81",
+        "text": "movbz r4,0x819b"
+      },
+      {
+        "address": 195526,
+        "raw": "66f41000",
+        "text": "and r4,#0x10"
+      },
+      {
+        "address": 195530,
+        "raw": "2d0a",
+        "text": "jmpr cc_EQ,0x02fbe0"
+      },
+      {
+        "address": 195532,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195534,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 195538,
+        "raw": "76f40104",
+        "text": "or r4,#0x401"
+      },
+      {
+        "address": 195542,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195544,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195548,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195550,
+        "raw": "0d19",
+        "text": "jmpr cc_UC,0x02fc12"
+      },
+      {
+        "address": 195552,
+        "raw": "c2f49b81",
+        "text": "movbz r4,0x819b"
+      },
+      {
+        "address": 195556,
+        "raw": "66f44000",
+        "text": "and r4,#0x40"
+      },
+      {
+        "address": 195560,
+        "raw": "2d14",
+        "text": "jmpr cc_EQ,0x02fc12"
+      },
+      {
+        "address": 195562,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195564,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 195568,
+        "raw": "76f40108",
+        "text": "or r4,#0x801"
+      },
+      {
+        "address": 195572,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195574,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195578,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195580,
+        "raw": "0d0a",
+        "text": "jmpr cc_UC,0x02fc12"
+      },
+      {
+        "address": 195582,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195584,
+        "raw": "66f4feff",
+        "text": "and r4,#0xfffe"
+      },
+      {
+        "address": 195588,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195590,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 195594,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195596,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 195600,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 195602,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 195604,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 195606,
+        "raw": "e6fc1f00",
+        "text": "mov r12,#0x1f"
+      },
+      {
+        "address": 195610,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 195614,
+        "raw": "0804",
+        "text": "add r0,#0x4"
+      },
+      {
+        "address": 195616,
+        "raw": "9890",
+        "text": "mov r9,[r0+]"
+      },
+      {
+        "address": 195618,
+        "raw": "db00",
+        "text": "rets"
+      }
+    ],
+    "index19": [
+      {
+        "address": 212614,
+        "raw": "8860",
+        "text": "mov [-r0],r6"
+      },
+      {
+        "address": 212616,
+        "raw": "2802",
+        "text": "sub r0,#0x2"
+      },
+      {
+        "address": 212618,
+        "raw": "f3f8a0f8",
+        "text": "movb RL4,0xf8a0"
+      },
+      {
+        "address": 212622,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212626,
+        "raw": "43f8240a",
+        "text": "cmpb RL4,0xa24"
+      },
+      {
+        "address": 212630,
+        "raw": "ea909841",
+        "text": "jmpa cc_NC,0x034198"
+      },
+      {
+        "address": 212634,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 212638,
+        "raw": "f3faf800",
+        "text": "movb RL5,0xf8"
+      },
+      {
+        "address": 212642,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212646,
+        "raw": "43fa2b0a",
+        "text": "cmpb RL5,0xa2b"
+      },
+      {
+        "address": 212650,
+        "raw": "eaf09841",
+        "text": "jmpa cc_ULE,0x034198"
+      },
+      {
+        "address": 212654,
+        "raw": "e7f6df00",
+        "text": "movb RL3,#0xdf"
+      },
+      {
+        "address": 212658,
+        "raw": "65f6d981",
+        "text": "andb 0x81d9,RL3"
+      },
+      {
+        "address": 212662,
+        "raw": "84002ab0",
+        "text": "mov [r0],0xb02a"
+      },
+      {
+        "address": 212666,
+        "raw": "f2f4f087",
+        "text": "mov r4,0x87f0"
+      },
+      {
+        "address": 212670,
+        "raw": "66f40001",
+        "text": "and r4,#0x100"
+      },
+      {
+        "address": 212674,
+        "raw": "3d11",
+        "text": "jmpr cc_NE,0x033ee6"
+      },
+      {
+        "address": 212676,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 212678,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 212682,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 212684,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 212688,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 212690,
+        "raw": "f78e64a8",
+        "text": "movb 0xa864,0xff1c"
+      },
+      {
+        "address": 212694,
+        "raw": "f78e63a8",
+        "text": "movb 0xa863,0xff1c"
+      },
+      {
+        "address": 212698,
+        "raw": "f78e62a8",
+        "text": "movb 0xa862,0xff1c"
+      },
+      {
+        "address": 212702,
+        "raw": "f78e61a8",
+        "text": "movb 0xa861,0xff1c"
+      },
+      {
+        "address": 212706,
+        "raw": "ea008841",
+        "text": "jmpa cc_UC,0x034188"
+      },
+      {
+        "address": 212710,
+        "raw": "c2f4d181",
+        "text": "movbz r4,0x81d1"
+      },
+      {
+        "address": 212714,
+        "raw": "c084",
+        "text": "movbz r4,RL4"
+      },
+      {
+        "address": 212716,
+        "raw": "7c14",
+        "text": "shr r4,#0x1"
+      },
+      {
+        "address": 212718,
+        "raw": "f1c8",
+        "text": "movb RL6,RL4"
+      },
+      {
+        "address": 212720,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212724,
+        "raw": "43fcdf09",
+        "text": "cmpb RL6,0x9df"
+      },
+      {
+        "address": 212728,
+        "raw": "fd07",
+        "text": "jmpr cc_ULE,0x033f08"
+      },
+      {
+        "address": 212730,
+        "raw": "f3f8d181",
+        "text": "movb RL4,0x81d1"
+      },
+      {
+        "address": 212734,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212738,
+        "raw": "43f8e009",
+        "text": "cmpb RL4,0x9e0"
+      },
+      {
+        "address": 212742,
+        "raw": "ed0c",
+        "text": "jmpr cc_UGT,0x033f20"
+      },
+      {
+        "address": 212744,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212748,
+        "raw": "43fcdf09",
+        "text": "cmpb RL6,0x9df"
+      },
+      {
+        "address": 212752,
+        "raw": "fd0b",
+        "text": "jmpr cc_ULE,0x033f28"
+      },
+      {
+        "address": 212754,
+        "raw": "f3f8d181",
+        "text": "movb RL4,0x81d1"
+      },
+      {
+        "address": 212758,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212762,
+        "raw": "43f8e009",
+        "text": "cmpb RL4,0x9e0"
+      },
+      {
+        "address": 212766,
+        "raw": "ed04",
+        "text": "jmpr cc_UGT,0x033f28"
+      },
+      {
+        "address": 212768,
+        "raw": "e128",
+        "text": "movb RL4,#0x2"
+      },
+      {
+        "address": 212770,
+        "raw": "75f8708d",
+        "text": "orb 0x8d70,RL4"
+      },
+      {
+        "address": 212774,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x033f30"
+      },
+      {
+        "address": 212776,
+        "raw": "e7f8fd00",
+        "text": "movb RL4,#0xfd"
+      },
+      {
+        "address": 212780,
+        "raw": "65f8708d",
+        "text": "andb 0x8d70,RL4"
+      },
+      {
+        "address": 212784,
+        "raw": "9a081650",
+        "text": "jnb 0xfd10.0x5,0x033f60"
+      },
+      {
+        "address": 212788,
+        "raw": "9a081440",
+        "text": "jnb 0xfd10.0x4,0x033f60"
+      },
+      {
+        "address": 212792,
+        "raw": "f2f43a8d",
+        "text": "mov r4,0x8d3a"
+      },
+      {
+        "address": 212796,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212800,
+        "raw": "42f49c3f",
+        "text": "cmp r4,0x3f9c"
+      },
+      {
+        "address": 212804,
+        "raw": "fd04",
+        "text": "jmpr cc_ULE,0x033f4e"
+      },
+      {
+        "address": 212806,
+        "raw": "e148",
+        "text": "movb RL4,#0x4"
+      },
+      {
+        "address": 212808,
+        "raw": "75f8708d",
+        "text": "orb 0x8d70,RL4"
+      },
+      {
+        "address": 212812,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x033f56"
+      },
+      {
+        "address": 212814,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 212818,
+        "raw": "65f8708d",
+        "text": "andb 0x8d70,RL4"
+      },
+      {
+        "address": 212822,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212826,
+        "raw": "f3fce109",
+        "text": "movb RL6,0x9e1"
+      },
+      {
+        "address": 212830,
+        "raw": "0d13",
+        "text": "jmpr cc_UC,0x033f86"
+      },
+      {
+        "address": 212832,
+        "raw": "f2f43a8d",
+        "text": "mov r4,0x8d3a"
+      },
+      {
+        "address": 212836,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212840,
+        "raw": "42f49a3f",
+        "text": "cmp r4,0x3f9a"
+      },
+      {
+        "address": 212844,
+        "raw": "fd04",
+        "text": "jmpr cc_ULE,0x033f76"
+      },
+      {
+        "address": 212846,
+        "raw": "e148",
+        "text": "movb RL4,#0x4"
+      },
+      {
+        "address": 212848,
+        "raw": "75f8708d",
+        "text": "orb 0x8d70,RL4"
+      },
+      {
+        "address": 212852,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x033f7e"
+      },
+      {
+        "address": 212854,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 212858,
+        "raw": "65f8708d",
+        "text": "andb 0x8d70,RL4"
+      },
+      {
+        "address": 212862,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212866,
+        "raw": "f3fcde09",
+        "text": "movb RL6,0x9de"
+      },
+      {
+        "address": 212870,
+        "raw": "c2f4d781",
+        "text": "movbz r4,0x81d7"
+      },
+      {
+        "address": 212874,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 212876,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x033f98"
+      },
+      {
+        "address": 212878,
+        "raw": "e7f87f00",
+        "text": "movb RL4,#0x7f"
+      },
+      {
+        "address": 212882,
+        "raw": "65f8d781",
+        "text": "andb 0x81d7,RL4"
+      },
+      {
+        "address": 212886,
+        "raw": "0d08",
+        "text": "jmpr cc_UC,0x033fa8"
+      },
+      {
+        "address": 212888,
+        "raw": "c2f4708d",
+        "text": "movbz r4,0x8d70"
+      },
+      {
+        "address": 212892,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 212894,
+        "raw": "2d04",
+        "text": "jmpr cc_EQ,0x033fa8"
+      },
+      {
+        "address": 212896,
+        "raw": "e7f88000",
+        "text": "movb RL4,#0x80"
+      },
+      {
+        "address": 212900,
+        "raw": "75f8d781",
+        "text": "orb 0x81d7,RL4"
+      },
+      {
+        "address": 212904,
+        "raw": "c2f4d781",
+        "text": "movbz r4,0x81d7"
+      },
+      {
+        "address": 212908,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 212912,
+        "raw": "2d0e",
+        "text": "jmpr cc_EQ,0x033fce"
+      },
+      {
+        "address": 212914,
+        "raw": "43fcd181",
+        "text": "cmpb RL6,0x81d1"
+      },
+      {
+        "address": 212918,
+        "raw": "8d07",
+        "text": "jmpr cc_C,0x033fc6"
+      },
+      {
+        "address": 212920,
+        "raw": "f3f8d181",
+        "text": "movb RL4,0x81d1"
+      },
+      {
+        "address": 212924,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 212928,
+        "raw": "43f8dd09",
+        "text": "cmpb RL4,0x9dd"
+      },
+      {
+        "address": 212932,
+        "raw": "9d04",
+        "text": "jmpr cc_NC,0x033fce"
+      },
+      {
+        "address": 212934,
+        "raw": "e188",
+        "text": "movb RL4,#0x8"
+      },
+      {
+        "address": 212936,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 212940,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x033fd6"
+      },
+      {
+        "address": 212942,
+        "raw": "e7f8f700",
+        "text": "movb RL4,#0xf7"
+      },
+      {
+        "address": 212946,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 212950,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 212954,
+        "raw": "66f40800",
+        "text": "and r4,#0x8"
+      },
+      {
+        "address": 212958,
+        "raw": "3d0a",
+        "text": "jmpr cc_NE,0x033ff4"
+      },
+      {
+        "address": 212960,
+        "raw": "c2f4d781",
+        "text": "movbz r4,0x81d7"
+      },
+      {
+        "address": 212964,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 212968,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x033ff4"
+      },
+      {
+        "address": 212970,
+        "raw": "e7f82000",
+        "text": "movb RL4,#0x20"
+      },
+      {
+        "address": 212974,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 212978,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x033ffc"
+      },
+      {
+        "address": 212980,
+        "raw": "e7f8df00",
+        "text": "movb RL4,#0xdf"
+      },
+      {
+        "address": 212984,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 212988,
+        "raw": "e7f84000",
+        "text": "movb RL4,#0x40"
+      },
+      {
+        "address": 212992,
+        "raw": "75f86f8d",
+        "text": "orb 0x8d6f,RL4"
+      },
+      {
+        "address": 212996,
+        "raw": "f2f43ab0",
+        "text": "mov r4,0xb03a"
+      },
+      {
+        "address": 213000,
+        "raw": "9af42a10",
+        "text": "jnb r4.0x1,0x034060"
+      },
+      {
+        "address": 213004,
+        "raw": "8af42800",
+        "text": "jb r4.0x0,0x034060"
+      },
+      {
+        "address": 213008,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 213012,
+        "raw": "c2f5e609",
+        "text": "movbz r5,0x9e6"
+      },
+      {
+        "address": 213016,
+        "raw": "66f50800",
+        "text": "and r5,#0x8"
+      },
+      {
+        "address": 213020,
+        "raw": "3d07",
+        "text": "jmpr cc_NE,0x03402c"
+      },
+      {
+        "address": 213022,
+        "raw": "43fcd181",
+        "text": "cmpb RL6,0x81d1"
+      },
+      {
+        "address": 213026,
+        "raw": "8d04",
+        "text": "jmpr cc_C,0x03402c"
+      },
+      {
+        "address": 213028,
+        "raw": "c2f4708d",
+        "text": "movbz r4,0x8d70"
+      },
+      {
+        "address": 213032,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 213034,
+        "raw": "2d09",
+        "text": "jmpr cc_EQ,0x03403e"
+      },
+      {
+        "address": 213036,
+        "raw": "c2f46f8d",
+        "text": "movbz r4,0x8d6f"
+      },
+      {
+        "address": 213040,
+        "raw": "66f44000",
+        "text": "and r4,#0x40"
+      },
+      {
+        "address": 213044,
+        "raw": "2d02",
+        "text": "jmpr cc_EQ,0x03403a"
+      },
+      {
+        "address": 213046,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 213048,
+        "raw": "0d01",
+        "text": "jmpr cc_UC,0x03403c"
+      },
+      {
+        "address": 213050,
+        "raw": "e108",
+        "text": "movb RL4,#0x0"
+      },
+      {
+        "address": 213052,
+        "raw": "0d01",
+        "text": "jmpr cc_UC,0x034040"
+      },
+      {
+        "address": 213054,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 213056,
+        "raw": "4980",
+        "text": "cmpb RL4,#0x0"
+      },
+      {
+        "address": 213058,
+        "raw": "2d0e",
+        "text": "jmpr cc_EQ,0x034060"
+      },
+      {
+        "address": 213060,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213064,
+        "raw": "66f40800",
+        "text": "and r4,#0x8"
+      },
+      {
+        "address": 213068,
+        "raw": "3d05",
+        "text": "jmpr cc_NE,0x034058"
+      },
+      {
+        "address": 213070,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213074,
+        "raw": "66f42000",
+        "text": "and r4,#0x20"
+      },
+      {
+        "address": 213078,
+        "raw": "2d04",
+        "text": "jmpr cc_EQ,0x034060"
+      },
+      {
+        "address": 213080,
+        "raw": "e148",
+        "text": "movb RL4,#0x4"
+      },
+      {
+        "address": 213082,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 213086,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x034068"
+      },
+      {
+        "address": 213088,
+        "raw": "e7f8fb00",
+        "text": "movb RL4,#0xfb"
+      },
+      {
+        "address": 213092,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213096,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213100,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 213102,
+        "raw": "3d0a",
+        "text": "jmpr cc_NE,0x034084"
+      },
+      {
+        "address": 213104,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213108,
+        "raw": "66f40800",
+        "text": "and r4,#0x8"
+      },
+      {
+        "address": 213112,
+        "raw": "3d0a",
+        "text": "jmpr cc_NE,0x03408e"
+      },
+      {
+        "address": 213114,
+        "raw": "c2f4d781",
+        "text": "movbz r4,0x81d7"
+      },
+      {
+        "address": 213118,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 213122,
+        "raw": "2d05",
+        "text": "jmpr cc_EQ,0x03408e"
+      },
+      {
+        "address": 213124,
+        "raw": "e7f81000",
+        "text": "movb RL4,#0x10"
+      },
+      {
+        "address": 213128,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 213132,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x034096"
+      },
+      {
+        "address": 213134,
+        "raw": "e7f8ef00",
+        "text": "movb RL4,#0xef"
+      },
+      {
+        "address": 213138,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213142,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213146,
+        "raw": "66f42000",
+        "text": "and r4,#0x20"
+      },
+      {
+        "address": 213150,
+        "raw": "2d08",
+        "text": "jmpr cc_EQ,0x0340b0"
+      },
+      {
+        "address": 213152,
+        "raw": "c2f4708d",
+        "text": "movbz r4,0x8d70"
+      },
+      {
+        "address": 213156,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 213158,
+        "raw": "2d04",
+        "text": "jmpr cc_EQ,0x0340b0"
+      },
+      {
+        "address": 213160,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 213162,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 213166,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x0340b8"
+      },
+      {
+        "address": 213168,
+        "raw": "e7f8fe00",
+        "text": "movb RL4,#0xfe"
+      },
+      {
+        "address": 213172,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213176,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213180,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 213182,
+        "raw": "ea203841",
+        "text": "jmpa cc_EQ,0x034138"
+      },
+      {
+        "address": 213186,
+        "raw": "e7f84000",
+        "text": "movb RL4,#0x40"
+      },
+      {
+        "address": 213190,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 213194,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 213196,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 213200,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 213202,
+        "raw": "9a080750",
+        "text": "jnb 0xfd10.0x5,0x0340e4"
+      },
+      {
+        "address": 213206,
+        "raw": "9a080540",
+        "text": "jnb 0xfd10.0x4,0x0340e4"
+      },
+      {
+        "address": 213210,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 213214,
+        "raw": "f3fce109",
+        "text": "movb RL6,0x9e1"
+      },
+      {
+        "address": 213218,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x0340ec"
+      },
+      {
+        "address": 213220,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 213224,
+        "raw": "f3fcde09",
+        "text": "movb RL6,0x9de"
+      },
+      {
+        "address": 213228,
+        "raw": "43fcd181",
+        "text": "cmpb RL6,0x81d1"
+      },
+      {
+        "address": 213232,
+        "raw": "9d05",
+        "text": "jmpr cc_NC,0x0340fc"
+      },
+      {
+        "address": 213234,
+        "raw": "c2f4d781",
+        "text": "movbz r4,0x81d7"
+      },
+      {
+        "address": 213238,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 213242,
+        "raw": "3d04",
+        "text": "jmpr cc_NE,0x034104"
+      },
+      {
+        "address": 213244,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213248,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 213250,
+        "raw": "2d04",
+        "text": "jmpr cc_EQ,0x03410c"
+      },
+      {
+        "address": 213252,
+        "raw": "e128",
+        "text": "movb RL4,#0x2"
+      },
+      {
+        "address": 213254,
+        "raw": "75f8d881",
+        "text": "orb 0x81d8,RL4"
+      },
+      {
+        "address": 213258,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x034114"
+      },
+      {
+        "address": 213260,
+        "raw": "e7f8fd00",
+        "text": "movb RL4,#0xfd"
+      },
+      {
+        "address": 213264,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213268,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213272,
+        "raw": "6842",
+        "text": "and r4,#0x2"
+      },
+      {
+        "address": 213274,
+        "raw": "2d09",
+        "text": "jmpr cc_EQ,0x03412e"
+      },
+      {
+        "address": 213276,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 213278,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 213282,
+        "raw": "76f40001",
+        "text": "or r4,#0x100"
+      },
+      {
+        "address": 213286,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 213288,
+        "raw": "7841",
+        "text": "or r4,#0x1"
+      },
+      {
+        "address": 213290,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 213292,
+        "raw": "0d0d",
+        "text": "jmpr cc_UC,0x034148"
+      },
+      {
+        "address": 213294,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 213296,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 213300,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 213302,
+        "raw": "0d08",
+        "text": "jmpr cc_UC,0x034148"
+      },
+      {
+        "address": 213304,
+        "raw": "e7f8fd00",
+        "text": "movb RL4,#0xfd"
+      },
+      {
+        "address": 213308,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213312,
+        "raw": "e7f8bf00",
+        "text": "movb RL4,#0xbf"
+      },
+      {
+        "address": 213316,
+        "raw": "65f8d881",
+        "text": "andb 0x81d8,RL4"
+      },
+      {
+        "address": 213320,
+        "raw": "e118",
+        "text": "movb RL4,#0x1"
+      },
+      {
+        "address": 213322,
+        "raw": "f7f861a8",
+        "text": "movb 0xa861,RL4"
+      },
+      {
+        "address": 213326,
+        "raw": "c2f4d881",
+        "text": "movbz r4,0x81d8"
+      },
+      {
+        "address": 213330,
+        "raw": "6844",
+        "text": "and r4,#0x4"
+      },
+      {
+        "address": 213332,
+        "raw": "2d19",
+        "text": "jmpr cc_EQ,0x034188"
+      },
+      {
+        "address": 213334,
+        "raw": "f3f8d181",
+        "text": "movb RL4,0x81d1"
+      },
+      {
+        "address": 213338,
+        "raw": "f7f864a8",
+        "text": "movb 0xa864,RL4"
+      },
+      {
+        "address": 213342,
+        "raw": "9a080a50",
+        "text": "jnb 0xfd10.0x5,0x034176"
+      },
+      {
+        "address": 213346,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 213350,
+        "raw": "f3fae109",
+        "text": "movb RL5,0x9e1"
+      },
+      {
+        "address": 213354,
+        "raw": "f7fa63a8",
+        "text": "movb 0xa863,RL5"
+      },
+      {
+        "address": 213358,
+        "raw": "e1a6",
+        "text": "movb RL3,#0xa"
+      },
+      {
+        "address": 213360,
+        "raw": "f7f662a8",
+        "text": "movb 0xa862,RL3"
+      },
+      {
+        "address": 213364,
+        "raw": "0d09",
+        "text": "jmpr cc_UC,0x034188"
+      },
+      {
+        "address": 213366,
+        "raw": "d7402c00",
+        "text": "extp 0x2c, #0x1"
+      },
+      {
+        "address": 213370,
+        "raw": "f3f8de09",
+        "text": "movb RL4,0x9de"
+      },
+      {
+        "address": 213374,
+        "raw": "f7f863a8",
+        "text": "movb 0xa863,RL4"
+      },
+      {
+        "address": 213378,
+        "raw": "e15a",
+        "text": "movb RL5,#0x5"
+      },
+      {
+        "address": 213380,
+        "raw": "f7fa62a8",
+        "text": "movb 0xa862,RL5"
+      },
+      {
+        "address": 213384,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 213386,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 213388,
+        "raw": "e6fc1300",
+        "text": "mov r12,#0x13"
+      },
+      {
+        "address": 213392,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 213396,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 213398,
+        "raw": "0d04",
+        "text": "jmpr cc_UC,0x0341a0"
+      },
+      {
+        "address": 213400,
+        "raw": "e7f82000",
+        "text": "movb RL4,#0x20"
+      },
+      {
+        "address": 213404,
+        "raw": "75f8d981",
+        "text": "orb 0x81d9,RL4"
+      },
+      {
+        "address": 213408,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 213410,
+        "raw": "9860",
+        "text": "mov r6,[r0+]"
+      },
+      {
+        "address": 213412,
+        "raw": "db00",
+        "text": "rets"
+      }
+    ],
+    "index15": [
+      {
+        "address": 657792,
+        "raw": "8890",
+        "text": "mov [-r0],r9"
+      },
+      {
+        "address": 657794,
+        "raw": "2802",
+        "text": "sub r0,#0x2"
+      },
+      {
+        "address": 657796,
+        "raw": "840026b0",
+        "text": "mov [r0],0xb026"
+      },
+      {
+        "address": 657800,
+        "raw": "f2f4f087",
+        "text": "mov r4,0x87f0"
+      },
+      {
+        "address": 657804,
+        "raw": "66f44000",
+        "text": "and r4,#0x40"
+      },
+      {
+        "address": 657808,
+        "raw": "ea20120b",
+        "text": "jmpa cc_EQ,0x0a0b12"
+      },
+      {
+        "address": 657812,
+        "raw": "f2f4de8c",
+        "text": "mov r4,0x8cde"
+      },
+      {
+        "address": 657816,
+        "raw": "8af40ec0",
+        "text": "jb r4.0xc,0x0a09b8"
+      },
+      {
+        "address": 657820,
+        "raw": "9a070ce0",
+        "text": "jnb 0xfd0e.0xe,0x0a09b8"
+      },
+      {
+        "address": 657824,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657828,
+        "raw": "f2f45a02",
+        "text": "mov r4,0x25a"
+      },
+      {
+        "address": 657832,
+        "raw": "f054",
+        "text": "mov r5,r4"
+      },
+      {
+        "address": 657834,
+        "raw": "f2f41cff",
+        "text": "mov r4,0xff1c"
+      },
+      {
+        "address": 657838,
+        "raw": "f6f4e88c",
+        "text": "mov 0x8ce8,r4"
+      },
+      {
+        "address": 657842,
+        "raw": "f6f5ea8c",
+        "text": "mov 0x8cea,r5"
+      },
+      {
+        "address": 657846,
+        "raw": "0d1d",
+        "text": "jmpr cc_UC,0x0a09f2"
+      },
+      {
+        "address": 657848,
+        "raw": "e6fcb806",
+        "text": "mov r12,#0x6b8"
+      },
+      {
+        "address": 657852,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 657856,
+        "raw": "f2fe04f7",
+        "text": "mov r14,0xf704"
+      },
+      {
+        "address": 657860,
+        "raw": "da027c26",
+        "text": "calls 0x02267c"
+      },
+      {
+        "address": 657864,
+        "raw": "f0c4",
+        "text": "mov r12,r4"
+      },
+      {
+        "address": 657866,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657870,
+        "raw": "f2fd5a02",
+        "text": "mov r13,0x25a"
+      },
+      {
+        "address": 657874,
+        "raw": "f2f4e88c",
+        "text": "mov r4,0x8ce8"
+      },
+      {
+        "address": 657878,
+        "raw": "f2f5ea8c",
+        "text": "mov r5,0x8cea"
+      },
+      {
+        "address": 657882,
+        "raw": "f045",
+        "text": "mov r4,r5"
+      },
+      {
+        "address": 657884,
+        "raw": "f2f51cff",
+        "text": "mov r5,0xff1c"
+      },
+      {
+        "address": 657888,
+        "raw": "f0e4",
+        "text": "mov r14,r4"
+      },
+      {
+        "address": 657890,
+        "raw": "f2ffe88c",
+        "text": "mov r15,0x8ce8"
+      },
+      {
+        "address": 657894,
+        "raw": "da025015",
+        "text": "calls 0x021550"
+      },
+      {
+        "address": 657898,
+        "raw": "f6f4e88c",
+        "text": "mov 0x8ce8,r4"
+      },
+      {
+        "address": 657902,
+        "raw": "f6f5ea8c",
+        "text": "mov 0x8cea,r5"
+      },
+      {
+        "address": 657906,
+        "raw": "f2f4e88c",
+        "text": "mov r4,0x8ce8"
+      },
+      {
+        "address": 657910,
+        "raw": "f2f5ea8c",
+        "text": "mov r5,0x8cea"
+      },
+      {
+        "address": 657914,
+        "raw": "f045",
+        "text": "mov r4,r5"
+      },
+      {
+        "address": 657916,
+        "raw": "f2f51cff",
+        "text": "mov r5,0xff1c"
+      },
+      {
+        "address": 657920,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657924,
+        "raw": "f6f46c02",
+        "text": "mov 0x26c,r4"
+      },
+      {
+        "address": 657928,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 657932,
+        "raw": "f2fce606",
+        "text": "mov r12,0x6e6"
+      },
+      {
+        "address": 657936,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657940,
+        "raw": "c2fd8800",
+        "text": "movbz r13,0x88"
+      },
+      {
+        "address": 657944,
+        "raw": "f2fef08c",
+        "text": "mov r14,0x8cf0"
+      },
+      {
+        "address": 657948,
+        "raw": "da028015",
+        "text": "calls 0x021580"
+      },
+      {
+        "address": 657952,
+        "raw": "f6f4f08c",
+        "text": "mov 0x8cf0,r4"
+      },
+      {
+        "address": 657956,
+        "raw": "7c84",
+        "text": "shr r4,#0x8"
+      },
+      {
+        "address": 657958,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657962,
+        "raw": "f7f87700",
+        "text": "movb 0x77,RL4"
+      },
+      {
+        "address": 657966,
+        "raw": "e6fc6806",
+        "text": "mov r12,#0x668"
+      },
+      {
+        "address": 657970,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 657974,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657978,
+        "raw": "f2fe6c02",
+        "text": "mov r14,0x26c"
+      },
+      {
+        "address": 657982,
+        "raw": "c08f",
+        "text": "movbz r15,RL4"
+      },
+      {
+        "address": 657984,
+        "raw": "da026a32",
+        "text": "calls 0x02326a"
+      },
+      {
+        "address": 657988,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 657992,
+        "raw": "f7f87900",
+        "text": "movb 0x79,RL4"
+      },
+      {
+        "address": 657996,
+        "raw": "e6fc3806",
+        "text": "mov r12,#0x638"
+      },
+      {
+        "address": 658000,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 658004,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658008,
+        "raw": "f2fe6c02",
+        "text": "mov r14,0x26c"
+      },
+      {
+        "address": 658012,
+        "raw": "da025828",
+        "text": "calls 0x022858"
+      },
+      {
+        "address": 658016,
+        "raw": "c08d",
+        "text": "movbz r13,RL4"
+      },
+      {
+        "address": 658018,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658022,
+        "raw": "c2fc7900",
+        "text": "movbz r12,0x79"
+      },
+      {
+        "address": 658026,
+        "raw": "da02fe11",
+        "text": "calls 0x0211fe"
+      },
+      {
+        "address": 658030,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658034,
+        "raw": "f6f46402",
+        "text": "mov 0x264,r4"
+      },
+      {
+        "address": 658038,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658042,
+        "raw": "f2f58402",
+        "text": "mov r5,0x284"
+      },
+      {
+        "address": 658046,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658050,
+        "raw": "42f56402",
+        "text": "cmp r5,0x264"
+      },
+      {
+        "address": 658054,
+        "raw": "8d04",
+        "text": "jmpr cc_C,0x0a0a90"
+      },
+      {
+        "address": 658056,
+        "raw": "e012",
+        "text": "mov r2,#0x1"
+      },
+      {
+        "address": 658058,
+        "raw": "74f2de8c",
+        "text": "or 0x8cde,r2"
+      },
+      {
+        "address": 658062,
+        "raw": "0d09",
+        "text": "jmpr cc_UC,0x0a0aa2"
+      },
+      {
+        "address": 658064,
+        "raw": "e6f4feff",
+        "text": "mov r4,#0xfffe"
+      },
+      {
+        "address": 658068,
+        "raw": "64f4de8c",
+        "text": "and 0x8cde,r4"
+      },
+      {
+        "address": 658072,
+        "raw": "f2f428b0",
+        "text": "mov r4,0xb028"
+      },
+      {
+        "address": 658076,
+        "raw": "8af40100",
+        "text": "jb r4.0x0,0x0a0aa2"
+      },
+      {
+        "address": 658080,
+        "raw": "1e15",
+        "text": "bclr 0xfd2a.0x1"
+      },
+      {
+        "address": 658082,
+        "raw": "9a121c90",
+        "text": "jnb 0xfd24.0x9,0x0a0ade"
+      },
+      {
+        "address": 658086,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658090,
+        "raw": "f2f46c02",
+        "text": "mov r4,0x26c"
+      },
+      {
+        "address": 658094,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 658098,
+        "raw": "42f48606",
+        "text": "cmp r4,0x686"
+      },
+      {
+        "address": 658102,
+        "raw": "8d13",
+        "text": "jmpr cc_C,0x0a0ade"
+      },
+      {
+        "address": 658104,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 658108,
+        "raw": "42f48a06",
+        "text": "cmp r4,0x68a"
+      },
+      {
+        "address": 658112,
+        "raw": "ed0e",
+        "text": "jmpr cc_UGT,0x0a0ade"
+      },
+      {
+        "address": 658114,
+        "raw": "9a170c10",
+        "text": "jnb 0xfd2e.0x1,0x0a0ade"
+      },
+      {
+        "address": 658118,
+        "raw": "9a140a90",
+        "text": "jnb 0xfd28.0x9,0x0a0ade"
+      },
+      {
+        "address": 658122,
+        "raw": "f3f8e28c",
+        "text": "movb RL4,0x8ce2"
+      },
+      {
+        "address": 658126,
+        "raw": "4980",
+        "text": "cmpb RL4,#0x0"
+      },
+      {
+        "address": 658128,
+        "raw": "ed06",
+        "text": "jmpr cc_UGT,0x0a0ade"
+      },
+      {
+        "address": 658130,
+        "raw": "f2f428b0",
+        "text": "mov r4,0xb028"
+      },
+      {
+        "address": 658134,
+        "raw": "7c14",
+        "text": "shr r4,#0x1"
+      },
+      {
+        "address": 658136,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 658138,
+        "raw": "f094",
+        "text": "mov r9,r4"
+      },
+      {
+        "address": 658140,
+        "raw": "0d01",
+        "text": "jmpr cc_UC,0x0a0ae0"
+      },
+      {
+        "address": 658142,
+        "raw": "e009",
+        "text": "mov r9,#0x0"
+      },
+      {
+        "address": 658144,
+        "raw": "4890",
+        "text": "cmp r9,#0x0"
+      },
+      {
+        "address": 658146,
+        "raw": "3a88143b",
+        "text": "bmovn 0xfd28.0xb,0xff10.0x3"
+      },
+      {
+        "address": 658150,
+        "raw": "9a1408e0",
+        "text": "jnb 0xfd28.0xe,0x0a0afa"
+      },
+      {
+        "address": 658154,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658156,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 658160,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658162,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658166,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658168,
+        "raw": "0d13",
+        "text": "jmpr cc_UC,0x0a0b20"
+      },
+      {
+        "address": 658170,
+        "raw": "9a151110",
+        "text": "jnb 0xfd2a.0x1,0x0a0b20"
+      },
+      {
+        "address": 658174,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658176,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 658180,
+        "raw": "76f40108",
+        "text": "or r4,#0x801"
+      },
+      {
+        "address": 658184,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658186,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658190,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658192,
+        "raw": "0d07",
+        "text": "jmpr cc_UC,0x0a0b20"
+      },
+      {
+        "address": 658194,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658196,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 658200,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658202,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658206,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658208,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658210,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 658212,
+        "raw": "e6fc1100",
+        "text": "mov r12,#0x11"
+      },
+      {
+        "address": 658216,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 658220,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 658222,
+        "raw": "840022b0",
+        "text": "mov [r0],0xb022"
+      },
+      {
+        "address": 658226,
+        "raw": "f2f4f087",
+        "text": "mov r4,0x87f0"
+      },
+      {
+        "address": 658230,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 658234,
+        "raw": "ea20ba0c",
+        "text": "jmpa cc_EQ,0x0a0cba"
+      },
+      {
+        "address": 658238,
+        "raw": "f2f4de8c",
+        "text": "mov r4,0x8cde"
+      },
+      {
+        "address": 658242,
+        "raw": "8af40ec0",
+        "text": "jb r4.0xc,0x0a0b62"
+      },
+      {
+        "address": 658246,
+        "raw": "9a070ce0",
+        "text": "jnb 0xfd0e.0xe,0x0a0b62"
+      },
+      {
+        "address": 658250,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658254,
+        "raw": "f2f44c02",
+        "text": "mov r4,0x24c"
+      },
+      {
+        "address": 658258,
+        "raw": "f054",
+        "text": "mov r5,r4"
+      },
+      {
+        "address": 658260,
+        "raw": "f2f41cff",
+        "text": "mov r4,0xff1c"
+      },
+      {
+        "address": 658264,
+        "raw": "f6f4ec8c",
+        "text": "mov 0x8cec,r4"
+      },
+      {
+        "address": 658268,
+        "raw": "f6f5ee8c",
+        "text": "mov 0x8cee,r5"
+      },
+      {
+        "address": 658272,
+        "raw": "0d1d",
+        "text": "jmpr cc_UC,0x0a0b9c"
+      },
+      {
+        "address": 658274,
+        "raw": "e6fc8c06",
+        "text": "mov r12,#0x68c"
+      },
+      {
+        "address": 658278,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 658282,
+        "raw": "f2fe04f7",
+        "text": "mov r14,0xf704"
+      },
+      {
+        "address": 658286,
+        "raw": "da027c26",
+        "text": "calls 0x02267c"
+      },
+      {
+        "address": 658290,
+        "raw": "f0c4",
+        "text": "mov r12,r4"
+      },
+      {
+        "address": 658292,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658296,
+        "raw": "f2fd4c02",
+        "text": "mov r13,0x24c"
+      },
+      {
+        "address": 658300,
+        "raw": "f2f4ec8c",
+        "text": "mov r4,0x8cec"
+      },
+      {
+        "address": 658304,
+        "raw": "f2f5ee8c",
+        "text": "mov r5,0x8cee"
+      },
+      {
+        "address": 658308,
+        "raw": "f045",
+        "text": "mov r4,r5"
+      },
+      {
+        "address": 658310,
+        "raw": "f2f51cff",
+        "text": "mov r5,0xff1c"
+      },
+      {
+        "address": 658314,
+        "raw": "f0e4",
+        "text": "mov r14,r4"
+      },
+      {
+        "address": 658316,
+        "raw": "f2ffec8c",
+        "text": "mov r15,0x8cec"
+      },
+      {
+        "address": 658320,
+        "raw": "da025015",
+        "text": "calls 0x021550"
+      },
+      {
+        "address": 658324,
+        "raw": "f6f4ec8c",
+        "text": "mov 0x8cec,r4"
+      },
+      {
+        "address": 658328,
+        "raw": "f6f5ee8c",
+        "text": "mov 0x8cee,r5"
+      },
+      {
+        "address": 658332,
+        "raw": "f2f4ec8c",
+        "text": "mov r4,0x8cec"
+      },
+      {
+        "address": 658336,
+        "raw": "f2f5ee8c",
+        "text": "mov r5,0x8cee"
+      },
+      {
+        "address": 658340,
+        "raw": "f045",
+        "text": "mov r4,r5"
+      },
+      {
+        "address": 658342,
+        "raw": "f2f51cff",
+        "text": "mov r5,0xff1c"
+      },
+      {
+        "address": 658346,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658350,
+        "raw": "f6f46802",
+        "text": "mov 0x268,r4"
+      },
+      {
+        "address": 658354,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 658358,
+        "raw": "f2fce406",
+        "text": "mov r12,0x6e4"
+      },
+      {
+        "address": 658362,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658366,
+        "raw": "c2fd8600",
+        "text": "movbz r13,0x86"
+      },
+      {
+        "address": 658370,
+        "raw": "f2fef28c",
+        "text": "mov r14,0x8cf2"
+      },
+      {
+        "address": 658374,
+        "raw": "da028015",
+        "text": "calls 0x021580"
+      },
+      {
+        "address": 658378,
+        "raw": "f6f4f28c",
+        "text": "mov 0x8cf2,r4"
+      },
+      {
+        "address": 658382,
+        "raw": "7c84",
+        "text": "shr r4,#0x8"
+      },
+      {
+        "address": 658384,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658388,
+        "raw": "f7f87600",
+        "text": "movb 0x76,RL4"
+      },
+      {
+        "address": 658392,
+        "raw": "e6fc4a06",
+        "text": "mov r12,#0x64a"
+      },
+      {
+        "address": 658396,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 658400,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658404,
+        "raw": "f2fe6802",
+        "text": "mov r14,0x268"
+      },
+      {
+        "address": 658408,
+        "raw": "c08f",
+        "text": "movbz r15,RL4"
+      },
+      {
+        "address": 658410,
+        "raw": "da026a32",
+        "text": "calls 0x02326a"
+      },
+      {
+        "address": 658414,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658418,
+        "raw": "f7f87800",
+        "text": "movb 0x78,RL4"
+      },
+      {
+        "address": 658422,
+        "raw": "e6fc2606",
+        "text": "mov r12,#0x626"
+      },
+      {
+        "address": 658426,
+        "raw": "e6fd2d00",
+        "text": "mov r13,#0x2d"
+      },
+      {
+        "address": 658430,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658434,
+        "raw": "f2fe6802",
+        "text": "mov r14,0x268"
+      },
+      {
+        "address": 658438,
+        "raw": "da025828",
+        "text": "calls 0x022858"
+      },
+      {
+        "address": 658442,
+        "raw": "c08d",
+        "text": "movbz r13,RL4"
+      },
+      {
+        "address": 658444,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658448,
+        "raw": "c2fc7800",
+        "text": "movbz r12,0x78"
+      },
+      {
+        "address": 658452,
+        "raw": "da02fe11",
+        "text": "calls 0x0211fe"
+      },
+      {
+        "address": 658456,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658460,
+        "raw": "f6f46202",
+        "text": "mov 0x262,r4"
+      },
+      {
+        "address": 658464,
+        "raw": "f2f5b68c",
+        "text": "mov r5,0x8cb6"
+      },
+      {
+        "address": 658468,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658472,
+        "raw": "42f56202",
+        "text": "cmp r5,0x262"
+      },
+      {
+        "address": 658476,
+        "raw": "8d05",
+        "text": "jmpr cc_C,0x0a0c38"
+      },
+      {
+        "address": 658478,
+        "raw": "e6f21000",
+        "text": "mov r2,#0x10"
+      },
+      {
+        "address": 658482,
+        "raw": "74f2de8c",
+        "text": "or 0x8cde,r2"
+      },
+      {
+        "address": 658486,
+        "raw": "0d09",
+        "text": "jmpr cc_UC,0x0a0c4a"
+      },
+      {
+        "address": 658488,
+        "raw": "e6f4efff",
+        "text": "mov r4,#0xffef"
+      },
+      {
+        "address": 658492,
+        "raw": "64f4de8c",
+        "text": "and 0x8cde,r4"
+      },
+      {
+        "address": 658496,
+        "raw": "f2f424b0",
+        "text": "mov r4,0xb024"
+      },
+      {
+        "address": 658500,
+        "raw": "8af40100",
+        "text": "jb r4.0x0,0x0a0c4a"
+      },
+      {
+        "address": 658504,
+        "raw": "0e15",
+        "text": "bclr 0xfd2a.0x0"
+      },
+      {
+        "address": 658506,
+        "raw": "9a121ca0",
+        "text": "jnb 0xfd24.0xa,0x0a0c86"
+      },
+      {
+        "address": 658510,
+        "raw": "d7403d00",
+        "text": "extp 0x3d, #0x1"
+      },
+      {
+        "address": 658514,
+        "raw": "f2f46802",
+        "text": "mov r4,0x268"
+      },
+      {
+        "address": 658518,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 658522,
+        "raw": "42f48606",
+        "text": "cmp r4,0x686"
+      },
+      {
+        "address": 658526,
+        "raw": "8d13",
+        "text": "jmpr cc_C,0x0a0c86"
+      },
+      {
+        "address": 658528,
+        "raw": "d7402d00",
+        "text": "extp 0x2d, #0x1"
+      },
+      {
+        "address": 658532,
+        "raw": "42f48806",
+        "text": "cmp r4,0x688"
+      },
+      {
+        "address": 658536,
+        "raw": "ed0e",
+        "text": "jmpr cc_UGT,0x0a0c86"
+      },
+      {
+        "address": 658538,
+        "raw": "9a140c30",
+        "text": "jnb 0xfd28.0x3,0x0a0c86"
+      },
+      {
+        "address": 658542,
+        "raw": "9a140a90",
+        "text": "jnb 0xfd28.0x9,0x0a0c86"
+      },
+      {
+        "address": 658546,
+        "raw": "f3f8e18c",
+        "text": "movb RL4,0x8ce1"
+      },
+      {
+        "address": 658550,
+        "raw": "4980",
+        "text": "cmpb RL4,#0x0"
+      },
+      {
+        "address": 658552,
+        "raw": "ed06",
+        "text": "jmpr cc_UGT,0x0a0c86"
+      },
+      {
+        "address": 658554,
+        "raw": "f2f424b0",
+        "text": "mov r4,0xb024"
+      },
+      {
+        "address": 658558,
+        "raw": "7c14",
+        "text": "shr r4,#0x1"
+      },
+      {
+        "address": 658560,
+        "raw": "6841",
+        "text": "and r4,#0x1"
+      },
+      {
+        "address": 658562,
+        "raw": "f094",
+        "text": "mov r9,r4"
+      },
+      {
+        "address": 658564,
+        "raw": "0d01",
+        "text": "jmpr cc_UC,0x0a0c88"
+      },
+      {
+        "address": 658566,
+        "raw": "e009",
+        "text": "mov r9,#0x0"
+      },
+      {
+        "address": 658568,
+        "raw": "4890",
+        "text": "cmp r9,#0x0"
+      },
+      {
+        "address": 658570,
+        "raw": "3a88143a",
+        "text": "bmovn 0xfd28.0xa,0xff10.0x3"
+      },
+      {
+        "address": 658574,
+        "raw": "9a1408c0",
+        "text": "jnb 0xfd28.0xc,0x0a0ca2"
+      },
+      {
+        "address": 658578,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658580,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 658584,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658586,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658590,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658592,
+        "raw": "0d13",
+        "text": "jmpr cc_UC,0x0a0cc8"
+      },
+      {
+        "address": 658594,
+        "raw": "9a151100",
+        "text": "jnb 0xfd2a.0x0,0x0a0cc8"
+      },
+      {
+        "address": 658598,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658600,
+        "raw": "66f4fff0",
+        "text": "and r4,#0xf0ff"
+      },
+      {
+        "address": 658604,
+        "raw": "76f40108",
+        "text": "or r4,#0x801"
+      },
+      {
+        "address": 658608,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658610,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658614,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658616,
+        "raw": "0d07",
+        "text": "jmpr cc_UC,0x0a0cc8"
+      },
+      {
+        "address": 658618,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658620,
+        "raw": "66f4fef0",
+        "text": "and r4,#0xf0fe"
+      },
+      {
+        "address": 658624,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658626,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 658630,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 658632,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 658634,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 658636,
+        "raw": "e0fc",
+        "text": "mov r12,#0xf"
+      },
+      {
+        "address": 658638,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 658642,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 658644,
+        "raw": "f2f4de8c",
+        "text": "mov r4,0x8cde"
+      },
+      {
+        "address": 658648,
+        "raw": "4a07f4ec",
+        "text": "bmov r4.0xc,0xfd0e.0xe"
+      },
+      {
+        "address": 658652,
+        "raw": "f6f4de8c",
+        "text": "mov 0x8cde,r4"
+      },
+      {
+        "address": 658656,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 658658,
+        "raw": "9890",
+        "text": "mov r9,[r0+]"
+      },
+      {
+        "address": 658660,
+        "raw": "db00",
+        "text": "rets"
+      }
+    ],
+    "index16": [
+      {
+        "address": 685374,
+        "raw": "2802",
+        "text": "sub r0,#0x2"
+      },
+      {
+        "address": 685376,
+        "raw": "f2f4f287",
+        "text": "mov r4,0x87f2"
+      },
+      {
+        "address": 685380,
+        "raw": "66f48000",
+        "text": "and r4,#0x80"
+      },
+      {
+        "address": 685384,
+        "raw": "2d29",
+        "text": "jmpr cc_EQ,0x0a759c"
+      },
+      {
+        "address": 685386,
+        "raw": "f2f424b0",
+        "text": "mov r4,0xb024"
+      },
+      {
+        "address": 685390,
+        "raw": "8af43810",
+        "text": "jb r4.0x1,0x0a75c2"
+      },
+      {
+        "address": 685394,
+        "raw": "f2f58091",
+        "text": "mov r5,0x9180"
+      },
+      {
+        "address": 685398,
+        "raw": "9af51500",
+        "text": "jnb r5.0x0,0x0a7584"
+      },
+      {
+        "address": 685402,
+        "raw": "9af51310",
+        "text": "jnb r5.0x1,0x0a7584"
+      },
+      {
+        "address": 685406,
+        "raw": "f3f87e91",
+        "text": "movb RL4,0x917e"
+      },
+      {
+        "address": 685410,
+        "raw": "3d0d",
+        "text": "jmpr cc_NE,0x0a757e"
+      },
+      {
+        "address": 685412,
+        "raw": "840024b0",
+        "text": "mov [r0],0xb024"
+      },
+      {
+        "address": 685416,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 685418,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 685422,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 685424,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 685426,
+        "raw": "e6fc1000",
+        "text": "mov r12,#0x10"
+      },
+      {
+        "address": 685430,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 685434,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 685436,
+        "raw": "0d22",
+        "text": "jmpr cc_UC,0x0a75c2"
+      },
+      {
+        "address": 685438,
+        "raw": "058f7e91",
+        "text": "addb 0x917e,0xff1e"
+      },
+      {
+        "address": 685442,
+        "raw": "0d1f",
+        "text": "jmpr cc_UC,0x0a75c2"
+      },
+      {
+        "address": 685444,
+        "raw": "9a2d1df0",
+        "text": "jnb 0xfd5a.0xf,0x0a75c2"
+      },
+      {
+        "address": 685448,
+        "raw": "9a1804e0",
+        "text": "jnb 0xfd30.0xe,0x0a7594"
+      },
+      {
+        "address": 685452,
+        "raw": "e014",
+        "text": "mov r4,#0x1"
+      },
+      {
+        "address": 685454,
+        "raw": "74f48091",
+        "text": "or 0x9180,r4"
+      },
+      {
+        "address": 685458,
+        "raw": "0d17",
+        "text": "jmpr cc_UC,0x0a75c2"
+      },
+      {
+        "address": 685460,
+        "raw": "e024",
+        "text": "mov r4,#0x2"
+      },
+      {
+        "address": 685462,
+        "raw": "74f48091",
+        "text": "or 0x9180,r4"
+      },
+      {
+        "address": 685466,
+        "raw": "0d13",
+        "text": "jmpr cc_UC,0x0a75c2"
+      },
+      {
+        "address": 685468,
+        "raw": "f2f424b0",
+        "text": "mov r4,0xb024"
+      },
+      {
+        "address": 685472,
+        "raw": "8af40f10",
+        "text": "jb r4.0x1,0x0a75c2"
+      },
+      {
+        "address": 685476,
+        "raw": "840024b0",
+        "text": "mov [r0],0xb024"
+      },
+      {
+        "address": 685480,
+        "raw": "a850",
+        "text": "mov r5,[r0]"
+      },
+      {
+        "address": 685482,
+        "raw": "76f50260",
+        "text": "or r5,#0x6002"
+      },
+      {
+        "address": 685486,
+        "raw": "b850",
+        "text": "mov [r0],r5"
+      },
+      {
+        "address": 685488,
+        "raw": "66f5fef0",
+        "text": "and r5,#0xf0fe"
+      },
+      {
+        "address": 685492,
+        "raw": "b850",
+        "text": "mov [r0],r5"
+      },
+      {
+        "address": 685494,
+        "raw": "8850",
+        "text": "mov [-r0],r5"
+      },
+      {
+        "address": 685496,
+        "raw": "e6fc1000",
+        "text": "mov r12,#0x10"
+      },
+      {
+        "address": 685500,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 685504,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 685506,
+        "raw": "f2f4f287",
+        "text": "mov r4,0x87f2"
+      },
+      {
+        "address": 685510,
+        "raw": "66f40001",
+        "text": "and r4,#0x100"
+      },
+      {
+        "address": 685514,
+        "raw": "2d2b",
+        "text": "jmpr cc_EQ,0x0a7622"
+      },
+      {
+        "address": 685516,
+        "raw": "f2f428b0",
+        "text": "mov r4,0xb028"
+      },
+      {
+        "address": 685520,
+        "raw": "8af43a10",
+        "text": "jb r4.0x1,0x0a7648"
+      },
+      {
+        "address": 685524,
+        "raw": "f2f58091",
+        "text": "mov r5,0x9180"
+      },
+      {
+        "address": 685528,
+        "raw": "9af51540",
+        "text": "jnb r5.0x4,0x0a7606"
+      },
+      {
+        "address": 685532,
+        "raw": "9af51350",
+        "text": "jnb r5.0x5,0x0a7606"
+      },
+      {
+        "address": 685536,
+        "raw": "f3f87f91",
+        "text": "movb RL4,0x917f"
+      },
+      {
+        "address": 685540,
+        "raw": "3d0d",
+        "text": "jmpr cc_NE,0x0a7600"
+      },
+      {
+        "address": 685542,
+        "raw": "840028b0",
+        "text": "mov [r0],0xb028"
+      },
+      {
+        "address": 685546,
+        "raw": "a840",
+        "text": "mov r4,[r0]"
+      },
+      {
+        "address": 685548,
+        "raw": "76f40260",
+        "text": "or r4,#0x6002"
+      },
+      {
+        "address": 685552,
+        "raw": "b840",
+        "text": "mov [r0],r4"
+      },
+      {
+        "address": 685554,
+        "raw": "8840",
+        "text": "mov [-r0],r4"
+      },
+      {
+        "address": 685556,
+        "raw": "e6fc1200",
+        "text": "mov r12,#0x12"
+      },
+      {
+        "address": 685560,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 685564,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 685566,
+        "raw": "0d24",
+        "text": "jmpr cc_UC,0x0a7648"
+      },
+      {
+        "address": 685568,
+        "raw": "058f7f91",
+        "text": "addb 0x917f,0xff1e"
+      },
+      {
+        "address": 685572,
+        "raw": "0d21",
+        "text": "jmpr cc_UC,0x0a7648"
+      },
+      {
+        "address": 685574,
+        "raw": "9a2d1ff0",
+        "text": "jnb 0xfd5a.0xf,0x0a7648"
+      },
+      {
+        "address": 685578,
+        "raw": "9a190520",
+        "text": "jnb 0xfd32.0x2,0x0a7618"
+      },
+      {
+        "address": 685582,
+        "raw": "e6f41000",
+        "text": "mov r4,#0x10"
+      },
+      {
+        "address": 685586,
+        "raw": "74f48091",
+        "text": "or 0x9180,r4"
+      },
+      {
+        "address": 685590,
+        "raw": "0d18",
+        "text": "jmpr cc_UC,0x0a7648"
+      },
+      {
+        "address": 685592,
+        "raw": "e6f42000",
+        "text": "mov r4,#0x20"
+      },
+      {
+        "address": 685596,
+        "raw": "74f48091",
+        "text": "or 0x9180,r4"
+      },
+      {
+        "address": 685600,
+        "raw": "0d13",
+        "text": "jmpr cc_UC,0x0a7648"
+      },
+      {
+        "address": 685602,
+        "raw": "f2f428b0",
+        "text": "mov r4,0xb028"
+      },
+      {
+        "address": 685606,
+        "raw": "8af40f10",
+        "text": "jb r4.0x1,0x0a7648"
+      },
+      {
+        "address": 685610,
+        "raw": "840028b0",
+        "text": "mov [r0],0xb028"
+      },
+      {
+        "address": 685614,
+        "raw": "a850",
+        "text": "mov r5,[r0]"
+      },
+      {
+        "address": 685616,
+        "raw": "76f50260",
+        "text": "or r5,#0x6002"
+      },
+      {
+        "address": 685620,
+        "raw": "b850",
+        "text": "mov [r0],r5"
+      },
+      {
+        "address": 685622,
+        "raw": "66f5fef0",
+        "text": "and r5,#0xf0fe"
+      },
+      {
+        "address": 685626,
+        "raw": "b850",
+        "text": "mov [r0],r5"
+      },
+      {
+        "address": 685628,
+        "raw": "8850",
+        "text": "mov [-r0],r5"
+      },
+      {
+        "address": 685630,
+        "raw": "e6fc1200",
+        "text": "mov r12,#0x12"
+      },
+      {
+        "address": 685634,
+        "raw": "da049c55",
+        "text": "calls 0x04559c"
+      },
+      {
+        "address": 685638,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 685640,
+        "raw": "0802",
+        "text": "add r0,#0x2"
+      },
+      {
+        "address": 685642,
+        "raw": "db00",
+        "text": "rets"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "role": "index31",
+      "address": 194598,
+      "target": 135460
+    },
+    {
+      "role": "index31",
+      "address": 195610,
+      "target": 284060
+    },
+    {
+      "role": "index31",
+      "address": 194774,
+      "target": 135132
+    },
+    {
+      "role": "index31",
+      "address": 194990,
+      "target": 135132
+    },
+    {
+      "role": "index19",
+      "address": 213392,
+      "target": 284060
+    },
+    {
+      "role": "index15",
+      "address": 657860,
+      "target": 140924
+    },
+    {
+      "role": "index15",
+      "address": 658216,
+      "target": 284060
+    },
+    {
+      "role": "index15",
+      "address": 657894,
+      "target": 136528
+    },
+    {
+      "role": "index15",
+      "address": 658286,
+      "target": 140924
+    },
+    {
+      "role": "index15",
+      "address": 657948,
+      "target": 136576
+    },
+    {
+      "role": "index15",
+      "address": 658638,
+      "target": 284060
+    },
+    {
+      "role": "index15",
+      "address": 658320,
+      "target": 136528
+    },
+    {
+      "role": "index15",
+      "address": 657984,
+      "target": 143978
+    },
+    {
+      "role": "index15",
+      "address": 658374,
+      "target": 136576
+    },
+    {
+      "role": "index15",
+      "address": 658012,
+      "target": 141400
+    },
+    {
+      "role": "index15",
+      "address": 658026,
+      "target": 135678
+    },
+    {
+      "role": "index15",
+      "address": 658410,
+      "target": 143978
+    },
+    {
+      "role": "index15",
+      "address": 658438,
+      "target": 141400
+    },
+    {
+      "role": "index15",
+      "address": 658452,
+      "target": 135678
+    },
+    {
+      "role": "index16",
+      "address": 685500,
+      "target": 284060
+    },
+    {
+      "role": "index16",
+      "address": 685430,
+      "target": 284060
+    },
+    {
+      "role": "index16",
+      "address": 685634,
+      "target": 284060
+    },
+    {
+      "role": "index16",
+      "address": 685560,
+      "target": 284060
+    }
+  ],
+  "errors": []
+}

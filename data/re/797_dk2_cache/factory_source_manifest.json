@@ -1,0 +1,82 @@
+{
+  "profiles": [
+    {
+      "software": "B120EQ16",
+      "source_selector": 1,
+      "native_scenarios": 1440,
+      "module_cases": [
+        {
+          "module": "Capacity",
+          "variant": 0,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 0,
+          "cases": 384
+        },
+        {
+          "module": "Capacity",
+          "variant": 1,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 1,
+          "cases": 384
+        },
+        {
+          "module": "Capacity",
+          "variant": 2,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 2,
+          "cases": 384
+        }
+      ],
+      "native_evidence": "B120EQ16_factory_native.json"
+    },
+    {
+      "software": "B122HR91",
+      "source_selector": 1,
+      "native_scenarios": 1440,
+      "module_cases": [
+        {
+          "module": "Capacity",
+          "variant": 0,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 0,
+          "cases": 384
+        },
+        {
+          "module": "Capacity",
+          "variant": 1,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 1,
+          "cases": 384
+        },
+        {
+          "module": "Capacity",
+          "variant": 2,
+          "cases": 96
+        },
+        {
+          "module": "Update",
+          "variant": 2,
+          "cases": 384
+        }
+      ],
+      "native_evidence": "B122HR91_factory_native.json"
+    }
+  ],
+  "total_native_scenarios": 2880,
+  "scope": "extra own factory source-selector1 capacity/update; no repeat hold matrix"
+}

@@ -1,0 +1,59 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "decoder_sha256": "5315e7cdb409c02eeb8128bb707baf0dd7bed6d314e60dd9a9fafbccc73cf366",
+  "probe_sha256": "d1c8a8c5e34a6f0471769ab018a7677efc460d0eebdc5ab3ab4e6c8d434e5ab5",
+  "parent_sha256": "6b4f1249dd8da39743df36f4231072aee6cb18dd76c7f23b8fd485b295dfceab",
+  "controls": [
+    {
+      "caller": 161128,
+      "helper": 138758,
+      "end": 138814,
+      "helper_sha256": "551ba107644c0a2d0ecda20adae13cff174d46c82cc2b051281ead19332ffa44",
+      "width": 1,
+      "far": false,
+      "cached": false,
+      "passed": 11
+    },
+    {
+      "caller": 161614,
+      "helper": 139002,
+      "end": 139072,
+      "helper_sha256": "b903aea909d2f6393ede6f17628a07292bd1ef232e8d1ac4e05b101b9e158bad",
+      "width": 1,
+      "far": true,
+      "cached": false,
+      "passed": 11
+    },
+    {
+      "caller": 161396,
+      "helper": 139298,
+      "end": 139406,
+      "helper_sha256": "3b6b4d8ed5fa0904c19bef1b57bb985e541ac46783c332504c85d8ff07eb14c1",
+      "width": 1,
+      "far": false,
+      "cached": true,
+      "passed": 44
+    },
+    {
+      "caller": 197300,
+      "helper": 139766,
+      "end": 139896,
+      "helper_sha256": "bbbc3ab1de20c3afdc70b93642a32641008b8f6f8524c836aa6d4fa067ea92ee",
+      "width": 1,
+      "far": true,
+      "cached": true,
+      "passed": 44
+    },
+    {
+      "caller": 197264,
+      "helper": 140030,
+      "end": 140178,
+      "helper_sha256": "0868387795504aae75e31b23f92352958f3d94db68063d2f9ba8c7b3f6e704c6",
+      "width": 2,
+      "far": true,
+      "cached": true,
+      "passed": 44
+    }
+  ]
+}

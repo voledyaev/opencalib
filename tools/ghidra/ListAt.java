@@ -31,16 +31,20 @@ public class ListAt extends GhidraScript {
                 println("    вызовы функции из:" + sb);
             }
             Instruction ins = getInstructionAt(addr);
+            if (ins == null) println("STOP: cannot decode start " + addr);
             for (int i = 0; i < n && ins != null; i++) {
                 StringBuilder hex = new StringBuilder();
                 for (byte b : ins.getBytes()) hex.append(String.format("%02x", b & 0xFF));
                 println(String.format("%s  %-10s %s", ins.getAddress(), hex, ins));
-                Instruction nx = ins.getNext();
+                // getNext() may jump over undecoded bytes to a distant function.
+                // A range listing must decode the physical continuation instead.
+                Address na = ins.getAddress().add(ins.getBytes().length);
+                Instruction nx = getInstructionAt(na);
                 if (nx == null) {
-                    Address na = ins.getMaxAddress().add(1);
                     new DisassembleCommand(na, null, true).applyTo(currentProgram, monitor);
                     nx = getInstructionAt(na);
                 }
+                if (nx == null && i + 1 < n) println("STOP: cannot decode continuation " + na);
                 ins = nx;
             }
         }

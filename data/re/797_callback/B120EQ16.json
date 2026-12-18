@@ -1,0 +1,131 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "size": 851968,
+  "crc32_matches_archive_bin_entry": "ae7f0e8e",
+  "identifier_offset": 754487,
+  "processor_configuration": "C166:LE:16:default",
+  "exact_mcu_verified": false,
+  "mapping_base": 0,
+  "mapping_status": "actual SFR DPP reads after startup stores; explicit isolated LIFO for thunk; external runtime context unverified",
+  "functions": {
+    "dk2": {
+      "stock_bytes_matched": 22,
+      "target_effect_verified": false
+    },
+    "dk1": {
+      "stock_bytes_matched": 117,
+      "target_effect_verified": false
+    },
+    "misfire": {
+      "stock_bytes_matched": 13,
+      "target_effect_verified": false
+    },
+    "adsorber": {
+      "stock_bytes_matched": 2,
+      "target_effect_verified": false
+    }
+  },
+  "checksum_supported": false,
+  "producer_paths": [
+    {
+      "entry": 98452,
+      "call": 98468,
+      "cursor": 57714
+    },
+    {
+      "entry": 100360,
+      "call": 100376,
+      "cursor": 57718
+    }
+  ],
+  "thunk_entry": 101494,
+  "thunk_instructions": "PUSH r5; PUSH r4; RETS",
+  "table_base_file": 761934,
+  "table_base_logical_under_startup_dpp": 8270,
+  "table_targets": [
+    120874,
+    610468,
+    612150,
+    660354,
+    712414,
+    695064,
+    697592,
+    657102,
+    668266,
+    120884
+  ],
+  "hold_callback_slot": 5,
+  "hold_cursor_logical": 8290,
+  "hold_target": 695064,
+  "case_counts": {
+    "conditional_transfer": 80,
+    "stock_root_composition": 48,
+    "cpu": 42
+  },
+  "stock_root_parameters": {
+    "offset": 1024,
+    "page": 7,
+    "file_offset": 115712
+  },
+  "stock_root_cursor": 7350,
+  "stock_root_first_callback": 104784,
+  "argument_transfer_to_later_frame_injected": true,
+  "intervening_registration_executed": false,
+  "producer_calls_executed": false,
+  "native_thunk_rets_executed": true,
+  "push_pop_userops": "explicit isolated LIFO; injected caller frame retained",
+  "hardware_stack_executed": false,
+  "callee_body_executed": false,
+  "cursor_initialization_and_runtime_selection_verified": false,
+  "startup_dpp_mapping_executed": true,
+  "runtime_dpp_context_verified": false,
+  "data_window_compared": [
+    57600,
+    57855
+  ],
+  "transport_executed": false,
+  "full_dtc_behavior_verified": false,
+  "emulation_executed": true,
+  "cases": 170,
+  "dpp_mapping_verified": false,
+  "operands_injected": true,
+  "full_recipes_executed": false,
+  "hardware_executed": false,
+  "decoded_instructions": 25,
+  "observations": [
+    "RESULT 42/42 move/PSW cases passed",
+    "ROOT 48/48 passed; native stock arguments and cursor suffix linked with explicit argument-frame injection",
+    "RESULT 128/128 797-callback cases passed",
+    "=== 018094  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "018094  f2f472e1   mov r4,0xe172",
+    "018098  e045       mov r5,#0x4",
+    "01809a  04f572e1   add 0xe172,r5",
+    "01809e  f0a4       mov r10,r4",
+    "0180a0  984a       mov r4,[r10+]",
+    "0180a2  a85a       mov r5,[r10]",
+    "0180a4  da01768c   calls 0x018c76",
+    "=== 018808  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "018808  f2f476e1   mov r4,0xe176",
+    "01880c  e045       mov r5,#0x4",
+    "01880e  04f576e1   add 0xe176,r5",
+    "018812  f0a4       mov r10,r4",
+    "018814  984a       mov r4,[r10+]",
+    "018816  a85a       mov r5,[r10]",
+    "018818  da01768c   calls 0x018c76",
+    "=== 018c76  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "018c76  ecf5       push r5",
+    "018c78  ecf4       push r4",
+    "018c7a  db00       rets",
+    "=== 018118  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "018118  d4400600   mov r4,[r0+#0x6]",
+    "01811c  d4500800   mov r5,[r0+#0x8]",
+    "018120  dc45       extp r5, #0x1",
+    "018122  a824       mov r2,[r4]",
+    "018124  f6f272e1   mov 0xe172,r2",
+    "=== 01c590  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "01c590  e6fc0004   mov r12,#0x400",
+    "01c594  e6fd0700   mov r13,#0x7",
+    "01c598  da013480   calls 0x018034"
+  ]
+}

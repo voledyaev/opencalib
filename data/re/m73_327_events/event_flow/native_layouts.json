@@ -1,0 +1,433 @@
+{
+  "I327RC07": {
+    "factory_sha256": "fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457",
+    "entry": 335866,
+    "graphs": [
+      {
+        "role": "full_event",
+        "entry": 335866,
+        "length": 2156,
+        "instructions": 653,
+        "rets": 1
+      },
+      {
+        "role": "callee_2fe1c",
+        "entry": 196124,
+        "length": 142,
+        "instructions": 62,
+        "rets": 3
+      },
+      {
+        "role": "callee_51826",
+        "entry": 333862,
+        "length": 634,
+        "instructions": 185,
+        "rets": 1
+      },
+      {
+        "role": "callee_186b4",
+        "entry": 100020,
+        "length": 204,
+        "instructions": 72,
+        "rets": 2
+      },
+      {
+        "role": "callee_51aa0",
+        "entry": 334496,
+        "length": 1014,
+        "instructions": 288,
+        "rets": 4
+      },
+      {
+        "role": "callee_51e96",
+        "entry": 335510,
+        "length": 356,
+        "instructions": 94,
+        "rets": 1
+      }
+    ],
+    "calls": [
+      {
+        "call": 334388,
+        "target": 100020
+      },
+      {
+        "call": 334422,
+        "target": 100020
+      },
+      {
+        "call": 334456,
+        "target": 100020
+      },
+      {
+        "call": 334490,
+        "target": 100020
+      },
+      {
+        "call": 336054,
+        "target": 334496
+      },
+      {
+        "call": 336846,
+        "target": 335510
+      },
+      {
+        "call": 336894,
+        "target": 196124
+      },
+      {
+        "call": 336916,
+        "target": 196124
+      },
+      {
+        "call": 337160,
+        "target": 333862
+      },
+      {
+        "call": 337606,
+        "target": 333862
+      }
+    ],
+    "tables": [
+      {
+        "callsite": 336878,
+        "descriptor": 261778,
+        "helper": 196124,
+        "kind": "1D_u16_axis_u16_values",
+        "axis": 429996,
+        "count": 5,
+        "axis_width": 2,
+        "value_width": 2,
+        "axis_values": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "values": 430016
+      },
+      {
+        "callsite": 336900,
+        "descriptor": 261788,
+        "helper": 196124,
+        "kind": "1D_u16_axis_u16_values",
+        "axis": 429996,
+        "count": 5,
+        "axis_width": 2,
+        "value_width": 2,
+        "axis_values": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "values": 430006
+      }
+    ],
+    "ranges": [
+      {
+        "role": "full_event",
+        "start": 335866,
+        "length": 2156,
+        "sha256": "882e2e5f880201ec8df3032779bb0929dfbc08e07233e18c86ef5ec463bbf41c"
+      },
+      {
+        "role": "callee_2fe1c",
+        "start": 196124,
+        "length": 142,
+        "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+      },
+      {
+        "role": "callee_51826",
+        "start": 333862,
+        "length": 634,
+        "sha256": "fb00c21170b1dc6826bc8284f9b894f1b6221fcff68f4eaf53cf9b37d027a61f"
+      },
+      {
+        "role": "callee_186b4",
+        "start": 100020,
+        "length": 204,
+        "sha256": "ddc9ea0cb4a567b8e92f3b4bf020c5ca5a39b991a4b630916cb709aea3b5bad4"
+      },
+      {
+        "role": "callee_51aa0",
+        "start": 334496,
+        "length": 1014,
+        "sha256": "847648e36f21b3b2fe9d142f2a21fe7da716e871710fceb4361f9b4f4648b644"
+      },
+      {
+        "role": "callee_51e96",
+        "start": 335510,
+        "length": 356,
+        "sha256": "7be9b943a69923b48c8a7a3f33ff5cdf69f84d478eb52694437a62c58b7ba510"
+      },
+      {
+        "role": "descriptor_0",
+        "start": 261778,
+        "length": 10,
+        "sha256": "f8e06152ee81cfe085f17f6feae728dbbbaebad59fc01473a224d358e2fb7ebb"
+      },
+      {
+        "role": "axis_0",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "values_0",
+        "start": 430016,
+        "length": 10,
+        "sha256": "4021928c665bea72d444cf25b5bb1a1676fd587cae3afa9d41e89f365dfcd9a8"
+      },
+      {
+        "role": "descriptor_1",
+        "start": 261788,
+        "length": 10,
+        "sha256": "4ca89d4cbc1c39a967f13c3548a53064dbfd008f0b6eae361871f47f3080c57c"
+      },
+      {
+        "role": "axis_1",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "values_1",
+        "start": 430006,
+        "length": 10,
+        "sha256": "93af46085682396ba17c5ad14e620a35e21ed03c9f42ce3d5ddd8d501a0fb46a"
+      },
+      {
+        "role": "cal_603f2",
+        "start": 394226,
+        "length": 2,
+        "sha256": "2a15d4eac63eae1438f121e9c012d39b8786708c38e4ea4a5181fe62674c7cdd"
+      },
+      {
+        "role": "cal_60476",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "cal_6047c",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      },
+      {
+        "role": "cal_6047e",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      }
+    ]
+  },
+  "I327RA01": {
+    "factory_sha256": "f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724",
+    "entry": 335022,
+    "graphs": [
+      {
+        "role": "full_event",
+        "entry": 335022,
+        "length": 2628,
+        "instructions": 787,
+        "rets": 1
+      },
+      {
+        "role": "callee_186ac",
+        "entry": 100012,
+        "length": 204,
+        "instructions": 72,
+        "rets": 2
+      },
+      {
+        "role": "callee_2fdee",
+        "entry": 196078,
+        "length": 142,
+        "instructions": 62,
+        "rets": 3
+      },
+      {
+        "role": "callee_51754",
+        "entry": 333652,
+        "length": 1014,
+        "instructions": 288,
+        "rets": 4
+      },
+      {
+        "role": "callee_51b4a",
+        "entry": 334666,
+        "length": 356,
+        "instructions": 94,
+        "rets": 1
+      }
+    ],
+    "calls": [
+      {
+        "call": 335206,
+        "target": 333652
+      },
+      {
+        "call": 335998,
+        "target": 334666
+      },
+      {
+        "call": 336034,
+        "target": 196078
+      },
+      {
+        "call": 336056,
+        "target": 196078
+      },
+      {
+        "call": 336792,
+        "target": 100012
+      },
+      {
+        "call": 336826,
+        "target": 100012
+      },
+      {
+        "call": 336860,
+        "target": 100012
+      },
+      {
+        "call": 336904,
+        "target": 100012
+      }
+    ],
+    "tables": [
+      {
+        "callsite": 336018,
+        "descriptor": 324954,
+        "helper": 196078,
+        "kind": "1D_u16_axis_u16_values",
+        "axis": 429996,
+        "count": 5,
+        "axis_width": 2,
+        "value_width": 2,
+        "axis_values": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "values": 430016
+      },
+      {
+        "callsite": 336040,
+        "descriptor": 324964,
+        "helper": 196078,
+        "kind": "1D_u16_axis_u16_values",
+        "axis": 429996,
+        "count": 5,
+        "axis_width": 2,
+        "value_width": 2,
+        "axis_values": [
+          1000,
+          2000,
+          3000,
+          4000,
+          5000
+        ],
+        "values": 430006
+      }
+    ],
+    "ranges": [
+      {
+        "role": "full_event",
+        "start": 335022,
+        "length": 2628,
+        "sha256": "5feab0f51b5129c040a372f7b1026255acacb6bd8dd82874ac3e4a30a461450b"
+      },
+      {
+        "role": "callee_186ac",
+        "start": 100012,
+        "length": 204,
+        "sha256": "ddc9ea0cb4a567b8e92f3b4bf020c5ca5a39b991a4b630916cb709aea3b5bad4"
+      },
+      {
+        "role": "callee_2fdee",
+        "start": 196078,
+        "length": 142,
+        "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+      },
+      {
+        "role": "callee_51754",
+        "start": 333652,
+        "length": 1014,
+        "sha256": "8847bf925f58ccc66448e4bc452068e7b88fc19174a64cab8695d69a0a3b5ed3"
+      },
+      {
+        "role": "callee_51b4a",
+        "start": 334666,
+        "length": 356,
+        "sha256": "d02c2a1a8fcfa5be791e4f2d4cf542d2a5246419b9632f5239efec820e59d4cc"
+      },
+      {
+        "role": "descriptor_0",
+        "start": 324954,
+        "length": 10,
+        "sha256": "f8e06152ee81cfe085f17f6feae728dbbbaebad59fc01473a224d358e2fb7ebb"
+      },
+      {
+        "role": "axis_0",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "values_0",
+        "start": 430016,
+        "length": 10,
+        "sha256": "4021928c665bea72d444cf25b5bb1a1676fd587cae3afa9d41e89f365dfcd9a8"
+      },
+      {
+        "role": "descriptor_1",
+        "start": 324964,
+        "length": 10,
+        "sha256": "4ca89d4cbc1c39a967f13c3548a53064dbfd008f0b6eae361871f47f3080c57c"
+      },
+      {
+        "role": "axis_1",
+        "start": 429996,
+        "length": 10,
+        "sha256": "afaa39b5c327982976fa9945ee18c6e591a257a7d4e81a4314056e2a88a06750"
+      },
+      {
+        "role": "values_1",
+        "start": 430006,
+        "length": 10,
+        "sha256": "93af46085682396ba17c5ad14e620a35e21ed03c9f42ce3d5ddd8d501a0fb46a"
+      },
+      {
+        "role": "cal_603f2",
+        "start": 394226,
+        "length": 2,
+        "sha256": "2a15d4eac63eae1438f121e9c012d39b8786708c38e4ea4a5181fe62674c7cdd"
+      },
+      {
+        "role": "cal_60476",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "cal_6047c",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      },
+      {
+        "role": "cal_6047e",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1159 @@
+{
+  "software": "I373DB04",
+  "sha256": "be44fee171178b685f8ea9f9d909875f52f68ac73ae74cd0d97136aa7a1cd246",
+  "image_size": 589824,
+  "mapping_base": 0,
+  "observations": [
+    "RESULT 42/42 move/PSW cases passed",
+    "RESULT 2048/2048 CRC byte cases; 32/32 buffers; 7/7 masks; 4/4 native phase initializations; 3760 native updater invocations passed",
+    "=== 08a554  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "08a554  f04a       mov r4,r10",
+    "08a556  d08a       movbs r10,RL4",
+    "08a558  f048       mov r4,r8",
+    "08a55a  f059       mov r5,r9",
+    "08a55c  7c85       shr r5,#0x8",
+    "08a55e  f045       mov r4,r5",
+    "08a560  50a5       xor r10,r5",
+    "08a562  66faff00   and r10,#0xff",
+    "08a566  f068       mov r6,r8",
+    "08a568  5c89       shl r9,#0x8",
+    "08a56a  5c88       shl r8,#0x8",
+    "08a56c  7c86       shr r6,#0x8",
+    "08a56e  7096       or r9,r6",
+    "08a570  f04a       mov r4,r10",
+    "08a572  5c24       shl r4,#0x2",
+    "08a574  e6f68800   mov r6,#0x88",
+    "08a578  0064       add r6,r4",
+    "08a57a  d7100300   exts 0x3, #0x2",
+    "08a57e  9846       mov r4,[r6+]",
+    "08a580  a856       mov r5,[r6]",
+    "08a582  5084       xor r8,r4",
+    "08a584  5095       xor r9,r5",
+    "08a586  f048       mov r4,r8",
+    "08a588  f059       mov r5,r9",
+    "08a58a  db00       rets",
+    "08a58c  e6f46ce2   mov r4,#0xe26c",
+    "08a590  e6f50800   mov r5,#0x8",
+    "08a594  f084       mov r8,r4",
+    "08a596  f095       mov r9,r5",
+    "08a598  0884       add r8,#0x4",
+    "08a59a  1890       addc r9,#0x0",
+    "08a59c  e6f40000   mov r4,#0x0",
+    "08a5a0  e6f50700   mov r5,#0x7",
+    "08a5a4  f064       mov r6,r4",
+    "08a5a6  f075       mov r7,r5",
+    "08a5a8  2086       sub r8,r6",
+    "08a5aa  3097       subc r9,r7",
+    "08a5ac  f048       mov r4,r8",
+    "08a5ae  f059       mov r5,r9",
+    "08a5b0  db00       rets",
+    "08a5b2  e6f46ce2   mov r4,#0xe26c",
+    "08a5b6  e6f50800   mov r5,#0x8",
+    "08a5ba  f064       mov r6,r4",
+    "08a5bc  f075       mov r7,r5",
+    "08a5be  0864       add r6,#0x4",
+    "08a5c0  1870       addc r7,#0x0",
+    "08a5c2  f046       mov r4,r6",
+    "08a5c4  f057       mov r5,r7",
+    "08a5c6  db00       rets",
+    "08a5c8  f68e74e3   mov 0xe374,0xff1c",
+    "08a5cc  f68e76e3   mov 0xe376,0xff1c",
+    "08a5d0  f68f7ce3   mov 0xe37c,0xff1e",
+    "08a5d4  f68f86e3   mov 0xe386,0xff1e",
+    "08a5d8  f68f88e3   mov 0xe388,0xff1e",
+    "08a5dc  e004       mov r4,#0x0",
+    "08a5de  f6f482e3   mov 0xe382,r4",
+    "08a5e2  f6f484e3   mov 0xe384,r4",
+    "08a5e6  da08b2a5   calls 0x08a5b2",
+    "08a5ea  f6f478e3   mov 0xe378,r4",
+    "08a5ee  f6f57ae3   mov 0xe37a,r5",
+    "08a5f2  f2f584e3   mov r5,0xe384",
+    "08a5f6  f2f482e3   mov r4,0xe382",
+    "08a5fa  02f478e3   add r4,0xe378",
+    "08a5fe  12f57ae3   addc r5,0xe37a",
+    "08a602  2842       sub r4,#0x2",
+    "08a604  3850       subc r5,#0x0",
+    "08a606  dc05       exts r5, #0x1",
+    "08a608  a864       mov r6,[r4]",
+    "08a60a  f056       mov r5,r6",
+    "08a60c  5c85       shl r5,#0x8",
+    "08a60e  f046       mov r4,r6",
+    "08a610  7c84       shr r4,#0x8",
+    "08a612  7045       or r4,r5",
+    "08a614  f6f44ae3   mov 0xe34a,r4",
+    "08a618  f6f414e2   mov 0xe214,r4",
+    "08a61c  db00       rets",
+    "08a61e  ecfe       push r14",
+    "08a620  ecff       push r15",
+    "08a622  e6fb0001   mov r11,#0x100",
+    "08a626  0d5f       jmpr cc_UC,0x08a6e6",
+    "08a628  f2f478e3   mov r4,0xe378",
+    "08a62c  f2f57ae3   mov r5,0xe37a",
+    "08a630  7045       or r4,r5",
+    "08a632  3d22       jmpr cc_NE,0x08a678",
+    "08a634  258f66e3   subb 0xe366,0xff1e",
+    "08a638  f2f286e3   mov r2,0xe386",
+    "08a63c  f2f388e3   mov r3,0xe388",
+    "08a640  f042       mov r4,r2",
+    "08a642  f053       mov r5,r3",
+    "08a644  26f47bdd   sub r4,#0xdd7b",
+    "08a648  36f504c7   subc r5,#0xc704",
+    "08a64c  3d03       jmpr cc_NE,0x08a654",
+    "08a64e  f78e6be3   movb 0xe36b,0xff1c",
+    "08a652  0d03       jmpr cc_UC,0x08a65a",
+    "08a654  e118       movb RL4,#0x1",
+    "08a656  f7f86be3   movb 0xe36b,RL4",
+    "08a65a  f2f472e3   mov r4,0xe372",
+    "08a65e  3d04       jmpr cc_NE,0x08a668",
+    "08a660  f6f27ee3   mov 0xe37e,r2",
+    "08a664  f6f380e3   mov 0xe380,r3",
+    "08a668  248f72e3   sub 0xe372,0xff1e",
+    "08a66c  da08c8a5   calls 0x08a5c8",
+    "08a670  f2f486e3   mov r4,0xe386",
+    "08a674  f6f44ae3   mov 0xe34a,r4",
+    "08a678  f2ff84e3   mov r15,0xe384",
+    "08a67c  f2fe82e3   mov r14,0xe382",
+    "08a680  f04e       mov r4,r14",
+    "08a682  f05f       mov r5,r15",
+    "08a684  26f40080   sub r4,#0x8000",
+    "08a688  3850       subc r5,#0x0",
+    "08a68a  8d08       jmpr cc_C,0x08a69c",
+    "08a68c  f04e       mov r4,r14",
+    "08a68e  f05f       mov r5,r15",
+    "08a690  26f40080   sub r4,#0x8000",
+    "08a694  3851       subc r5,#0x1",
+    "08a696  9d02       jmpr cc_NC,0x08a69c",
+    "08a698  e00a       mov r10,#0x0",
+    "08a69a  0d03       jmpr cc_UC,0x08a6a2",
+    "08a69c  dc0f       exts r15, #0x1",
+    "08a69e  a98e       movb RL4,[r14]",
+    "08a6a0  d08a       movbs r10,RL4",
+    "08a6a2  f2f886e3   mov r8,0xe386",
+    "08a6a6  f2f988e3   mov r9,0xe388",
+    "08a6aa  da0854a5   calls 0x08a554",
+    "08a6ae  f6f486e3   mov 0xe386,r4",
+    "08a6b2  f6f588e3   mov 0xe388,r5",
+    "08a6b6  048f78e3   add 0xe378,0xff1e",
+    "08a6ba  148f7ae3   addc 0xe37a,0xff1e",
+    "08a6be  248f82e3   sub 0xe382,0xff1e",
+    "08a6c2  348f84e3   subc 0xe384,0xff1e",
+    "08a6c6  28b1       sub r11,#0x1",
+    "08a6c8  f2f478e3   mov r4,0xe378",
+    "08a6cc  f2f57ae3   mov r5,0xe37a",
+    "08a6d0  2844       sub r4,#0x4",
+    "08a6d2  3850       subc r5,#0x0",
+    "08a6d4  3d08       jmpr cc_NE,0x08a6e6",
+    "08a6d6  f2f486e3   mov r4,0xe386",
+    "08a6da  f2f588e3   mov r5,0xe388",
+    "08a6de  9140       cpl r4",
+    "08a6e0  9150       cpl r5",
+    "08a6e2  f6f438e3   mov 0xe338,r4",
+    "08a6e6  48b0       cmp r11,#0x0",
+    "08a6e8  3d9f       jmpr cc_NE,0x08a628",
+    "08a6ea  fcff       pop r15",
+    "08a6ec  fcfe       pop r14"
+  ],
+  "decoded_byte_checked": 145,
+  "hardware_executed": false,
+  "native_updater_invocations": 3760,
+  "native_byte_matrix": 2048,
+  "native_buffers": 32,
+  "native_masks": 7,
+  "native_phase_initializations": 4,
+  "cpu_cases": 42,
+  "candidate_regressions": 100,
+  "profiles": [
+    {
+      "file": "A3028RA01.bin",
+      "sha256": "fe13932184f9ed39f3634369e9cd6714691bc842797088e6e12639ce2762554b",
+      "size": 589824,
+      "updater": "0x5cfc2",
+      "field": "0x8fc3c",
+      "table": "0x300c6",
+      "stored": "5f24d272",
+      "calculated": "5f24d272",
+      "residue": "0xc704dd7b",
+      "code_sha256": "aff9f861d7b889f8e866a170c004c5a129394efbcd0352906a9b24a3829e10d5",
+      "protected_sha256": "1497ed5b5cc4d57c3e43dd65a0966393b7be731a4dfafd396448784b523d73df",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fc3f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5cfc2",
+          "0x5d15d"
+        ],
+        [
+          "0x8fc40",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A3028RA01_v2.bin",
+      "sha256": "b1d96bdbaf1a0835a2536298fe9e384992d710c253656e4ab5e51c9f3284f51f",
+      "size": 589824,
+      "updater": "0x5d8ba",
+      "field": "0x8fb3c",
+      "table": "0x300c6",
+      "stored": "c33efeb9",
+      "calculated": "c33efeb9",
+      "residue": "0xc704dd7b",
+      "code_sha256": "60bfd1681d74eace2a291640e9d8b9048a0e267de5c598843ab1c7ebc3260fd8",
+      "protected_sha256": "d60481c193418095e178f08f2ab5f5663ab0d2b5a81515fcc8e6eaa6f3b64c10",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fb3f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5d8ba",
+          "0x5da55"
+        ],
+        [
+          "0x8fb40",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A308DA01.bin",
+      "sha256": "18c9c15526a88851f089b785d39fc2db3f0db26f79c398cb004c807b4bb14856",
+      "size": 589824,
+      "updater": "0x5da26",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "57cf755c",
+      "calculated": "57cf755c",
+      "residue": "0xc704dd7b",
+      "code_sha256": "aae27f52b28a45083273ad2f3c5708e6f387ba87be84b223dc8671455c1969a8",
+      "protected_sha256": "f974f9e4f1b556c91008fda0f76039a78c2f0080b9de964c916affb627a33985",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5da26",
+          "0x5dbc1"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A308DA02.bin",
+      "sha256": "1a0f04cfed6ef7d4ced8117426eb581d70c34d59e2db939671e21f2c577b6538",
+      "size": 589824,
+      "updater": "0x5da8e",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "4fc587be",
+      "calculated": "4fc587be",
+      "residue": "0xc704dd7b",
+      "code_sha256": "62895aa12da3f2420317d88b6d0d59adf46dca806ac95d43c0b1951ebbffd977",
+      "protected_sha256": "f46d1e4b1afeaed75d865022ea235d508304fe6cc38a68dfbf294015efdfe10d",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5da8e",
+          "0x5dc29"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A308DB03.bin",
+      "sha256": "611442ce4b611f791192045714e7baf14564b9ccd96b42043109599ff0135400",
+      "size": 589824,
+      "updater": "0x5c9b6",
+      "field": "0x8fc0c",
+      "table": "0x300c6",
+      "stored": "d0887602",
+      "calculated": "d0887602",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+      "protected_sha256": "c3cbb45e5f509b4e6575d11c0e8fb530e125e5c51dd85c0bb3b4d7356a4836a4",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fc0f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5c9b6",
+          "0x5cb51"
+        ],
+        [
+          "0x8fc10",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A308DB04.bin",
+      "sha256": "7bbb82ba98ece33671485abb18d435db6442639528c51f7883ade4788ab19c65",
+      "size": 589824,
+      "updater": "0x5c9b6",
+      "field": "0x8fc0c",
+      "table": "0x300c6",
+      "stored": "6dc1338c",
+      "calculated": "6dc1338c",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+      "protected_sha256": "c3cbb45e5f509b4e6575d11c0e8fb530e125e5c51dd85c0bb3b4d7356a4836a4",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fc0f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5c9b6",
+          "0x5cb51"
+        ],
+        [
+          "0x8fc10",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A317DA02.bin",
+      "sha256": "8e425991923e1d1197498b0468fef7f6816aedb0adfa27bafdd28337774ad19a",
+      "size": 589824,
+      "updater": "0x1fce4",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "27303cd2",
+      "calculated": "27303cd2",
+      "residue": "0xc704dd7b",
+      "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+      "protected_sha256": "7353e746c80a60dc5e9e8333600e01a151d8e3d8522f2caae6a23ecd5a05fb0f",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x1fce4",
+          "0x1fe7f"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A317DA03.bin",
+      "sha256": "67f82c526a39ae59556be4f2f6ab972224d6cd31c4026bb36e8ac87a61a0cbfe",
+      "size": 589824,
+      "updater": "0x1fce4",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "3197d13f",
+      "calculated": "3197d13f",
+      "residue": "0xc704dd7b",
+      "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+      "protected_sha256": "7353e746c80a60dc5e9e8333600e01a151d8e3d8522f2caae6a23ecd5a05fb0f",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x1fce4",
+          "0x1fe7f"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A317DB04.bin",
+      "sha256": "30ea83f7031a1a56553895507186978a4dab288ba9141eb2848db164ba00d6c3",
+      "size": 589824,
+      "updater": "0x8a68a",
+      "field": "0x8e10c",
+      "table": "0x30088",
+      "stored": "a24cce4b",
+      "calculated": "a24cce4b",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a3d5ad6ec46e54c552960c92240ca6fbba780bd9a8c3e8a86cca267c234eba79",
+      "protected_sha256": "3da394b126a19ca187687013c85bad9e6c9d3cb7ce08caf3b8cf1b3f61a24c5c",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e10f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a68a",
+          "0x8a825"
+        ],
+        [
+          "0x8e110",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373CA01.bin",
+      "sha256": "dae4d5b06d138336c9cb44066aaceba5120b323fbbd64dbda4ac7ba74bc8979d",
+      "size": 589824,
+      "updater": "0x8a766",
+      "field": "0x8e42c",
+      "table": "0x30088",
+      "stored": "9e4def5b",
+      "calculated": "9e4def5b",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+      "protected_sha256": "ad0241a2f65ade8b3e1a76083998c12616200d07af502a328d09b63d0651fa22",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e42f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a766",
+          "0x8a901"
+        ],
+        [
+          "0x8e430",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373CA02.bin",
+      "sha256": "92878c9c593904341d3b66b775ab062147d54e2d6940d019051e4c581f9f9006",
+      "size": 589824,
+      "updater": "0x8a766",
+      "field": "0x8e42c",
+      "table": "0x30088",
+      "stored": "d6b11510",
+      "calculated": "d6b11510",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+      "protected_sha256": "ad0241a2f65ade8b3e1a76083998c12616200d07af502a328d09b63d0651fa22",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e42f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a766",
+          "0x8a901"
+        ],
+        [
+          "0x8e430",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373DA01.bin",
+      "sha256": "1b2ba6888e56a5a5348f0669eeab9e4a356f7a325306e976b6bcdf818565369f",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "27384ff3",
+      "calculated": "27384ff3",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "9d68c82e136ff9ebecd329904ceb0e6b162f9fd8c1fef18316833acbc50453fa",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373DA02.bin",
+      "sha256": "9a80556d1b9da0319096e78999ebd936ff502eef152424ce16fafad130daf883",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "6fcdb5b8",
+      "calculated": "6fcdb5b8",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "9d68c82e136ff9ebecd329904ceb0e6b162f9fd8c1fef18316833acbc50453fa",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373DA02_31.bin",
+      "sha256": "a675bcac34df4a8fae5e50dddba331e55a2708c301501917926b513282cd5aa4",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "5698f4df",
+      "calculated": "5698f4df",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "ac3a756c8819e5bd40138d9043575091a7b01416485086b4ca83c88869226636",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373DB03.bin",
+      "sha256": "89e4f175ded31fb87d8ee308dc5b85621a9e3e119bc6eff849ec3621d309f219",
+      "size": 589824,
+      "updater": "0x8a554",
+      "field": "0x8e26c",
+      "table": "0x30088",
+      "stored": "fac73a6b",
+      "calculated": "fac73a6b",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+      "protected_sha256": "d18ac2c678b8f1b7b29fddb2047e48c220a70d1fdbd7a9bdc1cf1260264887c1",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e26f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a554",
+          "0x8a6ef"
+        ],
+        [
+          "0x8e270",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "A373DB04.bin",
+      "sha256": "9b6b7c57413ccc373ed382de730c81bcf6ac549e538bcee6c73c69428c36fac5",
+      "size": 589824,
+      "updater": "0x8a554",
+      "field": "0x8e26c",
+      "table": "0x30088",
+      "stored": "79ea0d90",
+      "calculated": "79ea0d90",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+      "protected_sha256": "d18ac2c678b8f1b7b29fddb2047e48c220a70d1fdbd7a9bdc1cf1260264887c1",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e26f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a554",
+          "0x8a6ef"
+        ],
+        [
+          "0x8e270",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I308DA02.bin",
+      "sha256": "031b763a2663cbfc0dc0336b8c1294e14f18e9517a0674573ef99447b7efc95d",
+      "size": 589824,
+      "updater": "0x5da8e",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "0d1b1c41",
+      "calculated": "0d1b1c41",
+      "residue": "0xc704dd7b",
+      "code_sha256": "62895aa12da3f2420317d88b6d0d59adf46dca806ac95d43c0b1951ebbffd977",
+      "protected_sha256": "764d113e25523ffe9fea8766dccc56d425353668e185a6d84418103d91ba7c6e",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5da8e",
+          "0x5dc29"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I308DB03.bin",
+      "sha256": "01ef60acf70e181b06a1a22ba164543e6d39d40dfa5de5d666c1f75500db4c1c",
+      "size": 589824,
+      "updater": "0x5c9b6",
+      "field": "0x8fc0c",
+      "table": "0x300c6",
+      "stored": "528665cc",
+      "calculated": "528665cc",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+      "protected_sha256": "f61f03c18d503f81865e967ce1294305564ca49bd7fa57688550241ccde41abc",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fc0f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5c9b6",
+          "0x5cb51"
+        ],
+        [
+          "0x8fc10",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I308DB04.bin",
+      "sha256": "2fbb77345c52fb9eac373452d0ddd90380d17dc65a85045a51319c0c843d871c",
+      "size": 589824,
+      "updater": "0x5c9b6",
+      "field": "0x8fc0c",
+      "table": "0x300c6",
+      "stored": "efcf2042",
+      "calculated": "efcf2042",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+      "protected_sha256": "f61f03c18d503f81865e967ce1294305564ca49bd7fa57688550241ccde41abc",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fc0f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x5c9b6",
+          "0x5cb51"
+        ],
+        [
+          "0x8fc10",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I317DA02.bin",
+      "sha256": "da59e71c7ab62d2ed79c5ef60e1fb413aa7840f549a3b83b63ef2a1eda6bf4a3",
+      "size": 589824,
+      "updater": "0x1fce4",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "65eea72d",
+      "calculated": "65eea72d",
+      "residue": "0xc704dd7b",
+      "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+      "protected_sha256": "350de08d75b0ed445ffac21981490cd7ed0df099e0ee81121fa53a971e0f5adc",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x1fce4",
+          "0x1fe7f"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I317DA03.bin",
+      "sha256": "d0c6223f8c6f39abd353f23ba5a5692d66a5f4c42c33e82b51ecc6a2c6d30145",
+      "size": 589824,
+      "updater": "0x1fce4",
+      "field": "0x8fadc",
+      "table": "0x300c6",
+      "stored": "73494ac0",
+      "calculated": "73494ac0",
+      "residue": "0xc704dd7b",
+      "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+      "protected_sha256": "350de08d75b0ed445ffac21981490cd7ed0df099e0ee81121fa53a971e0f5adc",
+      "getlen_subtraction_base": "0x80000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fadf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x1fce4",
+          "0x1fe7f"
+        ],
+        [
+          "0x8fae0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I317DB04.bin",
+      "sha256": "2218215d0611675c055d1b8a8a2354509d225d743e0365dc8a1c1dbc1a7bef80",
+      "size": 589824,
+      "updater": "0x8a68a",
+      "field": "0x8e10c",
+      "table": "0x30088",
+      "stored": "5c5caff6",
+      "calculated": "5c5caff6",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a3d5ad6ec46e54c552960c92240ca6fbba780bd9a8c3e8a86cca267c234eba79",
+      "protected_sha256": "ee847702ab9bbf0bc80cd1af116723a8efcf53722e7b7a191e55cf590e5339bf",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e10f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a68a",
+          "0x8a825"
+        ],
+        [
+          "0x8e110",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373CA01.bin",
+      "sha256": "069a8cd1bd47a64d59ed515f0fe83813751476377372a397f649b74c6a740e4f",
+      "size": 589824,
+      "updater": "0x8a766",
+      "field": "0x8e42c",
+      "table": "0x30088",
+      "stored": "8f265c8a",
+      "calculated": "8f265c8a",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+      "protected_sha256": "bd09a0c9d63b20385985675ca41a11080b5e10aaf29c21eb5d380affe75e959e",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e42f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a766",
+          "0x8a901"
+        ],
+        [
+          "0x8e430",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373CA02.bin",
+      "sha256": "9a308cfb11cd205b3f3112a146b7f07cf70107faa5855cb9f4e7033e6ba519be",
+      "size": 589824,
+      "updater": "0x8a766",
+      "field": "0x8e42c",
+      "table": "0x30088",
+      "stored": "c7daa6c1",
+      "calculated": "c7daa6c1",
+      "residue": "0xc704dd7b",
+      "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+      "protected_sha256": "bd09a0c9d63b20385985675ca41a11080b5e10aaf29c21eb5d380affe75e959e",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e42f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a766",
+          "0x8a901"
+        ],
+        [
+          "0x8e430",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373DA01.bin",
+      "sha256": "867b50fd19ba00b2b40199787cda9f2643e00eaa26b27e818fa3463c6a37ba76",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "5e750a6a",
+      "calculated": "5e750a6a",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373DA02.bin",
+      "sha256": "97f79a5d550b14a0c35af361176afcd11d97910754ea45591e15aeeeee0b1492",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "5018d5c6",
+      "calculated": "5018d5c6",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373DA02_2.bin",
+      "sha256": "88fe1ca97a6521171431895a5186cf3c10d858ad02c704ba9d2a8ff05ec8184d",
+      "size": 589824,
+      "updater": "0x8bfc2",
+      "field": "0x8fbac",
+      "table": "0x30088",
+      "stored": "694d94a1",
+      "calculated": "694d94a1",
+      "residue": "0xc704dd7b",
+      "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+      "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8fbaf",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8bfc2",
+          "0x8c15d"
+        ],
+        [
+          "0x8fbb0",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373DB03.bin",
+      "sha256": "9433c211e6f418b5cc2edb06711ec95edf3b4d3b93ee0f3f86181941bedbd869",
+      "size": 589824,
+      "updater": "0x8a554",
+      "field": "0x8e26c",
+      "table": "0x30088",
+      "stored": "1676d235",
+      "calculated": "1676d235",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+      "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e26f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a554",
+          "0x8a6ef"
+        ],
+        [
+          "0x8e270",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    },
+    {
+      "file": "I373DB04.bin",
+      "sha256": "be44fee171178b685f8ea9f9d909875f52f68ac73ae74cd0d97136aa7a1cd246",
+      "size": 589824,
+      "updater": "0x8a554",
+      "field": "0x8e26c",
+      "table": "0x30088",
+      "stored": "54bd2d2c",
+      "calculated": "54bd2d2c",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+      "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e26f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a554",
+          "0x8a6ef"
+        ],
+        [
+          "0x8e270",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": true
+    },
+    {
+      "file": "I373DB04_alt.bin",
+      "sha256": "39b53406dc603dfdbc2135af5091bc08795af3b01fe1793ff52979ed7ec7b5c7",
+      "size": 589824,
+      "updater": "0x8a554",
+      "field": "0x8e26c",
+      "table": "0x30088",
+      "stored": "9998609d",
+      "calculated": "9998609d",
+      "residue": "0xc704dd7b",
+      "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+      "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+      "getlen_subtraction_base": "0x70000",
+      "actual_crc_start": 0,
+      "actual_crc_end": "0x8e26f",
+      "protected_ranges": [
+        [
+          "0",
+          "0x6ffff"
+        ],
+        [
+          "0x8a554",
+          "0x8a6ef"
+        ],
+        [
+          "0x8e270",
+          "0x8ffff"
+        ]
+      ],
+      "semantic_edit_window_established": false,
+      "full_boot_checksum_verified": false,
+      "native_updater_executed": false
+    }
+  ],
+  "application_crc_scope_only": true,
+  "product_save_enabled": false
+}

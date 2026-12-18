@@ -1,0 +1,19 @@
+{
+  "isolated_script_count": 3,
+  "checks": 222,
+  "complete_source_event_pairs": 124,
+  "phase_controls": 12,
+  "expected_zero_blocks": 2,
+  "cpu_controls": 84,
+  "script_sha256": {
+    "ProbeM73327EventSources.java": "5c9d0a61ae41f8e81e3f34ac5aad2139acff0ddd749bb1d311e77d27d4f8b2a0",
+    "VerifyImage.java": "eadda79ef9798501688f2a5838597ede3614a966fe11b51c855dad741a797537",
+    "ProbeMoveFlags.java": "c97da93c58f6e1c5a848f1470df9c04765de37a4aac650756e802820303f399b"
+  },
+  "runner_sha256": "57918f4f5cb6615fdabb727383bcc0ac47e21e087fceab38adc202ab4f9d6bc1",
+  "evidence_sha256": {
+    "I327RC07.json": "8975b58674bcb406bf70f124feacbe052c25ed8177a5f3a7eae6f8f5c25d5609",
+    "I327RA01.json": "0f863fd25858848ca9cb86048efce9e2c9c16f345d4a1f0905ed97110dd790c9",
+    "native_layouts.json": "2da8703882b7df915eedbabf86e2f74aaceb615ff6bbdbaaaa3cacce30e65a40"
+  }
+}

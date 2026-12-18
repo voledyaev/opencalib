@@ -1,0 +1,12 @@
+Expected failing baseline before c166-bitmove.patch
+Source c166.sinc SHA256 3308bd8593293832877859802bdff3e8a39b26a7584ab80b9adea422f16ea000
+
+BMOV source=0 prior=0 flags=08 expected=08 r8=A500 expected=A500 PASS
+BMOV source=0 prior=1 flags=01 expected=08 r8=A500 expected=A500 FAIL
+BMOV source=1 prior=0 flags=08 expected=01 r8=A540 expected=A540 FAIL
+BMOV source=1 prior=1 flags=01 expected=01 r8=A540 expected=A540 PASS
+BMOVN source=0 prior=0 flags=08 expected=08 r8=A540 expected=A540 PASS
+BMOVN source=0 prior=1 flags=01 expected=08 r8=A540 expected=A540 FAIL
+BMOVN source=1 prior=0 flags=08 expected=01 r8=A500 expected=A500 FAIL
+BMOVN source=1 prior=1 flags=01 expected=01 r8=A500 expected=A500 PASS
+RESULT 4/8 passed

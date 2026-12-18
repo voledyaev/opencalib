@@ -1,0 +1,35 @@
+MOVE_FAIL byte=0 input=0 cv=1 expected=42474 actual=42472
+MOVE_FAIL byte=0 input=1 cv=1 expected=42466 actual=42464
+MOVE_FAIL byte=0 input=32767 cv=1 expected=42466 actual=42464
+MOVE_FAIL byte=0 input=32768 cv=1 expected=42483 actual=42481
+MOVE_FAIL byte=0 input=65535 cv=1 expected=42467 actual=42465
+MOVE_FAIL byte=0 input=0 cv=2 expected=42476 actual=42472
+MOVE_FAIL byte=0 input=1 cv=2 expected=42468 actual=42464
+MOVE_FAIL byte=0 input=32767 cv=2 expected=42468 actual=42464
+MOVE_FAIL byte=0 input=32768 cv=2 expected=42485 actual=42481
+MOVE_FAIL byte=0 input=65535 cv=2 expected=42469 actual=42465
+MOVE_FAIL byte=0 input=0 cv=3 expected=42478 actual=42472
+MOVE_FAIL byte=0 input=1 cv=3 expected=42470 actual=42464
+MOVE_FAIL byte=0 input=32767 cv=3 expected=42470 actual=42464
+MOVE_FAIL byte=0 input=32768 cv=3 expected=42487 actual=42481
+MOVE_FAIL byte=0 input=65535 cv=3 expected=42471 actual=42465
+MOVE_FAIL byte=1 input=0 cv=0 expected=42472 actual=42488
+MOVE_FAIL byte=1 input=128 cv=0 expected=42481 actual=42465
+MOVE_FAIL byte=1 input=0 cv=1 expected=42474 actual=42488
+MOVE_FAIL byte=1 input=1 cv=1 expected=42466 actual=42464
+MOVE_FAIL byte=1 input=127 cv=1 expected=42466 actual=42464
+MOVE_FAIL byte=1 input=128 cv=1 expected=42483 actual=42465
+MOVE_FAIL byte=1 input=255 cv=1 expected=42467 actual=42465
+MOVE_FAIL byte=1 input=0 cv=2 expected=42476 actual=42488
+MOVE_FAIL byte=1 input=1 cv=2 expected=42468 actual=42464
+MOVE_FAIL byte=1 input=127 cv=2 expected=42468 actual=42464
+MOVE_FAIL byte=1 input=128 cv=2 expected=42485 actual=42465
+MOVE_FAIL byte=1 input=255 cv=2 expected=42469 actual=42465
+MOVE_FAIL byte=1 input=0 cv=3 expected=42478 actual=42488
+MOVE_FAIL byte=1 input=1 cv=3 expected=42470 actual=42464
+MOVE_FAIL byte=1 input=127 cv=3 expected=42470 actual=42464
+MOVE_FAIL byte=1 input=128 cv=3 expected=42487 actual=42465
+MOVE_FAIL byte=1 input=255 cv=3 expected=42471 actual=42465
+PSW_ALIAS_FAIL set=0
+PSW_ALIAS_FAIL set=1
+RESULT 8/42 move/PSW cases passed

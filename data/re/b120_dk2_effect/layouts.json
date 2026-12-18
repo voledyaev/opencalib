@@ -1,0 +1,54 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "structures": [
+    {
+      "kind": "u8_axis_external_q8_index",
+      "header": 754671,
+      "axis": 754672,
+      "count": 8,
+      "axis_values": [
+        20,
+        25,
+        50,
+        60,
+        75,
+        100,
+        125,
+        150
+      ],
+      "direct_dpp_context": {
+        "dpp0": 46
+      },
+      "helper": 138758,
+      "writer": 161854,
+      "source": "F8A0",
+      "normalized_ram": 985522,
+      "purpose": "unknown"
+    },
+    {
+      "kind": "1D_u8_values_external_q8_index",
+      "values": 723919,
+      "count": 8,
+      "data_header": null,
+      "axis_header": 754671,
+      "helper": 141594,
+      "recipe_constant": 255,
+      "consumer": 664510,
+      "ram_bit": "F020B.5",
+      "purpose": "unknown"
+    },
+    {
+      "kind": "1D_u8_values_external_q8_index",
+      "values": 723927,
+      "count": 8,
+      "data_header": null,
+      "axis_header": 754671,
+      "helper": 141594,
+      "recipe_constant": 0,
+      "consumer": 664510,
+      "ram_bit": "F020B.5",
+      "purpose": "unknown"
+    }
+  ]
+}

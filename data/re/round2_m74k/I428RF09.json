@@ -1,0 +1,70 @@
+{
+  "sha256": "daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece",
+  "roots": [
+    "0x4b2be",
+    "0x3c296",
+    "0x30924"
+  ],
+  "instructions_checked": 201,
+  "scope": "static reachable CFG inventory; no runtime execution",
+  "stores": [
+    "STORE 04b354  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)",
+    "STORE 0309b2  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)",
+    "STORE 04b358  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)",
+    "STORE 0309b6  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)"
+  ],
+  "memory_outputs": [
+    "MEMOUT 04b334 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)",
+    "MEMOUT 04b334 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)",
+    "MEMOUT 04b334 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)",
+    "MEMOUT 030992 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)",
+    "MEMOUT 030992 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)",
+    "MEMOUT 030992 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)",
+    "MEMOUT 03c310 (ram, 0xfe0e, 2) COPY (unique, 0x3cc00, 2)",
+    "MEMOUT 03c310 (ram, 0xfe0c, 2) COPY (unique, 0x3cc02, 2)",
+    "MEMOUT 03c310 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3cd00, 2)",
+    "MEMOUT 04b344 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)",
+    "MEMOUT 04b344 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)",
+    "MEMOUT 04b344 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)",
+    "MEMOUT 0309a2 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)",
+    "MEMOUT 0309a2 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)",
+    "MEMOUT 0309a2 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)",
+    "MEMOUT 03c31a (ram, 0xfe0e, 2) COPY (unique, 0x38e00, 2)",
+    "MEMOUT 03c31a (ram, 0xfe0c, 2) COPY (unique, 0x39100, 2)",
+    "MEMOUT 03c31a (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x39200, 2)",
+    "MEMOUT 04b35c (ram, 0xfe0e, 2) COPY (unique, 0x3a800, 2)",
+    "MEMOUT 04b35c (ram, 0xfe0c, 2) COPY (unique, 0x3ab00, 2)",
+    "MEMOUT 04b35c (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3ac00, 2)",
+    "MEMOUT 0309ba (ram, 0xfe0e, 2) COPY (unique, 0x3a800, 2)",
+    "MEMOUT 0309ba (ram, 0xfe0c, 2) COPY (unique, 0x3ab00, 2)",
+    "MEMOUT 0309ba (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3ac00, 2)"
+  ],
+  "calls": [],
+  "computed": [],
+  "hardware_executed": false,
+  "resolved_explicit_stores": [
+    {
+      "instruction": "0x4b354",
+      "operation": "mov 0xfe0c,r15"
+    },
+    {
+      "instruction": "0x309b2",
+      "operation": "mov 0xfe0c,r15"
+    },
+    {
+      "instruction": "0x4b358",
+      "operation": "mov 0xfe0e,r14"
+    },
+    {
+      "instruction": "0x309b6",
+      "operation": "mov 0xfe0e,r14"
+    }
+  ],
+  "body_memory_write_set": [
+    "0xfe0c",
+    "0xfe0e",
+    "0xff0e"
+  ],
+  "body_writes_F4068": false,
+  "interrupt_writers_excluded": false
+}

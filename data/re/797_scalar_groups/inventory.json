@@ -1,0 +1,5173 @@
+{
+  "profiles": [
+    {
+      "software": "B120EQ16",
+      "source_sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+      "source_markup": {
+        "fuel": {
+          "title": "Выбираемые пороги",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "experimental",
+          "raw_units": true,
+          "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены.",
+          "slot_labels": [
+            "режим 0",
+            "режим 1"
+          ]
+        },
+        "vent": {
+          "title": "Два гистерезиса",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "experimental",
+          "raw_units": true,
+          "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены.",
+          "ordered_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "slot_labels": [
+            "снятие флага 1",
+            "установка флага 1",
+            "снятие флага 2",
+            "установка флага 2"
+          ]
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "38c6a312da8626ad3c7f79bb293f61256a3500f5f169e1cc88791521d58f311a"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B174DT07",
+      "source_sha256": "7bf67dd6045524f941b19ebe7a99fcbf25431d0cfcb77f33c68f88c5c03cb8b0",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248042,
+          "end_exclusive": 248088,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248374,
+          "end_exclusive": 248418,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "c24b729913ae20c5f47fb636b1c027e9d516434281ab9b92f263c5f1641fe2b2",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135278,
+            "helper_end": 135292,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "a7c869d74f5598cab394c24821b02b7129682441b34c925765d7bcba74c3f963"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B103ER12",
+      "source_sha256": "24bfc8c1d9f8a1b59100501574a7f3222b96d2258cc874ac2fffffc4b3eec581",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "d82c3b65bc077c2b06967f24d5fa1e1a1ce76ae9d8cbf25dd71748e978fd21ff"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B174DT06",
+      "source_sha256": "907ecaa3a25df15c22fc71d0cc11ce520f4ffdf504dea6232aa1e29e782ad55c",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248042,
+          "end_exclusive": 248088,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248374,
+          "end_exclusive": 248418,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "c24b729913ae20c5f47fb636b1c027e9d516434281ab9b92f263c5f1641fe2b2",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135278,
+            "helper_end": 135292,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "56d981ef6ad61ece1d4c0b9cf856a4351199afc73cb30c585f07cacac8cad195"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B174DT05",
+      "source_sha256": "f0c9f7c9cdca3a44cf38858aa9cc1eba9918bca0bac704acc733475b3a2739cb",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248042,
+          "end_exclusive": 248088,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248374,
+          "end_exclusive": 248418,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "c24b729913ae20c5f47fb636b1c027e9d516434281ab9b92f263c5f1641fe2b2",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135278,
+            "helper_end": 135292,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "0658c9f7d3f81f85d1b65cbb7088ba0a72e1ac51acfb29ab900441a792c5c056"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B174DR03",
+      "source_sha256": "2faa3bb7a0c4bbaf195a84240d1d427702fdd670bacdfa5e3f2fde4f52e3ca6e",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "3f5f00469d688e109394f2eb5c1a8e52c07f5fad757ab5a0c15b3a824a186ed1"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B173CR03",
+      "source_sha256": "1a57a69ba71703f3da42eccf65e3ee5fec5b8f14ddf414638ba90b8549c7f6d1",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24800
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B114ER17",
+      "source_sha256": "b935d64821d9668104fb6ca8d747da379a6c3a08a4dffdf83601b9479529a60d",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B174CT04",
+      "source_sha256": "4f3dec0b5704ed8b0deb7adf3c85e619218de1462c8813d277b64c78a465a8b1",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24800
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248042,
+          "end_exclusive": 248088,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248374,
+          "end_exclusive": 248418,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "c24b729913ae20c5f47fb636b1c027e9d516434281ab9b92f263c5f1641fe2b2",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135278,
+            "helper_end": 135292,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "00266b4facbc440010055dd20c658f21eeee01ae12c9e5d19273f10c81ce1e07"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B174CR03",
+      "source_sha256": "ae2e36f8a1b834b2f19dce4d6f3f7bd43b77c9166d1adf65ce91679db0b4e0c9",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24800
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "93b1541587ddce8301e32d7fdf2746697b4bf21045e2e66b105210b54cc1260e"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B173DR01",
+      "source_sha256": "ebf30befc57b58a2bdfcaee791e473de03afcd8a6b918ff44e82c36a10aecbd8",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "896696ad83a897bcfc8199098385d4ee9528f630838ea7a318e2483c1fa7dd26"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B126ES01",
+      "source_sha256": "218580fdb018574cf4b87fe98631281c810c25d4e2b727b7f048adaa5bc563cb",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            764985,
+            764984,
+            764987,
+            764986
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            727160,
+            727158,
+            727161,
+            727159
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        764984,
+        764986
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        727160,
+        727158,
+        727161,
+        727159
+      ],
+      "vent_values": [
+        188,
+        194,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 237782,
+          "end_exclusive": 237828,
+          "sha256": "b0f8b35abe542192e801e63504fea18fea0b91550ed6961385e2ccbafb56d3da",
+          "decoded": {
+            "source_logical": 33517,
+            "output_logical": 33457,
+            "output_bit": 7,
+            "on": 727158,
+            "off": 727160
+          }
+        },
+        "hysteresis1": {
+          "entry": 238114,
+          "end_exclusive": 238158,
+          "sha256": "8365a8dd481ce87d8afe0fe761b4a0e710b5c5db2daa28308e0d1c9bc78fe103",
+          "decoded": {
+            "source_logical": 33517,
+            "output_logical": 33458,
+            "output_bit": 0,
+            "on": 727159,
+            "off": 727161
+          }
+        },
+        "counter": {
+          "entry": 640366,
+          "end_exclusive": 640414,
+          "sha256": "024c2f42590ecdab340bc503f76b5663dd4c5a91b7a9d2e12642f0d957d854f6",
+          "decoded": {
+            "source_logical": 63502,
+            "threshold": 764986,
+            "limit": 764990,
+            "counter_logical": 35236,
+            "flags_logical": 35238
+          }
+        },
+        "selected": {
+          "entry": 640478,
+          "end_exclusive": 640536,
+          "sha256": "e123556bf6bf03e1d07f49bdacb4a5905d3c2eaa7b3244f284b9c7efe90780a0",
+          "decoded": {
+            "mode_logical": 35238,
+            "mode0": 764984,
+            "mode1": 764986,
+            "output_logical": 35234,
+            "addend": 764982,
+            "helper": 135324,
+            "helper_end": 135338,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64790,
+            "request_bit": 5,
+            "also_set_bit": 4,
+            "source_logical": 63502,
+            "reset_logical": 35230,
+            "above_target": 640848
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "1d4fbddd30c5481972b9168bd9948d5614de7f07599ca1fe6ef029bcb41502e3"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B119DR02",
+      "source_sha256": "44f638dd3a4342a147e11478b551e2539da711f3ad85866fd49522114be0a7e4",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "1431987f4c17e0c20c65b97c1a2294346af7681a7f9aa8b2070216b23b2fb307"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B103EQ12",
+      "source_sha256": "0d9539aec327d8e048f4c17beee7bbf5047fd0e3edb2760cb7007c77f29d6d2f",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "061531f1ce9be26461cb249add7f4972fd4ec5b31278b77ca5b5624c65a811bb"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B104DQ17",
+      "source_sha256": "b5d16ca26078d9198afa26c6f19747649fbe1af111ab357ec5dc33172014553f",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "58c5d91e4ee36a869b7963f08b0dcd1feb2b7ffeb346255741cf067fee55db6e"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B104DR17",
+      "source_sha256": "5d8306d1b9f0a1b42689c1bed101e827f2674f2edcdac630bcd506eefdcecd8c",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "3845a113c49767174b0b3721ba3d86388923b115308bd25b22a8ddd1d89353ba"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B119DQ01",
+      "source_sha256": "880ebacacc9509b214ffeee8735a7e770654cd4e3e6ca7e1e3a9722a75f77888",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "14dfcba571d3f5814b6a50a9ba244aa00c93869e842f3bb5de30fcd15e09ff68"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B105DQ09",
+      "source_sha256": "a1ca3d954924cc2e2a5d77f03a806e8145c6809e52852d1b5a16730ee770da3f",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248116,
+          "end_exclusive": 248162,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248448,
+          "end_exclusive": 248492,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "54a780f04c3d851c8279f88c5b96216ec2e4f6fcfb9a9fb7c8e674944b6cb467",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35456,
+            "flags_logical": 35458
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "3a1f12addc54d04ec603d8f6eab640c8847781e70485041460330085651c7337",
+          "decoded": {
+            "mode_logical": 35458,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35454,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35450,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "d17666e94b874cadc16311797b291ee431df89e86ef37b914403fe6185724e17"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B105DR09",
+      "source_sha256": "ac978a95e030ed0cb80a7b81ee33d8350a0af76faa99adbf6d13e301eb06865e",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248116,
+          "end_exclusive": 248162,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248448,
+          "end_exclusive": 248492,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "54a780f04c3d851c8279f88c5b96216ec2e4f6fcfb9a9fb7c8e674944b6cb467",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35456,
+            "flags_logical": 35458
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "3a1f12addc54d04ec603d8f6eab640c8847781e70485041460330085651c7337",
+          "decoded": {
+            "mode_logical": 35458,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35454,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35450,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "11f4f5e130a044e9206d251f09dc45b48782cafc89c1ea0d20880bdc7c1a3c72"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B105DR10",
+      "source_sha256": "f4cd6e3edbb44fb833e7563b5b392e38e4075c79964c8c04c9f7bafd02232c36",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "3ed0276541bd641c8fb3526ffdcff651d15d21066f5e6ea4dbe27a9fb51be84c"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B108DQ09",
+      "source_sha256": "2fc5f4561c45d3392ba6e835945aaef41795f84b29ab621103a9f12d7b823ee3",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248116,
+          "end_exclusive": 248162,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248448,
+          "end_exclusive": 248492,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "54a780f04c3d851c8279f88c5b96216ec2e4f6fcfb9a9fb7c8e674944b6cb467",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35456,
+            "flags_logical": 35458
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "3a1f12addc54d04ec603d8f6eab640c8847781e70485041460330085651c7337",
+          "decoded": {
+            "mode_logical": 35458,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35454,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35450,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "56f6694bf3e71b03822ca46b8188c04447aa8a042eaa6f32a69eb9769aa32eaf"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B108DR09",
+      "source_sha256": "0cfbff13f8927d5fa7600754edc386cdc5593bf7df1645305646cea55f9f7e00",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248116,
+          "end_exclusive": 248162,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248448,
+          "end_exclusive": 248492,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "54a780f04c3d851c8279f88c5b96216ec2e4f6fcfb9a9fb7c8e674944b6cb467",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35456,
+            "flags_logical": 35458
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "3a1f12addc54d04ec603d8f6eab640c8847781e70485041460330085651c7337",
+          "decoded": {
+            "mode_logical": 35458,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35454,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35450,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "7f45c32a4590d59a193316401dd27c39b62e23c9cfe261e6094ef6c0ac80d5aa"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B109DR02",
+      "source_sha256": "75bcbdc0b9263e79842a6a033e5aee060d90705d9ad06b90a9c5e9059b5c2a6d",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24800,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248046,
+          "end_exclusive": 248092,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248378,
+          "end_exclusive": 248422,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "9b491b180a3e786bbb3befc5cd929ccd3f6b5aea2c903451aecc4724d9fd9bfa",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35468,
+            "flags_logical": 35470
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "a8f2784ac6be281efee12d7096944573a60861a24e9e23fa9cc84a3c11eb4491",
+          "decoded": {
+            "mode_logical": 35470,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35466,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35462,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B120ER16",
+      "source_sha256": "bcdbad206916ee6fef993f2763e3c6a77d77e7aed6bf0c4f1464ae9895c9a06c",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765319,
+            765318,
+            765321,
+            765320
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765318,
+        765320
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247940,
+          "end_exclusive": 247986,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248272,
+          "end_exclusive": 248316,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 643714,
+          "end_exclusive": 643762,
+          "sha256": "d8275a1e316a185e9b382f720ff8049db9124f7f81c8e4e553485964ba9f3bf5",
+          "decoded": {
+            "source_logical": 63650,
+            "threshold": 765320,
+            "limit": 765324,
+            "counter_logical": 35458,
+            "flags_logical": 35460
+          }
+        },
+        "selected": {
+          "entry": 643826,
+          "end_exclusive": 643884,
+          "sha256": "44f00f03f913c5ef26d9176a9b4a861bb780a68e2816223eb837a32995ef438e",
+          "decoded": {
+            "mode_logical": 35460,
+            "mode0": 765318,
+            "mode1": 765320,
+            "output_logical": 35456,
+            "addend": 765316,
+            "helper": 135132,
+            "helper_end": 135146,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63650,
+            "reset_logical": 35452,
+            "above_target": 644196
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "c6a4141e1844efad0a6a3c792f7a62c3dbdc20022dff61f729494dc23863d00b"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B120ER19",
+      "source_sha256": "d00e77162170c7b9039336cac195adcf77aa5714279c6091df5c755517da22cb",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "d0bdd0f83835eb04d8ccdb853d66683ea3b807289af6b53649049418da261781"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B122HR01",
+      "source_sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        26160,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        189,
+        195
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "f6be32bec7b15657fe0b0fad448dcd142eca157454a4638d8329e888c854b672"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B122HR91",
+      "source_sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765315,
+            765314,
+            765317,
+            765316
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728516,
+            728514,
+            728517,
+            728515
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765314,
+        765316
+      ],
+      "fuel_values": [
+        24400,
+        24960
+      ],
+      "vent_slots": [
+        728516,
+        728514,
+        728517,
+        728515
+      ],
+      "vent_values": [
+        189,
+        195,
+        191,
+        198
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 255386,
+          "end_exclusive": 255432,
+          "sha256": "1d81b280e264ae096b89cf95d00f84ba301f0b0e91529c4de268e860152f1a00",
+          "decoded": {
+            "source_logical": 33600,
+            "output_logical": 33530,
+            "output_bit": 7,
+            "on": 728514,
+            "off": 728516
+          }
+        },
+        "hysteresis1": {
+          "entry": 255794,
+          "end_exclusive": 255838,
+          "sha256": "b22d21082e454da4c734b6f8e1a6e9a103b5fa3a442f5198e5482f051d965acd",
+          "decoded": {
+            "source_logical": 33600,
+            "output_logical": 33531,
+            "output_bit": 0,
+            "on": 728515,
+            "off": 728517
+          }
+        },
+        "counter": {
+          "entry": 643118,
+          "end_exclusive": 643166,
+          "sha256": "56d87c4e41696a5edbb4b1d6cddf9a240827d21daa9234e7bbcf6a4540c87f6b",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765316,
+            "limit": 765320,
+            "counter_logical": 35506,
+            "flags_logical": 35508
+          }
+        },
+        "selected": {
+          "entry": 643230,
+          "end_exclusive": 643288,
+          "sha256": "472d24e64a5fd719008187301bf40dc361bd6cf9c9674931cf4148bfd808485f",
+          "decoded": {
+            "mode_logical": 35508,
+            "mode0": 765314,
+            "mode1": 765316,
+            "output_logical": 35504,
+            "addend": 765312,
+            "helper": 135290,
+            "helper_end": 135304,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64790,
+            "request_bit": 5,
+            "also_set_bit": 4,
+            "source_logical": 63504,
+            "reset_logical": 35500,
+            "above_target": 643600
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "9325db18af5e4ce7450e20a8ea879d0580d549425e32f8d68c2391c1eac80a43"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "22YC041S",
+      "source_sha256": "6865b8d246ed8debba6d413a87cac0049bf6b729e0d88a0d6a453e055a80af9e",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765171,
+            765170,
+            765173,
+            765172
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728517,
+            728515,
+            728518,
+            728516
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765170,
+        765172
+      ],
+      "fuel_values": [
+        24400,
+        24400
+      ],
+      "vent_slots": [
+        728517,
+        728515,
+        728518,
+        728516
+      ],
+      "vent_values": [
+        189,
+        195,
+        191,
+        198
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 256352,
+          "end_exclusive": 256398,
+          "sha256": "38a41b482ceb1c969c8167958dd328fcc38fd6fd677ebc4234fa2f50a912a828",
+          "decoded": {
+            "source_logical": 33603,
+            "output_logical": 33533,
+            "output_bit": 7,
+            "on": 728515,
+            "off": 728517
+          }
+        },
+        "hysteresis1": {
+          "entry": 256760,
+          "end_exclusive": 256804,
+          "sha256": "382feac917dbf56bbea39483a5ab2de0efaa586ba1c6a6d194989710ded7fd16",
+          "decoded": {
+            "source_logical": 33603,
+            "output_logical": 33534,
+            "output_bit": 0,
+            "on": 728516,
+            "off": 728518
+          }
+        },
+        "counter": {
+          "entry": 643130,
+          "end_exclusive": 643178,
+          "sha256": "2adf58bcbe382cea0b0719197c658e6d8c5d2f53121d298f60e937d448326ba8",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765172,
+            "limit": 765176,
+            "counter_logical": 35510,
+            "flags_logical": 35512
+          }
+        },
+        "selected": {
+          "entry": 643242,
+          "end_exclusive": 643300,
+          "sha256": "de58868f8c73f67ca474aaff424afcb671910d31f45c591708e4e492654bf9b2",
+          "decoded": {
+            "mode_logical": 35512,
+            "mode0": 765170,
+            "mode1": 765172,
+            "output_logical": 35508,
+            "addend": 765168,
+            "helper": 135294,
+            "helper_end": 135308,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64790,
+            "request_bit": 6,
+            "also_set_bit": 5,
+            "source_logical": 63504,
+            "reset_logical": 35504,
+            "above_target": 643612
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "dd8b4dd30d18c180d66a52d5b6efe9384c5a5c0887ac6eed37ad309c9ce6b0e2"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B114ER18",
+      "source_sha256": "075a1d2695a66877af32029f315aa23a6ca504094a8da747fadc1b3104ee1644",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "ecd5be3e924d9328ac9c1de896a45ab771a3b07dc58a78bdcad2c45dc13ae65e"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B126ER02",
+      "source_sha256": "b26b6b2f08382bafa0e13bff70d709df165407b86a91ec4e19c58559db6c0b81",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            764997,
+            764996,
+            764999,
+            764998
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            727160,
+            727158,
+            727161,
+            727159
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        764996,
+        764998
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        727160,
+        727158,
+        727161,
+        727159
+      ],
+      "vent_values": [
+        188,
+        194,
+        224,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 237800,
+          "end_exclusive": 237846,
+          "sha256": "e804421953a16ea0684a16750b2956fc746c5fb6a8723e4e3328664b1337c460",
+          "decoded": {
+            "source_logical": 33522,
+            "output_logical": 33457,
+            "output_bit": 7,
+            "on": 727158,
+            "off": 727160
+          }
+        },
+        "hysteresis1": {
+          "entry": 238132,
+          "end_exclusive": 238176,
+          "sha256": "89c6df68023144dac03ba2499620e5ceadf9d840ca132d2df2095bfe30ea273f",
+          "decoded": {
+            "source_logical": 33522,
+            "output_logical": 33458,
+            "output_bit": 0,
+            "on": 727159,
+            "off": 727161
+          }
+        },
+        "counter": {
+          "entry": 640402,
+          "end_exclusive": 640450,
+          "sha256": "b2f0eeae2636d62193831b1d0877d6d97759151cd1b621ee6f67259590a7e698",
+          "decoded": {
+            "source_logical": 63502,
+            "threshold": 764998,
+            "limit": 765002,
+            "counter_logical": 35240,
+            "flags_logical": 35242
+          }
+        },
+        "selected": {
+          "entry": 640514,
+          "end_exclusive": 640572,
+          "sha256": "68fc7af7cdab9e620ece9732db9f6918d19c69b9786e14bf9cb761b072fbf6c0",
+          "decoded": {
+            "mode_logical": 35242,
+            "mode0": 764996,
+            "mode1": 764998,
+            "output_logical": 35238,
+            "addend": 764994,
+            "helper": 135328,
+            "helper_end": 135342,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64790,
+            "request_bit": 6,
+            "also_set_bit": 5,
+            "source_logical": 63502,
+            "reset_logical": 35234,
+            "above_target": 640884
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "1f64b12e2be7aad85334cf020486cc562e79245c3b56f98174be94829a298914"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B102CR06",
+      "source_sha256": "00c47d3f8a369a768dd7f2397732554475c063cee5250f894b4038d09c6e6a8b",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        195,
+        200
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "145737a800a2a6c16b151324fc9001160ffb4f342d3bef0251ee4ced4ebb8082"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B101CR01",
+      "source_sha256": "01957499c2f8189f68ef2fdfebddbf647ed54e21d46ad780bedc3f7597486b8d",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        195,
+        200
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "5cf63edbf6c75203905fd5ff2de078950c8a245b3919a83a33a1191fad15f579"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B101CR02",
+      "source_sha256": "43ba0cb583c6ce5422f23a3e6448ffb847096641389da0a45c06fb182717dd96",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        195,
+        200
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "abfc3fe1361258ab814bd3f19a8479437d6bcfa530651f2b1b2fc4cd8c09fa3e"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B104CR01",
+      "source_sha256": "be170dca90008dbf6518c8ff817ffa14626b785c38758f59fbeaa549e38a7c56",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        200,
+        195,
+        200
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "9658f26ed5240093c4b04175fac7425275ba3096715094f22dc279cc052755ed"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B104CR02",
+      "source_sha256": "395a349924daf460410d733822c1f14e1f83b40130d190c4891adc9bbf23b180",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "ae2a2c146f8503a5f3ef9196e4cf455508d3a162b112fb67cb8229dc5c8acbd3"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B103CU03",
+      "source_sha256": "c00f0d7da71591817c0efe65b23fd0595f3c871133667ea83c03a808ef0e281a",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24720,
+        24000
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642986,
+          "end_exclusive": 643034,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643098,
+          "end_exclusive": 643156,
+          "sha256": "1bedd20a7d00c713ea1712ad1806e6d7b7c4f29565f0e3fbc89c29bd71f615e9",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643468
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "fd4f361c7ae268c22a9766d158e1ed82fd96a98a32f64ccf5384a52067e94472"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "22YB072S",
+      "source_sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765127,
+            765126,
+            765129,
+            765128
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728516,
+            728514,
+            728517,
+            728515
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765126,
+        765128
+      ],
+      "fuel_values": [
+        24400,
+        24400
+      ],
+      "vent_slots": [
+        728516,
+        728514,
+        728517,
+        728515
+      ],
+      "vent_values": [
+        189,
+        195,
+        191,
+        198
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 255614,
+          "end_exclusive": 255660,
+          "sha256": "5dd34a038232b36ef8141cc7d2ec0c359b87b5e89304188534bdded2698191bc",
+          "decoded": {
+            "source_logical": 33602,
+            "output_logical": 33532,
+            "output_bit": 7,
+            "on": 728514,
+            "off": 728516
+          }
+        },
+        "hysteresis1": {
+          "entry": 256022,
+          "end_exclusive": 256066,
+          "sha256": "62a8bb9611c253bde37ed6a2b195b2ffec2b5dff362e45dc79e7e802b4cfe128",
+          "decoded": {
+            "source_logical": 33602,
+            "output_logical": 33533,
+            "output_bit": 0,
+            "on": 728515,
+            "off": 728517
+          }
+        },
+        "counter": {
+          "entry": 643126,
+          "end_exclusive": 643174,
+          "sha256": "48bd3ac8853c5cdbaf839b2ca3f570165b6f41d390e164e58f64e93d96c27de1",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765128,
+            "limit": 765132,
+            "counter_logical": 35510,
+            "flags_logical": 35512
+          }
+        },
+        "selected": {
+          "entry": 643238,
+          "end_exclusive": 643296,
+          "sha256": "9939da24b07505b0a3ff9a7877e43fa924097c69b68c8e467ea82f5ee897bc5b",
+          "decoded": {
+            "mode_logical": 35512,
+            "mode0": 765126,
+            "mode1": 765128,
+            "output_logical": 35508,
+            "addend": 765124,
+            "helper": 135298,
+            "helper_end": 135312,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64790,
+            "request_bit": 5,
+            "also_set_bit": 4,
+            "source_logical": 63504,
+            "reset_logical": 35504,
+            "above_target": 643608
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "a8a9c168cd4047480237319d50c92f977aca37cbe5c4e3fce7e63708d71ea1ca"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B120ER17",
+      "source_sha256": "4e9eb11dd146209eafa7cf9360e421b51a41fe0f9bdb336803eaea13e8019e34",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B133ER17",
+      "source_sha256": "2c206af1b5e9baa4b97dde6082311b5d78fc0974aaafec22ca5afb9edace4753",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247858,
+          "end_exclusive": 247904,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248190,
+          "end_exclusive": 248234,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642944,
+          "end_exclusive": 642992,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643056,
+          "end_exclusive": 643114,
+          "sha256": "e689651481988b1ce084af5c1c421a2c34b01185307e7647078719d44919f16b",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643426
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B121ER17",
+      "source_sha256": "e5c34af0be6ceacb1a2656569f373bdc7aaf7de52fcfb1be00f65158fd5c41bc",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765325,
+            765324,
+            765327,
+            765326
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765324,
+        765326
+      ],
+      "fuel_values": [
+        24960,
+        24960
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        189,
+        195,
+        223,
+        224
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 247870,
+          "end_exclusive": 247916,
+          "sha256": "416a48a10bbe0378e0d1c005ae1afa124a2ddf820c2c6205c22f6891d8c9f8fb",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33496,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248202,
+          "end_exclusive": 248246,
+          "sha256": "7d59c1d575ec1c696b05555be2ebc2c8463c181d4975a08b2ffdad66aaadf06d",
+          "decoded": {
+            "source_logical": 33565,
+            "output_logical": 33497,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642978,
+          "end_exclusive": 643026,
+          "sha256": "ef16ca51713c35b8f31230c62b09cce0f3c639184c3244dc96ea6731c8c74ed5",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765326,
+            "limit": 765330,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643090,
+          "end_exclusive": 643148,
+          "sha256": "5cb75985b58d1816ad9e477f2e58dc5f7ca27f4a1a18a395a22d7b570d6fb446",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765324,
+            "mode1": 765326,
+            "output_logical": 35468,
+            "addend": 765322,
+            "helper": 135282,
+            "helper_end": 135296,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643460
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+      },
+      "stock_checksum_status": "stored_table_mismatch"
+    },
+    {
+      "software": "B11KSS01",
+      "source_sha256": "95580b0242c75ac967144118fc506918873f9f8f615b7581c9039ad13e43e9ea",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        25000,
+        24200
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248058,
+          "end_exclusive": 248104,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248390,
+          "end_exclusive": 248434,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642986,
+          "end_exclusive": 643034,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643098,
+          "end_exclusive": 643156,
+          "sha256": "cf9fcf481ef95e8f3f44f1ad369f5884a4dd6200f974da1a92753f9a1ae9ac16",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135290,
+            "helper_end": 135304,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643468
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "9182a6523c848c807e06c74930780b5f0d708bf30a2a180fd018ef151b4de2a5"
+      },
+      "stock_checksum_status": "matches"
+    },
+    {
+      "software": "B13KSS02",
+      "source_sha256": "0486dac80f4d1f1ef66cdc55134b109c8013b2d2b7f878c7f16c331ab2aba076",
+      "source_markup": {
+        "fuel": {
+          "title": "Словные пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "raw",
+          "addr": [
+            765321,
+            765320,
+            765323,
+            765322
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        },
+        "vent": {
+          "title": "Байтовые пороги из разметки",
+          "unit": "ед. кода",
+          "formula": "u8",
+          "addr": [
+            728379,
+            728377,
+            728380,
+            728378
+          ],
+          "trust": "unverified",
+          "raw_units": true,
+          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+        }
+      },
+      "fuel_words": [
+        765320,
+        765322
+      ],
+      "fuel_values": [
+        25000,
+        24200
+      ],
+      "vent_slots": [
+        728379,
+        728377,
+        728380,
+        728378
+      ],
+      "vent_values": [
+        195,
+        197,
+        195,
+        202
+      ],
+      "blocks": {
+        "hysteresis0": {
+          "entry": 248058,
+          "end_exclusive": 248104,
+          "sha256": "774f7f5000e6c7ec0d15249875a866f0b6a0c2a72d372f793a4a3edea1698812",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33495,
+            "output_bit": 7,
+            "on": 728377,
+            "off": 728379
+          }
+        },
+        "hysteresis1": {
+          "entry": 248390,
+          "end_exclusive": 248434,
+          "sha256": "e99adc2a3a2f1c127c6cfbf8142c00e99866d6365f0abc73ba9fbc12dddcaa43",
+          "decoded": {
+            "source_logical": 33564,
+            "output_logical": 33496,
+            "output_bit": 0,
+            "on": 728378,
+            "off": 728380
+          }
+        },
+        "counter": {
+          "entry": 642986,
+          "end_exclusive": 643034,
+          "sha256": "efc9442f5245f3e9c53fe0e3eec16afee7a7d6dfc8cd70188eb09bcab19829fd",
+          "decoded": {
+            "source_logical": 63504,
+            "threshold": 765322,
+            "limit": 765326,
+            "counter_logical": 35470,
+            "flags_logical": 35472
+          }
+        },
+        "selected": {
+          "entry": 643098,
+          "end_exclusive": 643156,
+          "sha256": "cf9fcf481ef95e8f3f44f1ad369f5884a4dd6200f974da1a92753f9a1ae9ac16",
+          "decoded": {
+            "mode_logical": 35472,
+            "mode0": 765320,
+            "mode1": 765322,
+            "output_logical": 35468,
+            "addend": 765318,
+            "helper": 135290,
+            "helper_end": 135304,
+            "helper_sha256": "4bc28a68d3de1b547654e6038f58a53f8b3565451ed4b828aae3c27db53088a5",
+            "flag_word": 64788,
+            "request_bit": 11,
+            "also_set_bit": 10,
+            "source_logical": 63504,
+            "reset_logical": 35464,
+            "above_target": 643468
+          }
+        }
+      },
+      "problems": [],
+      "code_guard": {
+        "start": 0,
+        "end_exclusive": 720896,
+        "sha256": "ac2d52b6b9cfa55bd5ec4f22bad203895770ba9cc366c03ea0e15fa02b33de30"
+      },
+      "stock_checksum_status": "matches"
+    }
+  ],
+  "groups": [
+    {
+      "representative": "B120EQ16",
+      "members": [
+        "B120EQ16",
+        "B103ER12",
+        "B103EQ12",
+        "B104DQ17",
+        "B104DR17",
+        "B120ER16"
+      ]
+    },
+    {
+      "representative": "B174DT07",
+      "members": [
+        "B174DT07",
+        "B174DT06",
+        "B174DT05",
+        "B174CT04"
+      ]
+    },
+    {
+      "representative": "B174DR03",
+      "members": [
+        "B174DR03",
+        "B173CR03",
+        "B174CR03",
+        "B173DR01",
+        "B105DR10",
+        "B109DR02"
+      ]
+    },
+    {
+      "representative": "B114ER17",
+      "members": [
+        "B114ER17",
+        "B119DR02",
+        "B120ER19",
+        "B114ER18",
+        "B101CR02",
+        "B104CR01",
+        "B104CR02",
+        "B121ER17"
+      ]
+    },
+    {
+      "representative": "B126ES01",
+      "members": [
+        "B126ES01"
+      ]
+    },
+    {
+      "representative": "B119DQ01",
+      "members": [
+        "B119DQ01",
+        "B122HR01",
+        "B102CR06",
+        "B101CR01",
+        "B120ER17",
+        "B133ER17"
+      ]
+    },
+    {
+      "representative": "B105DQ09",
+      "members": [
+        "B105DQ09",
+        "B105DR09",
+        "B108DQ09",
+        "B108DR09"
+      ]
+    },
+    {
+      "representative": "B122HR91",
+      "members": [
+        "B122HR91"
+      ]
+    },
+    {
+      "representative": "22YC041S",
+      "members": [
+        "22YC041S"
+      ]
+    },
+    {
+      "representative": "B126ER02",
+      "members": [
+        "B126ER02"
+      ]
+    },
+    {
+      "representative": "B103CU03",
+      "members": [
+        "B103CU03"
+      ]
+    },
+    {
+      "representative": "22YB072S",
+      "members": [
+        "22YB072S"
+      ]
+    },
+    {
+      "representative": "B11KSS01",
+      "members": [
+        "B11KSS01",
+        "B13KSS02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "status": "research control only; not an approved user recipe",
+  "stock_sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+  "edits": [
+    {
+      "addr": 465272,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465273,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465274,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465275,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465276,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465277,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465278,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465279,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465320,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465321,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465322,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465323,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465324,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465325,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465326,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465327,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465280,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465281,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465282,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465283,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465284,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465286,
+      "stock": 140,
+      "off": 0
+    },
+    {
+      "addr": 465287,
+      "stock": 10,
+      "off": 0
+    },
+    {
+      "addr": 465328,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465329,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465330,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465331,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465332,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465333,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465334,
+      "stock": 164,
+      "off": 0
+    },
+    {
+      "addr": 465335,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 469268,
+      "stock": 129,
+      "off": 0
+    },
+    {
+      "addr": 469269,
+      "stock": 129,
+      "off": 0
+    },
+    {
+      "addr": 469270,
+      "stock": 153,
+      "off": 0
+    },
+    {
+      "addr": 469271,
+      "stock": 153,
+      "off": 0
+    },
+    {
+      "addr": 469272,
+      "stock": 153,
+      "off": 0
+    },
+    {
+      "addr": 469273,
+      "stock": 153,
+      "off": 0
+    },
+    {
+      "addr": 469274,
+      "stock": 153,
+      "off": 0
+    },
+    {
+      "addr": 469275,
+      "stock": 115,
+      "off": 0
+    },
+    {
+      "addr": 469276,
+      "stock": 97,
+      "off": 0
+    },
+    {
+      "addr": 469277,
+      "stock": 97,
+      "off": 0
+    },
+    {
+      "addr": 480507,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 480512,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 480513,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 480522,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 480527,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 480541,
+      "stock": 3,
+      "off": 0
+    },
+    {
+      "addr": 487648,
+      "stock": 88,
+      "off": 0
+    },
+    {
+      "addr": 487649,
+      "stock": 27,
+      "off": 0
+    },
+    {
+      "addr": 487654,
+      "stock": 50,
+      "off": 255
+    },
+    {
+      "addr": 487655,
+      "stock": 50,
+      "off": 255
+    },
+    {
+      "addr": 487656,
+      "stock": 50,
+      "off": 255
+    },
+    {
+      "addr": 487660,
+      "stock": 30,
+      "off": 255
+    },
+    {
+      "addr": 487790,
+      "stock": 125,
+      "off": 255
+    },
+    {
+      "addr": 487980,
+      "stock": 255,
+      "off": 0
+    },
+    {
+      "addr": 488196,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 489200,
+      "stock": 90,
+      "off": 255
+    },
+    {
+      "addr": 488442,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 488752,
+      "stock": 1,
+      "off": 0
+    },
+    {
+      "addr": 465285,
+      "stock": 10,
+      "off": 0
+    }
+  ],
+  "hardware_verified": false,
+  "whole_DK1_effect_verified": false,
+  "difference_from_original": "preserve stock axis byte 71971=41; zero retained data byte 71985"
+}

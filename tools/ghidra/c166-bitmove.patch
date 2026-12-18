@@ -1,0 +1,25 @@
+BMOV/BMOVN: flags describe the source bit, including BMOVN before negation.
+Siemens C166 Instruction Set Manual v1.2, pages 45-46.
+Apply after c166-module.patch; rebuild SLEIGH and reopen Ghidra.
+Module license: MIT, Copyright (c) 2024 Keyhan Asadi.
+
+--- a/data/languages/c166.sinc
++++ b/data/languages/c166.sinc
+@@ -965,7 +965,7 @@
+ :bmov BitoffAddrZ^"."^bit_z, BitoffAddr^"."^bit_q is ExtCountDec & op=0x4a & BitoffAddr; BitoffAddrZ & bit_z & bit_q {
+ 	local z_bit:2 = (BitoffAddrZ & (1<< bit_z)) >> bit_z;
+ 	local q_bit:2 = (BitoffAddr & (1<< bit_q)) >> bit_q;
+-	setBitClearFlags(z_bit);
++	setBitClearFlags(q_bit);
+ 	SetBitValue(BitoffAddrZ, bit_z, q_bit);
+ }
+ 
+@@ -975,7 +975,7 @@
+ :bmovn BitoffAddrZ^"."^bit_z, BitoffAddr^"."^bit_q is ExtCountDec & op=0x3a & BitoffAddr; BitoffAddrZ & bit_z & bit_q {
+ 	local z_bit:2 = (BitoffAddrZ & (1<< bit_z)) >> bit_z;
+ 	local q_bit:2 = (BitoffAddr & (1<< bit_q)) >> bit_q;
+-	setBitClearFlags(z_bit);
++	setBitClearFlags(q_bit);
+ 	SetBitValue(BitoffAddrZ, bit_z, (q_bit ^ 1));
+ }
+ 

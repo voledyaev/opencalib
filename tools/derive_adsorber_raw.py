@@ -177,7 +177,6 @@ def derive_immo(im: Img):
     bit = uniq(b for _, b in a)
     if not isinstance(bit, bytes):
         return {"err": f"бит разрешения неоднозначен {bit}"}
-    flag = uniq(x for x, _ in a)
     b = [u16(x.group(1), 0) for x in RE_IMMO_B.finditer(im.code()) if x.group(2) == bit]
     allreads = a + [(x, bit) for x in b]
     flag_all = uniq(x for x, _ in allreads)

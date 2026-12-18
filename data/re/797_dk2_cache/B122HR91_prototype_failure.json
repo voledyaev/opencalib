@@ -1,0 +1,66 @@
+{
+  "software": "B122HR91",
+  "module_cases": [
+    {
+      "module": "Capacity",
+      "variant": 0,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 0,
+      "cases": 384
+    },
+    {
+      "module": "Hold",
+      "variant": 0,
+      "cases": 1248
+    },
+    {
+      "module": "Capacity",
+      "variant": 1,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 1,
+      "cases": 384
+    },
+    {
+      "module": "Hold",
+      "variant": 1,
+      "cases": 1248
+    }
+  ],
+  "source_sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+  "variants": [
+    "stock",
+    "classes_only",
+    "full_existing22"
+  ],
+  "indices": [
+    15,
+    16,
+    19,
+    31
+  ],
+  "observations": [
+    "MODULE Capacity variant=0 cases=96",
+    "MODULE Update variant=0 cases=384",
+    "OUTCOMES Hold variant=0 cleared=1416 selected3=8568 selected7=0",
+    "MODULE Hold variant=0 cases=1248",
+    "VARIANT 0 completed",
+    "MODULE Capacity variant=1 cases=96",
+    "MODULE Update variant=1 cases=384",
+    "OUTCOMES Hold variant=1 cleared=1416 selected3=8568 selected7=0",
+    "MODULE Hold variant=1 cases=1248"
+  ],
+  "errors": [
+    "ERROR REPORT SCRIPT ERROR:  (HeadlessAnalyzer) java.lang.Exception: class0 reply mismatch index=15 mode=7"
+  ],
+  "hardware_executed": false,
+  "transport_executed": false,
+  "source_program_modified": false,
+  "classification": "prototype_expected_RAM_adapter_missing_1285",
+  "resolution": "ClassZero expected low report byte used unrelocated1285 while high byte used R(1284); corrected both bytes via measured report-block relocation. Native predicate/selection code unchanged."
+}

@@ -1,0 +1,209 @@
+{
+ "software": "I429RF02",
+ "sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+ "decoder_sha256": "5315e7cdb409c02eeb8128bb707baf0dd7bed6d314e60dd9a9fafbccc73cf366",
+ "script_sha256": "a8685f227543415bd3267b76f0ffde594a7c49e7c2a636d15e61f876150ac7b4",
+ "parent_sha256": "4cb796468dba688c37d46091c764e23d363a18d5ecfb56c5a4dd7e62a70abccc",
+ "move_psw_controls": 42,
+ "scope": "Eight lookup inputs per distinct helper on synthetic axis/cell copies. CF06 nested arithmetic uses a bridged CALLS/RETS frame. No physical meaning, caller reachability or hardware claim.",
+ "probes": [
+  {
+   "helper": 196316,
+   "descriptor": 141216,
+   "axis_width": 2,
+   "value_width": 1,
+   "signed_values": false,
+   "signed_axis": false,
+   "points": 5,
+   "witnesses": {
+    "forward": [
+     124,
+     128,
+     132
+    ],
+    "reverse": [
+     132,
+     128,
+     124
+    ],
+    "high_axis_clamps": [
+     11,
+     15
+    ]
+   },
+   "byte_extensions": [
+    "2ff0a=movbz",
+    "2ff1e=movbz",
+    "2ff3e=movbz",
+    "2ff44=movbz"
+   ],
+   "nested_division": false
+  },
+  {
+   "helper": 198948,
+   "descriptor": 258942,
+   "axis_width": 2,
+   "value_width": 2,
+   "signed_values": false,
+   "signed_axis": false,
+   "points": 4,
+   "witnesses": {
+    "forward": [
+     32764,
+     32768,
+     32772
+    ],
+    "reverse": [
+     32772,
+     32768,
+     32764
+    ],
+    "high_axis_clamps": [
+     11,
+     14
+    ]
+   },
+   "byte_extensions": [
+    "30954=movbz"
+   ],
+   "nested_division": false
+  },
+  {
+   "helper": 199090,
+   "descriptor": 138414,
+   "axis_width": 1,
+   "value_width": 1,
+   "signed_values": true,
+   "signed_axis": false,
+   "points": 5,
+   "witnesses": {
+    "forward": [
+     124,
+     0,
+     132
+    ],
+    "reverse": [
+     132,
+     0,
+     124
+    ],
+    "high_axis_clamps": [
+     11,
+     15
+    ]
+   },
+   "byte_extensions": [
+    "309da=movbz",
+    "309f0=movbz",
+    "30a10=movbs",
+    "30a16=movbz",
+    "30a1c=movbz",
+    "30a24=movbs",
+    "30a28=movbz"
+   ],
+   "nested_division": false
+  },
+  {
+   "helper": 199234,
+   "descriptor": 258842,
+   "axis_width": 2,
+   "value_width": 1,
+   "signed_values": true,
+   "signed_axis": false,
+   "points": 6,
+   "witnesses": {
+    "forward": [
+     124,
+     0,
+     132
+    ],
+    "reverse": [
+     132,
+     0,
+     124
+    ],
+    "high_axis_clamps": [
+     11,
+     16
+    ]
+   },
+   "byte_extensions": [
+    "30a70=movbz",
+    "30a84=movbz",
+    "30ab0=movbs",
+    "30ab2=movbs",
+    "30ad0=movbs",
+    "30ad2=movbs"
+   ],
+   "nested_division": false
+  },
+  {
+   "helper": 246338,
+   "descriptor": 123308,
+   "axis_width": 1,
+   "value_width": 1,
+   "signed_values": false,
+   "signed_axis": false,
+   "points": 3,
+   "witnesses": {
+    "forward": [
+     124,
+     128,
+     132
+    ],
+    "reverse": [
+     132,
+     128,
+     124
+    ],
+    "high_axis_clamps": [
+     11,
+     13
+    ]
+   },
+   "byte_extensions": [
+    "3c26a=movbz",
+    "3c280=movbz",
+    "3c2a0=movbz",
+    "3c2a6=movbz",
+    "3c2ac=movbz",
+    "3c2b4=movbz",
+    "3c2b8=movbz"
+   ],
+   "nested_division": false
+  },
+  {
+   "helper": 307818,
+   "descriptor": 122786,
+   "axis_width": 1,
+   "value_width": 2,
+   "signed_values": false,
+   "signed_axis": false,
+   "points": 4,
+   "witnesses": {
+    "forward": [
+     32764,
+     32768,
+     32772
+    ],
+    "reverse": [
+     32772,
+     32768,
+     32764
+    ],
+    "high_axis_clamps": [
+     11,
+     14
+    ]
+   },
+   "byte_extensions": [
+    "4b292=movbz",
+    "4b2aa=movbz",
+    "4b2d0=movbz",
+    "4b2d2=movbz",
+    "4b2dc=movbz"
+   ],
+   "nested_division": false
+  }
+ ]
+}

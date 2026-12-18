@@ -1,0 +1,545 @@
+{
+  "I327RC07": {
+    "factory_sha256": "fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457",
+    "function_entry": 335866,
+    "prefix_entry": 335876,
+    "prefix_stop": 336058,
+    "diagnostic_call": 336054,
+    "diagnostic_target": 334496,
+    "ranges": [
+      {
+        "role": "event_prologue",
+        "start": 335866,
+        "length": 10,
+        "sha256": "72ccf11a2141c6d219bc3296507ef7157f1c4d99545512547e512a74de862694"
+      },
+      {
+        "role": "event_prefix",
+        "start": 335876,
+        "length": 182,
+        "sha256": "495926b2e5fd6bf9e16ca1edb37ed67c5fb1621d5927c5642c4f80df7a80480c"
+      },
+      {
+        "role": "diagnostic",
+        "start": 334496,
+        "length": 1014,
+        "sha256": "847648e36f21b3b2fe9d142f2a21fe7da716e871710fceb4361f9b4f4648b644"
+      },
+      {
+        "role": "event_mask",
+        "start": 394226,
+        "length": 1,
+        "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+      },
+      {
+        "role": "capture_window",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "monitor_total_threshold",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      },
+      {
+        "role": "monitor_visit_threshold",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      },
+      {
+        "role": "event_caller_0",
+        "start": 117884,
+        "length": 4,
+        "sha256": "dffa01e441051c904b5ea995690126846c446b0fc394f44e46546cd9489c5033"
+      }
+    ],
+    "downstream_binding": {
+      "factory_sha256": "fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457",
+      "ranges": [
+        {
+          "role": "diagnostic_51aa0",
+          "start": 334496,
+          "length": 1014,
+          "sha256": "847648e36f21b3b2fe9d142f2a21fe7da716e871710fceb4361f9b4f4648b644"
+        },
+        {
+          "role": "producer_2c3dc",
+          "start": 181212,
+          "length": 668,
+          "sha256": "60bfb84d09263540928c78863beefbe5c16cfe6fb75d1b008ac1a7cdca326ae7"
+        },
+        {
+          "role": "producer_helper_2fe1c",
+          "start": 196124,
+          "length": 142,
+          "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+        },
+        {
+          "role": "producer_helper_55d66",
+          "start": 351590,
+          "length": 150,
+          "sha256": "ab2b1eda8f3d23879ff9d68cf4d3b3a53002c1abfe337598cf6d039d47d19291"
+        },
+        {
+          "role": "export_4e244",
+          "start": 320068,
+          "length": 16,
+          "sha256": "1723c35c0f37ce787e4b37562419d1ee522ecf661aac23f39658667d6268ef50"
+        },
+        {
+          "role": "other_flag_writer_3d310",
+          "start": 250640,
+          "length": 124,
+          "sha256": "6f2966a727a6a9eb4f92300487a927e70aef4e7be57af22dad5a698971e30fe1"
+        },
+        {
+          "role": "translation_2e3da",
+          "start": 189402,
+          "length": 82,
+          "sha256": "7ccf4bbe22fd1c93761de4b84fb4caf3d2a90c106db53847f3400bbb20698ce0"
+        },
+        {
+          "role": "mask",
+          "start": 431343,
+          "length": 62,
+          "sha256": "b105295f8ab345208a29cb79c55bda0ebbf31cb3f0846ce96184b9c38dd4ac89"
+        },
+        {
+          "role": "code_table_0",
+          "start": 431626,
+          "length": 126,
+          "sha256": "bb29776e41130f0479be9669d6e589ee860fbf098f03306de3da2789af8cb036"
+        },
+        {
+          "role": "code_table_1",
+          "start": 431752,
+          "length": 126,
+          "sha256": "3abfd31c268fd68d03af832a0a582ef77a10174ad424eb6d477101e5a6ee795a"
+        },
+        {
+          "role": "code_table_2",
+          "start": 431878,
+          "length": 126,
+          "sha256": "956b92e81447c2a651ca5a411fcb54b72f25d22c44ceb0675d72fdcd755a7a5d"
+        },
+        {
+          "role": "code_table_3",
+          "start": 432004,
+          "length": 126,
+          "sha256": "f6b245e3b8c0f81f78295f60966ca82238991c989876ade737abe6bb4914b20f"
+        },
+        {
+          "role": "calibration_60476",
+          "start": 394358,
+          "length": 2,
+          "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+        },
+        {
+          "role": "calibration_6047c",
+          "start": 394364,
+          "length": 1,
+          "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+        },
+        {
+          "role": "calibration_6047e",
+          "start": 394366,
+          "length": 2,
+          "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+        },
+        {
+          "role": "calibration_605c0",
+          "start": 394688,
+          "length": 1,
+          "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+        },
+        {
+          "role": "calibration_605c2",
+          "start": 394690,
+          "length": 2,
+          "sha256": "8d60ef9eaf025bc437515679057491fa806dd99123deda157720c6e29ec53951"
+        },
+        {
+          "role": "calibration_605c4",
+          "start": 394692,
+          "length": 2,
+          "sha256": "2b72f0bafd7ebbd87e1378120b52fc816ae554f82b3a7639cc7463287cc04d92"
+        },
+        {
+          "role": "calibration_606a6",
+          "start": 394918,
+          "length": 4,
+          "sha256": "0183be171532e316762b7a1fe6912977d54847f85f6ccd49135841e600cc6511"
+        }
+      ],
+      "producer_binding": {
+        "factory_sha256": "fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457",
+        "entry": 181276,
+        "joint": 181574,
+        "helper": 351590,
+        "call": 181368,
+        "ranges": [
+          {
+            "role": "main",
+            "start": 181276,
+            "length": 522,
+            "sha256": "683123113c4313ccb42e7971775042889d805fe3c029a7545d4a5d0db3b45b63"
+          },
+          {
+            "role": "helper",
+            "start": 351590,
+            "length": 150,
+            "sha256": "ab2b1eda8f3d23879ff9d68cf4d3b3a53002c1abfe337598cf6d039d47d19291"
+          },
+          {
+            "role": "descriptor",
+            "start": 176000,
+            "length": 10,
+            "sha256": "9ff90e85c79ab95f86952709ec8424e3ea044a3fecf1668e98975639423cf6b4"
+          },
+          {
+            "role": "axis",
+            "start": 414265,
+            "length": 16,
+            "sha256": "a46d3cd7d2064c2fa8fd2bea64c6084634f056252f23466e18c317ea0ec4d516"
+          },
+          {
+            "role": "values",
+            "start": 430822,
+            "length": 32,
+            "sha256": "73739ea3b0b794b86139d7a8c388d17eb0ebc77d786251c4af57dc0de1378e3f"
+          },
+          {
+            "role": "source_main",
+            "start": 181212,
+            "length": 586,
+            "sha256": "f028161098d8fdf7d171f628c3520cbd60a4294eafe4b8ef3522f178ed8dff8f"
+          },
+          {
+            "role": "source_helper",
+            "start": 196124,
+            "length": 142,
+            "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+          },
+          {
+            "role": "source_descriptor",
+            "start": 176010,
+            "length": 10,
+            "sha256": "21aac577865b4de9d9f7c523d214035d3901b6e4328ef550edee2b34690a5aa3"
+          },
+          {
+            "role": "source_axis",
+            "start": 411440,
+            "length": 32,
+            "sha256": "fc70b50f4a1a729b3f755ddeb920c151312403c4c0977218c7cd80ff7cf6c395"
+          },
+          {
+            "role": "source_values",
+            "start": 421558,
+            "length": 32,
+            "sha256": "456a70273142c72a8a65d55ab98ee903d6297f6b71ac1b94ba09b889c601cfb6"
+          }
+        ],
+        "source_entry": 181212,
+        "source_call": 181248,
+        "source_helper": 196124
+      },
+      "diagnostic_entry": 334496,
+      "export_entry": 320068,
+      "other_flag_writer": 250640,
+      "other_flag_counter": 41600
+    }
+  },
+  "I327RA01": {
+    "factory_sha256": "f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724",
+    "function_entry": 335022,
+    "prefix_entry": 335028,
+    "prefix_stop": 335210,
+    "diagnostic_call": 335206,
+    "diagnostic_target": 333652,
+    "ranges": [
+      {
+        "role": "event_prologue",
+        "start": 335022,
+        "length": 6,
+        "sha256": "c7dc6a9aab449d48f508bb7b6d2671bceb70f16469c83fcb289b3d1cd632c73a"
+      },
+      {
+        "role": "event_prefix",
+        "start": 335028,
+        "length": 182,
+        "sha256": "4dcd7e43d5525f3ee41a0135c40c3511d57e2a9396958fb19b07b33696c765df"
+      },
+      {
+        "role": "diagnostic",
+        "start": 333652,
+        "length": 1014,
+        "sha256": "8847bf925f58ccc66448e4bc452068e7b88fc19174a64cab8695d69a0a3b5ed3"
+      },
+      {
+        "role": "event_mask",
+        "start": 394226,
+        "length": 1,
+        "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+      },
+      {
+        "role": "capture_window",
+        "start": 394358,
+        "length": 2,
+        "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+      },
+      {
+        "role": "monitor_total_threshold",
+        "start": 394366,
+        "length": 2,
+        "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+      },
+      {
+        "role": "monitor_visit_threshold",
+        "start": 394364,
+        "length": 1,
+        "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      },
+      {
+        "role": "event_caller_0",
+        "start": 117166,
+        "length": 4,
+        "sha256": "5f36d5a36f7af14d6e67a666a8ebbef93c8649a50199efd9ae72d1f85d24279c"
+      }
+    ],
+    "downstream_binding": {
+      "factory_sha256": "f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724",
+      "ranges": [
+        {
+          "role": "diagnostic_51754",
+          "start": 333652,
+          "length": 1014,
+          "sha256": "8847bf925f58ccc66448e4bc452068e7b88fc19174a64cab8695d69a0a3b5ed3"
+        },
+        {
+          "role": "producer_2c502",
+          "start": 181506,
+          "length": 350,
+          "sha256": "f304341937f970ec76b56e44c9a6dea6391690b30f4ef7bc535d95cd0096408c"
+        },
+        {
+          "role": "producer_helper_2fdee",
+          "start": 196078,
+          "length": 142,
+          "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+        },
+        {
+          "role": "producer_helper_55150",
+          "start": 348496,
+          "length": 150,
+          "sha256": "ab2b1eda8f3d23879ff9d68cf4d3b3a53002c1abfe337598cf6d039d47d19291"
+        },
+        {
+          "role": "export_4dd90",
+          "start": 318864,
+          "length": 16,
+          "sha256": "093d44f0e81ef443c5cbd2e9d3e56f2ee78a91d89950282b9b63f46b8e25fcfe"
+        },
+        {
+          "role": "other_flag_writer_3d310",
+          "start": 250640,
+          "length": 124,
+          "sha256": "16965a99a3f6c89b7f4ce46e2f6a11813ede48ea4b2844adc6656f3665e54f06"
+        },
+        {
+          "role": "translation_2e3ac",
+          "start": 189356,
+          "length": 82,
+          "sha256": "7ccf4bbe22fd1c93761de4b84fb4caf3d2a90c106db53847f3400bbb20698ce0"
+        },
+        {
+          "role": "mask",
+          "start": 431343,
+          "length": 62,
+          "sha256": "0a8bf9a37fccfe6826fce9def9e661f541def104a368e21c4f42901677522d83"
+        },
+        {
+          "role": "code_table_0",
+          "start": 431626,
+          "length": 126,
+          "sha256": "9c2ad516136b8871092f1e453c7f8626f38fc0c7b440d942f799d1f70bc94f95"
+        },
+        {
+          "role": "code_table_1",
+          "start": 431752,
+          "length": 126,
+          "sha256": "eea5159f1406afd39fbdf392ab8ff776ceaa5bb3e72009f2949f53e56b7ca3c2"
+        },
+        {
+          "role": "code_table_2",
+          "start": 431878,
+          "length": 126,
+          "sha256": "956b92e81447c2a651ca5a411fcb54b72f25d22c44ceb0675d72fdcd755a7a5d"
+        },
+        {
+          "role": "code_table_3",
+          "start": 432004,
+          "length": 126,
+          "sha256": "f6b245e3b8c0f81f78295f60966ca82238991c989876ade737abe6bb4914b20f"
+        },
+        {
+          "role": "calibration_60476",
+          "start": 394358,
+          "length": 2,
+          "sha256": "4307fbbb7e5b7c8f0339b060d171c49c881901d78ab712e60d805af9f9dc4ca1"
+        },
+        {
+          "role": "calibration_6047c",
+          "start": 394364,
+          "length": 1,
+          "sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+        },
+        {
+          "role": "calibration_6047e",
+          "start": 394366,
+          "length": 2,
+          "sha256": "512f843c7b45913b2109e87cb29cc3857d2dcb48a02d304515e1e5eabd64bd29"
+        },
+        {
+          "role": "calibration_605c0",
+          "start": 394688,
+          "length": 1,
+          "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+        },
+        {
+          "role": "calibration_605c2",
+          "start": 394690,
+          "length": 2,
+          "sha256": "8d60ef9eaf025bc437515679057491fa806dd99123deda157720c6e29ec53951"
+        },
+        {
+          "role": "calibration_605c4",
+          "start": 394692,
+          "length": 2,
+          "sha256": "2b72f0bafd7ebbd87e1378120b52fc816ae554f82b3a7639cc7463287cc04d92"
+        },
+        {
+          "role": "calibration_606a6",
+          "start": 394918,
+          "length": 4,
+          "sha256": "0183be171532e316762b7a1fe6912977d54847f85f6ccd49135841e600cc6511"
+        }
+      ],
+      "producer_binding": {
+        "kind": "early",
+        "factory_sha256": "f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724",
+        "entry": 181506,
+        "window": 181750,
+        "stop": 181856,
+        "calls": [
+          {
+            "call": 181542,
+            "helper": 196078
+          },
+          {
+            "call": 181664,
+            "helper": 348496
+          }
+        ],
+        "ranges": [
+          {
+            "role": "early_main",
+            "start": 181506,
+            "length": 350,
+            "sha256": "f304341937f970ec76b56e44c9a6dea6391690b30f4ef7bc535d95cd0096408c"
+          },
+          {
+            "role": "early_helper0",
+            "start": 196078,
+            "length": 142,
+            "sha256": "d73e355009dae8e905fa927b007c66fe935a2c36910bda0e7fb65634402ef32c"
+          },
+          {
+            "role": "early_helper1",
+            "start": 348496,
+            "length": 150,
+            "sha256": "ab2b1eda8f3d23879ff9d68cf4d3b3a53002c1abfe337598cf6d039d47d19291"
+          },
+          {
+            "role": "early_secondary",
+            "start": 327790,
+            "length": 20,
+            "sha256": "063deed82b14757005a21cc30b7fb10efd375da918edf7f83cf8621b814253ca"
+          },
+          {
+            "role": "early_arithmetic",
+            "start": 331850,
+            "length": 38,
+            "sha256": "e30b397b411d88484b60e69fa9754133aca91fbc330e575a98e463bb4a8886ba"
+          },
+          {
+            "role": "descriptor_0",
+            "start": 176478,
+            "length": 10,
+            "sha256": "21aac577865b4de9d9f7c523d214035d3901b6e4328ef550edee2b34690a5aa3"
+          },
+          {
+            "role": "axis_0",
+            "start": 411440,
+            "length": 32,
+            "sha256": "fc70b50f4a1a729b3f755ddeb920c151312403c4c0977218c7cd80ff7cf6c395"
+          },
+          {
+            "role": "values_0",
+            "start": 421558,
+            "length": 32,
+            "sha256": "456a70273142c72a8a65d55ab98ee903d6297f6b71ac1b94ba09b889c601cfb6"
+          },
+          {
+            "role": "descriptor_1",
+            "start": 176468,
+            "length": 10,
+            "sha256": "9ff90e85c79ab95f86952709ec8424e3ea044a3fecf1668e98975639423cf6b4"
+          },
+          {
+            "role": "axis_1",
+            "start": 414265,
+            "length": 16,
+            "sha256": "a46d3cd7d2064c2fa8fd2bea64c6084634f056252f23466e18c317ea0ec4d516"
+          },
+          {
+            "role": "values_1",
+            "start": 430822,
+            "length": 32,
+            "sha256": "73739ea3b0b794b86139d7a8c388d17eb0ebc77d786251c4af57dc0de1378e3f"
+          },
+          {
+            "role": "calibration_601e4",
+            "start": 393700,
+            "length": 4,
+            "sha256": "42c9a8fbe263890f63f3cca7ca3448bcb113707662d156b915b8ab4ee8dc1a6c"
+          },
+          {
+            "role": "calibration_601ea",
+            "start": 393706,
+            "length": 4,
+            "sha256": "4e2235ca3af1db87aede9b9d7ee81c120366aa34bbf69e771a6e6f1b4b3ab8fb"
+          },
+          {
+            "role": "calibration_601f6",
+            "start": 393718,
+            "length": 2,
+            "sha256": "7991e5727f4e5f4d6d8e679e6a685215d141d123b35f24cbbaaabe1f6f0018a5"
+          },
+          {
+            "role": "calibration_6066a",
+            "start": 394858,
+            "length": 2,
+            "sha256": "c3aefc14ee1131201d705d4da641e4729e40fcd15a0d80015a9deba1164959f9"
+          }
+        ]
+      },
+      "diagnostic_entry": 333652,
+      "export_entry": 318864,
+      "other_flag_writer": 250640,
+      "other_flag_counter": 41612
+    }
+  }
+}

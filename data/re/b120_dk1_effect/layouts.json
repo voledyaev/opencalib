@@ -1,0 +1,123 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "structures": [
+    {
+      "kind": "2D_u8_values_u8_axes",
+      "values": 728062,
+      "rows": 12,
+      "columns": 16,
+      "row_stride": 16,
+      "row_count_address": 721096,
+      "row_axis": 721097,
+      "column_count_address": 721040,
+      "column_axis": 721041,
+      "row_axis_values": [
+        13,
+        27,
+        40,
+        53,
+        60,
+        67,
+        73,
+        80,
+        87,
+        93,
+        100,
+        107
+      ],
+      "column_axis_values": [
+        15,
+        20,
+        25,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        108,
+        113,
+        125,
+        138,
+        150,
+        155
+      ],
+      "axis_helper": 139766,
+      "lookup_helper": 144668,
+      "axis_writer": 162010,
+      "consumer": 245728,
+      "ram_output": 1000190,
+      "downstream_output": 1000188,
+      "recipe_data_constant": 128,
+      "purpose": "unknown",
+      "physical_units_verified": false
+    },
+    {
+      "kind": "1D_u8_axis_u8_values",
+      "header": 723795,
+      "count": 8,
+      "axis": 723796,
+      "values": 723804,
+      "axis_values": [
+        23,
+        44,
+        65,
+        91,
+        118,
+        144,
+        177,
+        196
+      ],
+      "lookup_helper": 140688,
+      "recipe_data_constant": 0,
+      "purpose": "unknown",
+      "physical_units_verified": false
+    },
+    {
+      "kind": "1D_u8_axis_u8_values",
+      "header": 723812,
+      "count": 8,
+      "axis": 723813,
+      "values": 723821,
+      "axis_values": [
+        15,
+        20,
+        30,
+        50,
+        75,
+        100,
+        125,
+        150
+      ],
+      "lookup_helper": 140688,
+      "recipe_data_constant": 0,
+      "purpose": "unknown",
+      "physical_units_verified": false
+    },
+    {
+      "kind": "1D_u8_axis_u8_values",
+      "header": 727778,
+      "count": 10,
+      "axis": 727779,
+      "values": 727789,
+      "axis_values": [
+        25,
+        38,
+        50,
+        63,
+        75,
+        88,
+        100,
+        113,
+        125,
+        150
+      ],
+      "lookup_helper": 140688,
+      "recipe_data_constant": 0,
+      "purpose": "unknown",
+      "physical_units_verified": false
+    }
+  ]
+}

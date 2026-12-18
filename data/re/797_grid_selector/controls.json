@@ -1,0 +1,2921 @@
+{
+ "sla_sha256": "5315e7cdb409c02eeb8128bb707baf0dd7bed6d314e60dd9a9fafbccc73cf366",
+ "java_sha256": {
+  "Probe797GridSelector.java": "32b9c91b457418acc17d3159d007ee929129fb76fe65c9d922b267baa9a5b6a0",
+  "Probe797Maps2d.java": "6b4f1249dd8da39743df36f4231072aee6cb18dd76c7f23b8fd485b295dfceab",
+  "ProbeMoveFlags.java": "c97da93c58f6e1c5a848f1470df9c04765de37a4aac650756e802820303f399b",
+  "VerifyImage.java": "eadda79ef9798501688f2a5838597ede3614a966fe11b51c855dad741a797537"
+ },
+ "profiles": [
+  {
+   "software": "B120EQ16",
+   "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+   "entry": 668028,
+   "source_read": 668042,
+   "store": 668070,
+   "end": 668076,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668076,
+    668082,
+    668088
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B103ER12",
+   "sha256": "24bfc8c1d9f8a1b59100501574a7f3222b96d2258cc874ac2fffffc4b3eec581",
+   "entry": 668088,
+   "source_read": 668102,
+   "store": 668130,
+   "end": 668136,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668136,
+    668142,
+    668148
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B103EQ12",
+   "sha256": "0d9539aec327d8e048f4c17beee7bbf5047fd0e3edb2760cb7007c77f29d6d2f",
+   "entry": 668028,
+   "source_read": 668042,
+   "store": 668070,
+   "end": 668076,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668076,
+    668082,
+    668088
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B104DQ17",
+   "sha256": "b5d16ca26078d9198afa26c6f19747649fbe1af111ab357ec5dc33172014553f",
+   "entry": 668028,
+   "source_read": 668042,
+   "store": 668070,
+   "end": 668076,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668076,
+    668082,
+    668088
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B104DR17",
+   "sha256": "5d8306d1b9f0a1b42689c1bed101e827f2674f2edcdac630bcd506eefdcecd8c",
+   "entry": 668088,
+   "source_read": 668102,
+   "store": 668130,
+   "end": 668136,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668136,
+    668142,
+    668148
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B105DQ09",
+   "sha256": "a1ca3d954924cc2e2a5d77f03a806e8145c6809e52852d1b5a16730ee770da3f",
+   "entry": 668154,
+   "source_read": 668168,
+   "store": 668196,
+   "end": 668202,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668202,
+    668208,
+    668214
+   ],
+   "selector_direct_reads": [
+    160846,
+    173810,
+    192514,
+    230858,
+    230948,
+    231156,
+    231198,
+    231236,
+    231262,
+    231316,
+    231346,
+    231376,
+    231408,
+    231434,
+    231460,
+    231486,
+    232612,
+    232644,
+    232704,
+    232746,
+    232774,
+    232822,
+    232864,
+    234068,
+    234214
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169450,
+     169620,
+     169704,
+     169788
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230880,
+    230970,
+    231178,
+    234090,
+    234236
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B105DR09",
+   "sha256": "ac978a95e030ed0cb80a7b81ee33d8350a0af76faa99adbf6d13e301eb06865e",
+   "entry": 668220,
+   "source_read": 668234,
+   "store": 668262,
+   "end": 668268,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668268,
+    668274,
+    668280
+   ],
+   "selector_direct_reads": [
+    160846,
+    173810,
+    192514,
+    230858,
+    230948,
+    231156,
+    231198,
+    231236,
+    231262,
+    231316,
+    231346,
+    231376,
+    231408,
+    231434,
+    231460,
+    231486,
+    232612,
+    232644,
+    232704,
+    232746,
+    232774,
+    232822,
+    232864,
+    234068,
+    234214
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169450,
+     169620,
+     169704,
+     169788
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230880,
+    230970,
+    231178,
+    234090,
+    234236
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B108DQ09",
+   "sha256": "2fc5f4561c45d3392ba6e835945aaef41795f84b29ab621103a9f12d7b823ee3",
+   "entry": 668154,
+   "source_read": 668168,
+   "store": 668196,
+   "end": 668202,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668202,
+    668208,
+    668214
+   ],
+   "selector_direct_reads": [
+    160846,
+    173810,
+    192514,
+    230858,
+    230948,
+    231156,
+    231198,
+    231236,
+    231262,
+    231316,
+    231346,
+    231376,
+    231408,
+    231434,
+    231460,
+    231486,
+    232612,
+    232644,
+    232704,
+    232746,
+    232774,
+    232822,
+    232864,
+    234068,
+    234214
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169450,
+     169620,
+     169704,
+     169788
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230880,
+    230970,
+    231178,
+    234090,
+    234236
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B108DR09",
+   "sha256": "0cfbff13f8927d5fa7600754edc386cdc5593bf7df1645305646cea55f9f7e00",
+   "entry": 668220,
+   "source_read": 668234,
+   "store": 668262,
+   "end": 668268,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668268,
+    668274,
+    668280
+   ],
+   "selector_direct_reads": [
+    160846,
+    173810,
+    192514,
+    230858,
+    230948,
+    231156,
+    231198,
+    231236,
+    231262,
+    231316,
+    231346,
+    231376,
+    231408,
+    231434,
+    231460,
+    231486,
+    232612,
+    232644,
+    232704,
+    232746,
+    232774,
+    232822,
+    232864,
+    234068,
+    234214
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169450,
+     169620,
+     169704,
+     169788
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230880,
+    230970,
+    231178,
+    234090,
+    234236
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B120ER16",
+   "sha256": "bcdbad206916ee6fef993f2763e3c6a77d77e7aed6bf0c4f1464ae9895c9a06c",
+   "entry": 668088,
+   "source_read": 668102,
+   "store": 668130,
+   "end": 668136,
+   "body_sha256": "a2f7d2f0c26672e28c3175b647d26e4992ede45ef2f1c96eed90111ca9dc30d0",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63597,
+   "direct_writer_call_stubs": [
+    668136,
+    668142,
+    668148
+   ],
+   "selector_direct_reads": [
+    160846,
+    173634,
+    192338,
+    230682,
+    230772,
+    230980,
+    231022,
+    231060,
+    231086,
+    231140,
+    231170,
+    231200,
+    231232,
+    231258,
+    231284,
+    231310,
+    232436,
+    232468,
+    232528,
+    232570,
+    232598,
+    232646,
+    232688,
+    233892,
+    234038
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     600152
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169274,
+     169444,
+     169528,
+     169612
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230704,
+    230794,
+    231002,
+    233914,
+    234060
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174DT07",
+   "sha256": "7bf67dd6045524f941b19ebe7a99fcbf25431d0cfcb77f33c68f88c5c03cb8b0",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160538,
+    173656,
+    192366,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169296,
+     169466,
+     169550,
+     169634
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174DT06",
+   "sha256": "907ecaa3a25df15c22fc71d0cc11ce520f4ffdf504dea6232aa1e29e782ad55c",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160538,
+    173656,
+    192366,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169296,
+     169466,
+     169550,
+     169634
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174DT05",
+   "sha256": "f0c9f7c9cdca3a44cf38858aa9cc1eba9918bca0bac704acc733475b3a2739cb",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160538,
+    173656,
+    192366,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169296,
+     169466,
+     169550,
+     169634
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174CT04",
+   "sha256": "4f3dec0b5704ed8b0deb7adf3c85e619218de1462c8813d277b64c78a465a8b1",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160538,
+    173656,
+    192366,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169296,
+     169466,
+     169550,
+     169634
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174DR03",
+   "sha256": "2faa3bb7a0c4bbaf195a84240d1d427702fdd670bacdfa5e3f2fde4f52e3ca6e",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B173CR03",
+   "sha256": "1a57a69ba71703f3da42eccf65e3ee5fec5b8f14ddf414638ba90b8549c7f6d1",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B114ER17",
+   "sha256": "b935d64821d9668104fb6ca8d747da379a6c3a08a4dffdf83601b9479529a60d",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B174CR03",
+   "sha256": "ae2e36f8a1b834b2f19dce4d6f3f7bd43b77c9166d1adf65ce91679db0b4e0c9",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B173DR01",
+   "sha256": "ebf30befc57b58a2bdfcaee791e473de03afcd8a6b918ff44e82c36a10aecbd8",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B119DR02",
+   "sha256": "44f638dd3a4342a147e11478b551e2539da711f3ad85866fd49522114be0a7e4",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B119DQ01",
+   "sha256": "880ebacacc9509b214ffeee8735a7e770654cd4e3e6ca7e1e3a9722a75f77888",
+   "entry": 667364,
+   "source_read": 667378,
+   "store": 667406,
+   "end": 667412,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667412,
+    667418,
+    667424
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B105DR10",
+   "sha256": "f4cd6e3edbb44fb833e7563b5b392e38e4075c79964c8c04c9f7bafd02232c36",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B109DR02",
+   "sha256": "75bcbdc0b9263e79842a6a033e5aee060d90705d9ad06b90a9c5e9059b5c2a6d",
+   "entry": 667578,
+   "source_read": 667592,
+   "store": 667620,
+   "end": 667626,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667626,
+    667632,
+    667638
+   ],
+   "selector_direct_reads": [
+    160542,
+    173660,
+    192370,
+    230756,
+    230846,
+    231054,
+    231096,
+    231134,
+    231160,
+    231214,
+    231244,
+    231274,
+    231306,
+    231332,
+    231358,
+    231384,
+    232510,
+    232542,
+    232602,
+    232644,
+    232672,
+    232720,
+    232762,
+    233966,
+    234112
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169300,
+     169470,
+     169554,
+     169638
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230778,
+    230868,
+    231076,
+    233988,
+    234134
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B120ER19",
+   "sha256": "d00e77162170c7b9039336cac195adcf77aa5714279c6091df5c755517da22cb",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B122HR01",
+   "sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
+   "entry": 667364,
+   "source_read": 667378,
+   "store": 667406,
+   "end": 667412,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667412,
+    667418,
+    667424
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B114ER18",
+   "sha256": "075a1d2695a66877af32029f315aa23a6ca504094a8da747fadc1b3104ee1644",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B102CR06",
+   "sha256": "00c47d3f8a369a768dd7f2397732554475c063cee5250f894b4038d09c6e6a8b",
+   "entry": 667364,
+   "source_read": 667378,
+   "store": 667406,
+   "end": 667412,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667412,
+    667418,
+    667424
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B101CR01",
+   "sha256": "01957499c2f8189f68ef2fdfebddbf647ed54e21d46ad780bedc3f7597486b8d",
+   "entry": 667364,
+   "source_read": 667378,
+   "store": 667406,
+   "end": 667412,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667412,
+    667418,
+    667424
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B101CR02",
+   "sha256": "43ba0cb583c6ce5422f23a3e6448ffb847096641389da0a45c06fb182717dd96",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B104CR01",
+   "sha256": "be170dca90008dbf6518c8ff817ffa14626b785c38758f59fbeaa549e38a7c56",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B104CR02",
+   "sha256": "395a349924daf460410d733822c1f14e1f83b40130d190c4891adc9bbf23b180",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B120ER17",
+   "sha256": "4e9eb11dd146209eafa7cf9360e421b51a41fe0f9bdb336803eaea13e8019e34",
+   "entry": 667304,
+   "source_read": 667318,
+   "store": 667346,
+   "end": 667352,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667352,
+    667358,
+    667364
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B133ER17",
+   "sha256": "2c206af1b5e9baa4b97dde6082311b5d78fc0974aaafec22ca5afb9edace4753",
+   "entry": 667304,
+   "source_read": 667318,
+   "store": 667346,
+   "end": 667352,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667352,
+    667358,
+    667364
+   ],
+   "selector_direct_reads": [
+    160534,
+    173476,
+    192180,
+    230592,
+    230682,
+    230890,
+    230932,
+    230970,
+    230996,
+    231050,
+    231080,
+    231110,
+    231142,
+    231168,
+    231194,
+    231220,
+    232346,
+    232378,
+    232438,
+    232480,
+    232508,
+    232556,
+    232598,
+    233792,
+    233938
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169116,
+     169286,
+     169370,
+     169454
+    ],
+    "jump_addresses": [
+     633062,
+     633082,
+     633170,
+     633190
+    ]
+   },
+   "consumers": [
+    230614,
+    230704,
+    230912,
+    233814,
+    233960
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B121ER17",
+   "sha256": "e5c34af0be6ceacb1a2656569f373bdc7aaf7de52fcfb1be00f65158fd5c41bc",
+   "entry": 667448,
+   "source_read": 667462,
+   "store": 667490,
+   "end": 667496,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667496,
+    667502,
+    667508
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B122HR91",
+   "sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+   "entry": 666706,
+   "source_read": 666720,
+   "store": 666748,
+   "end": 666754,
+   "body_sha256": "da31d7f758a5fa25adea6744f38deedda0cd8c8c48f59125a4651d000f10bf95",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 13,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    666754,
+    666760,
+    666766
+   ],
+   "selector_direct_reads": [
+    161034,
+    173976,
+    194214,
+    232606,
+    232696,
+    232904,
+    232946,
+    232984,
+    233010,
+    233064,
+    233094,
+    233124,
+    233156,
+    233182,
+    233208,
+    233234,
+    234360,
+    234392,
+    234452,
+    234494,
+    234522,
+    234570,
+    234612,
+    235816,
+    235962
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169616,
+     169786,
+     169870,
+     169954
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    232628,
+    232718,
+    232926,
+    235838,
+    235984
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "22YC041S",
+   "sha256": "6865b8d246ed8debba6d413a87cac0049bf6b729e0d88a0d6a453e055a80af9e",
+   "entry": 666352,
+   "source_read": 666366,
+   "store": 666394,
+   "end": 666400,
+   "body_sha256": "2e8981c6d92c770628ce74462e3c38f200aa9d54b47191c7b4aac75709d2a4f6",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64828,
+   "flag_bit": 0,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    666400,
+    666406,
+    666412
+   ],
+   "selector_direct_reads": [
+    161038,
+    174766,
+    195004,
+    233596,
+    233686,
+    233894,
+    233936,
+    233974,
+    234000,
+    234054,
+    234084,
+    234114,
+    234146,
+    234172,
+    234198,
+    234224,
+    235350,
+    235382,
+    235442,
+    235484,
+    235512,
+    235560,
+    235602,
+    236796,
+    236942
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169620,
+     169790,
+     169874,
+     169958
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    233618,
+    233708,
+    233916,
+    236818,
+    236964
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B103CU03",
+   "sha256": "c00f0d7da71591817c0efe65b23fd0595f3c871133667ea83c03a808ef0e281a",
+   "entry": 667454,
+   "source_read": 667468,
+   "store": 667496,
+   "end": 667502,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667502,
+    667508,
+    667514
+   ],
+   "selector_direct_reads": [
+    160542,
+    173484,
+    192194,
+    230590,
+    230680,
+    230888,
+    230930,
+    230968,
+    230994,
+    231048,
+    231078,
+    231108,
+    231140,
+    231166,
+    231192,
+    231218,
+    232344,
+    232376,
+    232436,
+    232478,
+    232506,
+    232554,
+    232596,
+    233790,
+    233936
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169124,
+     169294,
+     169378,
+     169462
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230612,
+    230702,
+    230910,
+    233812,
+    233958
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "22YB072S",
+   "sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5",
+   "entry": 666630,
+   "source_read": 666644,
+   "store": 666672,
+   "end": 666678,
+   "body_sha256": "da31d7f758a5fa25adea6744f38deedda0cd8c8c48f59125a4651d000f10bf95",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 13,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    666678,
+    666684,
+    666690
+   ],
+   "selector_direct_reads": [
+    161042,
+    174180,
+    194418,
+    232840,
+    232930,
+    233138,
+    233180,
+    233218,
+    233244,
+    233298,
+    233328,
+    233358,
+    233390,
+    233416,
+    233442,
+    233468,
+    234594,
+    234626,
+    234686,
+    234728,
+    234756,
+    234804,
+    234846,
+    236040,
+    236186
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169624,
+     169794,
+     169878,
+     169962
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    232862,
+    232952,
+    233160,
+    236062,
+    236208
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B11KSS01",
+   "sha256": "95580b0242c75ac967144118fc506918873f9f8f615b7581c9039ad13e43e9ea",
+   "entry": 667584,
+   "source_read": 667598,
+   "store": 667626,
+   "end": 667632,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667632,
+    667638,
+    667644
+   ],
+   "selector_direct_reads": [
+    160550,
+    173668,
+    192378,
+    230772,
+    230862,
+    231070,
+    231112,
+    231150,
+    231176,
+    231230,
+    231260,
+    231290,
+    231322,
+    231348,
+    231374,
+    231400,
+    232526,
+    232558,
+    232618,
+    232660,
+    232688,
+    232736,
+    232778,
+    233982,
+    234128
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169308,
+     169478,
+     169562,
+     169646
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230794,
+    230884,
+    231092,
+    234004,
+    234150
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  },
+  {
+   "software": "B13KSS02",
+   "sha256": "0486dac80f4d1f1ef66cdc55134b109c8013b2d2b7f878c7f16c331ab2aba076",
+   "entry": 667584,
+   "source_read": 667598,
+   "store": 667626,
+   "end": 667632,
+   "body_sha256": "060d48f9f9fa7c88b8d79147b99e793b2550489e4440937020299648bb7bf535",
+   "source_operand": 43508,
+   "source_physical": 993780,
+   "flag_word": 64826,
+   "flag_bit": 4,
+   "selector": 63451,
+   "direct_writer_call_stubs": [
+    667632,
+    667638,
+    667644
+   ],
+   "selector_direct_reads": [
+    160550,
+    173668,
+    192378,
+    230772,
+    230862,
+    231070,
+    231112,
+    231150,
+    231176,
+    231230,
+    231260,
+    231290,
+    231322,
+    231348,
+    231374,
+    231400,
+    232526,
+    232558,
+    232618,
+    232660,
+    232688,
+    232736,
+    232778,
+    233982,
+    234128
+   ],
+   "calls_to_each_stub": [
+    [],
+    [],
+    [
+     599832
+    ]
+   ],
+   "source_collisions": {
+    "indexed_opcodes": [
+     169308,
+     169478,
+     169562,
+     169646
+    ],
+    "jump_addresses": []
+   },
+   "consumers": [
+    230794,
+    230884,
+    231092,
+    234004,
+    234150
+   ],
+   "producer_cases": 256,
+   "consumer_cases": 1280,
+   "move_psw_cases": 42
+  }
+ ]
+}

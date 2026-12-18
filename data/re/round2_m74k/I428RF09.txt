@@ -1,0 +1,230 @@
+INS 04b2be f03e mov r3,r14
+INS 03c296 f03e mov r3,r14
+INS 030924 dc5d extp r13, #0x2
+INS 04b2c0 dc5d extp r13, #0x2
+INS 03c298 dc5d extp r13, #0x2
+INS 030926 d4fc0200 mov r15,[r12+#0x2]
+INS 04b2c2 d4ec0200 mov r14,[r12+#0x2]
+INS 03c29a d4ec0200 mov r14,[r12+#0x2]
+INS 03092a d41c0400 mov r1,[r12+#0x4]
+INS 04b2c6 d4fc0400 mov r15,[r12+#0x4]
+INS 03c29e d4fc0400 mov r15,[r12+#0x4]
+INS 03092e dc5d extp r13, #0x2
+INS 04b2ca dc5d extp r13, #0x2
+INS 03c2a2 dc5d extp r13, #0x2
+INS 030930 d42c0600 mov r2,[r12+#0x6]
+INS 04b2cc d41c0600 mov r1,[r12+#0x6]
+INS 03c2a4 d41c0600 mov r1,[r12+#0x6]
+INS 030934 d43c0800 mov r3,[r12+#0x8]
+INS 04b2d0 d42c0800 mov r2,[r12+#0x8]
+INS 03c2a8 d42c0800 mov r2,[r12+#0x8]
+INS 030938 dc41 extp r1, #0x1
+INS 04b2d4 dc4f extp r15, #0x1
+INS 03c2ac dc4f extp r15, #0x1
+INS 03093a a84f mov r4,[r15]
+INS 04b2d6 a98e movb RL4,[r14]
+INS 03c2ae a98e movb RL4,[r14]
+INS 03093c 404e cmp r4,r14
+INS 04b2d8 4186 cmpb RL4,RL3
+INS 03c2b0 4186 cmpb RL4,RL3
+INS 03093e 8d03 jmpr cc_C,0x030946
+INS 04b2da 8d03 jmpr cc_C,0x04b2e2
+INS 03c2b2 8d03 jmpr cc_C,0x03c2ba
+INS 030946 f04f mov r4,r15
+INS 030940 dc43 extp r3, #0x1
+INS 04b2e2 dc4d extp r13, #0x1
+INS 04b2dc dc42 extp r2, #0x1
+INS 03c2ba dc4d extp r13, #0x1
+INS 03c2b4 dc42 extp r2, #0x1
+INS 030948 f051 mov r5,r1
+INS 030942 a842 mov r4,[r2]
+INS 04b2e4 a98c movb RL4,[r12]
+INS 04b2de a841 mov r4,[r1]
+INS 03c2bc a98c movb RL4,[r12]
+INS 03c2b6 a981 movb RL4,[r1]
+INS 03094a 2842 sub r4,#0x2
+INS 030944 db00 rets
+INS 04b2e6 c084 movbz r4,RL4
+INS 04b2e0 db00 rets
+INS 03c2be c084 movbz r4,RL4
+INS 03c2b8 db00 rets
+INS 03094c f0a7 mov r10,r7
+INS 04b2e8 f05e mov r5,r14
+INS 03c2c0 f05e mov r5,r14
+INS 03094e dc4d extp r13, #0x1
+INS 04b2ea f0af mov r10,r15
+INS 03c2c2 f0af mov r10,r15
+INS 030950 a9ec movb RL7,[r12]
+INS 04b2ec 2851 sub r5,#0x1
+INS 03c2c4 2851 sub r5,#0x1
+INS 030952 f0ca mov r12,r10
+INS 04b2ee 0054 add r5,r4
+INS 03c2c6 0054 add r5,r4
+INS 030954 c0ea movbz r10,RL7
+INS 04b2f0 dc4a extp r10, #0x1
+INS 03c2c8 dc4a extp r10, #0x1
+INS 030956 5c1a shl r10,#0x1
+INS 04b2f2 a985 movb RL4,[r5]
+INS 03c2ca a985 movb RL4,[r5]
+INS 030958 004a add r4,r10
+INS 04b2f4 4186 cmpb RL4,RL3
+INS 03c2cc 4186 cmpb RL4,RL3
+INS 03095a dc45 extp r5, #0x1
+INS 04b2f6 ed09 jmpr cc_UGT,0x04b30a
+INS 03c2ce ed08 jmpr cc_UGT,0x03c2e0
+INS 03095c a8d4 mov r13,[r4]
+INS 04b30a 08e1 add r14,#0x1
+INS 04b2f8 2812 sub r1,#0x2
+INS 03c2e0 08e1 add r14,#0x1
+INS 03c2d0 dc4d extp r13, #0x1
+INS 03095e f07c mov r7,r12
+INS 04b30c 0d01 jmpr cc_UC,0x04b310
+INS 04b2fa dc4d extp r13, #0x1
+INS 03c2e2 0d01 jmpr cc_UC,0x03c2e6
+INS 03c2d2 a96c movb RL3,[r12]
+INS 030960 40de cmp r13,r14
+INS 04b310 dc4f extp r15, #0x1
+INS 04b2fc a96c movb RL3,[r12]
+INS 03c2e6 dc4f extp r15, #0x1
+INS 03c2d4 c06c movbz r12,RL3
+INS 030962 ed05 jmpr cc_UGT,0x03096e
+INS 04b312 998e movb RL4,[r14+]
+INS 04b2fe c06c movbz r12,RL3
+INS 03c2e8 998e movb RL4,[r14+]
+INS 03c2d6 2811 sub r1,#0x1
+INS 03096e 08f2 add r15,#0x2
+INS 030964 2822 sub r2,#0x2
+INS 04b314 4186 cmpb RL4,RL3
+INS 04b300 5c1c shl r12,#0x1
+INS 03c2ea 4186 cmpb RL4,RL3
+INS 03c2d8 001c add r1,r12
+INS 030970 0d01 jmpr cc_UC,0x030974
+INS 030966 002a add r2,r10
+INS 04b316 8dfb jmpr cc_C,0x04b30e
+INS 04b302 001c add r1,r12
+INS 03c2ec 8dfb jmpr cc_C,0x03c2e4
+INS 03c2da dc42 extp r2, #0x1
+INS 030974 dc41 extp r1, #0x1
+INS 030968 dc43 extp r3, #0x1
+INS 04b30e 0812 add r1,#0x2
+INS 04b318 28e2 sub r14,#0x2
+INS 04b304 dc42 extp r2, #0x1
+INS 03c2e4 0811 add r1,#0x1
+INS 03c2ee 28e2 sub r14,#0x2
+INS 03c2dc a981 movb RL4,[r1]
+INS 030976 98cf mov r12,[r15+]
+INS 03096a a842 mov r4,[r2]
+INS 04b31a dc4f extp r15, #0x1
+INS 04b306 a841 mov r4,[r1]
+INS 03c2f0 dc42 extp r2, #0x1
+INS 03c2de db00 rets
+INS 030978 40ce cmp r12,r14
+INS 03096c db00 rets
+INS 04b31c a98e movb RL4,[r14]
+INS 04b308 db00 rets
+INS 03c2f2 9981 movb RL4,[r1+]
+INS 03097a 8dfb jmpr cc_C,0x030972
+INS 04b31e c08d movbz r13,RL4
+INS 03c2f4 c08c movbz r12,RL4
+INS 030972 0822 add r2,#0x2
+INS 03097c 28f4 sub r15,#0x4
+INS 04b320 c06a movbz r10,RL3
+INS 03c2f6 dc4f extp r15, #0x1
+INS 03097e dc41 extp r1, #0x1
+INS 04b322 f0ca mov r12,r10
+INS 03c2f8 998e movb RL4,[r14+]
+INS 030980 a8df mov r13,[r15]
+INS 04b324 20cd sub r12,r13
+INS 03c2fa c08d movbz r13,RL4
+INS 030982 f0ce mov r12,r14
+INS 04b326 dc4f extp r15, #0x1
+INS 03c2fc dc4f extp r15, #0x1
+INS 030984 20cd sub r12,r13
+INS 04b328 f46e0100 movb RL3,[r14+#0x1]
+INS 03c2fe a9ae movb RL5,[r14]
+INS 030986 dc41 extp r1, #0x1
+INS 04b32c c06d movbz r13,RL3
+INS 03c300 c0ae movbz r14,RL5
+INS 030988 d4df0200 mov r13,[r15+#0x2]
+INS 04b32e 20da sub r13,r10
+INS 03c302 20ed sub r14,r13
+INS 03098c 20de sub r13,r14
+INS 04b330 dc42 extp r2, #0x1
+INS 03c304 dc42 extp r2, #0x1
+INS 03098e dc43 extp r3, #0x1
+INS 04b332 a8e1 mov r14,[r1]
+INS 03c306 a921 movb RL1,[r1]
+INS 030990 a8e2 mov r14,[r2]
+INS 04b334 1bed mulu r14,r13
+MEMOUT 04b334 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)
+MEMOUT 04b334 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)
+MEMOUT 04b334 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)
+INS 03c308 c02f movbz r15,RL1
+INS 030992 1bed mulu r14,r13
+MEMOUT 030992 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)
+MEMOUT 030992 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)
+MEMOUT 030992 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)
+INS 04b336 f2ff0cfe mov r15,0xfe0c
+INS 03c30a 20fc sub r15,r12
+INS 030994 f2ff0cfe mov r15,0xfe0c
+INS 04b33a f2fe0efe mov r14,0xfe0e
+INS 03c30c c062 movbz r2,RL3
+INS 030998 f2fe0efe mov r14,0xfe0e
+INS 04b33e dc42 extp r2, #0x1
+INS 03c30e 202d sub r2,r13
+INS 03099c dc43 extp r3, #0x1
+INS 04b340 d4310200 mov r3,[r1+#0x2]
+INS 03c310 0bf2 mul r15,r2
+MEMOUT 03c310 (ram, 0xfe0e, 2) COPY (unique, 0x3cc00, 2)
+MEMOUT 03c310 (ram, 0xfe0c, 2) COPY (unique, 0x3cc02, 2)
+MEMOUT 03c310 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3cd00, 2)
+INS 03099e d4120200 mov r1,[r2+#0x2]
+INS 04b344 1b3c mulu r3,r12
+MEMOUT 04b344 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)
+MEMOUT 04b344 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)
+MEMOUT 04b344 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)
+INS 03c312 f2f10cfe mov r1,0xfe0c
+INS 0309a2 1b1c mulu r1,r12
+MEMOUT 0309a2 (ram, 0xfe0e, 2) COPY (unique, 0x3dd00, 2)
+MEMOUT 0309a2 (ram, 0xfe0c, 2) COPY (unique, 0x3dd02, 2)
+MEMOUT 0309a2 (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3de00, 2)
+INS 04b346 f2f10cfe mov r1,0xfe0c
+INS 03c316 f2ff0efe mov r15,0xfe0e
+INS 0309a4 f2f20cfe mov r2,0xfe0c
+INS 04b34a f2f30efe mov r3,0xfe0e
+INS 03c31a 6bee divl r14
+MEMOUT 03c31a (ram, 0xfe0e, 2) COPY (unique, 0x38e00, 2)
+MEMOUT 03c31a (ram, 0xfe0c, 2) COPY (unique, 0x39100, 2)
+MEMOUT 03c31a (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x39200, 2)
+INS 0309a8 f2f10efe mov r1,0xfe0e
+INS 04b34e 00e3 add r14,r3
+INS 03c31c f2f40efe mov r4,0xfe0e
+INS 0309ac 00e1 add r14,r1
+INS 04b350 10f1 addc r15,r1
+INS 03c320 00c4 add r12,r4
+INS 0309ae 10f2 addc r15,r2
+INS 04b352 00cd add r12,r13
+INS 03c322 f04c mov r4,r12
+INS 0309b0 00cd add r12,r13
+INS 04b354 f6ff0cfe mov 0xfe0c,r15
+STORE 04b354  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)
+INS 03c324 db00 rets
+INS 0309b2 f6ff0cfe mov 0xfe0c,r15
+STORE 0309b2  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)
+INS 04b358 f6fe0efe mov 0xfe0e,r14
+STORE 04b358  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)
+INS 0309b6 f6fe0efe mov 0xfe0e,r14
+STORE 0309b6  ---  STORE (const, 0x1f1, 4) , (unique, 0x12900, 3) , (unique, 0x12a00, 2)
+INS 04b35c 7bcc divlu r12
+MEMOUT 04b35c (ram, 0xfe0e, 2) COPY (unique, 0x3a800, 2)
+MEMOUT 04b35c (ram, 0xfe0c, 2) COPY (unique, 0x3ab00, 2)
+MEMOUT 04b35c (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3ac00, 2)
+INS 0309ba 7bcc divlu r12
+MEMOUT 0309ba (ram, 0xfe0e, 2) COPY (unique, 0x3a800, 2)
+MEMOUT 0309ba (ram, 0xfe0c, 2) COPY (unique, 0x3ab00, 2)
+MEMOUT 0309ba (ram, 0xff0e, 2) INT_OR (ram, 0xff0e, 2) , (unique, 0x3ac00, 2)
+INS 04b35e f2f40efe mov r4,0xfe0e
+INS 0309bc f2f40efe mov r4,0xfe0e
+INS 04b362 db00 rets
+INS 0309c0 db00 rets
+DONE instructions=201

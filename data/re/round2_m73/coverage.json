@@ -1,0 +1,638 @@
+[
+  {
+    "software": "I303CD04",
+    "audit": {
+      "file": "I303CD04.bin",
+      "size": 589824,
+      "sha256": "e6a0b8ca0cca68dfc82f44ff91c86082508f2c5cdf04decc6ec6b89027304f49",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "36 A9 C9 56",
+      "csum_file": "36 A9 C9 56"
+    },
+    "trust": {
+      "checked": false,
+      "against": "I303CD04.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  },
+  {
+    "software": "I303CE05",
+    "audit": {
+      "file": "I303CE05.bin",
+      "size": 589824,
+      "sha256": "fd78740a0ef67abd49572a239b22b07cbe7448dd4fd07cf0d8c8ba2391bf7f6c",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "27 C2 D8 3D",
+      "csum_file": "27 C2 D8 3D"
+    },
+    "trust": {
+      "checked": false,
+      "against": "I303CE05.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  },
+  {
+    "software": "I303CF06",
+    "audit": {
+      "file": "I303CF06.bin",
+      "size": 589824,
+      "sha256": "50721d153073dff681a85734768ecdfce9790b496e338269d5cf3f7a33a8c602",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "70 5C 8F A3",
+      "csum_file": "70 5C 8F A3"
+    },
+    "trust": {
+      "checked": false,
+      "against": "I303CF06.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  },
+  {
+    "software": "A303CD04",
+    "audit": {
+      "file": "A303CD04.bin",
+      "size": 589824,
+      "sha256": "0e52bd113955c07759c30dc12a6395bcceb8bd99fd799308b62966ff0b0d8365",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "25 A9 DA 56",
+      "csum_file": "25 A9 DA 56"
+    },
+    "trust": {
+      "checked": false,
+      "against": "A303CD04.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  },
+  {
+    "software": "A303CE05",
+    "audit": {
+      "file": "A303CE05.bin",
+      "size": 589824,
+      "sha256": "3cd43f4cb44e36289e622219bcd040eb9d5263a7637c5ed0cdb49728f5832756",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "16 C2 E9 3D",
+      "csum_file": "16 C2 E9 3D"
+    },
+    "trust": {
+      "checked": false,
+      "against": "A303CE05.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  },
+  {
+    "software": "A303CF06",
+    "audit": {
+      "file": "A303CF06.bin",
+      "size": 589824,
+      "sha256": "4812807b7076465608eea2c0cbeee8f2744a3987a25edc95afc9651a471f51c6",
+      "checks": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0
+        }
+      },
+      "total_ok": 143,
+      "total": 143,
+      "oob": 0,
+      "coverage": {
+        "Index_DK1": {
+          "ok": 60,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DK2": {
+          "ok": 13,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_MS": {
+          "ok": 9,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "index_ADS": {
+          "ok": 61,
+          "bad": 0,
+          "oob": 0,
+          "complete": true
+        },
+        "Index_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "incomplete_pairs"
+        },
+        "Index_ADC_DZ": {
+          "ok": 0,
+          "bad": 0,
+          "oob": 0,
+          "complete": false,
+          "reason": "invalid_float64"
+        }
+      },
+      "csum": "ok",
+      "csum_calc": "5F 5C A0 A3",
+      "csum_file": "5F 5C A0 A3"
+    },
+    "trust": {
+      "checked": false,
+      "against": "A303CF06.bin",
+      "markup": "143/143",
+      "checksum": "ok",
+      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "scope": "field_coverage",
+      "checked_fields": [
+        "Index_DK2",
+        "Index_DK1",
+        "Index_MS",
+        "index_ADS"
+      ],
+      "partial": true
+    },
+    "functions": {
+      "dk2": "checked",
+      "dk1": "checked",
+      "misfire": "checked",
+      "adsorber": "checked"
+    },
+    "params": {
+      "Ind_FuelOff": "unverified",
+      "Ind_Vent": "unverified"
+    }
+  }
+]

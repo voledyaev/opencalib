@@ -1,0 +1,1938 @@
+{
+  "scope": "preserved markup and local identifier search; no disassembly/ECU validation",
+  "files_scanned": 361,
+  "versions": 46,
+  "entries": [
+    {
+      "software": "B120EQ16",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": [
+        {
+          "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+          "size": 851968,
+          "identifier_offset": 754487,
+          "format": ".bin",
+          "architecture_verified": false
+        },
+        {
+          "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+          "size": 851968,
+          "identifier_offset": 754487,
+          "format": ".bin",
+          "architecture_verified": false
+        }
+      ]
+    },
+    {
+      "software": "B174DT07",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B103ER12",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174DT06",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174DT05",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174DR04",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174DR03",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B173CR03",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B114ER17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174CT04",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B174CR03",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B173DR01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B126ES01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723458,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 724716,
+          "maximum_address": 760347,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 727171,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B119DR02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B103EQ12",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B104DQ17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B104DR17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B119DQ01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B105DQ09",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B105DR09",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B105DR10",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B108DQ09",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B108DR09",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B109DR02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B120ER16",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B120ER19",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B122HR01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B122HR91",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 724007,
+          "maximum_address": 760312,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723892,
+          "maximum_address": 760328,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725150,
+          "maximum_address": 760320,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728533,
+          "maximum_address": 760328,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "22XC052S",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "22YC041S",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 724008,
+          "maximum_address": 760169,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723893,
+          "maximum_address": 760185,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725151,
+          "maximum_address": 760177,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728534,
+          "maximum_address": 760185,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B114ER18",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B126ER02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723458,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 724716,
+          "maximum_address": 760350,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 727171,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B1C02Q05",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760349,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760357,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760364,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B102CR06",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B101CR01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B101CR02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B104CR01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B104CR02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B103CU03",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "22YB072S",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 724007,
+          "maximum_address": 760129,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723892,
+          "maximum_address": 760145,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725150,
+          "maximum_address": 760137,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728533,
+          "maximum_address": 760145,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B120ER17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "33XCO305",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B133ER17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B121ER17",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B11KSS01",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    },
+    {
+      "software": "B13KSS02",
+      "database_type": "797+",
+      "architecture": "not established",
+      "checksum_supported": false,
+      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "functions": {
+        "dk2": {
+          "edits": 22,
+          "minimum_address": 723919,
+          "maximum_address": 760354,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "dk1": {
+          "edits": 117,
+          "minimum_address": 723804,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "misfire": {
+          "edits": 13,
+          "minimum_address": 725062,
+          "maximum_address": 760362,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        },
+        "adsorber": {
+          "edits": 2,
+          "minimum_address": 728390,
+          "maximum_address": 760369,
+          "structural_problems": [],
+          "stock_bytes_verified": false,
+          "functional_effect_verified": false
+        }
+      },
+      "candidate_images": []
+    }
+  ]
+}

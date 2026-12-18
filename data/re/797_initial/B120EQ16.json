@@ -1,0 +1,61 @@
+{
+  "software": "B120EQ16",
+  "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+  "size": 851968,
+  "crc32_matches_archive_bin_entry": "ae7f0e8e",
+  "identifier_offset": 754487,
+  "processor_configuration": "C166:LE:16:default",
+  "exact_mcu_verified": false,
+  "mapping_base": 0,
+  "mapping_status": "reset and startup decoded",
+  "functions": {
+    "dk2": {
+      "stock_bytes_matched": 22,
+      "target_effect_verified": false
+    },
+    "dk1": {
+      "stock_bytes_matched": 117,
+      "target_effect_verified": false
+    },
+    "misfire": {
+      "stock_bytes_matched": 13,
+      "target_effect_verified": false
+    },
+    "adsorber": {
+      "stock_bytes_matched": 2,
+      "target_effect_verified": false
+    }
+  },
+  "checksum_supported": true,
+  "emulation_executed": false,
+  "hardware_executed": false,
+  "decoded_instructions": 24,
+  "observations": [
+    "=== 000000  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "000000  fa000002   jmps 0x000200",
+    "000004  fa000400   jmps 0x000004",
+    "=== 000200  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "000200  ca000402   calla cc_UC,0x000204",
+    "000204  e60800fc   mov 0xfe10,#0xfc00",
+    "000208  e60900fc   mov 0xfe12,#0xfc00",
+    "00020c  e60a00fa   mov 0xfe14,#0xfa00",
+    "000210  e60b00fc   mov 0xfe16,#0xfc00",
+    "000214  e6880000   mov 0xff10,#0x0",
+    "000218  9a8903a0   jnb 0xff12.0xa,0x000222",
+    "00021c  e6890ce6   mov 0xff12,#0xe60c",
+    "000220  0d02       jmpr cc_UC,0x000226",
+    "000222  e6890ce2   mov 0xff12,#0xe20c",
+    "000226  e686ce06   mov 0xff0c,#0x6ce",
+    "00022a  e68ace06   mov 0xff14,#0x6ce",
+    "00022e  e60c0011   mov 0xfe18,#0x1100",
+    "000232  e68bce06   mov 0xff16,#0x6ce",
+    "000236  e60d0020   mov 0xfe1a,#0x2000",
+    "00023a  e68c0000   mov 0xff18,#0x0",
+    "00023e  e60e0000   mov 0xfe1c,#0x0",
+    "000242  e68d0000   mov 0xff1a,#0x0",
+    "000246  e60f0000   mov 0xfe1e,#0x0",
+    "00024a  f3f208fe   movb RL1,0xfe08",
+    "00024e  3d04       jmpr cc_NE,0x000258",
+    "000250  e6fc0ac0   mov r12,#0xc00a"
+  ]
+}

@@ -1,0 +1,7 @@
+INFO  VerifyImage.java> IMAGE 589824 0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00 PASS (GhidraScript)
+INFO  ProbeMoveFlags.java> RESULT 42/42 move/PSW cases passed (GhidraScript)
+INFO  ProbeM74kDk1Composed.java> WITNESS variant=stock input=125 load=1 FD04=a558 calls=5 steps=331 (GhidraScript)
+INFO  ProbeM74kDk1Composed.java> WITNESS variant=original_recipe input=125 load=1 FD04=a558 calls=5 steps=347 (GhidraScript)
+INFO  ProbeM74kDk1Composed.java> WITNESS variant=research_zero_curve_axis_restored input=125 load=1 FD04=a558 calls=5 steps=348 (GhidraScript)
+INFO  ProbeM74kDk1Composed.java> WITNESS variant=control_original_thermal_thresholds_restored input=125 load=1 FD04=a55a calls=5 steps=345 (GhidraScript)
+INFO  ProbeM74kDk1Composed.java> RESULT cases=28672 stock_enabled=2451 original_enabled=0 research_enabled=0 restored_threshold_control_enabled=424 PASS (GhidraScript)

@@ -1,0 +1,183 @@
+{
+  "method": "narrow ST10 hysteresis signatures; units not independently established",
+  "images_scanned": 47,
+  "matched": [
+    {
+      "file": "I428RF09.bin",
+      "size": 589824,
+      "sha256": "daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece",
+      "gates": [
+        {
+          "kind": "cutoff",
+          "pc": 120298,
+          "bytes": "d7403d00f2fc6200d7401d0042fcca34fd011f37d7403d00f2fc6200d7401d0042fccc349d011e37",
+          "variable": 999522,
+          "bit_address": 64878,
+          "bit": 1,
+          "on_address": 488650,
+          "off_address": 488652,
+          "on_raw": 6188,
+          "off_raw": 6178,
+          "on_condition": ">",
+          "off_condition": "<",
+          "bit_branch_candidates": [
+            {
+              "pc": 99606,
+              "op": "jb",
+              "target": 99640
+            },
+            {
+              "pc": 99680,
+              "op": "jb",
+              "target": 99714
+            },
+            {
+              "pc": 99734,
+              "op": "jb",
+              "target": 99768
+            },
+            {
+              "pc": 99808,
+              "op": "jb",
+              "target": 99842
+            }
+          ]
+        },
+        {
+          "kind": "fan",
+          "pc": 259390,
+          "bytes": "d7403d00f3f22a00d7401d0043f273308d02bf530d0ad7403d00f3f22a00d7401d0043f27230ed01be53",
+          "variable": 999466,
+          "bit_address": 64934,
+          "bit": 11,
+          "on_address": 487539,
+          "off_address": 487538,
+          "on_raw": 141,
+          "off_raw": 138,
+          "on_condition": ">=",
+          "off_condition": "<=",
+          "bit_branch_candidates": [
+            {
+              "pc": 259446,
+              "op": "jb",
+              "target": 259456
+            }
+          ]
+        }
+      ],
+      "status": "matched"
+    },
+    {
+      "file": "I429RF02.bin",
+      "size": 589824,
+      "sha256": "0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00",
+      "gates": [
+        {
+          "kind": "cutoff",
+          "pc": 120298,
+          "bytes": "d7403d00f2fc6200d7401d0042fcca34fd011f37d7403d00f2fc6200d7401d0042fccc349d011e37",
+          "variable": 999522,
+          "bit_address": 64878,
+          "bit": 1,
+          "on_address": 488650,
+          "off_address": 488652,
+          "on_raw": 6188,
+          "off_raw": 6178,
+          "on_condition": ">",
+          "off_condition": "<",
+          "bit_branch_candidates": [
+            {
+              "pc": 99606,
+              "op": "jb",
+              "target": 99640
+            },
+            {
+              "pc": 99680,
+              "op": "jb",
+              "target": 99714
+            },
+            {
+              "pc": 99734,
+              "op": "jb",
+              "target": 99768
+            },
+            {
+              "pc": 99808,
+              "op": "jb",
+              "target": 99842
+            }
+          ]
+        },
+        {
+          "kind": "fan",
+          "pc": 259306,
+          "bytes": "d7403d00f3f22a00d7401d0043f273308d02bf530d0ad7403d00f3f22a00d7401d0043f27230ed01be53",
+          "variable": 999466,
+          "bit_address": 64934,
+          "bit": 11,
+          "on_address": 487539,
+          "off_address": 487538,
+          "on_raw": 141,
+          "off_raw": 138,
+          "on_condition": ">=",
+          "off_condition": "<=",
+          "bit_branch_candidates": [
+            {
+              "pc": 259362,
+              "op": "jb",
+              "target": 259372
+            }
+          ]
+        }
+      ],
+      "status": "matched"
+    }
+  ],
+  "unmatched": [
+    "A3028RA01.bin",
+    "A3028RA01_v2.bin",
+    "A303CD04.bin",
+    "A303CE05.bin",
+    "A303CF06.bin",
+    "A308DA01.bin",
+    "A308DA02.bin",
+    "A308DB03.bin",
+    "A308DB04.bin",
+    "A317DA02.bin",
+    "A317DA03.bin",
+    "A317DB04.bin",
+    "A327RA02.bin",
+    "A327RB06.bin",
+    "A327RC07.bin",
+    "A327RD08.bin",
+    "A373CA01.bin",
+    "A373CA02.bin",
+    "A373DA01.bin",
+    "A373DA02.bin",
+    "A373DA02_31.bin",
+    "A373DB03.bin",
+    "A373DB04.bin",
+    "I303CD04.bin",
+    "I303CE05.bin",
+    "I303CF06.bin",
+    "I308DA02.bin",
+    "I308DB03.bin",
+    "I308DB04.bin",
+    "I317DA02.bin",
+    "I317DA03.bin",
+    "I317DB04.bin",
+    "I327RA01.bin",
+    "I327RA02.bin",
+    "I327RB06.bin",
+    "I327RC07.bin",
+    "I327RD08.bin",
+    "I373CA01.bin",
+    "I373CA02.bin",
+    "I373DA01.bin",
+    "I373DA02.bin",
+    "I373DA02_2.bin",
+    "I373DB03.bin",
+    "I373DB04.bin",
+    "I373DB04_alt.bin"
+  ]
+}

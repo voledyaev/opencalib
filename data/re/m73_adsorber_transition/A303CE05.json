@@ -1,0 +1,361 @@
+{
+  "software": "A303CE05",
+  "sha256": "3cd43f4cb44e36289e622219bcd040eb9d5263a7637c5ed0cdb49728f5832756",
+  "cases": 234,
+  "transition_steps": 192,
+  "cpu_cases": 42,
+  "entry": 316738,
+  "master_entry": 317192,
+  "stop_before_rets": 317356,
+  "state_address": 42132,
+  "branch_flag_word": 64976,
+  "quantity_address": 999714,
+  "mirror_address": 1001630,
+  "direct_call_candidates": [
+    120914
+  ],
+  "inventory": {
+    "target": 548796,
+    "physical_mapping": "file offset in the base-zero ST10 import; hardware map not independently tested",
+    "stock_byte": 255,
+    "ff_run_start": 454648,
+    "ff_run_end_exclusive": 589820,
+    "checksum_field": 434772,
+    "checksum_ranges": [
+      [
+        0,
+        16383
+      ],
+      [
+        1,
+        16383
+      ],
+      [
+        6,
+        16383
+      ],
+      [
+        7,
+        16383
+      ],
+      [
+        8,
+        16383
+      ],
+      [
+        9,
+        16383
+      ],
+      [
+        10,
+        16383
+      ],
+      [
+        11,
+        16383
+      ],
+      [
+        12,
+        16383
+      ],
+      [
+        13,
+        16383
+      ],
+      [
+        14,
+        16383
+      ],
+      [
+        15,
+        16383
+      ],
+      [
+        16,
+        16383
+      ],
+      [
+        17,
+        16383
+      ],
+      [
+        18,
+        16383
+      ],
+      [
+        19,
+        16383
+      ],
+      [
+        20,
+        16383
+      ],
+      [
+        21,
+        16383
+      ],
+      [
+        22,
+        16383
+      ],
+      [
+        23,
+        16383
+      ],
+      [
+        24,
+        16383
+      ],
+      [
+        25,
+        16383
+      ],
+      [
+        26,
+        16383
+      ],
+      [
+        27,
+        16383
+      ],
+      [
+        28,
+        16383
+      ],
+      [
+        29,
+        16383
+      ],
+      [
+        30,
+        16383
+      ],
+      [
+        31,
+        16383
+      ],
+      [
+        32,
+        16383
+      ],
+      [
+        33,
+        16383
+      ],
+      [
+        34,
+        16383
+      ],
+      [
+        35,
+        16379
+      ]
+    ],
+    "checksum_loops_containing_target": [
+      {
+        "pc": 116216,
+        "page": 33,
+        "start": 540672,
+        "end_exclusive": 557056
+      }
+    ],
+    "single_edit_checksum_effects": [
+      {
+        "address": 417724,
+        "before": 21,
+        "after": 0,
+        "expected_checksum_before": "16c2e93d",
+        "expected_checksum_after": "01c2fe3d",
+        "sum_delta_mod65536": 65515
+      },
+      {
+        "address": 548796,
+        "before": 255,
+        "after": 0,
+        "expected_checksum_before": "16c2e93d",
+        "expected_checksum_after": "17c1e83e",
+        "sum_delta_mod65536": 65281
+      }
+    ],
+    "simple_extp_literal_candidates": [],
+    "packed_far_pointer_candidates": [],
+    "reference_search_excludes_computed_and_runtime_accesses": true,
+    "region_type": "contiguous FF fill in this stock image; intended runtime role unknown"
+  },
+  "observations": [
+    "IMAGE 589824 3cd43f4cb44e36289e622219bcd040eb9d5263a7637c5ed0cdb49728f5832756 PASS",
+    "RESULT 42/42 move/PSW cases passed",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=1 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=0 iteration=1 target=2688 state=20 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=0 iteration=2 target=2688 state=40 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=1 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=2688 iteration=1 target=2688 state=2452 quantity=19 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=0 initialState=2688 iteration=2 target=2688 state=2472 quantity=19 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=0 iteration=0 target=2688 state=20 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=0 iteration=1 target=2688 state=40 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=0 iteration=2 target=2688 state=60 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=2688 iteration=0 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=2688 iteration=1 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=native_map_before_master priorRequest=1 initialState=2688 iteration=2 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=0 iteration=0 target=2688 state=20 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=0 iteration=1 target=2688 state=40 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=0 iteration=2 target=2688 state=60 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=2688 iteration=0 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=2688 iteration=1 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=0 initialState=2688 iteration=2 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=0 iteration=0 target=2688 state=20 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=0 iteration=1 target=2688 state=40 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=0 iteration=2 target=2688 state=60 quantity=0 requestAfter=1 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=2688 iteration=0 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=2688 iteration=1 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=stock order=control_master_before_map priorRequest=1 initialState=2688 iteration=2 target=2688 state=2688 quantity=21 requestAfter=1 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=0 iteration=0 target=2688 state=20 quantity=0 requestAfter=0 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=2688 iteration=0 target=2688 state=2688 quantity=21 requestAfter=0 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=2688 iteration=1 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=native_map_before_master priorRequest=1 initialState=2688 iteration=2 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=full_recipe order=control_master_before_map priorRequest=1 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_zero_65FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=0 target=2688 state=20 quantity=0 requestAfter=0 mapCalls=1 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=0 target=2688 state=2688 quantity=21 requestAfter=0 mapCalls=1 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=1 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=native_map_before_master priorRequest=1 initialState=2688 iteration=2 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=0 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=0 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=1 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=0 iteration=2 target=0 state=0 quantity=0 requestAfter=0 mapCalls=0 storageLeafCalls=0",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=0 target=0 state=2432 quantity=19 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=1 target=0 state=2176 quantity=17 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "TRANSITION variant=research_restore_85FBC order=control_master_before_map priorRequest=1 initialState=2688 iteration=2 target=0 state=1920 quantity=15 requestAfter=0 mapCalls=0 storageLeafCalls=1",
+    "RESULT 192 M73 adsorber transition steps passed",
+    "=== 04d542  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04d542  8890       mov [-r0],r9",
+    "04d544  8880       mov [-r0],r8",
+    "04d546  8870       mov [-r0],r7",
+    "04d548  8860       mov [-r0],r6",
+    "04d54a  3a13f81f   bmovn r8.0xf,0xfd26.0x1",
+    "04d54e  9a2f1080   jnb 0xfd5e.0x8,0x04d572",
+    "04d552  e6fc3215   mov r12,#0x1532",
+    "04d556  e6fd1300   mov r13,#0x13",
+    "04d55a  d7403d00   extp 0x3d, #0x1",
+    "04d55e  f2fe6800   mov r14,0x68",
+    "04d562  d7403d00   extp 0x3d, #0x1",
+    "04d566  f2ff6200   mov r15,0x62",
+    "=== 04d56e  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04d56e  f1c8       movb RL6,RL4",
+    "04d570  0d01       jmpr cc_UC,0x04d574",
+    "04d572  e10c       movb RL6,#0x0",
+    "04d574  c0c1       movbz r1,RL6",
+    "04d576  5c71       shl r1,#0x7",
+    "04d578  f0d1       mov r13,r1",
+    "04d57a  22fd94a4   sub r13,0xa494",
+    "04d57e  48d0       cmp r13,#0x0",
+    "04d580  cd05       jmpr cc_SLT,0x04d58c",
+    "04d582  d7401800   extp 0x18, #0x1",
+    "04d586  f2fcde06   mov r12,0x6de",
+    "04d58a  0d05       jmpr cc_UC,0x04d596",
+    "=== 04d708  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04d708  d7401800   extp 0x18, #0x1",
+    "04d70c  f3fcb704   movb RL6,0x4b7",
+    "04d710  2d13       jmpr cc_EQ,0x04d738",
+    "04d712  9a3702b0   jnb 0xfd6e.0xb,0x04d71a",
+    "04d716  8a370fc0   jb 0xfd6e.0xc,0x04d738",
+    "04d71a  d7403d00   extp 0x3d, #0x1",
+    "04d71e  f3fc2a00   movb RL6,0x2a",
+    "04d722  d7401800   extp 0x18, #0x1",
+    "04d726  43fcfa00   cmpb RL6,0xfa",
+    "04d72a  8d06       jmpr cc_C,0x04d738",
+    "04d72c  8a0a04b0   jb 0xfd14.0xb,0x04d738",
+    "04d730  8a0a0240   jb 0xfd14.0x4,0x04d738",
+    "04d734  9a130610   jnb 0xfd26.0x1,0x04d744",
+    "04d738  8e2f       bclr 0xfd5e.0x8",
+    "04d73a  f68e90a4   mov 0xa490,0xff1c",
+    "04d73e  f68e92a4   mov 0xa492,0xff1c",
+    "04d742  0d28       jmpr cc_UC,0x04d794",
+    "04d744  8a020410   jb 0xfd04.0x1,0x04d750",
+    "04d748  8a070250   jb 0xfd0e.0x5,0x04d750",
+    "04d74c  8e2f       bclr 0xfd5e.0x8",
+    "04d74e  0d22       jmpr cc_UC,0x04d794",
+    "04d750  42fd90a4   cmp r13,0xa490",
+    "04d754  ed0b       jmpr cc_UGT,0x04d76c",
+    "04d756  f2f992a4   mov r9,0xa492",
+    "=== 04d794  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "04d794  4af868ce   bmov 0xfdd0.0xe,r8.0xc",
+    "04d798  f6f794a4   mov 0xa494,r7",
+    "04d79c  4af868fc   bmov 0xfdd0.0xc,r8.0xf",
+    "04d7a0  4a6868ad   bmov 0xfdd0.0xd,0xfdd0.0xa",
+    "04d7a4  9860       mov r6,[r0+]",
+    "04d7a6  9870       mov r7,[r0+]",
+    "04d7a8  9880       mov r8,[r0+]",
+    "04d7aa  9890       mov r9,[r0+]",
+    "04d7ac  db00       rets",
+    "=== 01c5f8  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "01c5f8  e6fd2100   mov r13,#0x21",
+    "01c5fc  dc4d       extp r13, #0x1",
+    "01c5fe  992c       movb RL1,[r12+]",
+    "01c600  c02f       movbz r15,RL1",
+    "01c602  00ef       add r14,r15",
+    "01c604  46fcff3f   cmp r12,#0x3fff",
+    "01c608  fdf9       jmpr cc_ULE,0x01c5fc",
+    "01c60a  e00c       mov r12,#0x0"
+  ],
+  "native_map_before_master_body_executed": true,
+  "master_first_is_explicit_reordered_control": true,
+  "hardware_peripheral_model_executed": false,
+  "hardware_call_stack_executed": false,
+  "runtime_state_reachability_verified": false
+}

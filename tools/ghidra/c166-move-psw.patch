@@ -1,0 +1,148 @@
+--- a/data/languages/c166.sinc
++++ b/data/languages/c166.sinc
+@@ -226,6 +226,8 @@
+ ShortMemAddrB: regoff is ExtrEn=1 & reg_high < 0xf & reg [ regoff = 0xF000 + (2 * reg); ] { local tmp:3 = regoff; export *:1tmp; }
+ ShortMemAddrB: reg_low_b is reg_high=0xf & reg_low_b { export reg_low_b; }
+ 
++ShortMemAddrW: "0xff10" is ExtrEn=0 & reg=0x88 { export PSW; }
++
+ # special cases: ZEROS, ONES
+ ShortMemAddrW: regoff is ExtrEn=0 & reg=0x8e & reg [ regoff = 0xFE00 + (2 * reg); ] { local tmp:2 = 0x0000; local reference:2 = *:2(regoff:3); export tmp; }
+ ShortMemAddrB: regoff is ExtrEn=0 & reg=0x8e & reg [ regoff = 0xFE00 + (2 * reg); ] { local tmp:1 = 0x00;   local reference:2 = *:2(regoff:3); export tmp; }
+@@ -236,6 +238,10 @@
+ BitoffAddr: regoff is ExtrEn=0 & bitoff_high_bit=1 & reg_high < 0xf & bitoff [ regoff = 0xFF00 + (2 * bitoff); ] { local tmp:3 = regoff; export *:2tmp; }
+ BitoffAddr: regoff is ExtrEn=1 & bitoff_high_bit=1 & reg_high < 0xf & bitoff [ regoff = 0xF100 + (2 * bitoff); ] { local tmp:3 = regoff; export *:2tmp; }
+ BitoffAddr: reg_low is reg_high=0xf & reg_low { export reg_low; }
++
++# Bit-addressed PSW must alias the register used by arithmetic flags.
++BitoffAddr: "0xff10" is ExtrEn=0 & bitoff_high_bit=1 & bitoff=0x08 { export PSW; }
++BitoffAddrZ: "0xff10" is ExtrEn=0 & z_high_bit=1 & bitaddr_z=0x08 { export PSW; }
+ 
+ # special cases: ZEROS, ONES
+ BitoffAddr: regoff is ExtrEn=0 & reg=0x8e & bitoff [ regoff = 0xFD00 + (2 * bitoff); ] { local tmp:2 = 0x0000; local reference:2 = *:2(regoff:3); export tmp; }
+@@ -258,6 +264,8 @@
+ 
+ LongMemAddrW: mem is mem { local tmp:3 = GetPagedOffset(mem:2); export *:2tmp; }
+ LongMemAddrB: mem is mem { local tmp:3 = GetPagedOffset(mem:2); export *:1tmp; }
++
++LongMemAddrW: "0xff10" is ExtsEn=0 & ExtpEn=0 & mem=0xff10 { export PSW; }
+ 
+ # special cases: ZEROS, ONES
+ LongMemAddrW: memoff is ExtsEn=0 & ExtpEn=0 & mem=0xff1c & mem [ memoff = 0 + mem; ] { local tmp:2 = 0x0000; local reference:2 = *:2(memoff:3); export tmp; }
+@@ -1169,7 +1177,7 @@
+ 
+ macro Move(a, b) {
+ 	local tmp = b;
+-	setPreFlagsAnd(tmp);
++	$(PSW_E) = (tmp == 0x8000);
+ 	a = tmp;
+ 	setPostFlags(tmp);
+ }
+@@ -1263,84 +1271,91 @@
+ 
+ # ------
+ 
++macro MoveByte(a, b) {
++	local tmp:1 = b;
++	$(PSW_E) = (tmp == 0x80);
++	a = tmp;
++	setPostFlags(tmp);
++}
++
+ # MOVB Rbn, Rbm
+ :movb rbn, rbm is ExtCountDec & op=0xF1 & rbn & rbm {
+-	Move(rbn, rbm);
++	MoveByte(rbn, rbm);
+ }
+ 
+ # MOVB Rwn, #data4
+ :movb rbm, "#"^data4 is ExtCountDec & op=0xE1 & rbm & data4 {
+-	Move(rbm, zext(data4:1));
++	MoveByte(rbm, zext(data4:1));
+ }
+ 
+ # MOVB reg, #data8
+ :movb ShortMemAddrB, DataImmB is ExtCountDec & op=0xE7 & ShortMemAddrB; DataImmB {
+-	Move(ShortMemAddrB, zext(DataImmB));
++	MoveByte(ShortMemAddrB, zext(DataImmB));
+ }
+ 
+ # MOVB Rwn, [Rwm]
+ :movb rbn, RwmIndB is ExtCountDec & op=0xA9 & rbn & RwmIndB {
+-	Move(rbn, RwmIndB);
++	MoveByte(rbn, RwmIndB);
+ }
+ 
+ # MOVB Rwn, [Rwm+]
+ :movb rbn, RwmIndBP is ExtCountDec & op=0x99 & rbn & RwmIndBP {
+-	Move(rbn, RwmIndBP);
++	MoveByte(rbn, RwmIndBP);
+ }
+ 
+ # MOVB [Rwm], Rbn
+ :movb RwmIndB, rbn is ExtCountDec & op=0xB9 & rbn & RwmIndB {
+-	Move(RwmIndB, rbn);
++	MoveByte(RwmIndB, rbn);
+ }
+ 
+ # MOVB [-Rwm], Rbn
+ :movb RwmIndBM, rbn is ExtCountDec & op=0x89 & rbn & RwmIndBM {
+-	Move(RwmIndBM, rbn);
++	MoveByte(RwmIndBM, rbn);
+ }
+ 
+ # MOVB [Rwn], [Rwm]
+ :movb RwnIndB, RwmIndB is ExtCountDec & op=0xC9 & RwnIndB & RwmIndB {
+-	Move(RwnIndB, RwmIndB);
++	MoveByte(RwnIndB, RwmIndB);
+ }
+ 
+ # MOVB [Rwn+], [Rwm]
+ :movb RwnIndBP, RwmIndB is ExtCountDec & op=0xD9 & RwnIndBP & RwmIndB {
+-	Move(RwnIndBP, RwmIndB);
++	MoveByte(RwnIndBP, RwmIndB);
+ }
+ 
+ # MOVB [Rwn], [Rwm+]
+ :movb RwnIndB, RwmIndBP is ExtCountDec & op=0xE9 & RwnIndB & RwmIndBP {
+-	Move(RwnIndB, RwmIndBP);
++	MoveByte(RwnIndB, RwmIndBP);
+ }
+ 
+ # MOVB Rbn, [Rwm+#data16]
+ :movb rbn, RwmIndBOff is ExtCountDec & (op=0xF4 & rbn) ... & RwmIndBOff {
+-	Move(rbn, RwmIndBOff);
++	MoveByte(rbn, RwmIndBOff);
+ }
+ 
+ # MOVB [Rwm+#data16], Rbn
+ :movb RwmIndBOff, rbn is ExtCountDec & (op=0xE4 & rbn) ... & RwmIndBOff {
+-	Move(RwmIndBOff, rbn);
++	MoveByte(RwmIndBOff, rbn);
+ }
+ 
+ # MOVB [Rwn], mem
+ :movb RwmIndB, LongMemAddrB is ExtCountDec & op=0xA4 & rwn=0 & RwmIndB; LongMemAddrB {
+-	Move(RwmIndB, LongMemAddrB);
++	MoveByte(RwmIndB, LongMemAddrB);
+ }
+ 
+ # MOVB mem, [Rwn]
+ :movb LongMemAddrB, RwmIndB is ExtCountDec & op=0xB4 & rwn=0 & RwmIndB; LongMemAddrB {
+-	Move(LongMemAddrB, RwmIndB);
++	MoveByte(LongMemAddrB, RwmIndB);
+ }
+ 
+ # MOVB reg, mem
+ :movb ShortMemAddrB, LongMemAddrB is ExtCountDec & op=0xF3 & ShortMemAddrB; LongMemAddrB {
+-	Move(ShortMemAddrB, LongMemAddrB);
++	MoveByte(ShortMemAddrB, LongMemAddrB);
+ }
+ 
+ # MOVB mem, reg
+ :movb LongMemAddrB, ShortMemAddrB is ExtCountDec & op=0xF7 & ShortMemAddrB; LongMemAddrB {
+-	Move(LongMemAddrB, ShortMemAddrB);
++	MoveByte(LongMemAddrB, ShortMemAddrB);
+ }
+ 
+ # ------

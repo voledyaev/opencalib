@@ -1,0 +1,39 @@
+Infineon C166 manual V2.0, printed p110 / PDF p114; https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf
+RESULT 42/42 move/PSW cases passed
+PRIOR_CONTROL input=0 alias=0 result=0 PSW=a5e8 expected=0 expectedPSW=a5e8 backend=PASS
+PRIOR_CONTROL input=0 alias=1 result=0 PSW=a5e8 expected=0 expectedPSW=a5e8 backend=PASS
+PRIOR_CONTROL input=1 alias=0 result=15 PSW=a5e0 expected=15 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=1 alias=1 result=0 PSW=a5e8 expected=15 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=2 alias=0 result=14 PSW=a5e0 expected=14 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=2 alias=1 result=0 PSW=a5e8 expected=14 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=4 alias=0 result=13 PSW=a5e0 expected=13 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=4 alias=1 result=0 PSW=a5e8 expected=13 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=8 alias=0 result=12 PSW=a5e0 expected=12 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=8 alias=1 result=0 PSW=a5e8 expected=12 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=10 alias=0 result=11 PSW=a5e0 expected=11 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=10 alias=1 result=0 PSW=a5e8 expected=11 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=20 alias=0 result=10 PSW=a5e0 expected=10 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=20 alias=1 result=0 PSW=a5e8 expected=10 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=40 alias=0 result=9 PSW=a5e0 expected=9 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=40 alias=1 result=0 PSW=a5e8 expected=9 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=80 alias=0 result=8 PSW=a5e0 expected=8 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=80 alias=1 result=0 PSW=a5e8 expected=8 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=100 alias=0 result=7 PSW=a5e0 expected=7 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=100 alias=1 result=0 PSW=a5e8 expected=7 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=200 alias=0 result=6 PSW=a5e0 expected=6 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=200 alias=1 result=0 PSW=a5e8 expected=6 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=400 alias=0 result=5 PSW=a5e0 expected=5 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=400 alias=1 result=0 PSW=a5e8 expected=5 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=800 alias=0 result=4 PSW=a5e0 expected=4 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=800 alias=1 result=0 PSW=a5e8 expected=4 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=1000 alias=0 result=3 PSW=a5e0 expected=3 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=1000 alias=1 result=0 PSW=a5e8 expected=3 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=2000 alias=0 result=2 PSW=a5e0 expected=2 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=2000 alias=1 result=0 PSW=a5e8 expected=2 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=4000 alias=0 result=1 PSW=a5e0 expected=1 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=4000 alias=1 result=0 PSW=a5e8 expected=1 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=8000 alias=0 result=0 PSW=a5e0 expected=0 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=8000 alias=1 result=0 PSW=a5e8 expected=0 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROL input=ffff alias=0 result=0 PSW=a5e0 expected=0 expectedPSW=a5e0 backend=PASS
+PRIOR_CONTROL input=ffff alias=1 result=0 PSW=a5e8 expected=0 expectedPSW=a5e0 backend=KNOWN_ALIAS_DEFECT
+PRIOR_CONTROLS distinct=18 alias_native_failures=17 manual_bridge_checks=36 guards=36 PASS

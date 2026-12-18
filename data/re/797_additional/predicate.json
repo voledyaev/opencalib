@@ -1,0 +1,107 @@
+[
+  {
+    "software": "B120ER16",
+    "cases": 4,
+    "predicate_entry": "0x95456",
+    "logical_source": "0x0341",
+    "bypass_value": "0x55",
+    "dpp0_controls": [
+      "0x2e",
+      "0x3d"
+    ],
+    "source_controls": [
+      "0",
+      "0x55"
+    ],
+    "prologue_executed": false,
+    "full_caller_executed": false,
+    "hardware_executed": false,
+    "observations": [
+      "RESULT 4/4 primary-entry gates passed; logical0341==55 bypasses; runtime DPP context unverified"
+    ]
+  },
+  {
+    "software": "B120ER19",
+    "cases": 4,
+    "predicate_entry": "0x95316",
+    "logical_source": "0x0341",
+    "bypass_value": "0x55",
+    "dpp0_controls": [
+      "0x2e",
+      "0x3d"
+    ],
+    "source_controls": [
+      "0",
+      "0x55"
+    ],
+    "prologue_executed": false,
+    "full_caller_executed": false,
+    "hardware_executed": false,
+    "observations": [
+      "RESULT 4/4 primary-entry gates passed; logical0341==55 bypasses; runtime DPP context unverified"
+    ]
+  },
+  {
+    "software": "B122HR01",
+    "cases": 4,
+    "predicate_entry": "0x95316",
+    "logical_source": "0x0341",
+    "bypass_value": "0x55",
+    "dpp0_controls": [
+      "0x2e",
+      "0x3d"
+    ],
+    "source_controls": [
+      "0",
+      "0x55"
+    ],
+    "prologue_executed": false,
+    "full_caller_executed": false,
+    "hardware_executed": false,
+    "observations": [
+      "RESULT 4/4 primary-entry gates passed; logical0341==55 bypasses; runtime DPP context unverified"
+    ]
+  },
+  {
+    "software": "B126ER02",
+    "cases": 4,
+    "predicate_entry": "0x951ea",
+    "logical_source": "0x0341",
+    "bypass_value": "0x55",
+    "dpp0_controls": [
+      "0x2e",
+      "0x3d"
+    ],
+    "source_controls": [
+      "0",
+      "0x55"
+    ],
+    "prologue_executed": false,
+    "full_caller_executed": false,
+    "hardware_executed": false,
+    "observations": [
+      "RESULT 4/4 primary-entry gates passed; logical0341==55 bypasses; runtime DPP context unverified"
+    ]
+  },
+  {
+    "software": "B126ES01",
+    "cases": 4,
+    "predicate_entry": "0x951ea",
+    "logical_source": "0x0341",
+    "bypass_value": "0x55",
+    "dpp0_controls": [
+      "0x2e",
+      "0x3d"
+    ],
+    "source_controls": [
+      "0",
+      "0x55"
+    ],
+    "prologue_executed": false,
+    "full_caller_executed": false,
+    "hardware_executed": false,
+    "observations": [
+      "RESULT 4/4 primary-entry gates passed; logical0341==55 bypasses; runtime DPP context unverified"
+    ]
+  }
+]

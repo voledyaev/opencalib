@@ -1,0 +1,67 @@
+{
+  "software": "B122HR91",
+  "module_cases": [
+    {
+      "module": "Capacity",
+      "variant": 0,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 0,
+      "cases": 384
+    },
+    {
+      "module": "Capacity",
+      "variant": 1,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 1,
+      "cases": 384
+    },
+    {
+      "module": "Capacity",
+      "variant": 2,
+      "cases": 96
+    },
+    {
+      "module": "Update",
+      "variant": 2,
+      "cases": 384
+    }
+  ],
+  "source_sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+  "variants": [
+    "stock",
+    "classes_only",
+    "full_existing22"
+  ],
+  "indices": [
+    15,
+    16,
+    19,
+    31
+  ],
+  "observations": [
+    "MODULE Capacity variant=0 cases=96",
+    "MODULE Update variant=0 cases=384",
+    "VARIANT 0 completed",
+    "MODULE Capacity variant=1 cases=96",
+    "MODULE Update variant=1 cases=384",
+    "VARIANT 1 completed",
+    "MODULE Capacity variant=2 cases=96",
+    "MODULE Update variant=2 cases=384",
+    "VARIANT 2 completed",
+    "RESULT 1440 two-image-profile DK2 cache scenarios passed; software=B122HR91"
+  ],
+  "errors": [],
+  "hardware_executed": false,
+  "transport_executed": false,
+  "source_program_modified": false,
+  "source_program_unchanged_verified": true,
+  "source_file_sha256_after": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+  "source_selector": 1,
+  "memory_only_recipe_and_input_overlays": true
+}

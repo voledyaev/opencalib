@@ -1,0 +1,902 @@
+[
+  {
+    "software": "B120ER16",
+    "size": 851968,
+    "identifier_offset": "0xb8337",
+    "anchors": [
+      {
+        "start": "0x958f0",
+        "end_exclusive": "0x9594a",
+        "sha256": "c94af13acdb8fd3195af52dfb619404297c29d78d2f4ceb104e8e1b9af1e29b3"
+      },
+      {
+        "start": "0x9594a",
+        "end_exclusive": "0x95a38",
+        "sha256": "e5e31513fba215b5e8cf1fb4cea0ad0174eba7e0170bd9e2e0d6465ea17fe5e2"
+      },
+      {
+        "start": "0x954b4",
+        "end_exclusive": "0x95514",
+        "sha256": "d27da04a196284c42513622318794f703ce3fe90333825ed3a08fc37ccc5cf7f"
+      },
+      {
+        "start": "0x95554",
+        "end_exclusive": "0x9568a",
+        "sha256": "ee81255b1bda488f3ca3d3f73b2eb6cd266e4dad9263692ba6e90e39f8ffc88c"
+      }
+    ],
+    "bounds": [
+      {
+        "start": "0x0",
+        "end": "0x3fff"
+      },
+      {
+        "start": "0x4000",
+        "end": "0x7fff"
+      },
+      {
+        "start": "0x18000",
+        "end": "0x1bfff"
+      },
+      {
+        "start": "0x1c000",
+        "end": "0x1fdff"
+      },
+      {
+        "start": "0x20000",
+        "end": "0x23fff"
+      },
+      {
+        "start": "0x24000",
+        "end": "0x27fff"
+      },
+      {
+        "start": "0x28000",
+        "end": "0x2bfff"
+      },
+      {
+        "start": "0x2c000",
+        "end": "0x2ffff"
+      },
+      {
+        "start": "0x30000",
+        "end": "0x33fff"
+      },
+      {
+        "start": "0x34000",
+        "end": "0x37fff"
+      },
+      {
+        "start": "0x38000",
+        "end": "0x3bfff"
+      },
+      {
+        "start": "0x3c000",
+        "end": "0x3ffff"
+      },
+      {
+        "start": "0x40000",
+        "end": "0x43fff"
+      },
+      {
+        "start": "0x44000",
+        "end": "0x47fff"
+      },
+      {
+        "start": "0x48000",
+        "end": "0x4bfff"
+      },
+      {
+        "start": "0x4c000",
+        "end": "0x4ffff"
+      },
+      {
+        "start": "0x50000",
+        "end": "0x53fff"
+      },
+      {
+        "start": "0x54000",
+        "end": "0x57fff"
+      },
+      {
+        "start": "0x58000",
+        "end": "0x5bfff"
+      },
+      {
+        "start": "0x5c000",
+        "end": "0x5ffff"
+      },
+      {
+        "start": "0x60000",
+        "end": "0x63fff"
+      },
+      {
+        "start": "0x64000",
+        "end": "0x67fff"
+      },
+      {
+        "start": "0x68000",
+        "end": "0x6bfff"
+      },
+      {
+        "start": "0x6c000",
+        "end": "0x6ffff"
+      },
+      {
+        "start": "0x70000",
+        "end": "0x73fff"
+      },
+      {
+        "start": "0x74000",
+        "end": "0x77fff"
+      },
+      {
+        "start": "0x78000",
+        "end": "0x7bfff"
+      },
+      {
+        "start": "0x7c000",
+        "end": "0x7ffff"
+      },
+      {
+        "start": "0x80000",
+        "end": "0x83fff"
+      },
+      {
+        "start": "0x84000",
+        "end": "0x87fff"
+      },
+      {
+        "start": "0x88000",
+        "end": "0x8bfff"
+      },
+      {
+        "start": "0x8c000",
+        "end": "0x8ffff"
+      },
+      {
+        "start": "0x90000",
+        "end": "0x93fff"
+      },
+      {
+        "start": "0x94000",
+        "end": "0x97fff"
+      },
+      {
+        "start": "0x98000",
+        "end": "0x9bfff"
+      },
+      {
+        "start": "0x9c000",
+        "end": "0x9ffff"
+      },
+      {
+        "start": "0xa0000",
+        "end": "0xa3fff"
+      },
+      {
+        "start": "0xa4000",
+        "end": "0xa7fff"
+      },
+      {
+        "start": "0xa8000",
+        "end": "0xabfff"
+      },
+      {
+        "start": "0xac000",
+        "end": "0xaffff"
+      },
+      {
+        "start": "0xb0000",
+        "end": "0xb3fff"
+      },
+      {
+        "start": "0xb4000",
+        "end": "0xb7f03"
+      },
+      {
+        "start": "0xb8000",
+        "end": "0xbbfff"
+      },
+      {
+        "start": "0xbc000",
+        "end": "0xbffff"
+      },
+      {
+        "start": "0xc0000",
+        "end": "0xc3fff"
+      },
+      {
+        "start": "0xc4000",
+        "end": "0xc7fff"
+      },
+      {
+        "start": "0xc8000",
+        "end": "0xcbfff"
+      },
+      {
+        "start": "0xcc000",
+        "end": "0xcffff"
+      }
+    ],
+    "bounds_sha256": "a13a2035514f7d1545b2f8055863d9f8ffaefadd4c0446889d70ea16ff2c2e0a",
+    "native_primary_cases": 100,
+    "hardware_executed": false,
+    "production_review_required": false
+  },
+  {
+    "software": "B120ER19",
+    "size": 851968,
+    "identifier_offset": "0xb8337",
+    "anchors": [
+      {
+        "start": "0x957b0",
+        "end_exclusive": "0x9580a",
+        "sha256": "aaa2bb6419d81c4218ee0ea2cbc96b06ad6a2b58b1a6732efe8b26b9d0744f74"
+      },
+      {
+        "start": "0x9580a",
+        "end_exclusive": "0x958f8",
+        "sha256": "eae4f7e5310855b49ebfbbfcc803b1ec4767cb7494ff496a10abcb952a553e4d"
+      },
+      {
+        "start": "0x95374",
+        "end_exclusive": "0x953d4",
+        "sha256": "5124f193a30cf4cdc741662dcdce9df70767f5a4df9219f1e5341fb666b43570"
+      },
+      {
+        "start": "0x95414",
+        "end_exclusive": "0x9554a",
+        "sha256": "246d44e84966c78b838d59afc4beacfe1c5f07cd837ef168c635137b1b046a60"
+      }
+    ],
+    "bounds": [
+      {
+        "start": "0x0",
+        "end": "0x3fff"
+      },
+      {
+        "start": "0x4000",
+        "end": "0x7fff"
+      },
+      {
+        "start": "0x18000",
+        "end": "0x1bfff"
+      },
+      {
+        "start": "0x1c000",
+        "end": "0x1fdff"
+      },
+      {
+        "start": "0x20000",
+        "end": "0x23fff"
+      },
+      {
+        "start": "0x24000",
+        "end": "0x27fff"
+      },
+      {
+        "start": "0x28000",
+        "end": "0x2bfff"
+      },
+      {
+        "start": "0x2c000",
+        "end": "0x2ffff"
+      },
+      {
+        "start": "0x30000",
+        "end": "0x33fff"
+      },
+      {
+        "start": "0x34000",
+        "end": "0x37fff"
+      },
+      {
+        "start": "0x38000",
+        "end": "0x3bfff"
+      },
+      {
+        "start": "0x3c000",
+        "end": "0x3ffff"
+      },
+      {
+        "start": "0x40000",
+        "end": "0x43fff"
+      },
+      {
+        "start": "0x44000",
+        "end": "0x47fff"
+      },
+      {
+        "start": "0x48000",
+        "end": "0x4bfff"
+      },
+      {
+        "start": "0x4c000",
+        "end": "0x4ffff"
+      },
+      {
+        "start": "0x50000",
+        "end": "0x53fff"
+      },
+      {
+        "start": "0x54000",
+        "end": "0x57fff"
+      },
+      {
+        "start": "0x58000",
+        "end": "0x5bfff"
+      },
+      {
+        "start": "0x5c000",
+        "end": "0x5ffff"
+      },
+      {
+        "start": "0x60000",
+        "end": "0x63fff"
+      },
+      {
+        "start": "0x64000",
+        "end": "0x67fff"
+      },
+      {
+        "start": "0x68000",
+        "end": "0x6bfff"
+      },
+      {
+        "start": "0x6c000",
+        "end": "0x6ffff"
+      },
+      {
+        "start": "0x70000",
+        "end": "0x73fff"
+      },
+      {
+        "start": "0x74000",
+        "end": "0x77fff"
+      },
+      {
+        "start": "0x78000",
+        "end": "0x7bfff"
+      },
+      {
+        "start": "0x7c000",
+        "end": "0x7ffff"
+      },
+      {
+        "start": "0x80000",
+        "end": "0x83fff"
+      },
+      {
+        "start": "0x84000",
+        "end": "0x87fff"
+      },
+      {
+        "start": "0x88000",
+        "end": "0x8bfff"
+      },
+      {
+        "start": "0x8c000",
+        "end": "0x8ffff"
+      },
+      {
+        "start": "0x90000",
+        "end": "0x93fff"
+      },
+      {
+        "start": "0x94000",
+        "end": "0x97fff"
+      },
+      {
+        "start": "0x98000",
+        "end": "0x9bfff"
+      },
+      {
+        "start": "0x9c000",
+        "end": "0x9ffff"
+      },
+      {
+        "start": "0xa0000",
+        "end": "0xa3fff"
+      },
+      {
+        "start": "0xa4000",
+        "end": "0xa7fff"
+      },
+      {
+        "start": "0xa8000",
+        "end": "0xabfff"
+      },
+      {
+        "start": "0xac000",
+        "end": "0xaffff"
+      },
+      {
+        "start": "0xb0000",
+        "end": "0xb3fff"
+      },
+      {
+        "start": "0xb4000",
+        "end": "0xb7f03"
+      },
+      {
+        "start": "0xb8000",
+        "end": "0xbbfff"
+      },
+      {
+        "start": "0xbc000",
+        "end": "0xbffff"
+      },
+      {
+        "start": "0xc0000",
+        "end": "0xc3fff"
+      },
+      {
+        "start": "0xc4000",
+        "end": "0xc7fff"
+      },
+      {
+        "start": "0xc8000",
+        "end": "0xcbfff"
+      },
+      {
+        "start": "0xcc000",
+        "end": "0xcffff"
+      }
+    ],
+    "bounds_sha256": "a13a2035514f7d1545b2f8055863d9f8ffaefadd4c0446889d70ea16ff2c2e0a",
+    "native_primary_cases": 100,
+    "hardware_executed": false,
+    "production_review_required": false
+  },
+  {
+    "software": "B122HR01",
+    "size": 851968,
+    "identifier_offset": "0xb8337",
+    "anchors": [
+      {
+        "start": "0x957b0",
+        "end_exclusive": "0x9580a",
+        "sha256": "aaa2bb6419d81c4218ee0ea2cbc96b06ad6a2b58b1a6732efe8b26b9d0744f74"
+      },
+      {
+        "start": "0x9580a",
+        "end_exclusive": "0x958f8",
+        "sha256": "eae4f7e5310855b49ebfbbfcc803b1ec4767cb7494ff496a10abcb952a553e4d"
+      },
+      {
+        "start": "0x95374",
+        "end_exclusive": "0x953d4",
+        "sha256": "5124f193a30cf4cdc741662dcdce9df70767f5a4df9219f1e5341fb666b43570"
+      },
+      {
+        "start": "0x95414",
+        "end_exclusive": "0x9554a",
+        "sha256": "246d44e84966c78b838d59afc4beacfe1c5f07cd837ef168c635137b1b046a60"
+      }
+    ],
+    "bounds": [
+      {
+        "start": "0x0",
+        "end": "0x3fff"
+      },
+      {
+        "start": "0x4000",
+        "end": "0x7fff"
+      },
+      {
+        "start": "0x18000",
+        "end": "0x1bfff"
+      },
+      {
+        "start": "0x1c000",
+        "end": "0x1fdff"
+      },
+      {
+        "start": "0x20000",
+        "end": "0x23fff"
+      },
+      {
+        "start": "0x24000",
+        "end": "0x27fff"
+      },
+      {
+        "start": "0x28000",
+        "end": "0x2bfff"
+      },
+      {
+        "start": "0x2c000",
+        "end": "0x2ffff"
+      },
+      {
+        "start": "0x30000",
+        "end": "0x33fff"
+      },
+      {
+        "start": "0x34000",
+        "end": "0x37fff"
+      },
+      {
+        "start": "0x38000",
+        "end": "0x3bfff"
+      },
+      {
+        "start": "0x3c000",
+        "end": "0x3ffff"
+      },
+      {
+        "start": "0x40000",
+        "end": "0x43fff"
+      },
+      {
+        "start": "0x44000",
+        "end": "0x47fff"
+      },
+      {
+        "start": "0x48000",
+        "end": "0x4bfff"
+      },
+      {
+        "start": "0x4c000",
+        "end": "0x4ffff"
+      },
+      {
+        "start": "0x50000",
+        "end": "0x53fff"
+      },
+      {
+        "start": "0x54000",
+        "end": "0x57fff"
+      },
+      {
+        "start": "0x58000",
+        "end": "0x5bfff"
+      },
+      {
+        "start": "0x5c000",
+        "end": "0x5ffff"
+      },
+      {
+        "start": "0x60000",
+        "end": "0x63fff"
+      },
+      {
+        "start": "0x64000",
+        "end": "0x67fff"
+      },
+      {
+        "start": "0x68000",
+        "end": "0x6bfff"
+      },
+      {
+        "start": "0x6c000",
+        "end": "0x6ffff"
+      },
+      {
+        "start": "0x70000",
+        "end": "0x73fff"
+      },
+      {
+        "start": "0x74000",
+        "end": "0x77fff"
+      },
+      {
+        "start": "0x78000",
+        "end": "0x7bfff"
+      },
+      {
+        "start": "0x7c000",
+        "end": "0x7ffff"
+      },
+      {
+        "start": "0x80000",
+        "end": "0x83fff"
+      },
+      {
+        "start": "0x84000",
+        "end": "0x87fff"
+      },
+      {
+        "start": "0x88000",
+        "end": "0x8bfff"
+      },
+      {
+        "start": "0x8c000",
+        "end": "0x8ffff"
+      },
+      {
+        "start": "0x90000",
+        "end": "0x93fff"
+      },
+      {
+        "start": "0x94000",
+        "end": "0x97fff"
+      },
+      {
+        "start": "0x98000",
+        "end": "0x9bfff"
+      },
+      {
+        "start": "0x9c000",
+        "end": "0x9ffff"
+      },
+      {
+        "start": "0xa0000",
+        "end": "0xa3fff"
+      },
+      {
+        "start": "0xa4000",
+        "end": "0xa7fff"
+      },
+      {
+        "start": "0xa8000",
+        "end": "0xabfff"
+      },
+      {
+        "start": "0xac000",
+        "end": "0xaffff"
+      },
+      {
+        "start": "0xb0000",
+        "end": "0xb3fff"
+      },
+      {
+        "start": "0xb4000",
+        "end": "0xb7f03"
+      },
+      {
+        "start": "0xb8000",
+        "end": "0xbbfff"
+      },
+      {
+        "start": "0xbc000",
+        "end": "0xbffff"
+      },
+      {
+        "start": "0xc0000",
+        "end": "0xc3fff"
+      },
+      {
+        "start": "0xc4000",
+        "end": "0xc7fff"
+      },
+      {
+        "start": "0xc8000",
+        "end": "0xcbfff"
+      },
+      {
+        "start": "0xcc000",
+        "end": "0xcffff"
+      }
+    ],
+    "bounds_sha256": "a13a2035514f7d1545b2f8055863d9f8ffaefadd4c0446889d70ea16ff2c2e0a",
+    "native_primary_cases": 100,
+    "hardware_executed": false,
+    "production_review_required": false
+  },
+  {
+    "software": "B126ER02",
+    "size": 851968,
+    "identifier_offset": "0xb8337",
+    "anchors": [
+      {
+        "start": "0x95684",
+        "end_exclusive": "0x956de",
+        "sha256": "67601c4ba128fcc745a305b77102e710ecfb3e419a5b038986dc8c07bee59837"
+      },
+      {
+        "start": "0x956de",
+        "end_exclusive": "0x957cc",
+        "sha256": "fd01f05d4aecba990e403f5059d2434a543f00b717d8034987191583424afa7f"
+      },
+      {
+        "start": "0x95248",
+        "end_exclusive": "0x952a8",
+        "sha256": "d7f45ceaae687993eff75a2cf51b322f01b241bd1d5316708dbf7a69013f3be6"
+      },
+      {
+        "start": "0x952e8",
+        "end_exclusive": "0x9541e",
+        "sha256": "6b431e93a59430ab703875fd905bdf841c39ec8cd2fa29138ab765a3aa25750b"
+      }
+    ],
+    "bounds": [
+      {
+        "start": "0x0",
+        "end": "0x3fff"
+      },
+      {
+        "start": "0x4000",
+        "end": "0x7fff"
+      },
+      {
+        "start": "0x18000",
+        "end": "0x1bfff"
+      },
+      {
+        "start": "0x1c000",
+        "end": "0x1fdff"
+      },
+      {
+        "start": "0x20000",
+        "end": "0x23fff"
+      },
+      {
+        "start": "0x24000",
+        "end": "0x27fff"
+      },
+      {
+        "start": "0x28000",
+        "end": "0x2bfff"
+      },
+      {
+        "start": "0x2c000",
+        "end": "0x2ffff"
+      },
+      {
+        "start": "0x30000",
+        "end": "0x33fff"
+      },
+      {
+        "start": "0x34000",
+        "end": "0x37fff"
+      },
+      {
+        "start": "0x38000",
+        "end": "0x3bfff"
+      },
+      {
+        "start": "0x3c000",
+        "end": "0x3ffff"
+      },
+      {
+        "start": "0x40000",
+        "end": "0x43fff"
+      },
+      {
+        "start": "0x44000",
+        "end": "0x47fff"
+      },
+      {
+        "start": "0x48000",
+        "end": "0x4bfff"
+      },
+      {
+        "start": "0x4c000",
+        "end": "0x4ffff"
+      },
+      {
+        "start": "0x50000",
+        "end": "0x53fff"
+      },
+      {
+        "start": "0x54000",
+        "end": "0x57fff"
+      },
+      {
+        "start": "0x58000",
+        "end": "0x5bfff"
+      },
+      {
+        "start": "0x5c000",
+        "end": "0x5ffff"
+      },
+      {
+        "start": "0x60000",
+        "end": "0x63fff"
+      },
+      {
+        "start": "0x64000",
+        "end": "0x67fff"
+      },
+      {
+        "start": "0x68000",
+        "end": "0x6bfff"
+      },
+      {
+        "start": "0x6c000",
+        "end": "0x6ffff"
+      },
+      {
+        "start": "0x70000",
+        "end": "0x73fff"
+      },
+      {
+        "start": "0x74000",
+        "end": "0x77fff"
+      },
+      {
+        "start": "0x78000",
+        "end": "0x7bfff"
+      },
+      {
+        "start": "0x7c000",
+        "end": "0x7ffff"
+      },
+      {
+        "start": "0x80000",
+        "end": "0x83fff"
+      },
+      {
+        "start": "0x84000",
+        "end": "0x87fff"
+      },
+      {
+        "start": "0x88000",
+        "end": "0x8bfff"
+      },
+      {
+        "start": "0x8c000",
+        "end": "0x8ffff"
+      },
+      {
+        "start": "0x90000",
+        "end": "0x93fff"
+      },
+      {
+        "start": "0x94000",
+        "end": "0x97fff"
+      },
+      {
+        "start": "0x98000",
+        "end": "0x9bfff"
+      },
+      {
+        "start": "0x9c000",
+        "end": "0x9ffff"
+      },
+      {
+        "start": "0xa0000",
+        "end": "0xa3fff"
+      },
+      {
+        "start": "0xa4000",
+        "end": "0xa7fff"
+      },
+      {
+        "start": "0xa8000",
+        "end": "0xabfff"
+      },
+      {
+        "start": "0xac000",
+        "end": "0xaffff"
+      },
+      {
+        "start": "0xb0000",
+        "end": "0xb3fff"
+      },
+      {
+        "start": "0xb4000",
+        "end": "0xb7f03"
+      },
+      {
+        "start": "0xb8000",
+        "end": "0xbbfff"
+      },
+      {
+        "start": "0xbc000",
+        "end": "0xbffff"
+      },
+      {
+        "start": "0xc0000",
+        "end": "0xc3fff"
+      },
+      {
+        "start": "0xc4000",
+        "end": "0xc7fff"
+      },
+      {
+        "start": "0xc8000",
+        "end": "0xcbfff"
+      },
+      {
+        "start": "0xcc000",
+        "end": "0xcffff"
+      }
+    ],
+    "bounds_sha256": "a13a2035514f7d1545b2f8055863d9f8ffaefadd4c0446889d70ea16ff2c2e0a",
+    "native_primary_cases": 100,
+    "hardware_executed": false,
+    "production_review_required": false
+  }
+]

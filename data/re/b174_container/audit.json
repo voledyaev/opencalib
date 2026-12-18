@@ -1,0 +1,1663 @@
+{
+  "size": 267854,
+  "sha256": "54ba5db68e4e7aad9013adb62e04d38cbdc41f0c11bb3499c65eacaa798095e2",
+  "magic_ascii": "SMS-SoftBschM797",
+  "header_u32": [
+    {
+      "offset": 16,
+      "le": 2852545391,
+      "be": 1868760746
+    },
+    {
+      "offset": 20,
+      "le": 851968,
+      "be": 3328
+    },
+    {
+      "offset": 24,
+      "le": 230902578,
+      "be": 843825933
+    },
+    {
+      "offset": 28,
+      "le": 3228435211,
+      "be": 184774336
+    },
+    {
+      "offset": 32,
+      "le": 15060,
+      "be": 3560570880
+    },
+    {
+      "offset": 36,
+      "le": 3787117914,
+      "be": 1523956449
+    }
+  ],
+  "entropy_bits_per_byte": {
+    "0": 7.999352812782751,
+    "36": 7.999354058676977
+  },
+  "zlib_header_candidates": [
+    670,
+    810,
+    1569,
+    4621,
+    5008,
+    8315,
+    8705,
+    9161,
+    9552,
+    9765,
+    10700,
+    11294,
+    11991,
+    12545,
+    12825,
+    13349,
+    13999,
+    16098,
+    16350,
+    16364,
+    16890,
+    17530,
+    18264,
+    21573,
+    21748,
+    21870,
+    22290,
+    22459,
+    24054,
+    24129,
+    25771,
+    26268,
+    26272,
+    27563,
+    27708,
+    28955,
+    29448,
+    29666,
+    29991,
+    31465,
+    31594,
+    34107,
+    34775,
+    35751,
+    37144,
+    37997,
+    38425,
+    39052,
+    40264,
+    40764,
+    43992,
+    44197,
+    45736,
+    47226,
+    47655,
+    48854,
+    50558,
+    50652,
+    50999,
+    51818,
+    53000,
+    54124,
+    54155,
+    54401,
+    54442,
+    54981,
+    54996,
+    55092,
+    56382,
+    58194,
+    62455,
+    63694,
+    63815,
+    65824,
+    68181,
+    68429,
+    69092,
+    72517,
+    72618,
+    73093,
+    74338,
+    74773,
+    76263,
+    78113,
+    79142,
+    79438,
+    80095,
+    80482,
+    80736,
+    81530,
+    81827,
+    81973,
+    82272,
+    83719,
+    83884,
+    84334,
+    84587,
+    84719,
+    90549,
+    91681,
+    92298,
+    92646,
+    92730,
+    93461,
+    95896,
+    97252,
+    97571,
+    99559,
+    105864,
+    106334,
+    106839,
+    109352,
+    111741,
+    112109,
+    112544,
+    114798,
+    115453,
+    117322,
+    117810,
+    117845,
+    117918,
+    118134,
+    118870,
+    119200,
+    121561,
+    122978,
+    123730,
+    124128,
+    125711,
+    126229,
+    131429,
+    132891,
+    133659,
+    133682,
+    137645,
+    137680,
+    137894,
+    142897,
+    143510,
+    144475,
+    145525,
+    148117,
+    149026,
+    149066,
+    149098,
+    149356,
+    149410,
+    152237,
+    152241,
+    152933,
+    155261,
+    155397,
+    155419,
+    156623,
+    157572,
+    158735,
+    160123,
+    160157,
+    161607,
+    162096,
+    162218,
+    162800,
+    162861,
+    163486,
+    163634,
+    164138,
+    164758,
+    165970,
+    168222,
+    168514,
+    170453,
+    171240,
+    173268,
+    174031,
+    174921,
+    178039,
+    180383,
+    180793,
+    181618,
+    184060,
+    184723,
+    185578,
+    186920,
+    187426,
+    188001,
+    188656,
+    188733,
+    189932,
+    190752,
+    191910,
+    193453,
+    194692,
+    195395,
+    197509,
+    197949,
+    198928,
+    199403,
+    199503,
+    199753,
+    200669,
+    201465,
+    202340,
+    203958,
+    204005,
+    204755,
+    204810,
+    205983,
+    207631,
+    207652,
+    208255,
+    208822,
+    209996,
+    211269,
+    212020,
+    213796,
+    215340,
+    218299,
+    219474,
+    220116,
+    222064,
+    223137,
+    223354,
+    223675,
+    223990,
+    225283,
+    226613,
+    228131,
+    231325,
+    231454,
+    231613,
+    232203,
+    233370,
+    233461,
+    234748,
+    240052,
+    240692,
+    240724,
+    241981,
+    242473,
+    245100,
+    247830,
+    248503,
+    252136,
+    253246,
+    253747,
+    254039,
+    254100,
+    254348,
+    255792,
+    255848,
+    257192,
+    257477,
+    257773,
+    257892,
+    258351,
+    262840,
+    263621,
+    266167,
+    266539,
+    267400
+  ],
+  "signatures": {
+    "gzip": [],
+    "bzip2": [],
+    "xz": [],
+    "zip": []
+  },
+  "output_cap": 2097152,
+  "attempts": [
+    {
+      "codec": "zlib",
+      "offset": 670,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 810,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 1569,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 4621,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 5008,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 8315,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 8705,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 9161,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 9552,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 9765,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 10700,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 11294,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 11991,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 12545,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 12825,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 13349,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 13999,
+      "error": "Error -3 while decompressing data: too many length or distance symbols"
+    },
+    {
+      "codec": "zlib",
+      "offset": 16098,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 16350,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 16364,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 16890,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 17530,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 18264,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 21573,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 21748,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 21870,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 22290,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 22459,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 24054,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 24129,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 25771,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 26268,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 26272,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 27563,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 27708,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 28955,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 29448,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 29666,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 29991,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 31465,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 31594,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 34107,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 34775,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 35751,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 37144,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 37997,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 38425,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 39052,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 40264,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 40764,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 43992,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 44197,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 45736,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 47226,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 47655,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 48854,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 50558,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 50652,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 50999,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 51818,
+      "error": "Error -3 while decompressing data: incorrect data check"
+    },
+    {
+      "codec": "zlib",
+      "offset": 53000,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54124,
+      "error": "Error -3 while decompressing data: too many length or distance symbols"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54155,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54401,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54442,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54981,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 54996,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 55092,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 56382,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 58194,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 62455,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 63694,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 63815,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 65824,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 68181,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 68429,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 69092,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 72517,
+      "error": "Error -3 while decompressing data: too many length or distance symbols"
+    },
+    {
+      "codec": "zlib",
+      "offset": 72618,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 73093,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 74338,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 74773,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 76263,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 78113,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 79142,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 79438,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 80095,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 80482,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 80736,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 81530,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 81827,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 81973,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 82272,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 83719,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 83884,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 84334,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 84587,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 84719,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 90549,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 91681,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 92298,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 92646,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 92730,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 93461,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 95896,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 97252,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 97571,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 99559,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 105864,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 106334,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 106839,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 109352,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 111741,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 112109,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 112544,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 114798,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 115453,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 117322,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 117810,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 117845,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 117918,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 118134,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 118870,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 119200,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 121561,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 122978,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 123730,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 124128,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 125711,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 126229,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 131429,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 132891,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 133659,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 133682,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 137645,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 137680,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 137894,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 142897,
+      "error": "Error -3 while decompressing data: invalid literal/length/distance code"
+    },
+    {
+      "codec": "zlib",
+      "offset": 143510,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 144475,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 145525,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 148117,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 149026,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 149066,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 149098,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 149356,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 149410,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 152237,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 152241,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 152933,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 155261,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 155397,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 155419,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 156623,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 157572,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 158735,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 160123,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 160157,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 161607,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 162096,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 162218,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 162800,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 162861,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 163486,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 163634,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 164138,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 164758,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 165970,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 168222,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 168514,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 170453,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 171240,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 173268,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 174031,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 174921,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 178039,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 180383,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 180793,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 181618,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 184060,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 184723,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 185578,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 186920,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 187426,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 188001,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 188656,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 188733,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 189932,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 190752,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 191910,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 193453,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 194692,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 195395,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 197509,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 197949,
+      "error": "Error -3 while decompressing data: invalid literal/length/distance code"
+    },
+    {
+      "codec": "zlib",
+      "offset": 198928,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 199403,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 199503,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 199753,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 200669,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 201465,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 202340,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 203958,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 204005,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 204755,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 204810,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 205983,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 207631,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 207652,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 208255,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 208822,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 209996,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 211269,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 212020,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 213796,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 215340,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 218299,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 219474,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 220116,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 222064,
+      "error": "Error -3 while decompressing data: invalid literal/length/distance code"
+    },
+    {
+      "codec": "zlib",
+      "offset": 223137,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 223354,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 223675,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 223990,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 225283,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 226613,
+      "error": "Error -3 while decompressing data: too many length or distance symbols"
+    },
+    {
+      "codec": "zlib",
+      "offset": 228131,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 231325,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 231454,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 231613,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 232203,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 233370,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 233461,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 234748,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 240052,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 240692,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 240724,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 241981,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 242473,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 245100,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "zlib",
+      "offset": 247830,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 248503,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 252136,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 253246,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 253747,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "zlib",
+      "offset": 254039,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 254100,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 254348,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 255792,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 255848,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 257192,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 257477,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 257773,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 257892,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 258351,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 262840,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "zlib",
+      "offset": 263621,
+      "error": "Error -3 while decompressing data: invalid code lengths set"
+    },
+    {
+      "codec": "zlib",
+      "offset": 266167,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 266539,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "zlib",
+      "offset": 267400,
+      "error": "Error 2 while decompressing data"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 0,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 16,
+      "error": "Error -3 while decompressing data: invalid block type"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 20,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 24,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 28,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 32,
+      "error": "Error -3 while decompressing data: invalid code -- missing end-of-block"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 36,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 40,
+      "error": "Error -3 while decompressing data: invalid distance too far back"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 48,
+      "error": "Error -3 while decompressing data: invalid stored block lengths"
+    },
+    {
+      "codec": "raw_deflate",
+      "offset": 64,
+      "error": "Error -3 while decompressing data: invalid block type"
+    }
+  ],
+  "mapping_established": false
+}

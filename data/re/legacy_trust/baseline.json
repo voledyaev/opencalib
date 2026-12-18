@@ -1,0 +1,483 @@
+{
+  "description": "Frozen initial audit cohort before correction of I464SG03/I484DH01 verified; normalized software and original non-passport verified metadata only.",
+  "cohort_count": 53,
+  "records": [
+    {
+      "software": "I414DB02",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I414DC03",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I414DD04",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I414DE06",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I414DE07",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I428RF09",
+      "legacy_verified": {
+        "size": 589824,
+        "markup": "143/143",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I429RF02",
+      "legacy_verified": {
+        "size": 589824,
+        "markup": "143/143",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CB02",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CC03",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CD04",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CE06",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CE07",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CE08",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444CI07",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GF01",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GG02",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GI04",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GO09",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GQ10",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I444GS10",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464AD04",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464AE05",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464AF07",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464AG08",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464AI09",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GF02",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GG03",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GH04",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GI05",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GJ06",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464GK07",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I464SG03",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I474DD05",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484AC05",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484AD06",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DD01",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DE06",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DE08",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DG01",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DH01",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484DK05",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GF02",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GG03",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GH05",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GI06",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GK07",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GK08",
+      "legacy_verified": {
+        "size": 851968,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GL09",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GO11",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GP12",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GQ14",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GR15",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    },
+    {
+      "software": "I484GU17",
+      "legacy_verified": {
+        "size": 786432,
+        "markup": "256/256",
+        "markup_full": true,
+        "checksum": "ok"
+      }
+    }
+  ]
+}

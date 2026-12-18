@@ -1,0 +1,1112 @@
+[
+  {
+    "file": "A3028RA01.bin",
+    "software": "A3028RA01",
+    "id_offset": "0x82778",
+    "updater": "0x5cfc2",
+    "field": "0x8fc3c",
+    "table": "0x300c6",
+    "code_sha256": "aff9f861d7b889f8e866a170c004c5a129394efbcd0352906a9b24a3829e10d5",
+    "protected_sha256": "1497ed5b5cc4d57c3e43dd65a0966393b7be731a4dfafd396448784b523d73df",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fc3f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5cfc2",
+        "0x5d15d"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fc40",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A3028RA01_v2.bin",
+    "software": "A3028RA01",
+    "id_offset": "0x8276c",
+    "updater": "0x5d8ba",
+    "field": "0x8fb3c",
+    "table": "0x300c6",
+    "code_sha256": "60bfd1681d74eace2a291640e9d8b9048a0e267de5c598843ab1c7ebc3260fd8",
+    "protected_sha256": "d60481c193418095e178f08f2ab5f5663ab0d2b5a81515fcc8e6eaa6f3b64c10",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fb3f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5d8ba",
+        "0x5da55"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fb40",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A308DA01.bin",
+    "software": "A308DA01",
+    "id_offset": "0x82730",
+    "updater": "0x5da26",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "aae27f52b28a45083273ad2f3c5708e6f387ba87be84b223dc8671455c1969a8",
+    "protected_sha256": "f974f9e4f1b556c91008fda0f76039a78c2f0080b9de964c916affb627a33985",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5da26",
+        "0x5dbc1"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A308DA02.bin",
+    "software": "A308DA02",
+    "id_offset": "0x82732",
+    "updater": "0x5da8e",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "62895aa12da3f2420317d88b6d0d59adf46dca806ac95d43c0b1951ebbffd977",
+    "protected_sha256": "f46d1e4b1afeaed75d865022ea235d508304fe6cc38a68dfbf294015efdfe10d",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5da8e",
+        "0x5dc29"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A308DB03.bin",
+    "software": "A308DB03",
+    "id_offset": "0x82784",
+    "updater": "0x5c9b6",
+    "field": "0x8fc0c",
+    "table": "0x300c6",
+    "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+    "protected_sha256": "c3cbb45e5f509b4e6575d11c0e8fb530e125e5c51dd85c0bb3b4d7356a4836a4",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fc0f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5c9b6",
+        "0x5cb51"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fc10",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A308DB04.bin",
+    "software": "A308DB04",
+    "id_offset": "0x82784",
+    "updater": "0x5c9b6",
+    "field": "0x8fc0c",
+    "table": "0x300c6",
+    "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+    "protected_sha256": "c3cbb45e5f509b4e6575d11c0e8fb530e125e5c51dd85c0bb3b4d7356a4836a4",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fc0f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5c9b6",
+        "0x5cb51"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fc10",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A317DA02.bin",
+    "software": "A317DA02",
+    "id_offset": "0x82732",
+    "updater": "0x1fce4",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+    "protected_sha256": "7353e746c80a60dc5e9e8333600e01a151d8e3d8522f2caae6a23ecd5a05fb0f",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x1fce4",
+        "0x1fe7f"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A317DA03.bin",
+    "software": "A317DA03",
+    "id_offset": "0x82732",
+    "updater": "0x1fce4",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+    "protected_sha256": "7353e746c80a60dc5e9e8333600e01a151d8e3d8522f2caae6a23ecd5a05fb0f",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x1fce4",
+        "0x1fe7f"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A317DB04.bin",
+    "software": "A317DB04",
+    "id_offset": "0x7295a",
+    "updater": "0x8a68a",
+    "field": "0x8e10c",
+    "table": "0x30088",
+    "code_sha256": "a3d5ad6ec46e54c552960c92240ca6fbba780bd9a8c3e8a86cca267c234eba79",
+    "protected_sha256": "3da394b126a19ca187687013c85bad9e6c9d3cb7ce08caf3b8cf1b3f61a24c5c",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e10f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a68a",
+        "0x8a825"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e110",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373CA01.bin",
+    "software": "A373CA01",
+    "id_offset": "0x7295a",
+    "updater": "0x8a766",
+    "field": "0x8e42c",
+    "table": "0x30088",
+    "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+    "protected_sha256": "ad0241a2f65ade8b3e1a76083998c12616200d07af502a328d09b63d0651fa22",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e42f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a766",
+        "0x8a901"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e430",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373CA02.bin",
+    "software": "A373CA02",
+    "id_offset": "0x7295a",
+    "updater": "0x8a766",
+    "field": "0x8e42c",
+    "table": "0x30088",
+    "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+    "protected_sha256": "ad0241a2f65ade8b3e1a76083998c12616200d07af502a328d09b63d0651fa22",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e42f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a766",
+        "0x8a901"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e430",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373DA01.bin",
+    "software": "A373DA01",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "9d68c82e136ff9ebecd329904ceb0e6b162f9fd8c1fef18316833acbc50453fa",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373DA02.bin",
+    "software": "A373DA02",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "9d68c82e136ff9ebecd329904ceb0e6b162f9fd8c1fef18316833acbc50453fa",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373DA02_31.bin",
+    "software": "A373DA02",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "ac3a756c8819e5bd40138d9043575091a7b01416485086b4ca83c88869226636",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373DB03.bin",
+    "software": "A373DB03",
+    "id_offset": "0x72958",
+    "updater": "0x8a554",
+    "field": "0x8e26c",
+    "table": "0x30088",
+    "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+    "protected_sha256": "d18ac2c678b8f1b7b29fddb2047e48c220a70d1fdbd7a9bdc1cf1260264887c1",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e26f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a554",
+        "0x8a6ef"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e270",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "A373DB04.bin",
+    "software": "A373DB04",
+    "id_offset": "0x72958",
+    "updater": "0x8a554",
+    "field": "0x8e26c",
+    "table": "0x30088",
+    "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+    "protected_sha256": "d18ac2c678b8f1b7b29fddb2047e48c220a70d1fdbd7a9bdc1cf1260264887c1",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e26f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a554",
+        "0x8a6ef"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e270",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I308DA02.bin",
+    "software": "I308DA02",
+    "id_offset": "0x82732",
+    "updater": "0x5da8e",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "62895aa12da3f2420317d88b6d0d59adf46dca806ac95d43c0b1951ebbffd977",
+    "protected_sha256": "764d113e25523ffe9fea8766dccc56d425353668e185a6d84418103d91ba7c6e",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5da8e",
+        "0x5dc29"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I308DB03.bin",
+    "software": "I308DB03",
+    "id_offset": "0x82784",
+    "updater": "0x5c9b6",
+    "field": "0x8fc0c",
+    "table": "0x300c6",
+    "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+    "protected_sha256": "f61f03c18d503f81865e967ce1294305564ca49bd7fa57688550241ccde41abc",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fc0f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5c9b6",
+        "0x5cb51"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fc10",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I308DB04.bin",
+    "software": "I308DB04",
+    "id_offset": "0x82784",
+    "updater": "0x5c9b6",
+    "field": "0x8fc0c",
+    "table": "0x300c6",
+    "code_sha256": "b8b718f1bc8a4c2fa88f7341b52bb24e51e24cd92983332fe206d02225b6225b",
+    "protected_sha256": "f61f03c18d503f81865e967ce1294305564ca49bd7fa57688550241ccde41abc",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fc0f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x5c9b6",
+        "0x5cb51"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fc10",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I317DA02.bin",
+    "software": "I317DA02",
+    "id_offset": "0x82732",
+    "updater": "0x1fce4",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+    "protected_sha256": "350de08d75b0ed445ffac21981490cd7ed0df099e0ee81121fa53a971e0f5adc",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x1fce4",
+        "0x1fe7f"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I317DA03.bin",
+    "software": "I317DA03",
+    "id_offset": "0x82732",
+    "updater": "0x1fce4",
+    "field": "0x8fadc",
+    "table": "0x300c6",
+    "code_sha256": "6e175065b87b2954894e3a798b3b077959a3d60beddb80575040cc6e71c15ec3",
+    "protected_sha256": "350de08d75b0ed445ffac21981490cd7ed0df099e0ee81121fa53a971e0f5adc",
+    "getlen_subtraction_base": "0x80000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fadf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x1fce4",
+        "0x1fe7f"
+      ],
+      [
+        "0x300c6",
+        "0x304c5"
+      ],
+      [
+        "0x8fae0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I317DB04.bin",
+    "software": "I317DB04",
+    "id_offset": "0x7295a",
+    "updater": "0x8a68a",
+    "field": "0x8e10c",
+    "table": "0x30088",
+    "code_sha256": "a3d5ad6ec46e54c552960c92240ca6fbba780bd9a8c3e8a86cca267c234eba79",
+    "protected_sha256": "ee847702ab9bbf0bc80cd1af116723a8efcf53722e7b7a191e55cf590e5339bf",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e10f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a68a",
+        "0x8a825"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e110",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373CA01.bin",
+    "software": "I373CA01",
+    "id_offset": "0x7295a",
+    "updater": "0x8a766",
+    "field": "0x8e42c",
+    "table": "0x30088",
+    "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+    "protected_sha256": "bd09a0c9d63b20385985675ca41a11080b5e10aaf29c21eb5d380affe75e959e",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e42f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a766",
+        "0x8a901"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e430",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373CA02.bin",
+    "software": "I373CA02",
+    "id_offset": "0x7295a",
+    "updater": "0x8a766",
+    "field": "0x8e42c",
+    "table": "0x30088",
+    "code_sha256": "b8bd39b7254b63f33cf044301da24fe9600e2caae8ca3d3e68f936b95f054cee",
+    "protected_sha256": "bd09a0c9d63b20385985675ca41a11080b5e10aaf29c21eb5d380affe75e959e",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e42f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a766",
+        "0x8a901"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e430",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DA01.bin",
+    "software": "I373DA01",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DA02.bin",
+    "software": "I373DA02",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DA02_2.bin",
+    "software": "I373DA02",
+    "id_offset": "0x72938",
+    "updater": "0x8bfc2",
+    "field": "0x8fbac",
+    "table": "0x30088",
+    "code_sha256": "fe2c64f12612e27a755dda5571a5b64a5917839d0990a6971b7e11cf408d636f",
+    "protected_sha256": "29a985fbc414456ca8fa54a8bbb05b226cc77788cf03e46e21100ba4e439c400",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8fbaf",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8bfc2",
+        "0x8c15d"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8fbb0",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DB03.bin",
+    "software": "I373DB03",
+    "id_offset": "0x72958",
+    "updater": "0x8a554",
+    "field": "0x8e26c",
+    "table": "0x30088",
+    "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+    "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e26f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a554",
+        "0x8a6ef"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e270",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DB04.bin",
+    "software": "I373DB04",
+    "id_offset": "0x72958",
+    "updater": "0x8a554",
+    "field": "0x8e26c",
+    "table": "0x30088",
+    "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+    "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e26f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a554",
+        "0x8a6ef"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e270",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  },
+  {
+    "file": "I373DB04_alt.bin",
+    "software": "I373DB04",
+    "id_offset": "0x72958",
+    "updater": "0x8a554",
+    "field": "0x8e26c",
+    "table": "0x30088",
+    "code_sha256": "a347b9c481d6570fb9bd6d8fa6bf1bc83cd87611a9ebe0637a510ebebd3dac67",
+    "protected_sha256": "64a474f5b349452ba7e87255b49d6bb37a8f918e4797b5ca37ae8b4a4fe6de94",
+    "getlen_subtraction_base": "0x70000",
+    "actual_crc_start": "0",
+    "actual_crc_end": "0x8e26f",
+    "mask_window": [
+      "0x8000",
+      "0x17fff"
+    ],
+    "protected_file_intervals": [
+      [
+        "0",
+        "0x6ffff"
+      ],
+      [
+        "0x8a554",
+        "0x8a6ef"
+      ],
+      [
+        "0x30088",
+        "0x30487"
+      ],
+      [
+        "0x8e270",
+        "0x8ffff"
+      ]
+    ],
+    "semantic_edit_window_established": false,
+    "boot_checksum_repair": false
+  }
+]

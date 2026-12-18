@@ -1,0 +1,47 @@
+[
+  {
+    "software": "B120ER16",
+    "sha256": "bcdbad206916ee6fef993f2763e3c6a77d77e7aed6bf0c4f1464ae9895c9a06c",
+    "table_matches": 48,
+    "native_cases": 100,
+    "markup_matched": 154,
+    "markup_total": 154,
+    "product_save_enabled": true
+  },
+  {
+    "software": "B120ER19",
+    "sha256": "d00e77162170c7b9039336cac195adcf77aa5714279c6091df5c755517da22cb",
+    "table_matches": 48,
+    "native_cases": 100,
+    "markup_matched": 154,
+    "markup_total": 154,
+    "product_save_enabled": true
+  },
+  {
+    "software": "B122HR01",
+    "sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
+    "table_matches": 48,
+    "native_cases": 100,
+    "markup_matched": 154,
+    "markup_total": 154,
+    "product_save_enabled": true
+  },
+  {
+    "software": "B126ER02",
+    "sha256": "b26b6b2f08382bafa0e13bff70d709df165407b86a91ec4e19c58559db6c0b81",
+    "table_matches": 48,
+    "native_cases": 100,
+    "markup_matched": 132,
+    "markup_total": 132,
+    "product_save_enabled": true
+  },
+  {
+    "software": "B126ES01",
+    "sha256": "218580fdb018574cf4b87fe98631281c810c25d4e2b727b7f048adaa5bc563cb",
+    "table_matches": 44,
+    "native_cases": 100,
+    "markup_matched": 132,
+    "markup_total": 132,
+    "product_save_enabled": false
+  }
+]
