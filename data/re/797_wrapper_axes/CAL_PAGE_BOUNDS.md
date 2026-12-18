@@ -1,18 +1,50 @@
-# Дальнее чтение с калибровочной страницей. Условные границы
+# Conditional bounds on far reads using a calibration page
 
-Из 210 [ранее найденных дальних чтений](INDIRECT_GRID_BASES.md) для 84 есть штатная запись пары констант, задающей базу в калибровочном ROM. По исполняемому коду на каждом из 42 SHA установлены две разные формы потребления этой базы. При условии, что до чтения дошли соответствующие записанные значения, получены следующие границы.
+English · [Русский](CAL_PAGE_BOUNDS.ru.md)
 
-* На одной площадке читаются четыре байта с самой базы. Два последовательных слова укладываются в калибровочную страницу.
-* На второй площадке к базе добавляется четверной беззнаковый байт. Предыдущая подготовка копирует младший байт входного регистра, читает по нему байт из другой дальней таблицы и расширяет результат без знака. В этом месте SHL сдвигает результат влево на два разряда. Поэтому без предположений о значении байта смещение четырёхбайтового чтения лежит между 0 и 1020 включительно.
-* Непосредственно после записи первой калибровочной пары заводской код записывает вторую пару в те рабочие слова, из которых загружается база таблицы байтов. При сохранении обеих записей весь возможный входной байт охватывает 256 байтов заводского ROM на одной странице. Перебор значений в этом окне даёт **46–49 различных возможных смещений** для четырёхбайтового чтения, в зависимости от SHA. Точный верхний конец огибающего интервала находится на 868–1020 байт выше базы. Между возможными четырёхбайтовыми чтениями есть пропуски; это число не задаёт размер объекта.
+Of 210 [previously identified far reads](INDIRECT_GRID_BASES.md), 84 have a stock write of a
+constant pair specifying a base in calibration ROM. Executable code on each of 42 SHAs uses
+this base in two ways. The following bounds assume the corresponding written values reach the
+read.
 
-Например, в B120EQ16 заводские пары задают базу 0xB2296 и начало байтового окна 0xB231E. Прямое чтение условно занимает 0xB2296..0xB2299. Для индексированного чтения полное окно входного байта даёт 46 различных смещений. Обе инструкции слова читают данные на той же странице. Воспроизведение сравнивает положения и длины этих интервалов с разметкой и не интерпретирует содержимое четырёхбайтовых записей.
+- One site reads four bytes from the base itself. Both consecutive words fit within the
+  calibration page.
+- The second adds four times an unsigned byte to the base. Previous setup copies the input
+  register's low byte, uses it to read a byte from another far table and zero-extends the
+  result. SHL shifts the result left two bits. Without assuming a specific byte value, the
+  four-byte read offset therefore ranges from 0 to 1020 inclusive.
+- Immediately after writing the first calibration pair, stock code writes a second pair to the
+  working words that supply the byte table base. If both writes persist, the full input byte
+  range covers 256 factory ROM bytes on one page. Enumerating the window yields **46–49
+  distinct possible offsets** for the four-byte read, depending on SHA. The exact upper end of
+  the enclosing interval lies 868–1020 bytes above the base. Gaps between possible four-byte
+  reads prevent interpreting this number as object size.
 
-**К конкретной известной калибровочной таблице эти чтения привязать не удалось.** На собственном SHA ни прямое чтение, ни одно из возможных четырёхбайтовых чтений, ни 256-байтовое окно не пересекают проверенные диапазоны каталогизированных 1D/2D-карт, установленных осей и матриц, 400 выбранных беззнаковых таблиц или 1040 известных слотов ROM-векторов. Отдельно проверены [766 таблиц с байтовыми значениями u8](literal_grid_nodes.json) и [210 таблиц со значениями s8](signed_cell_grids.json). Для каждой сверен двухбайтовый заголовок собственного ROM. Сравнивался весь интервал от заголовка до конца последней ячейки, включая обе оси. Расширение добавило 976 разных интервалов к прежним 7636. Среди 42 прямых чтений, 2001 возможного индексированного чтения и 42 байтовых окон пересечений с этими 976 объектами нет. Всего сверены 8612 интервалов с учётом SHA.
+In B120EQ16, for example, factory pairs specify base 0xB2296 and byte window start 0xB231E. The
+direct read conditionally spans 0xB2296..0xB2299. The full input byte window yields 46 distinct
+indexed read offsets. Both word instructions read on the same page. Reproduction compares
+interval positions and lengths against annotations without interpreting the four-byte records.
 
-Значения двух рабочих пар могут зависеть от предыдущего состояния. У тех же потребителей установлена и запись базы с другой страницей. Последовательная запись калибровочных констант доказывает существование такой инициализации. Какое из значений доходит до конкретного чтения и какие внешние входы встречаются при работе, из этих локальных участков не следует. Для остальных 126 площадок прежний реестр подтверждает только буквальные записи с другими страницами.
+**The reads could not be linked to a specific known calibration table.** On the corresponding
+SHA, neither the direct read, any possible four-byte read nor the 256-byte window overlaps
+verified ranges of cataloged 1D/2D maps, established axes and matrices, 400 selected unsigned
+tables or 1040 known ROM vector slots. Separate checks covered [766 tables with u8
+values](literal_grid_nodes.json) and [210 tables with s8 values](signed_cell_grids.json). Each
+two-byte header was checked in its own ROM. The comparison included the entire interval from
+header through final cell, including both axes. This added 976 distinct intervals to the
+previous 7636. None of the 42 direct reads, 2001 possible indexed reads or 42 byte windows
+overlaps these 976 objects. In total 8612 intervals were checked by SHA.
 
-[Пообразные границы, количество возможных чтений и результаты сопоставления](cal_page_bounds.json). Верхняя граница в JSON исключающая. Верификатор сверяет полный SHA, байты и операнды обеих подготовок, парные соседние записи, границы калибровочного окна и стороны пересечения интервалов.
+Both working pairs may depend on prior state. The same consumers also have a base write with
+another page. Consecutive writes of calibration constants establish that such initialization
+exists. These local sections cannot establish which value reaches a specific read or which
+external inputs occur in operation. For the other 126 sites the previous inventory confirms
+only literal writes with other pages.
+
+[Per-image bounds, possible read counts and comparison results](cal_page_bounds.json). The JSON
+upper bound is exclusive. The verifier checks full SHA, bytes and operands for both
+preparations, adjacent paired writes, calibration window bounds and both sides of interval
+overlap comparisons.
 
 ```sh
 uv run --frozen python tools/audit_797_cal_page_bounds.py

@@ -1,14 +1,42 @@
-# 797. Уточнение границ на оставшихся 126 площадках
+# 797 — refining the bounds at the remaining 126 sites
 
-В [предыдущей проверке](INDEXED_GRID_STEPS.md) для 42 чтений была установлена только граница столбца, для 84 не удалось провести локальный путь от счётчиков. Проверка собственных инструкций всех 42 образов дала два разных результата.
+English · [Русский](INDEX_PRESERVATION.ru.md)
 
-**42 площадки: доказана и граница строки.** После её сброса или взятой ветви с условием `row < 5` код исполняет пять записей байта. Перед каждой записью процессор заново загружает текущий индекс строки. Базы пяти массивов расположены на +5, +10, +15, +20 и +25 байтов относительно слова строки. Для строк 0…4 записи занимают 25 разных байтов; ни один байт слов строки и столбца не затрагивается. Далее столбец обнуляется, а адрес выражения достигается без вызова. Так, на первом чтении этой ветви допустимы строки 0…4 и столбец 0. На повторном входе по собственной проверке столбца гарантируется `column < 4`; после произвольного внешнего вызова потребуется вновь подтвердить строку. В B120EQ16 само выражение начинается по 0x405BC. Отрицательный контроль исключает найденный путь при запрете пяти проверенных записей.
+The [previous check](INDEXED_GRID_STEPS.md) established only the column bound for 42 reads and
+found no local path from the counters for 84. Checking native instructions in all 42 images
+yielded two results.
 
-**84 площадки: найден путь через обычные прямые вызовы.** В каждом образе две короткие процедуры читают рабочие индексы из того же цикла. К каждой найден один прямой вызывающий. Цикл сбрасывает строку или допускает её по ветви `row < 5`, затем на пути первого чтения обнуляет столбец. Проверены два вспомогательных вызова между контрольными точками и подготовка аргументов обеих процедур. Первый помощник сохраняет счётчики на путях до обычного возврата. У второго проверены все локальные пути, возвращающие 1 или 2: вызывающий код именно по этим результатам выбирает соответствующую процедуру. Остальные результаты не ведут к этим двум вызовам по разобранной ветви. В B120EQ16 начала выражений 0x4026A и 0x4032C.
+**42 sites also have an established row bound.** After resetting the row or taking the `row < 5` branch, the code writes five bytes. Before each write the processor reloads the current row
+index. The five arrays start at +5, +10, +15, +20 and +25 bytes relative to the row word. For
+rows 0…4 the writes occupy 25 distinct bytes without touching either counter word. The column
+is then cleared and execution reaches the address expression without a call. The first read on
+this branch therefore admits rows 0…4 and column 0. Reentry via the column check guarantees
+`column < 4`. After an arbitrary external call, the row must be verified again. In B120EQ16 the
+expression starts at 0x405BC. A negative control excludes the identified path when the five
+verified writes are disallowed.
 
-Для этих 84 площадок доказательство зависит от **раздельного размещения обычного стека и слов счётчиков**. В прологах встречается сохранение регистра в память через R0. При запрете считать эту запись изолированной проверка пути останавливается уже в первом помощнике. Фактическое значение R0 для всех входов из локального кода не установлено. [Проверка глубины кадров](LOCAL_FRAMES.md) уточняет достаточный диапазон R0 в начале участка и места фактических стековых записей. С ограничением на стек получены пути с `row < 5` и первым столбцом 0. Взятая проверка столбца может установить `column < 4` для последующей итерации, но сама по себе не подтверждает, что более ранний вызов сохранил строку. При неизвестном состоянии RAM или входе с другого пути общая граница остаётся открытой.
+**84 sites have a path through normal direct calls.** In each image two short routines read
+working indices from the same loop. Each has one identified direct caller. The loop resets the
+row or admits it through the `row < 5` branch, then clears the column on the first read path.
+Checks covered two helper calls between checkpoints and argument preparation for both routines.
+The first helper preserves counters on paths to normal return. For the second, all local paths
+returning 1 or 2 were checked because the caller selects the corresponding routine on those
+results. Other results do not lead to either call on the analyzed branch. In B120EQ16 the
+expressions start at 0x4026A and 0x4032C.
 
-При указанных условиях адреса чтения входят в уже сверенный домен пяти строк и четырёх столбцов для двух найденных константных баз. Пересечений с известными слотами калибровок в этом домене нет. Для проверки использован статический граф Ghidra. Неизвестные вызовы и вычисляемые назначения останавливают обход. [Реестр по SHA и отпечаток декодера](index_preservation.json)
+For these 84 sites the evidence depends on **separate locations for the normal stack and
+counter words**. Some prologues save a register to memory through R0. Disallowing the
+assumption that this write is isolated stops path verification in the first helper. Local code
+cannot establish actual R0 for all entries. The [frame depth check](LOCAL_FRAMES.md) refines
+the sufficient R0 range at entry and actual stack write locations. With the stack constraint,
+paths establish `row < 5` and first column 0. A taken column check may establish `column < 4`
+for the next iteration without confirming that an earlier call preserved the row. The general
+bound remains open for unknown RAM state or entry via another path.
+
+Under these conditions read addresses lie in the previously checked domain of five rows and
+four columns for the two constant bases. This domain has no overlap with known calibration
+slots. Verification used the static Ghidra graph. Unknown calls and computed targets stop
+traversal. [Inventory by SHA and decoder fingerprint](index_preservation.json)
 
 ```sh
 uv run python tools/audit_797_index_preservation.py --headless PATH/TO/analyzeHeadless --jobs 3

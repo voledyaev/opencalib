@@ -1,20 +1,50 @@
-# 797. Десять байтов формы 2×2 пересекают две записи по 14 байтов
+# 797 — a ten-byte 2×2 pattern spans two 14-byte records
 
-Во всех 42 исходных ROM код адресует записи как `база + 14 × индекс`. Единственный 10-байтовый кандидат с возрастающими осями s8/u8 и переходом первой оси через ноль начинается на десять байтов позже этой базы. Первые четыре байта кандидата занимают поля 10…13 записи 0, следующие шесть — поля 0…5 записи 1. На каждом образе обнаружены отдельные байтовые читатели и процедура, которая копирует запись целиком. Свидетельства штатной адресации этих десяти байтов как самостоятельной матрицы по-прежнему отсутствуют.
+English · [Русский](ADJACENT_RECORDS.ru.md)
 
-У B120EQ16 база записей находится по **0xB55D4**, начало формы по **0xB55DE**, следующая запись по **0xB55E2**. Из условной разметки 2×2 оба размера и обе точки строк попадают в первую запись; обе точки столбцов и четыре предполагаемые ячейки — во вторую.
+All 42 source ROMs address records as `base + 14 × index`. The only 10-byte candidate with
+ascending s8/u8 axes and a first axis crossing zero starts ten bytes past that base. Its first
+four bytes occupy fields 10…13 of record 0, the next six fields 0…5 of record 1. Each image has
+individual byte readers and a routine that copies an entire record. Evidence that stock code
+addresses these ten bytes as a separate matrix is still lacking.
 
-* Участок от 0x453DC вычисляет `(8i − i) × 2`, исполняет EXTP с непосредственной страницей 0x2D и читает байт поля 11. При индексе 0 это 0xB55DF, при индексе 1 — 0xB55ED. Аналогично участок от 0xAB054 читает поле 12.
-* Участок от 0x4497C загружает базу и страницу в регистры, прибавляет 14-кратный индекс и применяет EXTP с регистровой страницей для чтения поля 1. Соответствие доказывается локальной последовательностью от непосредственной загрузки базы до результата чтения.
-* Участок от 0xA9744 загружает пару offset/page, вычисляет адрес выбранной записи, устанавливает назначение в локальной памяти и передаёт счётчик 7 процедуре 0x18C92. При двух заданных индексах нативное исполнение возвращает в целевую память 14 исходных байтов каждой записи в исходном порядке.
+In B120EQ16 the record base is **0xB55D4**, the pattern begins at **0xB55DE** and the next
+record starts at **0xB55E2**. Under the tentative 2×2 layout both dimensions and both row
+points fall in the first record. Both column points and the four proposed cells fall in the
+second.
 
-В каждом из 42 ROM найден один такой участок копирования, один регистровый читатель и 34 участка с непосредственной страницей и индексным чтением. В совокупности 1428 непосредственных читателей проверяют смещения 0, 1, 2, 3, 4, 6, 7, 9, 11 и 12. Связь смещений остальных байтов с длиной записи подтверждается копированием целого объекта. Контроль ограничен ROM-кодом на файловых адресах до 0xB0000. Для определения базы при копировании проверены все адреса от начала формы минус 32 до начала формы включительно. Полученное расположение и независимые способы чтения воспроизводятся на каждом полном SHA-256. [Реестр](adjacent_records.json)
+- Code at 0x453DC computes `(8i − i) × 2`, executes EXTP with immediate page 0x2D and reads
+  field 11 as a byte. Index 0 gives 0xB55DF and index 1 gives 0xB55ED. Code at 0xAB054
+  similarly reads field 12.
+- Code at 0x4497C loads the base and page into registers, adds 14 times the index and uses EXTP
+  with a register page to read field 1. The local sequence from immediate base load to read
+  result establishes the correspondence.
+- Code at 0xA9744 loads the offset/page pair, computes the selected record address, sets a
+  destination in local memory and passes count 7 to routine 0x18C92. For both supplied indices,
+  native execution copies all 14 original bytes of the respective record to the destination in
+  order.
 
-Каждый из 36 участков одного ROM исполнен для индексов 0 и 1 на заводских данных и повторно с последовательностью разных байтов, подставленной в 28 байтов памяти эмулятора. При копировании проверены все 14 выходных байтов, сохранность байтов перед и после назначения и восстановление указателя стека. Всего **6048 проверок**. При подготовке указателя для копирования вводится уже выбранный номер записи после предшествующей загрузки селектора. Достижимость этих номеров из конкретного режима работы, полное число записей и смысл полей здесь не исследовались. В пробе исполняется установка DPP, вызов/возврат моделируются стеком возвратов, а операция декодера `__nop` допускается только при кодировке инструкции NOP. [Результаты эмуляции](adjacent_records_native.json)
+Each of the 42 ROMs has one such copy site, one register-based reader and 34 indexed read sites
+with immediate pages. Together 1428 immediate-page readers verify offsets 0, 1, 2, 3, 4, 6, 7,
+9, 11 and 12. Whole-record copying confirms how the remaining offsets relate to record length.
+The check covers ROM code at file addresses below 0xB0000. To determine the copy base, all
+addresses from 32 bytes before the start of the pattern to its start inclusive were checked.
+The layout and independent read methods reproduce for every full SHA-256.
+[Inventory](adjacent_records.json)
+
+Each of the 36 sites per ROM ran for indices 0 and 1 on factory data and again with a distinct
+byte sequence substituted in 28 bytes of emulator memory. Copy checks cover all 14 output
+bytes, preservation of bytes immediately before and after the destination, and stack pointer
+restoration. There were **6048 checks**. During copy pointer preparation the selected record
+number is supplied after the preceding selector load. Reachability of those indices in specific
+operating modes, total record count and field meanings remain unexplored. The probe executes
+DPP setup, models calls and returns with a return stack and allows decoder operation `__nop`
+only for a NOP encoding. [Emulation results](adjacent_records_native.json)
 
 ```sh
 uv run python tools/audit_797_adjacent_records.py
 uv run python tools/audit_797_adjacent_records.py --headless PATH/TO/analyzeHeadless --jobs 3
 ```
 
-Ключ `--software B120EQ16` ограничивает проверку одним SHA. Без `--write` обе команды сверяют результаты с сохранёнными.
+`--software B120EQ16` limits verification to one SHA. Without `--write` both commands compare
+results with the saved versions.

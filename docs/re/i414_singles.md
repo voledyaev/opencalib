@@ -1,29 +1,31 @@
-# I414DA01 · база суммы E00C20 и взвешенная поправка E00CFC
+# I414DA01 · Base term of sum E00C20 and weighted correction E00CFC
 
-Обе матрицы 8×8 возвращают u8 штатным интерполятором C474C8. У каждой свои оси. Аргументы поступают из 0xBC02 и 0xBBDC, второй вход — обороты. Физическая единица первого входа и конечное назначение величин в двигателе остаются открытыми. [Привязка оборотов I414DA01](i414_rpm.md)
+English · [Русский](i414_singles.ru.md)
 
-## 0x86C04 · база суммы для E00C20
+Both 8×8 matrices return u8 by the standard C474C8 interpolator. Each has its own axes. Arguments come from 0xBC02 and 0xBBDC, the second input is RPM. The physical unit of the first input and the final purpose of the values in the engine remain open. [RPM binding I414DA01](i414_rpm.md)
 
-Дескриптор 0x82AE4, вызов C18826, значения стока 96…206. Смысл первой операции — `max(0, карта − кривая)`. Вычитаемое заранее получено по дескриптору 0x83084 и расширено без знака в R8. Три дальнейшие байтовые добавки и результат матрицы с дескриптором 0x82AEE суммируются с насыщением до 255. Затем из суммы вычитается результат матрицы с дескриптором 0x82AF8, с нижней границей ноль. Наконец C188B2…C188D6 добавляет знаковый байт RL7, ограничивает результат интервалом 0…255 и записывает его в E00C20. Если FDFE.4 установлен, расчёт с картой заменяется байтом 0x807D8 (44 в стоке); последняя знаковая поправка сохраняется.
+## 0x86C04 – sum base for E00C20
 
-**Пример на заводских узлах.** При X=300 и 800 об/мин первый узел равен 96. При нулевом входе кривой 0x83084 вычитается 4. Для следующих матриц при входах (40, 100) и (51, 100) получены 23 и 8. При нулевых прочих добавках итог равен 107. Проверены также ограничение сверху при большой добавке и ограничение снизу при знаковой поправке −128. Изменение только узла 96 на 2 в памяти эмулятора обнулило начальную разность; на выходе осталось 15.
+Descriptor 0x82AE4, call C18826, stock value 96…206. The meaning of the first operation is `max(0, map − curve)`. Descriptor 0x83084 supplies the subtracted term, zero-extended into R8. The three further byte additive terms and the result of the matrix with the 0x82AEE descriptor are summed up with saturation to 255. Then the result of the matrix with the descriptor 0x82AF8 is subtracted from the sum, with the lower limit zero. Finally, C188B2…C188D6 adds the signed byte RL7, limits the result to the 0…255 interval, and writes it to E00C20. If FDFE.4 is set, the calculation with the map is replaced by a byte 0x807D8 (44 in the stock image). The final signed correction remains in place.
 
-## 0x86D04 · взвешенная поправка к 128 для E00CFC
+**Example at the stock nodes.** At X=300 and 800 rpm, the first node is 96. At zero input, the code subtracts 4 from curve 0x83084. At inputs (40, 100) and (51, 100) the next matrices return 23 and 8. With zero other additive terms, the total is 107. The limit at the top with a large addition and the limit at the bottom with a signed correction −128 were also checked. Changing only the node 96 to 2 in the emulator memory zeroed out the initial difference. The output was 15.
 
-Дескриптор 0x82EE0, вызов C2D33C, значения стока 128…141. При установленном FD56.1 программа вычитает из результата T число 128, расширяет полученный байт со знаком и умножает на беззнаковый байт W из RL0. Арифметический сдвиг вправо на восемь и возврат смещения дают:
+## 0x86D04 · weighted correction to 128 for E00CFC
+
+Descriptor 0x82EE0, call C2D33C, stock value 128…141. When FD56.1 is set, the program subtracts 128 from the T result, sign-extends the resulting byte and multiplies by an unsigned byte W from RL0. The arithmetic shift to the right by eight and the return of the displacement give:
 
 ```
 E00CFC = 128 + floor((T − 128) × W / 256)
 E00CF5 = W
 ```
 
-При сброшенном FD56.1 интерполятор обходится и E00CFC получает 128. При X=600 и 1100 об/мин T=141; веса 0, 1, 127, 128 и 255 дали соответственно 128, 128, 134, 134 и 140. Вес 255 всё ещё делится на 256. Поскольку значения ниже 128 в заводских узлах отсутствуют, отрицательное отклонение проверено на подстановках в эмуляторе. Например, T=127 и W=1 дают 127 вследствие округления вниз.
+When FD56.1 is reset, the code bypasses the interpolator and E00CFC receives 128. At X=600 and 1100 rpm T=141; Weights 0, 1, 127, 128 and 255 respectively give 128, 128, 134, 134 and 140. The weight of 255 is still divided by 256. Since there are no values below 128 in the factory nodes, the negative deviation is checked on substitutions in the emulator. For example, T=127 and W=1 give 127 by rounding down.
 
-У этой поправки есть отдельный подтверждённый потребитель. Если FDC4.5 установлен, C5263A читает E00CFC, а C5266A записывает его в E00BEC без дополнительного масштабирования и без прохождения через состояние 0xBC12. При сброшенном FDC4.5 код той же процедуры выбирает меньший из значения кривой 0x8337E по E00C1B и байта E00D56. [Другие источники E00BEC](i414_gains.md)
+This correction has a separate confirmed consumer. If FDC4.5 is set, C5263A reads E00CFC, and C5266A writes it to E00BEC without further scaling and without going through the 0xBC12 state. When FDC4.5 is reset, the code of the same procedure selects the smaller of curve 0x8337E evaluated at E00C1B and byte E00D56. [Other sources of E00BEC](i414_gains.md)
 
-## Воспроизведение
+## Reproduction
 
-В корне проекта с Ghidra 12.1.4 и модулем C166:
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -32,4 +34,4 @@ work=$(mktemp -d)
   -processor C166:LE:16:default -scriptPath tools/ghidra -postScript VerifyI414Singles.java
 ```
 
-Контрольная строка — `I414_SINGLES_OK cases=32`. Проверка сверяет заводской SHA, исполняет штатные интерполяторы и сравнивает регистры и выходную RAM с ожидаемой арифметикой. Шесть сценариев относятся к E00C20, ещё 26 — к расчёту E00CFC и передаче в E00BEC. Заводские значения, обход карты и изменения ячеек в памяти эмулятора проверены раздельно.
+Expected output is `I414_SINGLES_OK cases=32`. Verification checks factory SHA, executes standard interpolators and compares registers and output RAM with expected arithmetic. Six scenarios are related to E00C20, and 26 is related to E00CFC calculation and transmission to E00BEC. Factory values, map circumvention and cell changes in the emulator memory are checked separately.

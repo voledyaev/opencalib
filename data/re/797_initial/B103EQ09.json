@@ -14,11 +14,11 @@
   "hardware_executed": false,
   "decoded_instructions": 19,
   "observations": [
-    "=== 820000  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 820000  function: -",
     "820000  fa820000   jmps 0x820000",
     "820004  fa820400   jmps 0x820004",
     "820008  fa82b6e4   jmps 0x82e4b6",
-    "=== 82e4b6  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 82e4b6  function: -",
     "82e4b6  e0a4       mov r4,#0xa",
     "82e4b8  f6f440ad   mov 0xad40,r4",
     "82e4bc  d120       atomic #0x3",

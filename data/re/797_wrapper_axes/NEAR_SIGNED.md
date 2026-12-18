@@ -1,37 +1,89 @@
-# Bosch 797. Ближняя s8/u8-таблица в 42 заводских образах
+# Bosch 797 — near s8/u8 table in 42 factory images
 
-Из 97 структурных кандидатов подтверждены 42 таблицы формы 5×4, по одной в каждом заводском образе. Собственный штатный вызов использует обе оси и все 20 ячеек. Первая ось содержит знаковые байты −128, −51, 0, 51 и 127. Вторая ось и ячейки содержат беззнаковые байты. Для остальных 55 интервалов установлено другое чтение тех же байтов. 42 интервала пересекают границу [двух записей по 14 байтов](ADJACENT_RECORDS.md), ещё 13 лежат в [массивах 16-битных значений](WORD_OVERLAPS.md). Физические величины и единицы таблицы неизвестны.
+English · [Русский](NEAR_SIGNED.ru.md)
 
-## Связь с кодом
+Of 97 structural candidates, 42 tables of shape 5×4 were confirmed, one per factory image. Each
+native call uses both axes and all 20 cells. The first axis contains signed bytes −128, −51, 0,
+51 and 127. The second axis and cells contain unsigned bytes. Another use of the same bytes was
+identified for the remaining 55 intervals. Of these, 42 span the boundary between [two 14-byte
+records](ADJACENT_RECORDS.md) and 13 lie in [16-bit value arrays](WORD_OVERLAPS.md). Physical
+quantities and units remain unknown.
 
-В B120EQ16 команда по 0x3D494 загружает в r12 ближний адрес 0x4138. Стартовая установка DPP1 = 0x2F связывает его с физическим 0xBC138. Следующие команды расширяют входной байт из логического 0x82DF со знаком в r13 и байт из 0xF8A0 без знака в r14. CALLS по 0x3D4A0 вызывает 0x22F9C.
+## Link to code
 
-Обёртка читает два счётчика и передаёт указатель на первую ось в ближний helper 0x21B9A. Тот сравнивает байт входа с точками знаковыми условными переходами. Следующий helper 0x21B66 вычисляет координату на оси u8. Обёртка завершает работу переходом на 0x2335A. Этот lookup читает шаг строки, адресует матрицу в порядке строк и возвращает байт как слово в r4. В B120EQ16 заголовок занимает 0xBC138..0xBC139, оси — 0xBC13A..0xBC13E и 0xBC13F..0xBC142, значения — 0xBC143..0xBC156. Команда по 0x3D4A4 сохраняет RL4 по логическому адресу 0x82E6. На одной из дальнейших ветвей 0x3D4EE загружает этот байт без знака, 0x3D4F2 сдвигает его влево на восемь, 0x3D4F4 вызывает 0x2125A. Участок после возврата в нативный тест таблицы не входит.
+In B120EQ16 the instruction at 0x3D494 loads near address 0x4138 into r12. Initial DPP1 = 0x2F
+maps it to physical 0xBC138. The next instructions sign-extend the input byte at logical 0x82DF
+into r13 and zero-extend the byte at 0xF8A0 into r14. CALLS at 0x3D4A0 calls 0x22F9C.
 
-Во всех 42 образах установлены собственные адреса всех трёх переходов обёртки. При нормализации только их адресных операндов полное тело совпало с B120EQ16. Полные тела трёх helpers совпали побайтно. На каждом из 42 образов поиск всех выровненных тел с теми же инструкциями дал четыре реализации. Только одна использует эту тройку фактических целей. До смещения 0xB0000 на каждый вход приходится ровно одна выровненная последовательность CALLS с собственным адресом. Первоначально исследовавшаяся [дальняя обёртка](REFERENCES.md) принимает offset/page и применяет EXTP. В B120EQ16 это отдельный вход 0x231B6. Связь найденного объекта с этим дальним входом остаётся открытой.
+The wrapper reads two counts and passes a pointer to the first axis to near helper 0x21B9A.
+This helper compares the input byte with points using signed conditional branches. The next
+helper 0x21B66 computes the u8 axis coordinate. The wrapper finishes by jumping to 0x2335A.
+This lookup reads the row stride, addresses the matrix in row-major order and returns a byte as
+a word in r4. In B120EQ16 the header occupies 0xBC138..0xBC139, the axes 0xBC13A..0xBC13E and
+0xBC13F..0xBC142, and the values 0xBC143..0xBC156. The instruction at 0x3D4A4 stores RL4 at
+logical address 0x82E6. On a later branch 0x3D4EE zero-extends this byte, 0x3D4F2 shifts it
+left eight bits and 0x3D4F4 calls 0x2125A. The native table test excludes the section after
+return.
 
-## Сверка с предыдущей разметкой
+All three wrapper transfer addresses were identified independently in all 42 images.
+Normalizing only their address operands yielded a full body match with B120EQ16. The three
+complete helper bodies matched byte for byte. In each of 42 images a search for all aligned
+bodies with the same instructions found four implementations. Only one uses these three actual
+targets. Below offset 0xB0000 each entry has exactly one aligned CALLS sequence targeting its
+address. The original [far wrapper](REFERENCES.md) accepts offset/page and uses EXTP. In
+B120EQ16 this is a separate entry at 0x231B6. A link between the identified object and this far
+entry remains open.
 
-Независимый байтовый обход двух калибровочных окон воспроизвёл все 2759 структурных совпадений, включая точные адреса 97 кандидатов с переходом через ноль. Исходное определение допускает нулевую последнюю точку. В 42 структурах 2×2 первая ось заканчивается нулём. Для каждого SHA интервалы сравнивались со своими каталогами compact 1D и обеих 2D-карт, с осями и матрицами прямых и индексных lookup, с составными дескрипторами уже привязанных обёрток и их родственника s16/u8. В списки входят только объекты с установленным вызывающим участком. Для разнесённых таблиц сравниваются интервалы оси и матрицы по отдельности. Для inline-формата сравнивается весь объект.
+## Comparison with prior annotations
 
-| Результат для интервала кандидата | Все формы | Из них с переходом через ноль |
+An independent byte scan of two calibration windows reproduced all 2759 structural matches,
+including exact addresses of 97 zero-crossing candidates. The original definition permits a
+final point of zero. In 42 structures of shape 2×2 the first axis ends at zero. For each SHA,
+intervals were compared with the respective compact 1D and both 2D map catalogs, axes and
+matrices of direct and indexed lookups, composite descriptors of already linked wrappers and
+their s16/u8 relative. Only objects with identified call sites are listed. For split tables the
+axis and matrix intervals are compared separately. Inline comparisons cover the entire object.
+
+| Candidate interval result | All shapes | Including those crossing zero |
 |---|---:|---:|
-| Оба конца совпадают с ранее размеченным объектом | 0 | 0 |
-| Совпадает только начало | 0 | 0 |
-| Иное непустое перекрытие | 340 | 0 |
-| Разметка из проверенных источников отсутствует | 2419 | 97 |
+| Both ends match a previously annotated object | 0 | 0 |
+| Only the start matches | 0 | 0 |
+| Other nonempty overlap | 340 | 0 |
+| No annotations from checked sources | 2419 | 97 |
 
-Например, интервал 0xB0050..0xB005C в B120EQ16 частично пересекает известную ось с заголовком по 0xB004D. Такое перекрытие указывает на использование части байтов в уже изученной структуре. Интерпретацию всего интервала в качестве нового дескриптора оно не устанавливает.
+For example, interval 0xB0050..0xB005C in B120EQ16 partially overlaps a known axis whose header
+is at 0xB004D. This indicates that a previously studied structure uses some bytes. It cannot
+establish that the full interval represents a new descriptor.
 
-Для всех 97 начал отдельно проверены литеральные пары двух 16-битных слов offset/page в обоих порядках, на каждой позиции полного ROM и с четырьмя возможными значениями верхних двух бит offset. Совпадений нет. Тот же поиск воспроизвёл все 240 известных четырёхбайтовых слотов на 120 штатных индексных площадках с независимыми значениями селектора 0 и 1. Для ближнего слова учтены все четыре стартовых DPP. У 42 кандидатов есть 215 сырых двухбайтовых совпадений. Из них 42 образуют описанную выше подготовку аргументов и вызов. Сохранены адреса сырых совпадений, в том числе 27 в калибровочных окнах. Само наличие короткого слова в таблице или в инструкции ещё не устанавливает указатель.
+For all 97 starts, a separate search checked literal pairs of two 16-bit offset/page words in
+both orders at every position in the full ROM, with all four settings of the top two offset
+bits. There were no matches. The same search reproduced all 240 known four-byte slots at 120
+stock indexed sites with independent selector values 0 and 1. The near word search considered
+all four initial DPPs. The 42 candidates have 215 raw two-byte matches, of which 42 form the
+argument preparation and call described above. Raw match addresses were saved, including 27 in
+calibration windows. A short word in a table or instruction alone cannot establish a pointer.
 
-После учёта новой привязки среди исходных 97 остаются **42 формы 2×2 и 13 форм 3×2**. Их начала находятся на страницах 0x2C и 0x2D, которые стартовые DPP 0x2E, 0x2F, 0x3C, 0x03 не отображают. Использование этих адресов в качестве начала матрицы 2×2 или 3×2 остаётся неподтверждённым.
+After accounting for the new binding, **42 shapes of 2×2 and 13 of 3×2** remain among the
+original 97. They start on pages 0x2C and 0x2D, unmapped by initial DPPs 0x2E, 0x2F, 0x3C,
+0x03. Use of these addresses as starts of 2×2 or 3×2 matrices remains unconfirmed.
 
-## Воспроизведение
+## Reproduction
 
-Статическая сверка требует собственных заводских файлов из images/stock_public_797. По умолчанию она проверяет сохранённый отчёт. В JSON у каждого объекта указаны начало, исключающая верхняя граница, тип и адреса вызовов. У каждого кандидата хранятся ссылки на пересечённые объекты этого же SHA. Поле near_s8_u8 добавляет отдельное подтверждение для ближней обёртки. [Интервалы, совпадения указателей и вызовы](s8_u8_overlaps.json).
+The static comparison requires the respective factory files in images/stock_public_797. By
+default it checks the saved report. JSON records each object's start, exclusive upper bound,
+type and call addresses. Each candidate links to overlapping objects on the same SHA. Field
+near_s8_u8 adds separate confirmation for the near wrapper. [Intervals, pointer matches and
+calls](s8_u8_overlaps.json).
 
-Нативная проба использует стартовые DPP, выполняет подготовку всех аргументов и обе вложенные подпрограммы, переход в lookup и возврат к первой инструкции после CALLS. CALLS/RETS обслуживаются тем же явным мостом, что и в предыдущем исследовании матриц. Для каждого из 20 узлов проверяется r4, сначала с заводскими ячейками, затем с 20 различными значениями в частной памяти эмулятора. В остальных байтах образа эта проба изменений не требует. Дополнительно в обоих вариантах проверена строковая координата −25 при первом столбце. Эта точка лежит между −51 и 0. При заводских ячейках B120EQ16 со значениями 51 и 141 беззнаковая интерполяция даёт 96, а знаковая интерпретация тех же байтов дала бы −34 (0xDE в байте). На 42 собственных образах прошли 1764 проверки: 840 заводских узлов, 840 изменённых и 84 промежуточных результата. Итоги содержат SHA образа, проб и декодера. [Нативные проверки](near_s8_u8_native.json).
+The native probe uses startup DPPs and executes all argument preparation, both nested routines,
+the jump to lookup and the return to the first instruction after CALLS. CALLS/RETS use the same
+explicit bridge as in the previous matrix study. For each of 20 nodes, r4 is checked first with
+factory cells, then with 20 distinct values in private emulator memory. No other image bytes
+need changing. Both variants also check row coordinate −25 in the first column, between −51 and
+0. For B120EQ16 factory cells with values 51 and 141, unsigned interpolation gives 96 while
+signed interpretation of the same bytes would give −34 (byte 0xDE). Across 42 images, 1764
+checks passed, including 840 factory nodes, 840 modified nodes and 84 intermediate results.
+Results include the image, probe and decoder hashes. [Native checks](near_s8_u8_native.json).
 
 ```sh
 uv run --frozen python tools/audit_797_s8_u8_overlaps.py

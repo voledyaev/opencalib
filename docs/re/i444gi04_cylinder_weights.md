@@ -1,41 +1,33 @@
-# I444GI04 · поцилиндровый вес пропуска и граница разбора соседней карты
+# I444GI04 · Per-cylinder misfire weighting and limits of the adjacent map analysis
 
-**Для `0x887F4` подтверждена подпись «Вес события в поцилиндровом накопителе пропусков».** Результат интерполяции прибавляется к одному из четырёх накопителей в зависимости от номера цилиндра и маски событий. Для `0x87446` можно указать «Результат передаётся в E01797 внутри детектора». Следующее чтение этой RAM-ячейки не установлено. Для общей оси X подтверждается вычисляемый сигнал `E01D68` с выбором по режиму; физический смысл и масштаб остаются открытыми.
+English · [Русский](i444gi04_cylinder_weights.ru.md)
 
-## 0x887F4 · от карты до накопителей
+**The verified label for `0x887F4` is “Event weight in the per-cylinder misfire accumulator”.** Cylinder number and event mask determine which of four accumulators receives the interpolation result. For `0x87446` the evidence supports “Result passed to E01797 inside the detector”. The next read of this RAM cell remains unknown. Both maps use calculated signal `E01D68` on the X axis, with mode-dependent selection. Its physical meaning and scale remain open.
 
-В `C23A04…C23A20` дескриптор `0x821D6` передаётся интерполятору `C1642C` с координатами из `E01D68` и `E01C34`. Узлы 16×16 содержат байты 19…254. Байт RL4 сохраняется в `E01499`. По `C28CCA…C28CE2` программа объединяет байт событий детектора `E01126` с `E01A72`, применяет маску из ROM `0x803F2` и сохраняет маску в `E01B3A`. При нуле добавления нет. Связь `E01126` с поцилиндровым решением детектора описана в [разборе пропусков](misfire_params.md).
+## 0x887F4 · From map to accumulators
 
-| Номер в E022CD | Необходимый бит маски | Чтение E01499 (CPU) | Сложение (CPU) | Слово RAM |
+At `C23A04…C23A20` the code passes descriptor `0x821D6` and coordinates from `E01D68` and `E01C34` to interpolator `C1642C`. The 16×16 grid contains bytes 19…254. Byte RL4 is stored in `E01499`. At `C28CCA…C28CE2` the program combines detector event byte `E01126` with `E01A72`, applies the ROM mask at `0x803F2` and stores the resulting mask in `E01B3A`. A zero mask skips the addition. The [misfire analysis](misfire_params.md) explains how `E01126` relates to the detector's per-cylinder decision.
+
+| Number in E022CD | Required mask bit | Read E01499 (CPU) | Add (CPU) | RAM word |
 |---:|---:|---|---|---|
 | 0 | 0 | C28CFE | C28D06 | E01584 |
 | 1 | 1 | C28D38 | C28D40 | E01A5E |
 | 2 | 2 | C28D66 | C28D6E | E01D56 |
 | 3 | 3 | C28D98 | C28DA0 | E02118 |
 
-Все четыре ветви также проверяют свои разрешающие условия. На прошедшей ветви `MOVBZ` расширяет байт карты нулём, `ADD` прибавляет его к 16-битному слову. В этом сложении нет насыщения или переноса в отдельное старшее слово. Таким образом, накопитель растёт на вес события, а не обязательно на единицу. После добавления `C28DA4` вызывает `C2883A`, где четыре слова складываются 16-битными операциями. При переполнении отбрасываются старшие биты. Далее младшее слово поступает в `E0209C`. Из этой цепочки не следует, что конкретная величина накопителя сама выставляет код неисправности.
+All four branches also check their own enable conditions. On a passing branch `MOVBZ` zero-extends the map byte and `ADD` adds it to the 16-bit word. There is no saturation or carry into a separate high word. The accumulator therefore increases by the event weight, which can differ from one. After the addition `C28DA4` calls `C2883A`, which sums the four words using 16-bit operations. Overflow discards the upper bits. The low word then goes to `E0209C`. This chain alone cannot establish that any specific accumulator value sets a fault code.
 
-## 0x87446 · почему похожий адрес из ROM указывает на другую таблицу
+## 0x87446 · Why a similar ROM address refers to another table
 
-В `C26CE0…C26CFC` результат карты через дескриптор `0x822A0` и тот же интерполятор записывается одним байтом под `EXTP 0x380` в `E01797`. Во всём заводском файле на чётных позициях литерал `0x1797` встретился ещё один раз — по смещению `0x82386`. Это поле дескриптора другой кривой: по `C2C3AC` загружается адрес `0x6384`, по `C2C3B6` вызывается `C35794`. Дескриптор задаёт длину 6, ближние указатели `0x1797` и `0x179D`. Через DPP0=0x321 они разрешаются в ROM `0x85797` (узлы 20, 70, 80, 90, 95, 100) и `0x8579D`. Эта ссылка не читает результат 16×16.
+At `C26CE0…C26CFC` the same interpolator uses descriptor `0x822A0`. Its result is written as one byte under `EXTP 0x380` to `E01797`. The only other even-aligned occurrence of literal `0x1797` in the entire stock file is at offset `0x82386`. This is a field in another curve's descriptor. `C2C3AC` loads address `0x6384` and `C2C3B6` calls `C35794`. The descriptor specifies length 6 and near pointers `0x1797` and `0x179D`. With DPP0=0x321 they resolve to ROM `0x85797` (nodes 20, 70, 80, 90, 95, 100) and `0x8579D`. This reference does not read the 16×16 result.
 
-Проверены все четыре сочетания старших битов 16-битного адреса для смещений `0x1797` и `0x1796` (чтение предыдущего слова могло захватить искомый старший байт). Дополнительные совпадения `0x5796` и `0x9796` — в операнде дальнего вызова `C155D4` и среди байтов ROM по `0x8A186`. В коде до файловой границы `0x70000` также проверены формы `MOV/MOVB [Rw+#off]` в обе стороны и `MOV Rw,#imm` с базой от `0x1780` до `0x1797`, включая варианты старших битов. Кандидатов в этом окне нет. Более далёкая база, вычисленный указатель, перенос диапазона или внешний наблюдатель остаются за границами такого поиска.
+The search covered all four high-bit combinations of the 16-bit address for offsets `0x1797` and `0x1796`. A word read starting one byte earlier could include the target as its high byte. The extra matches `0x5796` and `0x9796` occur in the operand of far call `C155D4` and in ROM bytes at `0x8A186`. Code up to file offset `0x70000` was also checked for `MOV/MOVB [Rw+#off]` in both directions and `MOV Rw,#imm` with bases from `0x1780` through `0x1797`, including high-bit variants. This window yielded no candidates. More distant bases, computed pointers, block transfers and external observers remain outside the search.
 
-### Куда попадает содержимое R4 после записи в E01797
+### What happens to R4 after the E01797 write
 
-`C26CFC` читает RL4 для записи в RAM. Со следующей инструкции до первой
-полной перезаписи R4 проверены 475 достижимых инструкций. Все пути
-заканчиваются в одной из трёх точек: `C26E7A` (MOV R4,R14), `C27434`
-или `C27700` (обе MOV R4,R7). Охвачены переход `C26DE8 → C26FB4` и
-продолжение от `C276F6`. До перезаписи код ни разу не прочёл оставшиеся
-байты R4, в том числе через RL4 или RH4; вызовов и выходов с исходным
-R4 на этих путях нет. Последующее использование копии в RAM остаётся
-отдельным открытым вопросом.
+`C26CFC` reads RL4 to write RAM. From the next instruction to the first full overwrite of R4, the analysis covered 475 reachable instructions. Every path ends at `C26E7A` (MOV R4,R14), `C27434` or `C27700` (both MOV R4,R7). Coverage includes the jump `C26DE8 → C26FB4` and continuation from `C276F6`. Before the overwrite no path reads the remaining bytes of R4, even via RL4 or RH4, calls another routine or exits with the original R4. Subsequent use of the RAM copy remains unresolved.
 
-[Скрипт Ghidra](../../tools/ghidra/VerifyI444CylinderR4.java) обходит
-обе ветви условных переходов, учитывает бит предсказания у двух JMPA и
-проверяет входы и выходы p-code по отдельным байтам регистра. Контрольное
-чтение — сама инструкция записи по `C26CFC`. Из корня проекта:
+The [Ghidra script](../../tools/ghidra/VerifyI444CylinderR4.java) follows both paths of conditional branches, accounts for the prediction bit in two JMPA instructions and checks p-code inputs and outputs per register byte. The store at `C26CFC` itself serves as the control read. Run from the project root.
 
 ```sh
 project=$(mktemp -d)
@@ -44,14 +36,14 @@ project=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI444CylinderR4.java -deleteProject
 ```
 
-## Общий вход X
+## Shared X input
 
-В ветви `C3CC64…C3CCA2` рабочее слово умножается на множитель из стека. Код извлекает биты 15…30 продукта, вычитает поправку с нижней границей ноль, умножает разность на второй множитель и извлекает биты 17…31. Этот результат сохраняется в `E01EC2`. По `C3CCA6` установленный бит R8.14 направляет его в `E01D68` и `E01AA6`; при сброшенном бите туда попадает другое слово из R14.
+At `C3CC64…C3CCA2` a working word is multiplied by a factor from the stack. The code extracts product bits 15…30, subtracts a correction with a lower bound of zero, multiplies the difference by a second factor and extracts bits 17…31. It stores the result in `E01EC2`. At `C3CCA6` a set R8.14 routes it to `E01D68` and `E01AA6`. When clear, the bit selects another word from R14.
 
-В другом месте `C17250…C1727A` код предпочитает `E0133C`, если это слово отличается от `0xFFFF`. Для значения `0xFFFF` выбор зависит от байта `0x803FA` и бита `FD54.3`. В данном заводском файле байт равен единице: при установленном бите сохраняется само `0xFFFF`, при сброшенном выбирается R13. Это уточняет условия двух ранее найденных [писателей входа](i444gi04_four_grids.md). Формула, выбор режима и связь со шкалой карты проверены. Прослеживание до физически идентифицированного датчика или калиброванного измерения здесь не выполнено. Подписывать ось в процентах, единицах давления или массы по этим данным нельзя.
+Elsewhere, `C17250…C1727A` selects `E0133C` whenever it differs from `0xFFFF`. At `0xFFFF` the choice depends on byte `0x803FA` and bit `FD54.3`. This stock image has a byte value of one. A set bit preserves `0xFFFF` itself, while a clear bit selects R13. This refines the conditions for two previously identified [writes to the input](i444gi04_four_grids.md). The formula, mode selection and link to the map scale are verified. The trace has yet to reach a physically identified sensor or calibrated measurement. There is no basis for labeling this axis in percent, pressure or mass units.
 
-## Проверка
+## Verification
 
-`python3 tools/audit_i444gi04_cylinder_weights.py` проверяет полный заводской SHA, два дескриптора, четыре пары чтения и сложения, восемь декодированных диапазонов и адресные варианты. На копиях образа 13 отрицательных контролей меняют конкретные операнды, ветви, дескриптор, калибровку или добавляют ложную ссылку. Отдельный положительный контроль вносит в память индексную загрузку с базой `0x5790` и проверяет, что сканер её находит.
+`python3 tools/audit_i444gi04_cylinder_weights.py` checks the full stock SHA, two descriptors, four read/add pairs, eight decoded ranges and address variants. On image copies, 13 negative controls modify specific operands, branches, a descriptor or calibration, or add a false reference. A separate positive control injects an indexed load with base `0x5790` into memory and verifies that the scanner finds it.
 
-Листинги воспроизводятся в Ghidra 12.1.4 с C166 при базе `0xC00000` через `tools/ghidra/ListAt.java`: `0xc23a04 8 0xc28cca 62 0xc2883a 20 0xc26ce0 8 0xc2c3ac 8 0xc1724c 17 0xc3cc64 28`. Все адреса в этом разборе относятся к одному заводскому I444GI04.
+Reproduce listings in Ghidra 12.1.4 with C166 at base `0xC00000` via `tools/ghidra/ListAt.java` using `0xc23a04 8 0xc28cca 62 0xc2883a 20 0xc26ce0 8 0xc2c3ac 8 0xc1724c 17 0xc3cc64 28`. Every address here applies to this one stock I444GI04 image.

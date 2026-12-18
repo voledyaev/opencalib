@@ -11,6 +11,8 @@ import tempfile
 
 from opencalib import checksum, core, markup
 
+REASONS = json.loads(Path(__file__).with_name('report_text.json').read_text(encoding='utf-8'))['diagnostics']
+
 
 def audit(path):
     original = path.read_bytes()
@@ -30,7 +32,8 @@ def audit(path):
                     raise AssertionError('blocked plan changed image/log')
             else:
                 raise AssertionError('blocked recipe was accepted')
-            results[key] = {'status': 'blocked', 'reason': function['error']}
+            reason = function['error']
+            results[key] = {'status': 'blocked', 'reason': REASONS.get(reason, reason)}
             continue
         edits = fw.plan(key)
         if not edits:

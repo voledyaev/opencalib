@@ -1,22 +1,24 @@
-# I414DA01 · три словные матрицы с разными потребителями
+# I414DA01 · Three word matrices with different consumers
 
-| Матрица | Форма и заводские значения | Назначение по потребителю |
+English · [Русский](i414_words.ru.md)
+
+| Matrix | Shape and stock values | Purpose by consumer |
 |---|---|---|
-| 0x88402 | 16×16, 32…2480 | Вход нелинейного преобразования и база знаковой разности E0079E |
-| 0x88602 | 12×16, 0…4571 | Нижняя граница множителя BF36 |
-| 0x87112 | 4×4, 82…656 | Множитель условной знаковой добавки к 32-битной сумме |
+| 0x88402 | 16×16, 32…2480 | The nonlinear transformation input and the E0079E signed difference base |
+| 0x88602 | 12×16, 0…4571 | Lower limit of the BF36 multiplier |
+| 0x87112 | 4×4, 82…656 | Multiplier of a conditional signed term in a 32-bit sum |
 
-Ось Y во всех трёх случаях соответствует [оборотам двигателя](i414_rpm.md). У 0x88402 ось X получает слово E006E4, у 0x88602 — результат деления из MDL, копируемый в BF38, у 0x87112 — рабочее слово BC02. В этом разборе физические единицы данных матриц и их осей X не установлены.
+The Y axis corresponds to [engine speed](i414_rpm.md) in all three cases. In 0x88402, the axis X receives the word E006E4, in 0x88602, the result of division from MDL, copied to BF38, and in 0x87112, the working word BC02. In this analysis, the physical units of these matrices and their X axes are not established.
 
-**0x88402.** C39F94 вычисляет значение T. Штатная программа сохраняет его в E007A4 и передаёт как координату кривой с дескриптором 0x836BA, осью 0x8A140 и словами 0x8A1A8. На 26 узлах кривая возрастает от 0 до 1500 с плоскими участками. Результат U сохраняется в BC9E. Затем при модуле рабочего отклонения от 153 в C3A040…C3A072 формируется E0079E = sat_s16(U − C466), иначе E0079E обнуляется. До проверки модуль получается из знаковой 16-битной величины; крайний битовый случай −32768 этими контрольными входами не проверен. В первом узле T=352 даёт U=4. При C466=800 проверка с отклонением 152 дала 0, с 153 — −796.
+**0x88402.** C39F94 computes T. The stock program stores it in E007A4 and passes it to the curve with descriptor 0x836BA, axis 0x8A140 and words at 0x8A1A8. Across 26 nodes the curve rises from 0 to 1500 with plateaus. BC9E receives result U. When the magnitude of the working deviation reaches 153, C3A040…C3A072 computes E0079E = sat_s16(U − C466). Otherwise it clears E0079E. The code takes the magnitude of a signed 16-bit value before comparing. These controls did not cover the edge case −32768. At the first node T=352 gives U=4. With C466=800, deviation 152 gave 0 and 153 gave −796.
 
-**0x88602.** Заводской байт 0x80504 равен нулю, поэтому C0B90A выбирает вызов C0B95E. Другой вычислительный путь обходит матрицу. Результат T копируется в E007F2, а в BF36 поступает большее из T и слова кадра [R15+0x64]. Оно умножается на слово [R15+0x6C]. После деления на 8533 из частного вычитается BDAA с нижней границей 0. Далее остаются другие масштабирование и вычитание. Например, при T=3100 в памяти эмулятора, альтернативном слове 0, множителе 9000 и BDAA=14 получается BF36=3100 и промежуточный результат 3255. Доказанная граница относится к операнду BF36, а не к конечному выходу.
+**0x88602.** Factory byte 0x80504 is zero, so C0B90A selects the C0B95E call. The other computational path bypasses the matrix. The result of T is copied to E007F2, and BF36 receives the larger of T and stack word [R15+0x64]. It is multiplied by the word [R15+0x6C]. After dividing by 8533, the code subtracts BDAA from the quotient and floors the result at 0. Further scaling and subtraction follow. For example, with T=3100 in the memory of the emulator, an alternative word 0, the multiplier 9000 and BDAA=14 obtains BF36=3100 and an intermediate result 3255. The proven boundary refers to the BF36 operand, not to the final output.
 
-**0x87112.** C17220 возвращает T. C17224…C17242 умножает его на заводское слово 255 из 0x805FC, сдвигает произведение вправо на восемь бит и умножает результат на знаковый R9. Полное 32-битное произведение сохраняется в кадре. Блок C174C8…C174F0 прибавляет его к паре C0E4/C0E6, только когда одновременно FDC0.5=1, R8.6=1, FD74.9=0, R8.7=0. При остальных комбинациях блок берёт прежнюю пару. Затем код отдельно выбирает и ограничивает результат; BD14 получает его старшее слово. Например, для первого узла T=656 множитель равен 653; при R9=−100 и исходной паре 75536 получается 10236 на активной ветви, 75536 на обходе.
+**0x87112.** C17220 returns T. C17224…C17242 multiplies it by the factory word 255 from 0x805FC, shifts the product to the right by eight bits and multiplies the result by the signed R9. The full 32-bit product is saved in the frame. The C174C8…C174F0 block adds it to the C0E4/C0E6 pair only when FDC0.5=1, R8.6=1, FD74.9=0, and R8.7=0 all hold. With other combinations, the block takes the previous pair. The code then selects and limits the result separately. BD14 receives the high word. For example, for the first node T=656, the multiplier is 653. At R9=−100 and the initial pair 75536, 10236 is obtained on the active branch, 75536 on the bypass.
 
-## Воспроизведение
+## Reproduction
 
-Из корня opencalib, с Ghidra 12.1.4 и языком C166 проекта:
+Run from the OpenCalib root with Ghidra 12.1.4 and the project's C166 processor definition.
 
 ```sh
 work=$(mktemp -d)
@@ -25,8 +27,8 @@ work=$(mktemp -d)
   -scriptPath tools/ghidra -postScript VerifyI414Words.java
 ```
 
-Для сравнения через R0 в модели C166 проба дублирует 26 слов оси из 0x8A140 в 0xA140 памяти эмулятора. Оба вызова 0x8A1A8 на всех узлах этой оси проверены [отдельно](i414_selectors.md).
+For comparison, through R0 in the C166 model, the sample duplicates 26 axis words from 0x8A140 to 0xA140 in the emulator memory. Both 0x8A1A8 calls on all nodes on this axis are verified [separately](i414_selectors.md).
 
-Проверены штатные интерполяторы на всех 464 узлах, переключение у границы 152/153, выбор каждого из двух операндов максимума, положительный и отрицательный R9, четыре условия выбора добавки. После этого первые узлы трёх матриц заменены различимыми маркерами только в памяти эмулятора. Проверяются SHA-256 входного файла и значения реальных регистров или RAM после выполнения инструкций.
+The standard interpolators on all 464 nodes were checked, switching at the 152/153 border, selecting each of the two maximum operands, positive and negative R9, and four additive term selection conditions were tested. After that, the first nodes of the three matrices are replaced by distinguishable markers only in the emulator memory. The SHA-256 of the input file and the values of the real registers or RAM are checked after the instructions are executed.
 
-Положительный итог штатного прогона — `I414_WORDS_OK 1172 PASS`.
+The expected result is `I414_WORDS_OK 1172 PASS`.

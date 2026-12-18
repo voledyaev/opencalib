@@ -1,19 +1,21 @@
 # M73 Bosch indexed tables: 30 factory snapshots
 
-Текущий каталог и все проверенные места вызова описаны в [отчёте о 5299 таблицах](../m73_bosch_catalog/REPORT.md).
+English · [Русский](REPORT.ru.md)
 
-## Измеренный результат
+See the [report on 5299 tables](../m73_bosch_catalog/REPORT.md) for the current catalog and all
+verified call sites.
 
-Проверены все **30 файлов** из application-CRC registry, с native canonical
-software, полной заводской SHA256 и совпадающей application CRC. Найдены
-**семь групп полных байтов** initializer/lookup/dispatch/word-axis/1D/2D
-helpers. На каждом представителе исполнены реальные axis CALLS и map CALLS:
-9 случаев 1D и 81 случай 2D, входы first/middle/last и ±1.
-Итого **630 native composition cases**, отдельно **14 source-discrimination
-cases** и **294 move/PSW controls**. Все прошли. Это offline-доказательство
-структуры и выбранных арифметических путей, не аппаратная проверка.
+## Measured result
 
-| Exact group | Файлов | Нативный представитель | Selected base | Lookup / dispatch / word axis | 1D / 2D |
+All **30 files** from the application CRC registry were checked with native canonical software,
+full factory SHA256 and matching application CRC. **Seven groups with identical complete
+bytes** were found for initializer/lookup/dispatch/word-axis/1D/2D helpers. Each representative
+ran actual axis CALLS and map CALLS for 9 1D cases and 81 2D cases, using first/middle/last
+inputs and ±1. All **630 native composition cases**, **14 separate source discrimination
+cases** and **294 move/PSW controls** passed. This provides offline evidence for structure and
+selected arithmetic paths. Hardware verification remains outside scope.
+
+| Exact group | Files | Native representative | Selected base | Lookup / dispatch / word axis | 1D / 2D |
 |---|---:|---|---|---|---|
 | 49df517641f007b2 | 15 | I373DB03 | 59038 | 5A3A / 6BC0 / 6002 | 669A / 6736 |
 | e554afb8bc9090b2 | 6 | A308DA02 | 62548 | 2D3FC / 2E1EC / 2D7F8 | 2DD1A / 2DD9E |
@@ -23,119 +25,108 @@ cases** и **294 move/PSW controls**. Все прошли. Это offline-док
 | 524c477b67f5fbdb | 4 | A308DB03 | 62118 | 2D45A / 2E24A / 2D856 | 2DD78 / 2DDFC |
 | 665f93d015ca294e | 2 | A317DB04 | 59038 | 3D06E / 3E1F4 / 3D636 | 3DCCE / 3DD6A |
 
-Группы определены по полным телам, **без нормализации CALLS/RAM operands**.
-Разные адреса CALLS дают другую группу, даже если вычисление похоже.
-Initializer тоже включён в key. Для оставшихся файлов доказано полное
-побайтовое равенство шести тел своему нативному представителю по тем же
-адресам; для каждого файла независимо проверены собственные base/index/
-slot, descriptor/count/type/stride, реальные caller slices, axis cache
-binding, inline/LUT/mirror, values/lookahead, CRC field и opaque tail.
-Это **семь individual native representatives и строгий transfer на 23
-файла**, не 30 индивидуальных нативных прогонов.
+Groups are based on complete bodies **without normalizing CALLS/RAM operands**. Different CALLS
+addresses produce different groups even with similar calculations. The initializer is also part
+of the key. For each remaining file, all six bodies matched its native representative byte for
+byte at the same addresses. Independent checks per file covered its base/index/slot,
+descriptor/count/type/stride, actual caller slices, axis cache binding, inline/LUT/mirror,
+values/lookahead, CRC field and opaque tail. There were **seven individual native
+representatives and strict transfer to 23 files**, with no separate native runs for those 23.
 
-## Источник оси и исправление границы evidence
+## Axis source and corrected scope of the evidence
 
-Word-axis helper фактически читает точки **inline**:
-`axis_descriptor + u16(axis_descriptor+6)`; у исследованных записей offset
-равен 26 hex. Pair +22 hex содержит pointer на отдельную ROM-копию этих же
-точек. На всех 90 выбранных axis records (три на файл) копии равны побайтово.
-Все coarse byte LUT buckets проверены статически: header extrema совпадают
-с signed16 endpoints, каждый bucket указывает правильный интервал и не
-пересекает внутреннюю границу точек. Guards охраняют обе копии и LUT.
+The word-axis helper actually reads points **inline** at `axis_descriptor + u16(axis_descriptor+6)`. In the records examined the offset is 26 hex. The pair at +22 hex
+holds a pointer to a separate ROM copy of the same points. The copies match byte for byte
+across all 90 selected axis records (three per file). All coarse byte LUT buckets were checked
+statically. Header extrema match signed16 endpoints, and each bucket points to the correct
+interval without crossing an internal point boundary. Guards protect both copies and the LUT.
 
-На каждом из семи представителей выполнены две дополнительные RAM-only
-пробы с реальным axis caller: изменение первой точки **mirror** не меняет
-packed result; изменение первой **inline** точки меняет packed fraction
-ровно по независимой модели. Изменения были только в памяти эмулятора,
-файлы BIN не менялись. Поэтому текущие каталоги используют actual inline
-адрес, а внешний pointer/mirror остаётся отдельным equality+byte guard.
+Each of the seven representatives ran two additional RAM-only probes with the actual axis
+caller. Changing the first **mirror** point leaves the packed result unchanged. Changing the
+first **inline** point changes the packed fraction exactly as predicted by the independent
+model. Only emulator memory changed. BIN files stayed intact. Current catalogs therefore use
+the actual inline address and retain the external pointer/mirror as a separate equality and
+byte guard.
 
-Для исходных четырёх таблиц численные значения осей не изменились. Их
-actual inline адреса: I373DB04 5BCC2 / 5CBE6 / 5CC6E; A308DA01
-6835C / 685EC / 68674. Внешние равные копии: 7160A / 71B3A / 71B4A и
-81A18 / 81ADC / 81AEC соответственно. Поле `axes.values` старых JSON в
-`m73_bosch_maps/` обозначает внешний mirror; актуальный consumer-bound
-источник записан здесь в `manifest.json`. Старые численные native results
-остаются верны из-за доказанного factory byte equality; они не являются
-самостоятельным доказательством чтения внешнего pointer этим helper.
+Axis values for the four original tables are unchanged. Actual inline addresses are 5BCC2 /
+5CBE6 / 5CC6E for I373DB04 and 6835C / 685EC / 68674 for A308DA01. Equal external copies are at
+7160A / 71B3A / 71B4A and 81A18 / 81ADC / 81AEC respectively. In older JSON files in
+`m73_bosch_maps/`, `axes.values` denotes the external mirror. Here `manifest.json` records the
+actual source used by the consumer. Verified factory byte equality preserves earlier native
+numerical results. Those results alone cannot establish that this helper reads the external
+pointer.
 
-## Нативная граница
+## Native execution boundary
 
-Initializer реально исполнен перед каждым composition case, затем
-сверяется RAM selected table base. Lookup использует `base+4*r8`, pointer
-pair — segment:offset, не page<<14. Map descriptor +4 наблюдается равным 2;
-+6 выбирает 1D/2D dispatch; +E/+10 задают counts. Значения raw16 LE;
-2D X contiguous, `values+2*(nativeY*nX+nativeX)`, row stride 16 bytes.
-Axes читаются signed16. Физическое назначение и единицы неизвестны.
+The initializer actually runs before each composition case, followed by a check of the selected
+table base in RAM. Lookup uses `base+4*r8`. Pointer pairs encode segment:offset, so page<<14
+would be incorrect. Map descriptor +4 was observed to equal 2. Field +6 selects 1D/2D dispatch
+and +E/+10 supply counts. Values are raw16 LE. In 2D, X is contiguous at
+`values+2*(nativeY*nX+nativeX)`, with row stride 16 bytes. Axes are read as signed16. Physical
+purpose and units remain unknown.
 
-Входной r9 внедряется перед каждым реальным axis caller. Между producer
-slices и map slice стоят явные PC-gap. Полные helper bodies исполняются;
-CALLS/RETS соединены контролируемым PC-мостом, PUSH/POP — ограниченной
-логической парой, EXTS/DPP — callbacks по actual SFR. Special MOV callbacks
-разрешены только в проверенных местах. Это не аппаратный stack/interrupt
-или cold-boot proof. Полный 64 KiB high RAM отличается только в четырёх
-байтах 1D cache или восьми байтах двух 2D caches. ROM совпадает до/после
-native execution вне FE00..FFFF SFR. Возвращаемый r4 совпадает с независимой
-integer signed-difference interpolation model, включая отрицательные
-raw16 значения. Source-control overlays имеют отдельный явный scope.
+Input r9 is injected before each actual axis caller. Explicit PC gaps separate producer slices
+from the map slice. Full helper bodies run with a controlled PC bridge for CALLS/RETS, a
+bounded logical pair for PUSH/POP and callbacks using actual SFRs for EXTS/DPP. Special MOV
+callbacks are allowed only at checked sites. This leaves hardware stack, interrupts and cold
+boot unverified. Across all 64 KiB of high RAM only four 1D cache bytes or eight bytes of two
+2D caches differ. ROM matches before and after native execution outside SFRs FE00..FFFF.
+Returned r4 matches an independent integer interpolation model using signed differences,
+including negative raw16 values. Source control overlays have a separate explicit scope.
 
-Terminal packed index использует fraction=0, но helper заранее читает
-соседние слова. Guard consumer read envelope включает ещё 2 байта для 1D,
-18 байт для 8×8 2D. Они не отображаются как дополнительные cells и не
-объявлены калибровкой. CRC tail остаётся opaque protected data. Наличие
-кода выше 70000 уже доказано предыдущим аудитом; новая работа не превращает
-70000..CRC в разрешённую область записи.
+The terminal packed index uses fraction=0, but the helper reads adjacent words in advance. The
+guarded consumer read range includes an extra 2 bytes for 1D and 18 bytes for 8×8 2D. These
+bytes have no status as additional displayed cells or calibration data. The CRC tail remains
+opaque protected data. A prior audit established code above 70000. This work grants no
+permission to write to 70000..CRC.
 
-## Canonical variants и поставка
+## Canonical variants and distribution
 
-30 файлов имеют **26 canonical software IDs**. У A3028RA01, A373DA02,
-I373DA02, I373DB04 по два разных factory SHA. У двух A3028 даже разные
-полные layout groups. Их нельзя перезаписывать одним JSON по filename.
+The 30 files have **26 canonical software IDs**. A3028RA01, A373DA02, I373DA02 and I373DB04
+each have two distinct factory SHA hashes. The two A3028 files even belong to different full
+layout groups. Combining them into a single JSON keyed only by filename would overwrite
+variants.
 
-`manifest.canonical_variants` хранит все 30 `(canonical software, whole SHA)`;
-`default_reference_files` — явный выбор reference по каждому canonical ID,
-**не утверждение аппаратного primary по имени файла**. Product builder
-создаёт 26 canonical JSON containers: 52 base maps и восемь дополнительных
-map views в `_variants[fullSHA]` (итого 60 views / 30 factory snapshots).
-Каждый variant — отдельный normal catalogue с собственными factory_only,
-read_only, canonical metadata и обязательной expected_image_sha256 каждой
-Map. Только exact hash selector выбирает variant; unknown hash не получает
-разрешения чтения или записи. Default reference сохраняется без аргумента.
+`manifest.canonical_variants` stores all 30 `(canonical software, whole SHA)` pairs.
+`default_reference_files` explicitly chooses a reference for each canonical ID. **The filename
+establishes no primary hardware variant.** The product builder creates 26 canonical JSON
+containers with 52 base maps and eight additional map views in `_variants[fullSHA]` (60 views /
+30 factory snapshots total). Each variant is a separate normal catalog with its own
+factory_only, read_only, canonical metadata and required expected_image_sha256 on each Map.
+Only an exact hash selects a variant. An unknown hash permits neither reading nor writing. With
+no argument the default reference remains in effect.
 
-2D display X = native Y, display Y = native X: это согласует normal Map
-row/column contract без транспонирования исходных bytes. `native_axis_order`
-и interp_note делают соответствие явным. Purpose unknown, units пусты.
+For 2D, display X = native Y and display Y = native X. This follows the normal Map row/column
+contract without transposing source bytes. `native_axis_order` and interp_note make the mapping
+explicit. Purpose is unknown and units are blank.
 
-Builder замораживает SHA manifest и всех семи native inventories/source
-controls, сверяет canonical ReadOnlyCRC, factory SHA/CRC, full CFG guards,
-собственные pointers/layouts/axes/mirrors/LUTs/callers/data/field/tail.
-Он ничего не пересчитывает и не меняет в образах. Product read-only
-проверяет полный SHA и source guards до показа; plan/set_map/fix/save
-остаются закрытыми, --force не разрешает запись.
+The builder pins hashes of the manifest and all seven native inventories/source controls. It
+checks canonical ReadOnlyCRC, factory SHA/CRC, full CFG guards and each file's
+pointers/layouts/axes/mirrors/LUTs/callers/data/field/tail. It neither recalculates nor changes
+anything in the images. The product checks full SHA and source guards before read-only display.
+The plan/set_map/fix/save operations stay disabled, and --force does not enable writes.
 
-## Воспроизведение и оставшийся scope
+## Reproduction and remaining scope
 
-`uv run python tools/verify_m73_bosch_map_groups.py` строит инвентарь всех
-30 и выполняет семь representative probes в временных read-only Ghidra
-projects. `--nearest-only` исполняет I373DB03/A308DA02; `--reuse` проверяет
-сохранённые native listings/guards и использует их, недостающие запускает.
-Каждая listing row сверяется с текущим factory image. manifest содержит
-шесть full CFG bodies с CALL edges на каждого представителя, их SHA,
-individual/transfer status и отдельный source-control hash.
+`uv run python tools/verify_m73_bosch_map_groups.py` inventories all 30 files and runs seven
+representative probes in temporary read-only Ghidra projects. `--nearest-only` runs
+I373DB03/A308DA02. `--reuse` checks and reuses saved native listings/guards, running missing
+probes. Each listing row is checked against the current factory image. The manifest contains
+six full CFG bodies with CALL edges per representative, their SHA hashes, individual/transfer
+status and a separate source control hash.
 
-`uv run python tools/build_m73_bosch_maps.py` воспроизводит product catalogues
-из frozen manifest; исходные BIN не меняются. Tests проверяют все 30
-hash selections, typed inline axes/mirror equality и отказ записи, отдельно
-неизвестный hash и реальный A3028 variant с иной layout group.
+`uv run python tools/build_m73_bosch_maps.py` reproduces product catalogs from the frozen
+manifest without changing source BIN files. Tests cover all 30 hash selections, typed inline
+axes, mirror equality and write rejection. Separate cases cover an unknown hash and a real
+A3028 variant with a different layout group.
 
-Не установлены реальные физические входы, scheduling/coherence осевых
-cache words, interrupt interference и альтернативный runtime table base.
-Не доказаны hardware effects, полная startup-проверка или safe edit scope.
-Для I373DB04 [непрерывная ветвь инициализации и scheduler](../m73_bosch_map_flow/REPORT.md)
-исполняет обе задачи осей без PC-gap между ними. Выбранный 2D consumer
-пропущен штатным gate F0CF4=0; следующий queued путь ждёт FF62.7.
-Положительный scheduler→обе оси→2D store пока не установлен. PRIOR требует
-явного проверенного model bridge, watchdog/time и периферия не моделируются.
-Оставшийся шаг — источники разрешающего gate и реальное завершение I/O,
-с собственными runtime inputs и проверкой свежести cache. Эти пробелы не мешают exact-factory
-raw read-only view и не разрешают расширять её до редактора.
+Actual physical inputs, scheduling and coherence of axis cache words, interrupt interference
+and an alternative runtime table base remain unknown. Hardware effects, complete startup
+verification and safe edit scope remain unproven. For I373DB04 the [continuous initialization
+and scheduler path](../m73_bosch_map_flow/REPORT.md) runs both axis tasks without a PC gap
+between them. The normal gate F0CF4=0 skips the selected 2D consumer. The next queued path
+waits for FF62.7. The positive scheduler→both axes→2D store path remains unverified. PRIOR
+requires an explicit verified model bridge. The model excludes watchdog, timing and
+peripherals. Further work needs the sources of the enabling gate and actual I/O completion,
+using native runtime inputs and checking cache freshness. These gaps allow an exact-factory raw
+read-only view while leaving editing outside scope.

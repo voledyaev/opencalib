@@ -2,7 +2,7 @@ Ghidra 12.1.4 / C166:LE:16:default / base 0x0
 SHA256 0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00
 Instruction bytes checked against local input image.
 
-=== 01d5ea  функция: -
+=== 01d5ea  function: -
 01d5ea  d7403d00   extp 0x3d, #0x1
 01d5ee  f2fc6200   mov r12,0x62
 01d5f2  d7401d00   extp 0x1d, #0x1
@@ -15,7 +15,7 @@ Instruction bytes checked against local input image.
 01d60a  42fccc34   cmp r12,0x34cc
 01d60e  9d01       jmpr cc_NC,0x01d612
 01d610  1e37       bclr 0xfd6e.0x1
-=== 03f4c4  функция: -
+=== 03f4c4  function: -
 03f4c4  8880       mov [-r0],r8
 03f4c6  9a020d20   jnb 0xfd04.0x2,0x03f4e4
 03f4ca  d7401d00   extp 0x1d, #0x1
@@ -65,7 +65,7 @@ Instruction bytes checked against local input image.
 03f552  0d03       jmpr cc_UC,0x03f55a
 03f554  9e53       bclr 0xfda6.0x9
 03f556  f68ec0a2   mov 0xa2c0,0xff1c
-=== 03f55a  функция: -
+=== 03f55a  function: -
 03f55a  4a530391   bmov 0xfd06.0x1,0xfda6.0x9
 03f55e  9a530190   jnb 0xfda6.0x9,0x03f564
 03f562  0d04       jmpr cc_UC,0x03f56c
@@ -76,7 +76,7 @@ Instruction bytes checked against local input image.
 03f56e  4a880168   bmov 0xfd02.0x8,0xff10.0x6
 03f572  9880       mov r8,[r0+]
 03f574  db00       rets
-=== 018512  функция: -
+=== 018512  function: -
 018512  8a021170   jb 0xfd04.0x7,0x018538
 018516  8a370f10   jb 0xfd6e.0x1,0x018538
 01851a  3aeaea22   bmovn 0xffd4.0x2,0xffd4.0x2
@@ -90,7 +90,7 @@ Instruction bytes checked against local input image.
 018538  2fea       bset 0xffd4.0x2
 01853a  d7403d00   extp 0x3d, #0x1
 01853e  f2485200   mov 0xfe90,0x52
-=== 01855c  функция: -
+=== 01855c  function: -
 01855c  8a021170   jb 0xfd04.0x7,0x018582
 018560  8a370f10   jb 0xfd6e.0x1,0x018582
 018564  3aeaea33   bmovn 0xffd4.0x3,0xffd4.0x3
@@ -104,7 +104,7 @@ Instruction bytes checked against local input image.
 018582  3fea       bset 0xffd4.0x3
 018584  d7403d00   extp 0x3d, #0x1
 018588  f2495000   mov 0xfe92,0x50
-=== 018592  функция: -
+=== 018592  function: -
 018592  8a021170   jb 0xfd04.0x7,0x0185b8
 018596  8a370f10   jb 0xfd6e.0x1,0x0185b8
 01859a  3aeaea44   bmovn 0xffd4.0x4,0xffd4.0x4
@@ -118,7 +118,7 @@ Instruction bytes checked against local input image.
 0185b8  4fea       bset 0xffd4.0x4
 0185ba  d7403d00   extp 0x3d, #0x1
 0185be  f24a4e00   mov 0xfe94,0x4e
-=== 0185dc  функция: -
+=== 0185dc  function: -
 0185dc  8a021170   jb 0xfd04.0x7,0x018602
 0185e0  8a370f10   jb 0xfd6e.0x1,0x018602
 0185e4  3aeaea55   bmovn 0xffd4.0x5,0xffd4.0x5

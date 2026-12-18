@@ -1,33 +1,35 @@
-# I414DA01 · пять матриц на общих осях 6×7
+# I414DA01 · Five matrices on shared 6×7 axes
 
-Четыре матрицы участвуют в расчёте состояния и шага изменения слова BBC2. Пятая задаёт цель фазового смещения в другой процедуре. У всех X — слово BC02 с узлами 450…1950, Y — [обороты BBDC](i414_rpm.md) с узлами 840…3400 об/мин. Физический смысл X и принадлежность BBC2 конкретной системе по этим потребителям не установлены.
+English · [Русский](i414_rect.ru.md)
 
-| Данные | Ячейки завода | Проверенная роль |
+Four matrices govern the state and step size of word BBC2. A fifth supplies the phase offset target in another routine. All use word BC02 on X with nodes 450…1950 and [engine speed BBDC](i414_rpm.md) on Y with nodes 840…3400 rpm. The physical meaning of X and the subsystem associated with BBC2 remain unknown for these consumers.
+
+| Cell data | Factory cells | Tested role |
 |---|---|---|
-| 0x86ECA | s8, все 42 равны 0 | Базовое знаковое слагаемое порога E00C2C |
-| 0x86EF4 | u8, 33…49 | Крупный шаг изменения BBC2, ячейка ×16 |
-| 0x86F1E | u8, 5…46 | Множитель малого шага изменения BBC2, масштаб 1/128 |
-| 0x89B02 | u16, 132…147 | База порога сравнения E007B2 |
-| 0x89B56 | u16, 512…957 | Целевое смещение четырёх фаз в отсчётах цикла 960 |
+| 0x86ECA | s8, all 42 equal 0 | Signed base term of the threshold E00C2C |
+| 0x86EF4 | u8, 33…49 | Large step for BBC2, cell ×16 |
+| 0x86F1E | u8, 5…46 | Small step multiplier BBC2, scale 1/128 |
+| 0x89B02 | u16, 132…147 | Comparison threshold base E007B2 |
+| 0x89B56 | u16, 512…957 | Target shift of the four phases in a 960-count cycle |
 
-## Порог и два шага BBC2
+## Threshold and two steps BBC2
 
-C1A82C возвращает знаковый байт первой матрицы и сохраняет его в E00C2D. Из s8 E00C2B и u8 E00C27 формируется сумма с верхней границей 127. К ней прибавляется байт матрицы с насыщением до −128…127, итог хранится в E00C2C. В одной ветви автомата C1AB80 сравнивает u8 из C5FC со знаковым E00C2C. В другой C1ABCC сравнивает модуль E00C2C с C5FC. На заводском образе вклад карты равен нулю во всех узлах.
+C1A82C returns the signed byte of the first matrix and stores it in E00C2D. From s8 E00C2B and u8 E00C27, the sum with the upper boundary 127 is formed. The code adds the matrix byte, saturates to −128…127 and stores the result in E00C2C. In one state-machine branch, C1AB80 compares u8 from C5FC to the signed E00C2C. In another, C1ABCC compares the magnitude of E00C2C to C5FC. In the stock image, the contribution of the map is zero in all nodes.
 
-C1A84E сохраняет результат 0x86EF4 в RH0 и копирует его в E00C26. Когда FDCE.2 установлен, C1ACB8 выбирает шаг RH0 × 16. При сброшенном FDCE.2 и установленном FDC4.9 выбирается малый шаг из RL6, в остальных случаях шаг равен нулю. При FDA6.0=1 шаг прибавляется к прежнему BBC2, иначе вычитается. Затем код ограничивает результат снизу рабочим словом R9, сверху заводским 0xA000. Отдельная ветвь R8.1 подставляет 0x8000. Например, в первом узле крупный шаг равен 528, при исходном 3000 получаются 3528 или 2472.
+C1A84E saves the 0x86EF4 result in RH0 and copies it in E00C26. When FDCE.2 is set, C1ACB8 selects the RH0 × 16 step. When FDCE.2 is clear and FDC4.9 is set, a small step from RL6 is selected, in other cases the step is zero. At FDA6.0=1, the step is added to the previous BBC2, otherwise subtracted. The code then restricts the result from the bottom to the working word R9, from the top to the factory word 0xA000. A separate branch of R8.1 substitutes 0x8000. For example, in the first node, a large step is equal to 528, with the original 3000, you get 3528 or 2472.
 
-В C1AA72 матрица 0x86F1E масштабирует промежуточный коэффициент G. Малый шаг равен `(G × ячейка + 64) div 128`, записывается в E00C25 и сохраняется в RL6. Сам G равен `(A × B + 128) div 256`, где B — результат кривой по E00C1B (все пять заводских узлов равны 128). На ветви FDF0.1=0 значение A приходит из кривой по E00C24. При E00C24=100 она возвращает 17, поэтому G=9. В первом узле малый шаг равен 0, при ячейке 46 получается 3. Значение A на альтернативной ветви формируется отдельно.
+In C1AA72, the 0x86F1E matrix scales the intermediate G coefficient. A small step is equal to `(G × cell + 64) div 128`, written in E00C25, and stored in RL6. G itself is equal to `(A × B + 128) div 256`, where B is the result of the E00C1B curve (all five factory nodes are equal to 128). On branch FDF0.1=0, the value of A comes from the E00C24 curve. At E00C24=100, it returns 17, so G=9. In the first node, a small step is equal to 0, and a cell value of 46 gives 3. The value of A on the alternative branch is formed separately.
 
-C1AAC0 читает 0x89B02. При индексе E00D2A от 0 до 4 к результату прибавляется знаковое слово из B954 + 2×индекс. Для остальных индексов прибавляется ноль. На заводе E007BA равен сумме, ограниченной диапазоном 98…149; FDA6.1 получает условие E007B2 ≤ E007BA. В первом узле 134 и с поправкой −70 порог равен 98, без поправки — 134. В коде есть ветвь подстановки 179 при unsigned `ROM[0x804A0] > RAM[BD66]`. Заводское слово слева равно нулю.
+C1AAC0 reads 0x89B02. With the E00D2A index from 0 to 4, the signed word from the B954 + 2× index is added to the result. For other indices, zero is added. In the stock image E007BA receives the sum clamped to 98…149. FDA6.1 receives the condition E007B2 ≤ E007BA. At the first node, 134 with correction −70 gives a threshold of 98. Without correction it remains 134. The code has a 179 substitution branch at unsigned `ROM[0x804A0] > RAM[BD66]`. The factory word on the left is zero.
 
-## Отдельная фазовая цель
+## Separate phase target
 
-C3660C читает 0x89B56. От прежнего E00884 код движется к цели по знаку 16-битной разности. Рост ограничен байтом по 0x804F1 (255), снижение — меньшим из него и E00DBD. Когда остаток меньше либо равен шагу, принимается сама цель. В C36682 рабочий флаг FDFC.14 сравнивается со знаковым C510. Если значение флага больше, сохраняется ранее выбранное R8. Итог копируется в E007AE и E00884.
+C3660C reads 0x89B56. From the previous E00884, the code moves to the target according to the sign of the 16-bit difference. Growth is limited by a byte of 0x804F1 (255), decline by the smaller of it and E00DBD. When the remainder is less than or equal to a step, the goal itself is accepted. In C36682, the FDFC.14 working flag is compared to the C510. If the value of the flag is greater, the previously selected R8 is retained. The result is copied to E007AE and E00884.
 
-По C3669A…C366EE прошивка вычитает это смещение из четырёх опор 24, 744, 264 и 504, прибавляя 960 при отрицательном результате. Полученные значения записываются в BBBE, BBBC, BBBA и BBC0 соответственно. Для цели 512 и прежнего E00884=0 получается смещение 255 и четыре отсчёта 729, 489, 9 и 249. Из рассмотренной цепочки не следует назначение физических выходов либо перевод отсчёта в градусы.
+According to C3669A…C366EE, the firmware subtracts this displacement from the four reference values 24, 744, 264 and 504, adding 960 with a negative result. The resulting values are written in BBBE, BBBC, BBBA and BBC0, respectively. For target 512 and the former E00884=0, the displacement of 255 and the four references 729, 489, 9 and 249 are obtained. This chain establishes neither physical output assignments nor a conversion from counts to degrees.
 
-## Воспроизведение и границы
+## Reproduction and boundaries
 
-Из корня opencalib выполнить `python3 tools/audit_i414_rect.py --headless /путь/к/support/analyzeHeadless` с проектной C166 для Ghidra 12.1.4. Проверяются SHA-256 заводского I414DA01 и штатные вызовы интерполяторов. Отдельные участки потребителей исполняются при явно заданных состояниях ветвей. Это проверяет их локальную арифметику и условия, но не частоту или достижимость каждого состояния на автомобиле.
+From the OpenCalib root run `python3 tools/audit_i414_rect.py --headless /path/to/support/analyzeHeadless` with the project's C166 module for Ghidra 12.1.4. SHA-256 factory I414DA01 and standard interpolator calls are checked. Individual sections of consumers are executed under clearly defined states of branches. This checks their local arithmetic and conditions, but not the frequency or reachability of each state on the vehicle.
 
-На всех 42 координатах проверены знаковая сумма и следующая ветвь сравнения, направления и способы выбора шага, индексы 4 и 5, равенство у порога, переход к фазовой цели с обеих сторон и сохранение альтернативного R8. Дополнительно один узел каждой карты заменяется в памяти эмулятора и проверяется повторно. В режиме с маркерами проверено нижнее насыщение знаковой суммы. Итог — `I414_RECT_OK 1204 PASS`. Заводской файл открывается только на чтение.
+On all 42 coordinates, the signed sum and the next branch of comparison, directions and methods of step selection, the 4 and 5 indexes, equality at the threshold, the transition to the phase goal on both sides and the preservation of the alternative R8 are checked. In addition, one node of each map is replaced in the emulator memory and checked again. In the mode with markers, the lower saturation of the signed sum is checked. The result is `I414_RECT_OK 1204 PASS`. The stock file is open only for reading.

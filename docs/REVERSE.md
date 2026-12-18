@@ -127,10 +127,11 @@ that path on a particular vehicle.
 
 ## Research records by family
 
-The original experiment notes in [docs/re](re/) and the generated records in
-[data/re](../data/re/) include Russian technical prose. The links below group
-them by the question an editor maintainer is likely to ask. Use the linked
-evidence for exact addresses, image IDs, model assumptions and open cases.
+The [analysis notes](re/) and [experiment reports](../data/re/) use English
+by default. Each report links to a Russian copy beside it. The [ST10 and
+Bosch 797 experiment log](EXPERIMENTS.md) preserves the original sequence
+of probes and their scope. Use the linked evidence for exact addresses,
+image IDs, model assumptions and open cases.
 
 ### Production M74 and I444GI04
 
@@ -183,7 +184,7 @@ For diagnostic state, trace one record through the [class rules](../data/re/797_
 A class change affects which paths are eligible. It does not by itself prove
 that an existing record disappears. The [counter sources](../data/re/797_hold_sources/)
 and [callback](../data/re/797_callback/) results describe additional conditions.
-The [extended experiment log](REVERSE.ru.md) contains the original probe
+The [extended experiment log](EXPERIMENTS.md) contains the original probe
 sequence and case counts.
 
 ## Before promoting a definition

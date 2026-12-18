@@ -1,62 +1,59 @@
-# М73 Bosch. Заводские различия в ячейках и окне application CRC
+# M73 Bosch — factory differences in cells and the application CRC window
 
-У 30 заводских файлов известны 5299 таблиц. Все их ячейки лежат между
-`0x70000` включительно и первым байтом поля application CRC своего образа
-исключительно. Они занимают 732324 байта при подсчёте по парам (SHA, смещение).
-В тех же интервалах остаются ещё 3095540 байтов вне известных ячеек.
-Пересечений ячеек с известными осями, копиями осей и дескрипторами нет.
-У 3046 таблиц дополнительные безусловные чтения за последней ячейкой
-захватывают ячейки других таблиц (32180 различных пар SHA и смещения).
-Это характеризует доступ к памяти. Влияние прочитанного значения на результат
-зависит от вычисления и входных координат.
+English · [Русский](FACTORY_DIFFERENCES.ru.md)
 
-## Какие ячейки различаются на заводских файлах
+The 30 factory files contain 5299 known tables. All cells lie between `0x70000` inclusive and
+the first byte of the image's application CRC field exclusive. They occupy 732324 bytes counted
+by (SHA, offset) pair. The same intervals contain another 3095540 bytes outside known cells. No
+cells overlap known axes, axis copies or descriptors. In 3046 tables, additional unconditional
+reads past the last cell reach cells of other tables (32180 distinct SHA and offset pairs).
+This describes memory access. The effect of the value read depends on the computation and input
+coordinates.
 
-Для сравнения файлов с разными ID взяты все 12 пар, у которых совпадают
-SHA-256 области до `0x70000` вместе с хвостом после CRC, SHA-256 реализации
-расчёта и адреса поля и таблицы CRC. Внутри пары для признания таблицы той же
-проверяются адрес данных, форма, адреса и длины осей, полный набор мест
-вызова, индексов и адресов дескрипторов. В четырёх парах найдены различия ячеек.
+## Cell differences across factory files
 
-| Пара версий (A и I проверены отдельно) | Общих привязок в каждой паре | Таблиц с разными ячейками | Разных байтов ячеек | Разных байтов вне ячеек, включая CRC |
+The comparison across IDs covered all 12 pairs matching on the SHA-256 of the region before
+`0x70000` combined with the tail after the CRC, the SHA-256 of the calculation code, and the
+CRC field and table addresses. Matching a table within a pair requires agreement on data
+address, shape, axis addresses and lengths, and the full set of call sites, indices and
+descriptor addresses. Four pairs showed cell differences.
+
+| Version pair (A and I checked separately) | Shared bindings per pair | Tables with differing cells | Differing cell bytes | Differing bytes outside cells, including CRC |
 |---|---:|---:|---:|---:|
 | 308DB03 → 308DB04 | 178 | 1 | 32 | 35 |
 | 317DA02 → 317DA03 | 174 | 11 | 1029 | 1135 |
 
-В первом случае данные таблицы начинаются с `0x8AB24`, во втором, например,
-с `0x85E0A` и `0x8D806`. Полные списки есть в JSON. Во всех четырёх парах
-совпадают байты осей, их копий и дескрипторов. Заводские варианты демонстрируют
-различия этих ячеек при сохранённой структуре привязки. Во всех четырёх
-одновременно различаются и другие входные байты application CRC.
+Table data starts at `0x8AB24` in the first case. Examples in the second case start at
+`0x85E0A` and `0x8D806`. Full lists are in JSON. All four pairs have identical axis, axis copy
+and descriptor bytes. These factory variants show cell differences with the binding structure
+preserved. All four pairs also differ in other application CRC input bytes.
 
-## Что показывает общий ID
+## What a shared ID tells us
 
-В четырёх парах с общим ID изменившихся ячеек при той же привязке нет.
-У двух A3028RA01 различаются 384764 байта, адрес поля CRC и все привязки.
-Из них 13571 байт попадает в ячейки на обеих сторонах сравнения:
-одного совпадения смещений здесь недостаточно для переноса данных.
+None of the four pairs sharing an ID had changed cells with the same binding. The two A3028RA01
+files differ in 384764 bytes, CRC field address and every binding. Of those bytes, 13571 fall
+inside cells on both sides of the comparison. Matching offsets alone cannot justify
+transferring data here.
 
-В парах A373DA02 и I373DA02 различается один учитываемый входной байт
-application CRC по `0x72962` и четыре байта самого поля. В A-паре различаются
-также все 65536 байтов окна `0x8000..0x17FFF`, которое расчёт заменяет
-константой. В обоих случаях побайтовый XOR заводских полей CRC в файловом
-порядке равен `39 55 41 67`. Это естественный контроль расчёта. Сам байт
-находится вне известных ячеек и осей. В паре I373DB04 различаются восемь
-учитываемых входных байтов вне ячеек и четыре байта CRC.
+The A373DA02 and I373DA02 pairs differ in one counted application CRC input byte at `0x72962`
+and four bytes of the field itself. The A pair also differs in all 65536 bytes of the
+`0x8000..0x17FFF` window that the calculation replaces with a constant. For both pairs the
+bytewise XOR of the factory CRC fields in file order is `39 55 41 67`, providing a natural
+control for the calculation. The input byte lies outside known cells and axes. The I373DB04
+pair differs in eight counted input bytes outside cells and four CRC bytes.
 
-Для обоснования сохранения остаётся проверить требования полной загрузочной
-целостности и последствия изменения общих областей чтения. В рассмотренных
-парах нет заводского примера, в котором при сохранённой привязке изменены
-только известные ячейки и поле CRC.
+Justifying saves still requires checking full boot integrity requirements and the consequences
+of changing shared read regions. None of the factory pairs examined changed only known cells
+and the CRC field while preserving bindings.
 
-## Повторение
+## Reproduction
 
-Из корня opencalib со штатным локальным корпусом:
+Run from the opencalib root with the standard local corpus.
 
 ```sh
 .venv/bin/python tools/audit_m73_bosch_factory_differences.py
 ```
 
-Команда сверяет фактические байты, SHA-256 и application CRC каждого файла,
-данные каталога и записи родных дескрипторов, затем сравнивает пересчитанные
-результаты с [factory_differences.json](factory_differences.json).
+The command checks actual bytes, SHA-256 and application CRC for each file, catalog data and
+native descriptor records, then compares the recomputed results with
+[factory_differences.json](factory_differences.json).

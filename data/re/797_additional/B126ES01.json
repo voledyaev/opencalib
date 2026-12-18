@@ -581,7 +581,7 @@
   ],
   "observations": [
     "RESULT 100/100 native-primary cases passed; stock matches=88 mismatches=8",
-    "=== 095684  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 095684  function: -",
     "095684  f2f19887   mov r1,0x8798",
     "095688  f2f29a87   mov r2,0x879a",
     "09568c  f2f39e87   mov r3,0x879e",
@@ -698,7 +698,7 @@
     "0957c2  f6f4a287   mov 0x87a2,r4",
     "0957c6  f6f5a487   mov 0x87a4,r5",
     "0957ca  db00       rets",
-    "=== 0951e4  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 0951e4  function: -",
     "0951e4  8880       mov [-r0],r8",
     "0951e6  8870       mov [-r0],r7",
     "0951e8  8860       mov [-r0],r6",

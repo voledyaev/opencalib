@@ -1,35 +1,37 @@
-# I444GI04 · две карты в расчётах детектора пропусков
+# I444GI04 · Two maps in misfire detector calculations
 
-На заводском I444GI04 две из семи таблиц 16×16 с общими осями имеют разные доказуемые роли. Предлагаемые подписи отражают путь от ячейки до потребителя.
+English · [Русский](i444gi04_misfire_grids.ru.md)
 
-| Ячейки | Подпись | Что установлено |
+On the stock I444GI04 image, two of seven 16×16 tables with common axes have distinct verified roles. The proposed labels reflect the path from cell to consumer.
+
+| Cells | Label | Evidence |
 |---|---|---|
-| `0x87546` | Добавка к расчёту порога детектора пропусков | На одной ветви результат участвует в формировании рабочего порога, с которым детектор сравнивает неравномерность вращения |
-| `0x87226` | Коэффициент производной величины от порога пропусков | Масштабирует уже рассчитанный порог. Результат обновляет отдельное слово состояния `E01B20` |
-| `0x87446` | Физическое назначение неизвестно | Интерполяция внутри детектора, байт результата записывается в `E01797`. Этого недостаточно для содержательной подписи |
+| `0x87546` | Addend in the misfire detector threshold calculation | On one branch the result contributes to the working threshold against which the detector compares rotational irregularity |
+| `0x87226` | Scale factor for a value derived from the misfire threshold | Scales the previously calculated threshold. The result updates a separate state word `E01B20` |
+| `0x87446` | Physical purpose unknown | Interpolation inside the detector writes one result byte to `E01797`. This alone provides too little evidence for a functional label |
 
-Для трёх карт при вызове `C1642C` регистр R13 получает слово `E01D68`, а R14 — обороты `E01C34`. Дескрипторы `0x821F8`, `0x822B6`, `0x822A0` соответственно указывают на ось X `0x84752`, ось Y `0x84730` и собственные байтовые ячейки. Рабочий смысл и единицы X не установлены.
+For all three maps, calls to `C1642C` pass word `E01D68` in R13 and engine speed `E01C34` in R14. Descriptors `0x821F8`, `0x822B6` and `0x822A0` respectively point to X axis `0x84752`, Y axis `0x84730` and their own byte cells. The operating meaning and units of X remain unknown.
 
-## Как карта 0x87546 входит в порог решения
+## How map 0x87546 contributes to the decision threshold
 
-При достижении вызова `C24116` программа выбирает множитель `K`: константу 128 либо байт по файловому адресу `0x81265` (также 128 в данном эталоне). Интерполятор возвращает байт `T` в RL4. Сохранность R9 через интерполятор проверена по телу `C1642C…C16550`, временное использование R6 также сохраняет его входное значение.
+On reaching the call at `C24116` the code selects multiplier `K`, either constant 128 or the byte at file address `0x81265` (also 128 in this reference image). The interpolator returns byte `T` in RL4. Checking the body at `C1642C…C16550` confirmed that the interpolator preserves R9. Temporary use of R6 also preserves its input value.
 
-1. `C2411A…C24134`: беззнаковое произведение `T × K`, проверка на `0x7F80`, сдвиг вправо на 7. Добавка равна `min(255, floor(T × K / 128))`. Для этого заводского файла она равна `T`. Узлы карты имеют значения 24…76.
-2. `C24136…C24148`: добавка складывается с предыдущим байтом RL6 с насыщением до 255. Полученный байт записывается в RAM `E0148A`.
-3. При `FD3C.13 = 0` участок `C2418A…C241A6` добавляет к этому байту результат другой кривой с насыщением. Её функция `C35794…C35804` сохраняет RL6. При установленном флаге другая ветвь заменяет RL6 независимо вычисленным результатом. Кроме того, более ранняя ветвь может пропускать сам вызов карты.
-4. `C241A8…C241D8`: байт переводится в слово сдвигом на 8. Если оно меньше прежнего `E01D96`, берётся прежнее значение за вычетом калибровочного шага с нижней границей ноль. При большей или равной цели берётся сама цель. `C241DC…C24200` умножает результат на отдельный байт из стека, извлекает биты 8…23 произведения, сохраняет их в `E01EB0`, сдвигает ещё на один разряд и записывает в `E01898`.
-5. При разрешённом решении `C27C9A…C27CB0` сравнивает знаковый рабочий результат с беззнаковым порогом `E01898` после расширения. При достижении порога формируется единица. Роли детектора, флага приостановки и поцилиндрового результата проверены в [разборе детектора](misfire_params.md).
+1. At `C2411A…C24134` the code forms unsigned product `T × K`, checks against `0x7F80` and shifts right by 7. The addend is `min(255, floor(T × K / 128))`, equal to `T` in this stock file. Map nodes range from 24…76.
+2. At `C24136…C24148` it adds the term to the previous RL6 byte with saturation at 255 and writes the resulting byte to RAM `E0148A`.
+3. With `FD3C.13 = 0` the code at `C2418A…C241A6` adds another curve result to the byte with saturation. Its function `C35794…C35804` preserves RL6. With the flag set another branch replaces RL6 with an independently calculated result. An earlier branch can also skip the map call entirely.
+4. At `C241A8…C241D8` a shift by 8 converts the byte to a word. If the target is below the previous `E01D96`, the code subtracts a calibration step from the previous value and clamps at zero. If the target is greater or equal, it uses the target itself. At `C241DC…C24200` the code multiplies the result by a separate stack byte, extracts product bits 8…23, stores them in `E01EB0`, shifts one more bit and writes to `E01898`.
+5. When the decision is enabled, `C27C9A…C27CB0` compares the signed working result against unsigned threshold `E01898` after extension. Reaching the threshold produces one. The [detector analysis](misfire_params.md) verifies the roles of the detector, suspension flag and per-cylinder result.
 
-Порог зависит от других входов, текущего состояния и выбранной ветви. Число в ячейке нельзя читать как окончательный порог, вероятность пропуска или номер цилиндра.
+The threshold depends on other inputs, current state and selected branch. A cell value cannot be interpreted as the final threshold, misfire probability or cylinder number.
 
-## Что вычисляет карта 0x87226
+## What map 0x87226 computes
 
-`C2915E…C29182` выбирает коэффициент `M`: при `FD10.11 = 0` это результат интерполяции карты (в заводских узлах 128…255), при установленном бите используется константа 255. `C29186…C2919A` вычисляет `S = floor(E01898 × M / 256)` беззнаковым умножением. Даже константа 255 делится на 256.
+At `C2915E…C29182` the code selects factor `M`. With `FD10.11 = 0` it uses the interpolated map value (128…255 at stock nodes). With the bit set it uses constant 255. At `C29186…C2919A` unsigned multiplication gives `S = floor(E01898 × M / 256)`. Even the constant 255 is divided by 256.
 
-По `C291A0…C291CC` слово `E01B20` получает `S`, если `S` больше или равно его предыдущему значению. Иначе записывается `max(0, предыдущее − шаг)`. Заводское слово шага в `0x80682` равно 26. Снижение может опуститься ниже новой цели на один вызов. Этот путь не записывает `E01898`. Отдельная исполнительная или диагностическая роль `E01B20` за пределами обновления не установлена.
+At `C291A0…C291CC` word `E01B20` receives `S` if `S` is greater than or equal to its previous value. Otherwise the code writes `max(0, previous − step)`. Stock step word `0x80682` is 26. The decrease can undershoot the new target for one call. This path leaves `E01898` unchanged. Any actuator or diagnostic role of `E01B20` beyond this update remains unknown.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта выполнить `python3 tools/audit_i444gi04_misfire_grids.py`. Можно передать путь к заводскому файлу. Проверка разрешает ссылки через DPP конкретного образа, сверяет оба входа каждого вызова, адреса ячеек, коэффициент и шаг. Восемь проверенных диапазонов кода привязаны к своим SHA-256. На копиях в памяти отдельно меняются указатель ячеек, ось, инструкции сдвига, выбора ветви, умножения, адреса порога и выходного байта, множитель и шаг. Все 11 отрицательных контролей проходят независимо от проверки SHA всего файла.
+Run `python3 tools/audit_i444gi04_misfire_grids.py` from the project root, optionally supplying the stock file path. The check resolves references using the image's DPP values and verifies both inputs at each call, cell addresses, coefficient and step. Each of eight verified code ranges has its own SHA-256. In-memory copies are modified separately at the cell pointer, axis, shift instructions, branch selection, multiplication, threshold and output byte addresses, multiplier and step. All 11 negative controls pass independently of the whole-file SHA check.
 
-Инструкции сверены в Ghidra 12.1.4 с модулем C166 при базе `0xC00000`. Для просмотра через штатный `tools/ghidra/ListAt.java` использовать диапазоны `0xc240ee 95`, `0xc27c8e 27`, `0xc29154 40`, `0xc26ce0 8`. Результаты относятся к статическим путям одного образа. Проверки работы двигателя и переноса карты на соседние версии не проводились.
+Instructions were checked in Ghidra 12.1.4 with the C166 module at base `0xC00000`. For listings via `tools/ghidra/ListAt.java` use ranges `0xc240ee 95`, `0xc27c8e 27`, `0xc29154 40` and `0xc26ce0 8`. Results cover static paths on one image. Engine operation and transfer of the map to related versions were not tested.

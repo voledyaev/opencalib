@@ -1,14 +1,35 @@
-# Bosch 797. Прямые вызовы беззнакового интерполятора с адресом таблицы в коде
+# Bosch 797 — direct calls to the unsigned interpolator with table addresses in code
 
-На каждом из 42 исходных SHA в полном образе найден единственный экземпляр тела интерполятора, соответствующего B120EQ16 0x22C46. В области кода до 0xB0000 проверены все выровненные CALLS с его адресом. Из 1092 площадок 240 выбирают указатель из ранее [проверенных ROM-векторов](UNSIGNED_VECTORS_NATIVE.md). На остальных 852 инструкции вызывающего непосредственно задают смещение и страницу дескриптора. Они передают 766 различных пар «SHA, адрес». Пересечений с 400 индексированными дескрипторами на том же SHA нет. Всего у этого интерполятора 1166 подтверждённых пар «SHA, адрес» на изученных прямых вызовах.
+English · [Русский](LITERAL_GRID_NODES.ru.md)
 
-На 126 площадках подготовка аргументов выходит за пределы прежнего шаблона индексированных и буквальных загрузок. Код либо явно задаёт вторую координату равной нулю, либо использует дополнительную страницу при загрузке координаты. Например, у B120EQ16 по 0x3E9B4 вызывающий передаёт таблицу 4×6 по 0xB1EF3 с нулевой второй координатой. По 0x440E2 и 0x4412A одна таблица 4×4 по 0xB2019 используется дважды. Оба вызова сохранены в реестре.
+Each of the 42 full source images contains exactly one copy of the interpolator body
+corresponding to 0x22C46 in B120EQ16. All aligned CALLS targeting it in code below 0xB0000 were
+checked. Of 1092 sites, 240 select a pointer from [previously verified ROM
+vectors](UNSIGNED_VECTORS_NATIVE.md). At the remaining 852 sites, caller instructions directly
+specify descriptor offset and page. These sites pass 766 distinct SHA/address pairs. None
+overlaps the 400 indexed descriptors on the same SHA. In total the direct calls studied confirm
+1166 SHA/address pairs for this interpolator.
 
-## Исполнение
+At 126 sites argument preparation goes beyond the previous indexed and literal load pattern.
+Code either explicitly sets the second coordinate to zero or uses an extra page when loading a
+coordinate. For example, in B120EQ16 at 0x3E9B4 the caller passes a 4×6 table at 0xB1EF3 with
+second coordinate zero. Calls at 0x440E2 and 0x4412A both use the same 4×4 table at 0xB2019.
+The inventory retains both calls.
 
-Для каждой площадки в эмуляторе C166 исполнены штатные инструкции подготовки, проверены полученные R12/R13 и результат возврата. Взятые из R14/R15 координаты и исходные ячейки использованы для независимого расчёта с целочисленной интерполяцией. Для каждого уникального дескриптора отдельно исполнены все узлы обеих осей, всего 37 196 проверок результата и восстановления указателя стека. Контроль также сверяет пределы страницы, размеры и строгий рост обеих осей как u8. Эти узловые прогоны задают координаты на входе интерполятора. Они проверяют формат таблицы и не устанавливают, что вызывающий код использует все узлы в реальном режиме двигателя. Физические единицы не определены.
+## Execution
 
-В поле `shapes` записаны адрес, число строк и число столбцов. Строка `sites` содержит начало подготовки, адрес CALLS, адрес дескриптора, фактические координаты и результат контрольного вызова, число проверенных узлов. Повторные вызовы общей таблицы используют уже проверенную геометрию. [Реестр и отпечатки инструментов](literal_grid_nodes.json)
+At each site the C166 emulator ran stock preparation instructions and checked the resulting
+R12/R13 and return value. Coordinates from R14/R15 and original cells supplied an independent
+integer interpolation calculation. Every node on both axes ran separately for each unique
+descriptor, totaling 37 196 checks of the result and stack pointer restoration. Checks also
+cover page bounds, dimensions and strict increase of both axes as u8. These node runs supply
+coordinates at interpolator entry. They verify table format without establishing whether the
+caller uses all nodes during real engine operation. Physical units remain unknown.
+
+The `shapes` field records address, row count and column count. Each `sites` row contains
+preparation start, CALLS address, descriptor address, actual coordinates and result of the
+control call, and number of nodes checked. Repeated calls to a shared table reuse its verified
+geometry. [Inventory and tool fingerprints](literal_grid_nodes.json)
 
 ```sh
 uv run python tools/verify_797_literal_grid_nodes.py --headless "$GHIDRA_HOME/support/analyzeHeadless" --jobs 3

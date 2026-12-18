@@ -1,94 +1,55 @@
-# I414DA01 · порог оборотов, температура и дроссель
+# I414DA01 · RPM threshold, temperature and throttle
 
-В [предсерийном образе](m74_prototype_grids.md) проверены ещё пять матриц
-с разной шириной осей и семь кривых. Шкалы входов подтверждают разборы
-[оборотов](i414_rpm.md), [температуры ОЖ](i414_fan.md), [сохранённой
-температуры](i414_axis_state.md), [впуска и дросселя](i414_air_temperature.md).
-Адреса 0x… отсчитываются от начала файла. C… обозначает адрес инструкции.
+English · [Русский](i414_warm.ru.md)
 
-## Порог режима FD74.9
+In the [pre-production image](m74_prototype_grids.md), five more matrices with different axis widths and seven curves were tested. Input scales follow the studies of [RPM](i414_rpm.md), [coolant temperature](i414_fan.md), [stored temperature](i414_axis_state.md), [throttle](i414_air_temperature.md). Addresses beginning with 0x are file offsets. C… indicates the address of the instruction.
 
-C4A4B6 читает из **0x87092** порог оборотов по текущей температуре ОЖ.
-В узлах −35…75 °C это 800 об/мин, при 85 °C — 815, при 95…115 °C — 830.
-При сброшенном FD74.9 блок пропускается. При установленном флаге
-программа сравнивает порог с BBDC. Равенство или превышение сбрасывает
-FD74.9, FD82.8 и FDFE.11. При меньших оборотах выполняются следующие расчёты.
+## The threshold of the FD74.9 mode
 
-| Вызов | Кривая | Что проверено |
+C4A4B6 reads from **0x87092** the speed threshold at the current coolant temperature. At nodes −35…75 °C the threshold is 800 rpm, at 85 °C - 815, at 95…115 °C - 830. When FD74.9 is reset, the block is skipped. When the flag is set, the program compares the threshold to BBDC. Equality or excess resets FD74.9, FD82.8 and FDFE.11. At lower speeds, the following calculations are performed.
+
+| Call | Curve | What's tested |
 |---|---|---|
-| C4A504 | 0x8B854 | Вход — текущая температура ОЖ. Коды в узлах равны 0 или 4 |
-| C4A516 | 0x87ABE | Вход — BBDC. Знаковые добавки от −8 до 11 |
-| C52A70 | 0x87A8E | На пути от C4A576 начальное значение E00BEC по ОЖ. В BC12 записывается тот же байт × 256 |
+| C4A504 | 0x8B854 | The input is the current coolant temperature. Codes in nodes are equal to 0 or 4 |
+| C4A516 | 0x87ABE | Input BBDC. Signed additions from −8 to 11 |
+| C52A70 | 0x87A8E | On the path from C4A576, coolant temperature sets initial E00BEC. BC12 receives the same byte × 256 |
 
-Сумма первых двух результатов ограничена диапазоном −128…127. Байт
-записывается в E00BEA, его произведение на 256 попадает в BC84. Например,
-при 20 °C и 480 об/мин получается 4 + 0 = 4. В BC9C сохраняется порог.
-Для FD82.8 выполняется отдельное сравнение с 400 об/мин по слову 0x8071C.
-Вызов C54D50 между фрагментами пропущен. Дескриптор 0x83366 передаётся
-из вызывающего кода. Связь с конкретным режимом двигателя не установлена.
+The sum of the first two results is limited to the −128…127 range. E00BEA receives the byte and BC84 receives its product with 256. For example, at 20 °C and 480 rpm, 4 + 0 = 4 is obtained. In BC9C, the threshold is maintained. For FD82.8, a separate comparison is made with 400 rpm for the word 0x8071C. The test skips the intervening call to C54D50. The 0x83366 descriptor is transmitted from the calling code. A link to a specific engine mode has not been established.
 
-## Сохранённая температура ОЖ
+## Preserved coolant temperature
 
-При сброшенном FD74.9 перед [масштабированием BCA6](i414_selectors.md)
-вычисляется BCA4. В этом расчёте участвуют три таблицы.
+When FD74.9 is reset, BCA4 is calculated before [scale-up BCA6](i414_selectors.md). Three tables are involved in this calculation.
 
-| Адрес | Вызов | Входы и заводские значения |
+| Address | Call | Inputs and stock values |
 |---|---|---|
-| 0x86681 | C46554 | X — сохранённая температура ОЖ, Y — BCA2. Ячейки 0…192 |
-| 0x86E9A | C465F2 | X — BC02, Y — сохранённая температура ОЖ. Все 48 ячеек равны 128 |
-| 0x87C06 | C46604 | По сохранённой температуре ОЖ все 12 узлов дают 64 |
+| 0x86681 | C46554 | X is the stored coolant temperature, Y is BCA2. Cells 0…192 |
+| 0x86E9A | C465F2 | X - BC02, Y - stored coolant temperature. All 48 cells are equal to 128 |
+| 0x87C06 | C46604 | At the stored coolant temperature, all 12 nodes give 64 |
 
-При заводских множителях получается `BCA4 = 8192 + 32 × ячейка 0x86681`.
-При установленном FD74.9 BCA4 равно 8192. В пробе конечный множитель
-задан равным 128, поэтому BCA6 равно половине BCA4. Физические единицы
-BCA2 и BC02 неизвестны. Порядок ячеек постоянных массивов проверен
-разными значениями в памяти эмулятора после проверки исходных данных.
+In the case of factory multipliers, `BCA4 = 8192 + 32 × cell 0x86681` is obtained. With FD74.9 set, BCA4 is equal to 8192. In the sample, the final multiplier is set to 128, so BCA6 is equal to half BCA4. The physical units BCA2 and BC02 are unknown. The order of the cells of the constant arrays is checked by different values in the emulator memory after checking the original data.
 
-На отдельном пути при установленном FD74.9 и сброшенном FD90.8 вызов
-C4B06A получает из **0x8B792** код V по сохранённой температуре ОЖ.
-При обоих установленных флагах V равен 64. В E00CD9 записывается V,
-в C3CE — V × 256. При заводском множителе 186 из 0x8082E в E00CDA
-получается `min(255, 64 + floor(max(0, V − 64) × 186 / 128))`.
+On a separate path, with FD74.9 set and FD90.8 clear, the C4B06A call receives the V code from **0x8B792** at the stored coolant temperature. With both flags set, V is equal to 64. In E00CD9, V is recorded, in C3CE, V × 256 is recorded. With stock multiplier 186 from 0x8082E, E00CDA receives `min(255, 64 + floor(max(0, V − 64) × 186 / 128))`.
 
-## Одна матрица, два способа чтения
+## One matrix, two ways of reading.
 
-У **0x85B4C** обе процедуры получают X из E00C45 (положение дросселя),
-Y из BBDC (об/мин). При 600 об/мин в первых двух строках стоят 23 и 39.
-При промежуточном коде дросселя 2 получены **23** через C437E2 и **29**
-через C4CD8E. Различается и вход кривой **0x8798E**.
+In **0x85B4C**, both procedures receive X from E00C45 (throttle position), Y from BBDC (rpm). At 600 rpm, the first two rows are 23 and 39. At intermediate throttle code 2 the result is **23** via C437E2 and **29** via C4CD8E. The input of the **0x8798E** curve also differs.
 
-| Ветка | Матрица | Множитель | Дальнейшее применение |
+| Branch | Matrix | Multiplier | Further application |
 |---|---|---|---|
-| C437E2 | 0x82B20, ступенчатый выбор | C437F4, температура ОЖ | В R12 перед C4381A поступает произведение ячейки, множителя и байта E00DFD, сдвинутое вправо на 10 |
-| C4CD8E | 0x82B16, интерполяция | C4CDA0, температура воздуха на впуске | Произведение ячейки и множителя служит делителем |
+| C437E2 | 0x82B20, step selection | C437F4, coolant temperature | In R12, before C4381A, the product of the cell, multiplier and byte E00DFD is moved to the right by 10 |
+| C4CD8E | 0x82B16, interpolation | C4CDA0, air temperature at inlet | The product of the cell and multiplier serves as a divisor |
 
-Первый результат входит в [выбор BBFC](i414_axis_state.md). Во второй
-ветви для BC02 = 2700 проверено деление 2700 × 1024 на произведение
-с отбрасыванием дробной части и ограничением сверху до 255. При нулевом
-делителе отдельный путь даёт 255. В E00D1D записывается байт, E00C07
-и E00C08 обновляются как минимум и максимум. В прогоне с нулевым делителем
-первая ячейка заменялась только в памяти эмулятора.
+The first result is in [choice BBFC](i414_axis_state.md). In the second branch for BC02 = 2700, the division of 2700 × 1024 by the product is tested with the fractional part discarded and the restriction from above to 255. At zero divisor, a separate path gives 255. The code stores the byte in E00D1D and updates the minimum and maximum in E00C07 and E00C08. In a zero divisor run, the first cell was replaced only in the emulator memory.
 
-**0x868A2** по C0A22A тоже получает дроссель и обороты. В BCB6
-записывается результат × 128. Весь первый ряд при нулевом положении равен нулю.
+**0x868A2** by C0A22A also gets throttle and RPM. BCB6 receives the result multiplied by 128. The entire first row at zero position is zero.
 
-**0x89768** использует текущую температуру ОЖ и обороты. В C3A122
-и C3C5C2 получена одна и та же матрица. Для заданного знакового отклонения
-D в R13 потребители C3A19C и C3C63C сохраняют D в E007A2, а в E0079C —
-`floor(D × ячейка / 8)` с ограничением до −32768…32767. Происхождение
-отклонения на входе этих участков не устанавливалось.
+**0x89768** uses the current coolant temperature and RPM. C3A122 and C3C5C2 have the same matrix. For a given signed deviation of D in R13, the C3A19C and C3C63C consumers retain D in E007A2, and in E0079C, `floor(D × cell / 8)` with a restriction of −32768…32767. The origin of the deviation at the entrance of these sections has not been established.
 
-## Воспроизведение
+## Reproduction
 
-[Первая проба](../../tools/ghidra/VerifyI414Warm.java) проверяет границы,
-инициализацию и сохранённую температуру. [Вторая](../../tools/ghidra/VerifyI414Load.java)
-проверяет чтение всех узлов, две разные температуры при одних и тех же
-адресах кривой и промежуточный вход. Для CMP через указатель в модели C166
-некоторые данные осей дублируются в непереведённую память. Вызовы и возвраты
-соединены явно. Фрагменты исполняются с заданными входами, без планировщика
-и периферии. Результаты не подтверждают поведение на автомобиле.
+[The first probe](../../tools/ghidra/VerifyI414Warm.java) checks the boundaries, initialization and stored temperature. [The second probe](../../tools/ghidra/VerifyI414Load.java) checks the reading of all nodes, two different temperatures at the same curve addresses, and an intermediate input. For CMP, through a pointer in the C166 model, some axis data is duplicated into untranslated memory. Calls and returns are explicitly linked. Fragments are executed with specified inputs, without scheduler or peripheral emulation. The results do not confirm the behavior of the vehicle.
 
-Из корня проекта с модулем C166 выполнить
+Run from the project root with the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -100,7 +61,7 @@ for probe in Warm Load; do
 done
 ```
 
-Ожидаемые строки
+Expected lines
 
 ```text
 I414_WARM markers=60 gates=96 sums=128 initial=16 stored=145 scaled=18

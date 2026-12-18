@@ -1,172 +1,160 @@
-# 797: полный offline-охват 46 заявленных ID
+# 797 · offline coverage of all 46 declared IDs
 
-Для всех **40 оставшихся ID** найдены каталожные ссылки и получены ровно
-соответствующие архивы: **7 814 517 байт** при лимите 150 MB. Вместе с шестью
-ранее полученными образами проверены все 46 записей DB. Это закрывает
-инвентаризацию доступных данных; это **не** объявляет поддержанными все
-46 ECU и не подтверждает аппаратную исправность каждого образа.
+English · [Русский](REPORT.ru.md)
 
-Происхождение, ссылки, исходные страницы и условия источника хранятся
-отдельно приватно. В репозитории только нормализованные ID, CRC/SHA,
-байтовые результаты и код offline audit. BIN/RAR/служебные инвентари
-находятся в ignored-каталоге. EEPROM не извлекался и не исследовался.
-Новых production profiles и изменений DB/source/registry эта ветка не делает.
+Catalog links and matching archives were available for **all 40 remaining IDs**. The archives
+totaled **7 814 517 bytes** against a 150 MB limit. Together with the six earlier images this
+completes the inventory of all 46 database entries. The inventory establishes neither support
+for all 46 ECUs nor correct operation of each image on hardware.
 
-## Повторение и матрица
+Source details, links, original pages and terms remain private. The repository contains only
+normalized IDs, CRC/SHA values, byte-level results and offline audit code. BIN/RAR files and
+working inventories reside in an ignored directory. The audit neither extracted nor examined
+EEPROM. It added no production profiles and left the database, source and registry unchanged.
+
+## Reproduction and matrix
 
 ```sh
 .venv/bin/python tools/audit_797_coverage.py
 ```
 
-Audit не использует сеть, не извлекает архивы и не пишет образы. Он читает
-`manifest.json`, локальные BIN/RAR, DB и прежние reference/guard артефакты,
-проверяет размеры, SHA-256 архивов/BIN и BIN-entry CRC32/size через `7zz l`.
-Все 46 archive-entry CRC и SHA совпали. Для первоначального извлечения
-использовался `unar` с явным единственным firmware BIN entry; у файлов
-EEPROM даже с расширением BIN размерные metadata не принимаются за firmware.
+The audit runs offline without extracting archives or writing images. It reads `manifest.json`,
+local BIN/RAR files, the database and prior reference and guard artifacts. It checks sizes,
+SHA-256 for archives and BIN files, and BIN entry CRC32 and size via `7zz l`. All 46 archive
+entry CRCs and SHA values matched. The initial extraction used `unar` with a single explicitly
+selected firmware BIN entry. Size metadata distinguishes EEPROM entries even with a BIN
+extension.
 
-[Полная матрица всех 46 ID](matrix.md), включая шесть прежних, — основной
-список покрытия. Подробности каждого recipe mismatch, всех table records,
-адресных гипотез и fingerprint — в `coverage.json`. `groups.json` содержит
-группы для следующего выбора native representatives. `manifest.json` содержит
-публичные нормализованные identities без URL.
+The [full matrix of 46 IDs](matrix.md) includes the previous six and serves as the coverage
+index. See `coverage.json` for every recipe mismatch, table record, address hypothesis and
+fingerprint. `groups.json` groups candidates for the next native checks. `manifest.json` lists
+normalized public identities without URLs.
 
-## Что именно проверено
+## Independent checks
 
-| Независимый вопрос | Результат |
+| Check | Result |
 |---|---|
-| Архивная/файловая целостность | 46/46 CRC+size+SHA |
-| Уникальные BIN SHA | 44 на 46 заявленных имён |
-| Полное совпадение stock bytes DB | 41/46 |
-| Одна stock-byte разница | 3/46 |
-| Адреса DB вне имеющегося файла | 2/46 |
-| Основная таблица полностью совпала | 35 × 48/48 |
-| Одно расхождение таблицы | 2 × 47/48 |
-| Четыре расхождения таблицы | 7 × 44/48 |
-| Legacy external-image layout | 28/32 доступных сумм; 2 диапазона отсутствуют |
-| Неустановленное отображение контейнера | 1 |
+| Archive and file integrity | 46/46 CRC+size+SHA |
+| Unique BIN SHA values | 44 across 46 declared names |
+| All database stock bytes matched | 41/46 |
+| One stock byte differed | 3/46 |
+| Database addresses outside available file | 2/46 |
+| Complete primary table match | 35 × 48/48 |
+| One table mismatch | 2 × 47/48 |
+| Four table mismatches | 7 × 44/48 |
+| Legacy external-image layout | 28/32 available sums matched, 2 ranges missing |
+| Unresolved container mapping | 1 |
 
-Количество в таблице относится к строкам DB, а не к независимым физическим
-блокам или уникальным вариантам прошивки. Архивный CRC подтверждает
-извлечение конкретных байтов; он не подтверждает, что raw payload имеет
-ожидаемый формат, что ID независим или что ECU обязан отвергать mismatch.
+Counts refer to database rows. Multiple rows can describe one physical unit or firmware
+variant. Archive CRC confirms the bytes extracted. It cannot establish payload format,
+independent ID status or mandatory ECU rejection of a mismatch.
 
-Новые 40 файлов не исполнялись в эмуляторе. Группировка использует строгие
-байтовые формы уже исследованных C166-compatible helpers, связи с собственными
-selector constants и собственными таблицами. Точный MCU, полный memory map,
-runtime DPP, calling context, датчики и аппаратное выполнение не устанавливаются.
+The 40 new files were never executed in the emulator. Grouping uses strict byte patterns of
+previously analyzed C166-compatible helpers and their links to each image's selector constants
+and tables. Exact MCU, complete memory map, runtime DPP, calling context, sensors and hardware
+execution remain unverified.
 
-## Размеры и форматы
+## Sizes and formats
 
-- 44 записи DB представлены файлами `D0000` hex: 48 записей таблицы по
-  `B7800`, те же BOUNDS, что B120EQ16. Это 6 прежних и 38 новых файлов.
-- B1C02Q05 — `80000` hex, отдельная EXTP-процедура и таблица 34 записей.
-- B174DR04 — 267854 байта с точным marker `SMS-SoftBschM797oc`.
+- 44 database entries correspond to files of hex size `D0000`, with 48 table records at `B7800`
+  and the same BOUNDS as B120EQ16. These comprise 6 previous and 38 new files.
+- B1C02Q05 has hex size `80000`, a separate EXTP routine and a 34-record table.
+- B174DR04 contains 267854 bytes with the exact marker `SMS-SoftBschM797oc`.
 
-Для B174DR04 проверены magic, наличие полного текстового представления,
-распознавание стандартного архива через 7zz, признаки Intel HEX/S-record,
-ZIP/RAR/gzip/bzip/xz. Полного ASCII/UTF-8/UTF-16 текста, указанных magic
-и распознанного стандартного архива не получено. Marker подтверждает
-vendor-container representation, но decoder/payload address map здесь
-не установлены. Поэтому **полезные адресные диапазоны не выведены**,
-154 адреса DB вне этого файла нельзя превращать в утверждение «прошивка
-неверна». MCU из marker не выводится. Контейнер не расшифровывался и
-не преобразовывался неизвестным алгоритмом.
+B174DR04 checks covered magic bytes, full text decoding, standard archive recognition by 7zz,
+Intel HEX/S-record and ZIP/RAR/gzip/bzip/xz signatures. The file did not decode entirely as
+ASCII/UTF-8/UTF-16 or match any tested signature or standard archive format. The marker
+identifies a vendor container. Its decoder and payload address map remain unknown, so **no
+usable address ranges were derived**. The 154 out-of-file database addresses do not establish
+invalid firmware. The marker cannot identify the MCU. No decryption or speculative conversion
+was attempted.
 
-## Два совпадения BIN и смысл ID
+## Two pairs of identical BIN files
 
-- **B122HR01 / 22XC052S** имеют одинаковый BIN SHA. В основном software slot
-  `B8337` стоит B122HR01; строка 22XC052S действительно присутствует по
-  `B8397`. Оба идентификатора наблюдаются в одном payload. Это не две
-  независимо подтверждённые версии образа.
-- **B120ER17 / 33XCO305** также имеют одинаковый BIN SHA. Основной slot
-  содержит B120ER17, а строки 33XCO305 в данных не найдено. Каталожная
-  ассоциация 33XCO305 сохранена как **неверифицированный alias**, а не
-  исправлена молча и не добавлена как самостоятельный защищённый профиль.
+- **B122HR01 / 22XC052S** share a BIN SHA. The primary software slot `B8337` contains B122HR01
+  and the 22XC052S string occurs at `B8397`. Both IDs belong to one payload. They do not
+  establish two independent versions.
+- **B120ER17 / 33XCO305** also share a BIN SHA. The primary slot contains B120ER17. No 33XCO305
+  string was found. The catalog association remains an **unverified alias** without silent
+  correction or registration as a separate guarded profile.
 
-В матрице package validity, наличие declared ID и code-anchor группа
-отражены отдельно. Название архива не подменяет идентификацию payload.
+The matrix separates package validity, presence of the declared ID and code anchor group.
+Archive names alone cannot identify the payload.
 
-## Точные stock-byte расхождения
+## Exact stock byte mismatches
 
-| DB ID | Function | Файловый адрес | DB stock | В файле |
+| DB ID | Function | File offset | DB stock | File value |
 |---|---|---:|---:|---:|
 | B119DR02 | adsorber | B9A31 | 0 | 3 |
 | B119DQ01 | adsorber | B9A31 | 0 | 3 |
 | B109DR02 | adsorber | B9A31 | 0 | 3 |
 
-Остальные 153 байта каждого из этих трёх наборов совпали. Эти записи DB
-не изменялись. Автоматически применять adsorber recipe вопреки mismatch
-нельзя; сам mismatch не устанавливает физический эффект значений 0/3.
+The remaining 153 bytes matched in each of these three sets. Database entries remain unchanged.
+A mismatch blocks automatic application of the adsorber recipe and cannot establish the
+physical effect of 0/3.
 
-У B174DR04 и B1C02Q05 все 154 адреса DB вне представленных файлов.
-У первого отсутствует decoded address map контейнера; у второго имеется
-другая внешняя адресная схема. Это разные блокеры, не «154 неверных байта».
+All 154 database addresses lie outside the supplied files for B174DR04 and B1C02Q05. The first
+lacks a decoded container address map and the second uses a different external addressing
+scheme. Neither result means 154 incorrect bytes.
 
-## Суммы и несходящиеся поля
+## Checksums and mismatched fields
 
-В 44 файлах D0000 primary helper считает u32 сумму LE16 слов. Для каждого
-найдены собственные RAM operands, selector pointer, таблица, строгая форма
-helper и nearby native compare с количеством 48. Все те же 48 BOUNDS
-подтверждены содержимым каждой таблицы. Стартовые DPP bytes этих файлов
-побайтово совпадают с reference; это не доказывает runtime DPP.
+In 44 D0000 files the primary helper sums LE16 words into u32. Each has its own RAM operands,
+selector pointer, table, exact helper pattern and nearby native comparison against 48. Each
+table confirms the same 48 BOUNDS. The startup DPP bytes match the reference exactly. Runtime
+DPP remains unverified.
 
-| Результат | ID |
+| Result | ID |
 |---|---|
 | 47/48 | B174DR03, B103CU03 |
 | 44/48 | B173CR03, B114ER17, B126ES01, B120ER17, 33XCO305, B133ER17, B121ER17 |
 
-У 47/48 различается запись 42 (`B8000..BBFFF`); у перечисленных 44/48 —
-записи 40..43 (`B0000..B3FFF`, `B4000..B7F03`, `B8000..BBFFF`, `BC000..BFFFF`).
-Пары sum/~sum целы. Полные stored/calculated/delta в `coverage.json`.
-Все файлы остаются без изменений; автоматический «ремонт stock» не выполняется.
+The 47/48 files differ at record 42 (`B8000..BBFFF`). The 44/48 files differ at records 40..43
+(`B0000..B3FFF`, `B4000..B7F03`, `B8000..BBFFF`, `BC000..BFFFF`). The sum/~sum pairs are
+intact. See `coverage.json` for stored values, calculations and deltas. All files remain
+unchanged with no automatic stock repair.
 
-Входной gate, таблицы и вызывающий путь могут ограничивать выполнение
-проверки: предыдущий native predicate proof показал условие logical0341=55
-для изученных representatives. Новый массовый audit не объявляет этот
-условный путь полным аппаратным поведением остальных версий. Отсутствие
-совпадения файла и table field не означает invalid hardware/нештатный отказ.
+The entry gate, tables and calling path may limit execution. Previous native tests identified
+the logical0341=55 predicate on the tested representatives. This batch audit cannot establish
+full hardware behavior for other versions. A mismatch between a file and a table field alone
+does not indicate invalid hardware or an unexpected failure.
 
 ### B1C02Q05
 
-Собственный helper EXTP имеет ту же строго проверенную форму арифметики,
-что прежний B103 reference, с собственными RAM operands. Selector указывает
-на физический `81FC00` (файловый `1FC00` при гипотезе базы `800000`).
-Суммы 28 доступных диапазонов совпали, четыре внешних диапазона не совпали:
-индексы 6..9. Записи 0/1 требуют физические `0..7FFF`, которых во внешнем
-файле нет. Строгое сопоставление остальных диапазонов поддерживает это
-отображение, но не заменяет отсутствующий internal ROM. Таблица из 34
-записей не подставляется в B120 profile и не считается полным checksum proof.
+This EXTP helper uses the same verified arithmetic pattern as the earlier B103 reference with
+its own RAM operands. The selector points to physical `81FC00` (file `1FC00` under the `800000`
+base hypothesis). Of the available ranges, 28 sums matched and four external sums differed at
+indices 6..9. Records 0/1 require physical `0..7FFF`, absent from the external file. Agreement
+on the remaining ranges supports this mapping but cannot supply the missing internal ROM. Keep
+the 34-record table separate from the B120 profile. Full checksum verification remains open.
 
-## Группировка для следующего native шага
+## Groups for the next native checks
 
-Получены **8 строгих DPP0 fingerprint-групп** по четырём измеренным окнам
-helper/selector/caller и **1 legacy EXTP-группа** по helper/selector.
-Это группировка участков процедуры, а не всего образа или всех условий ECU.
-Нормализованная арифметика распадается на две уже известные byte-формы,
-но RAM operands, selector/caller fingerprints и stored consistency сохраняются
-раздельно. Нормализация не превращает новый профиль в поддержанный.
+Four measured helper/selector/caller windows define **8 strict DPP0 fingerprint groups**.
+Helper/selector bytes define **1 legacy EXTP group**. These groups describe sections of
+routines, leaving whole images and ECU operating conditions outside their scope. Normalization
+yields two known arithmetic byte patterns while preserving RAM operands, selector/caller
+fingerprints and stored checksum consistency separately. Normalization grants no profile
+support.
 
-Совпадение с прежними guard anchors отмечено **без подмены ID guard**:
-новое имя не разрешается только потому, что четыре code fragments равны.
-В `groups.json` отдельно указаны prior-native representatives и известные
-code profiles; существующие production registry и пять готовых отчётов
-не изменялись.
+The audit records matches to previous guard anchors **without replacing the ID guard**. Four
+identical code fragments alone cannot authorize a new name. `groups.json` lists previous native
+representatives separately from known code profiles. The production registry and five existing
+reports remain unchanged.
 
-| Fingerprint | Вид | ID в группе | Prior native representative |
+| Fingerprint | Kind | Group IDs | Prior native representative |
 |---|---|---|---|
-| 01d2f0237d17 | DPP0 | 22YC041S, 22YB072S | нет в этой группе |
-| dbf67f5f9823 | DPP0 | B105DQ09, B105DR09, B108DQ09, B108DR09 | нет в этой группе |
+| 01d2f0237d17 | DPP0 | 22YC041S, 22YB072S | none in this group |
+| dbf67f5f9823 | DPP0 | B105DQ09, B105DR09, B108DQ09, B108DR09 | none in this group |
 | 19ef21b1cc42 | DPP0 | B114ER17, B119DR02, B119DQ01, B120ER19, B122HR01, 22XC052S, B114ER18, B102CR06, B101CR01, B101CR02, B104CR01, B104CR02, B103CU03, B120ER17, 33XCO305, B133ER17, B121ER17, B11KSS01, B13KSS02 | B120ER19, B122HR01 |
 | 042b7b153d7c | DPP0 | B120EQ16, B103ER12, B103EQ12, B104DQ17, B104DR17, B120ER16 | B120EQ16, B120ER16 |
-| cfafeac83a0f | DPP0 | B122HR91 | нет в этой группе |
+| cfafeac83a0f | DPP0 | B122HR91 | none in this group |
 | 085f31eb170a | DPP0 | B126ER02 | B126ER02 |
 | 9c6803395c1b | DPP0 | B126ES01 | B126ES01 |
-| 921a8a09812d | DPP0 | B174DT07, B174DT06, B174DT05, B174DR03, B173CR03, B174CT04, B174CR03, B173DR01, B105DR10, B109DR02 | нет в этой группе |
-| 200c32ac207d | EXTP | B1C02Q05 | нет в этой группе |
+| 921a8a09812d | DPP0 | B174DT07, B174DT06, B174DT05, B174DR03, B173CR03, B174CT04, B174CR03, B173DR01, B105DR10, B109DR02 | none in this group |
+| 200c32ac207d | EXTP | B1C02Q05 | none in this group |
 
-Для дальнейшего native review сначала подходят группы B174DT07 (10 ID),
-B105DQ09 (4 ID), 22YC041S (2 ID), B122HR91 (1 ID). Это выбор представителей,
-а не разрешение сохранять остальные ID. Legacy B1C02Q05 сохраняет отдельный
-блокер internal ROM; B174DR04 требует установленного decoder и карты payload.
-Новые архивы сверх целевых 40 не собирались; лимит загрузки не приближен.
+The next native review can prioritize groups B174DT07 (10 IDs), B105DQ09 (4 IDs), 22YC041S (2
+IDs) and B122HR91 (1 ID). Choosing representatives grants no save access to the remaining IDs.
+B1C02Q05 still lacks internal ROM. B174DR04 requires a verified decoder and payload map.
+Collection stopped at the targeted 40 archives, well below the download cap.

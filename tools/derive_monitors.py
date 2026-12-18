@@ -85,11 +85,11 @@ def derive(d: bytes) -> dict:
     dpp = dpp_layout(d)
     disp = list(RE_DISP.finditer(code))
     if not disp:
-        out["err"] = "диспетчер не найден"
+        out["err"] = "dispatcher not found"
         return out
     masks = {u16(m.group(2)) for m in disp}
     if len(masks) != 1:
-        out["err"] = f"диспетчер: разные маски {sorted(map(hex, masks))}"
+        out["err"] = f"dispatcher uses different masks {sorted(map(hex, masks))}"
         return out
     m0 = disp[0]
     cnt = m0.group(1)
@@ -103,15 +103,15 @@ def derive(d: bytes) -> dict:
                      rb"|\xf3[\xf0-\xff]" + c + rb"\x47[\xf0-\xff](.)\x00\xfd)", re.S
                      ).search(code, m0.end(), m0.end() + 0x100)
     if mask is None:
-        out["err"] = f"маска 0x{mask16:04X} не переводится по DPP {dpp}"
+        out["err"] = f"cannot resolve mask 0x{mask16:04X} using DPP {dpp}"
         return out
     if not end:
-        out["err"] = "конец цикла диспетчера не найден"
+        out["err"] = "dispatcher loop end not found"
         return out
     count = (u16(end.group(1)) if end.group(1) else end.group(2)[0]) + 1
     tr = list(RE_TRANS.finditer(code))
     if len(tr) != 1:
-        out["err"] = f"функция трансляции: {len(tr)} совпадений"
+        out["err"] = f"found {len(tr)} matches for the translation function"
         return out
     t = tr[0]
     tables = [to_file(u16(t.group(i)), dpp) for i in range(3, 7)]
@@ -299,7 +299,7 @@ def main() -> int:
             "table0", "table1", "table2", "table3", "step", "table_len", "class_tables", "p0601_idx_code",
             "p0601_mask_byte", "p0601_idx_tables", "classes"]
     with open(csv_path, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=keys)
+        w = csv.DictWriter(f, fieldnames=keys, lineterminator="\n")
         w.writeheader()
         for r in rows:
             w.writerow(r)

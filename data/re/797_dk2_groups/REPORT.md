@@ -1,81 +1,83 @@
-# 797 DK2: собственные существующие рецепты и native группы
+# Existing 797 DK2 recipes and native groups
 
-## Результат
+English · [Русский](REPORT.ru.md)
 
-**40 существующих22-byte DK2-рецептов из42 canonical word-профилей** побайтно совпадают со своими factory references; все18 приложенческих bytes привязаны к собственным consumer paths, четыре class bytes — к собственному indexed class load. **17 native представителей:13308 случаев прошли**. Это подтверждает сырые изменения исследованных путей при заданных входах/DPP, а не физическое отключение ДК2/катализатора на автомобиле.
+## Results
 
-B126ES01 иB126ER02 не имеют DK2-рецепта в существующей DB. Рецепт им не создан и не перенесён по аналогии.37 рецептов используют обычный198-byte selector, три — отдельный расширенный218-byte вариант: **B122HR91,22YC041S,22YB072S**.
+**40 existing 22-byte DK2 recipes across 42 canonical word profiles** matched their factory references byte for byte. All 18 application bytes were traced to their local consumers and the four class bytes to indexed class loads. **17 native representatives passed 13308 cases**. These results confirm raw changes on the studied paths at the specified inputs and DPP settings. Physical DK2 or catalyst deactivation on a vehicle remains unverified.
 
-Shared source/build_db/core/catalogues/docs/trust и исходные BIN не менялись. Сформированы только отдельные research tools/artifacts.
+The DB has no DK2 recipe for B126ES01 or B126ER02. None was created or transferred by analogy. A standard 198-byte selector covers 37 recipes. Three use an extended 218-byte selector, **B122HR91, 22YC041S and 22YB072S**.
 
-## Краткая интерпретация для пользователя
+Shared source/build_db/core/catalogues/docs/trust and original BIN files stayed unchanged. Only separate research tools and artifacts were produced.
 
-Общее для всех40, в проверенных участках кода:
+## User interpretation
 
-- Четыре собственных диагностических class bytes читаются как3 в stock и0 в classes-only/full. Проверено именно чтение классов, а не полный DTC/cache/transport pipeline и не физическое отключение датчика.
-- Два собственных массиваu8[8] становятся lower0 иupper255. При корректной Q8-координате от своего writer проверка `lower<=sample<=upper` даёт RAM-bit5=1. Физическая роль этого бита неизвестна; его связь с входным bit5 selector не установлена.
-- Порог счётчика меняется3→2. Когда active=1 и прежний первый флаг0, переход первого флага наступает на третьем вызове вместо четвёртого. При active=0 счётчик/флаг сбрасываются; уже установленный sticky-флаг сохраняется при active. Это изменение условного момента перехода, не принудительное обнуление.
-- Дополнительный порог меняется48→56 либо60→56. Эффект зависит от собственного factory selector и overrides, как в таблице ниже. Физические единицы порога и период вызова не установлены.
-- Classes-only совпадает со stock по проверенным приложенческим RAM/SFR выходам при одинаковых инъецированных входах. Это не означает равенства полной диагностики.
+The following findings apply to the tested code in all 40 profiles.
 
-**Ни для одного профиля здесь не подтверждено физическое DK2-off.** Runtime-контекст DPP вызывающего кода, источник входных флагов и аппаратный downstream остаются неизвестными. Не повышать trust на основании этого отчёта.
+- The four diagnostic class bytes read as 3 on stock and 0 with classes-only/full. This verifies class reads only. The complete DTC/cache/transport pipeline and physical sensor deactivation remain untested.
+- The two u8[8] arrays become lower 0 and upper 255. With a valid Q8 coordinate from the local writer, `lower<=sample<=upper` yields RAM bit 5=1. Its physical role and connection to selector input bit 5 remain unknown.
+- The counter threshold changes 3→2. With active=1 and the first flag initially 0, that flag changes on call three instead of four. When active=0 both counter and flag reset. An already set sticky flag remains set while active. The change affects conditional transition timing without forcing zero.
+- An additional threshold changes 48→56 or 60→56. Its effect depends on the factory selector and overrides shown below. Physical units and the call period remain unknown.
+- With identical injected inputs, classes-only matches stock on tested application RAM/SFR outputs. This does not establish identical diagnostic behavior.
 
-В колонке эффекта описан дополнительный strict-less predicate `input<threshold`. Для selected-ветви он участвует только при её gate и без override. Для bypass-ветви указанный byte в измеренном factory-пути не читается; это не доказательство отсутствия других потребителей.
+**No profile has confirmed physical DK2 deactivation.** The caller's runtime DPP, source of input flags and downstream hardware effects remain unknown. Keep existing trust ratings.
 
-| Профиль | Factory selector (raw) | Собственный порог | Условный эффект полного набора | Вариант |
+The effect column covers the additional strict comparison `input<threshold`. The selected branch applies it only with its gate enabled and no override. The bypass branch skips the byte read in the measured factory path. Other consumers may exist.
+
+| Profile | Factory selector (raw) | Threshold | Conditional effect of full set | Variant |
 |---|---:|---|---|---|
-|B120EQ16|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B103EQ12|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B104DQ17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B174DT07|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B174DT06|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B174DT05|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B174CT04|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B103ER12|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B104DR17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B120ER16|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B174DR03|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B173DR01|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B105DR10|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B109DR02|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B173CR03|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B174CR03|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B114ER17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B119DR02|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B120ER19|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B114ER18|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B121ER17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B119DQ01|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B122HR01|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B105DQ09|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B108DQ09|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B105DR09|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B108DR09|0|B1D40: 60→56|Обход порога в factory-пути; его 60→56 здесь не влияет|ordinary198|
-|B122HR91|3|B1DC9: 48→56|В выбранной ветви расширяет условие на raw48..55|extended218|
-|22YC041S|3|B1DCA: 48→56|В выбранной ветви расширяет условие на raw48..55|extended218|
-|B102CR06|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B101CR01|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B101CR02|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B104CR01|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B104CR02|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B103CU03|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|22YB072S|3|B1DC9: 48→56|В выбранной ветви расширяет условие на raw48..55|extended218|
-|B120ER17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B133ER17|0|B1D40: 48→56|Обход порога в factory-пути; его 48→56 здесь не влияет|ordinary198|
-|B11KSS01|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
-|B13KSS02|1|B1D40: 60→56|В выбранной ветви сужает условие: raw56..59 перестают проходить|ordinary198|
+|B120EQ16|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B103EQ12|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B104DQ17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B174DT07|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B174DT06|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B174DT05|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B174CT04|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B103ER12|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B104DR17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B120ER16|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B174DR03|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B173DR01|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B105DR10|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B109DR02|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B173CR03|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B174CR03|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B114ER17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B119DR02|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B120ER19|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B114ER18|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B121ER17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B119DQ01|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B122HR01|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B105DQ09|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B108DQ09|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B105DR09|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B108DR09|0|B1D40: 60→56|Factory path skips this threshold, so 60→56 has no effect|ordinary 198|
+|B122HR91|3|B1DC9: 48→56|Selected branch now includes raw 48..55|extended 218|
+|22YC041S|3|B1DCA: 48→56|Selected branch now includes raw 48..55|extended 218|
+|B102CR06|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B101CR01|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B101CR02|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B104CR01|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B104CR02|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B103CU03|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|22YB072S|3|B1DC9: 48→56|Selected branch now includes raw 48..55|extended 218|
+|B120ER17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B133ER17|0|B1D40: 48→56|Factory path skips this threshold, so 48→56 has no effect|ordinary 198|
+|B11KSS01|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
+|B13KSS02|1|B1D40: 60→56|Selected branch now excludes raw 56..59|ordinary 198|
 
-Итого23 профиля обходят этот порог при factory selector.bit0=0;17 выбирают пороговую ветвь при bit0=1. Из последних14 имеют60→56 (сужение), три extended имеют48→56 (расширение). Во всех40:22 исходных byte edits совпали; точных пересечений адресов с другими существующими рецептами не найдено. Это не исключает взаимодействий через общие RAM inputs/controller. Три известных несовпадения ADS не исправлялись и не относятся к данным DK2-byte edits.
+A total of 23 profiles skip this threshold with factory selector bit 0=0. Another 17 take the threshold branch with bit 0=1. Of these, 14 narrow the range with 60→56 and three extended variants widen it with 48→56. All 40 matched all 22 original byte edits. No exact address overlaps with other recipes were found. Shared RAM inputs or controller interactions remain possible. Three known ADS mismatches are unrelated and were left unchanged.
 
-## Собственные привязки и группировка
+## Profile anchors and grouping
 
-`inventory.json`/`recipe_manifest.json` содержат sourceSHA, исходный checksum-reference status, все22 адреса/stock/off, собственную class table base, индексы15/16/19/31, ось и её bytes, own writer/window/selector/history/class-load entries, полные helper границы/SHA, все decoded operands и ROM guard0..B0000. Factory selector и stock threshold входят в ownership native-группы; profile с другим selector не получает ложную интерпретацию EQ16 bypass.
+`inventory.json` and `recipe_manifest.json` record source SHA, original reference checksum status, all 22 addresses and stock/off values, class table base, indices 15/16/19/31, axis and its bytes, writer/window/selector/history/class-load entries, full helper boundaries and SHA, decoded operands and ROM guard 0..B0000. Grouping includes factory selector and stock threshold to prevent applying EQ16 bypass behavior to profiles with different selectors.
 
-Проверяются все неизменные opcode/branch bytes typed slices, все variable operands и совпадение opcode при извлечении каждого слова. Слоты counter/threshold и массивы lower/upper связаны именно с собственными DB edits; input/output RAM и CALL targets проверяются самостоятельно. Полные56-byte axis helper и38-byte u8 lookup helper найдены ровно по одному разу в каждом из40 образов и побайтно равны измеренным телам EQ16.
+Checks cover fixed opcode and branch bytes in typed slices, variable operands and opcode matches at every word extraction. Counter and threshold slots and lower/upper arrays match local DB edits. Input/output RAM and CALL targets are checked separately. Each of the 40 images contains exactly one full 56-byte axis helper and one 38-byte u8 lookup helper, both byte-identical to the measured EQ16 bodies.
 
-Внутри каждой группы совпадают все полные consumer slices, полные helpers, точные invocation parameters, factory selector value и исходный дополнительный threshold. Штатные window arrays могут отличаться; они сохраняются собственными22 stock-byte records/sourceSHA. Native stock case относится к представителю, остальные профили получают ограниченный перенос по полному коду/операндам, а не утверждение, будто каждый factory image исполнялся отдельно.
+Group members share complete consumer slices and helpers, exact invocation parameters, factory selector value and original additional threshold. Stock window arrays can differ. Their 22 stock-byte records and source SHAs remain separate. Only representatives ran natively. Matching code and operands limit what can be inferred for the other profiles.
 
-| Native представитель | Членов | Случаев | Профили |
+| Native representative | Members | Cases | Profiles |
 |---|---:|---:|---|
 |B120EQ16|3|732|B120EQ16, B103EQ12, B104DQ17|
 |B174DT07|4|732|B174DT07, B174DT06, B174DT05, B174CT04|
@@ -96,74 +98,71 @@ Shared source/build_db/core/catalogues/docs/trust и исходные BIN не �
 |B11KSS01|2|732|B11KSS01, B13KSS02|
 
 
-37 ordinary profiles покрыты14 native представителями; три extended — тремя собственными. Scope ограничен40 существующими рецептами; два recipe-absent профиля перечислены отдельно.
+The 37 ordinary profiles have 14 native representatives. Three others cover the three extended profiles individually. The study covers only the 40 existing recipes. Two profiles without recipes are listed separately.
 
-## CFG и границы byte evidence
+## CFG and byte evidence boundaries
 
-Измерены полные helper CFG: EQ16 axis21E06..21E3E (56bytes,25instr,один RETS), lookup2291A..22940 (38bytes,18instr,один RETS). В каждом native representative CFG выгружается снова по собственным адресам, каждая инструкция сверяется с BIN.
+Complete helper CFGs cover EQ16 axis 21E06..21E3E (56 bytes, 25 instructions, one RETS) and lookup 2291A..22940 (38 bytes, 18 instructions, one RETS). Each representative's CFG was exported at local addresses and checked instruction by instruction against its BIN.
 
-Также построены ограниченные CFG own slices: writer16bytes/4instr, window62bytes/17instr, history26bytes/8instr, class-load10bytes/3instr; selector198bytes/60instr либо218bytes/66instr. Все исходящие edges проверяются на явные границы, indirect flow запрещён. Всего **2313 byte-checked CFG-инструкций**. Это статически достигнутые инструкции CFG; не утверждение, что каждый alternative branch исполнен каждым native вариантом. Factory selector не подменяется для якобы stock case.
+Bounded CFGs cover the writer (16 bytes/4 instructions), window (62 bytes/17 instructions), history (26 bytes/8 instructions), class load (10 bytes/3 instructions) and selector (198 bytes/60 instructions or 218 bytes/66 instructions). All outgoing edges must match explicit boundaries. Indirect flows are rejected. The **2313 byte-checked CFG instructions** are statically reachable. Individual native variants need not traverse every alternative branch. Stock cases retain the factory selector.
 
-В каждом selector span есть **восемь байтов, не достигнутых из исследуемого entry**: EQ16 3C92C..3C933; HR reference3E68A..3E691. Они сохраняются в полном SHA и учитываются как bytes, но не считаются CFG-инструкциями. Это не глобальное доказательство их недостижимости из иных enclosing-function входов. Полный enclosing caller не исследован.
+Each selector span has **eight bytes unreachable from this entry**, EQ16 3C92C..3C933 or HR 3E68A..3E691. These bytes count toward length and full SHA only. They may be reachable from other enclosing function entries. The full enclosing caller remains unexamined.
 
-## Две отдельные композиции и история состояния
+## Two separate compositions and state history
 
-Первый путь: свой IRAM raw input → собственный writer/full axis helper → Q8 RAM coordinate → два own lookup CALLS над lower/upper → inclusive window RAM-bit5. Осьcount8, монотонная, индекс ограничен0..7; последняя точка имеетfraction0. Все18 application bytes имеют привязку к этому пути либо selector/counter ниже.
+The first path runs from raw IRAM input → writer/full axis helper → Q8 RAM coordinate → two lookup CALLS for lower/upper bounds → inclusive window RAM bit 5. The monotonic axis has count 8 and index range 0..7. The final point has fraction 0. All 18 application bytes link to this path or the selector/counter below.
 
-Второй путь: own factory selector → active state bit3 → u8 counter → два own SFR flags → OR-history через EXTP3D. Для ordinary:
+The second path runs from factory selector → active state bit 3 → u8 counter → two SFR flags → OR history via EXTP 3D. Ordinary variants use the following expression.
 
 ```text
 active = state.bit7 || gate_word.bit0
          || (state.bit5 && ((factory_selector & 1)==0 || thermal < threshold))
 ```
 
-Для extended:
+Extended variants use this expression.
 
 ```text
 active = extra_state.bit3 || state.bit7 || gate_word.bit0
          || (extra_state.bit5 && ((factory_selector & 1)==0 || thermal < threshold))
 ```
 
-У extended перед selector есть отдельный52-byte участок, включающий ещё один hysteresis. Он не включён в непрерывную native композицию: extra_state.bit3/.5 задаются явно как входы. Их источник и реальная достижимость сочетаний не объявляются подтверждёнными.
+A separate 52-byte region before the extended selector includes another hysteresis test. It falls outside continuous native execution. Inputs extra_state.bit3/.5 are supplied explicitly. Their origins and the reachability of combinations remain unverified.
 
-При inactive counter и первый флаг очищаются. При active иcounter<threshold counter увеличивается, прежний первый флаг сохраняется; иначе первый флаг устанавливается. Второй флаг=active&&!first. История OR-пополняется bit0 при первом флаге1, bit1 при0; прежние bits не снимаются.12 последовательных шагов каждой группы используют возвращённые native counter/flag/history предыдущего шага и исполняют настоящий history slice; downstream output не заменяется независимым synthetic flag.
+Inactivity clears both the counter and first flag. While active with `counter<threshold`, the counter increments and the first flag retains its state. Otherwise the active path sets that flag. The second flag equals `active&&!first`. History ORs in bit 0 when the first flag is 1 and bit 1 when it is 0, retaining prior bits. The 12 sequential steps per group carry forward the previous native counter, flag and history and execute the actual history slice without substituting a synthetic downstream flag.
 
-У обычных профилей SFR outputs FD52.0/FD52.1. B122HR91 и22YB072S используют **FD52.1/FD52.2**, 22YC041S — **FD52.4/FD52.5**. Logical state и history addresses также собственные; точные поля находятся в decoded manifest. Window bit5 и selector input bit5 — разные ячейки. Связь между ними здесь не инъецируется и не предполагается.
+Ordinary profiles use SFR outputs FD52.0/FD52.1. B122HR91 and 22YB072S use **FD52.1/FD52.2** and 22YC041S uses **FD52.4/FD52.5**. Logical state and history addresses are profile-specific. See the decoded manifest for exact fields. Window bit 5 and selector input bit 5 occupy different cells. No connection is injected or assumed.
 
 ## Native matrix
 
-| Проверка | Случаев |
+| Verification | Cases |
 |---|---:|
-| Четыре own indexed class loads ×stock/classes-only/full |204|
-| Writer+две интерполяции+inclusive RAM bit, три ROM variants |6630|
-| Factory selector+counter+own flags+history |5760|
-| Прямой thermal-branch control, границы/соседи own stock/off threshold иoverrides |510|
-| Четыре последовательных шага ×три variants ×17 |204|
-| Всего |**13308**|
+| Four indexed class loads × stock/classes-only/full |204|
+| Writer + two interpolations + inclusive RAM bit, three ROM variants |6630|
+| Factory selector + counter + flags + history |5760|
+| Direct thermal branch, local stock/off thresholds, boundary values, neighbors and overrides |510|
+| Four consecutive steps × three variants × 17 |204|
+| Total |**13308**|
 
-Window matrix каждой группы покрывает восемь узлов, три промежуточные координаты и два clamp inputs;0/255 и точки ниже/внутри/выше stock window; оба prior window bits. Independent host model проверяет Q8 нормализацию, signed-difference/floor interpolation и inclusive predicate. Factory matrix покрывает все8 комбинаций трёх gates у ordinary и16 комбинаций четырёх gates уextended, counter0/2/3, оба prior first flags и history0/3, все три ROM variants. Direct controls дополнительно проверяют собственные stock/off пороги и ±1,0/255, два override-пути.
+Each group tests eight nodes, three intermediate coordinates, two clamp inputs, values 0/255 and samples below/inside/above the stock window with both previous bit values. An independent host model verifies Q8 normalization, signed-difference interpolation with floor rounding and the inclusive predicate. The factory matrix covers all 8 combinations of three ordinary gates and 16 combinations of four extended gates, counter 0/2/3, both prior first flags, history 0/3 and all three ROM variants. Direct controls add stock/off thresholds and ±1, 0/255 and two override paths.
 
-Для каждого native case сравниваются все32KB XRAM F0000..F7FFF с независимой моделью; window сохраняет всё окно SFR FD00..FDFF. Counter/history проверяют весь собственный flag word и соседний history byte-guard. Startup DPP0..3=2E/2F/3C/3 исполняется в каждом fresh emulator и проверяется; callback читает SFR DPP при адресации, EXTP expiry отслеживается по инструкциям. Source program в конце каждой группы неизменен. Calibrations/recipes накладываются исключительно на память EmulatorHelper, КС там не пересчитывается. CALLS/RETS явные bridges; аппаратный return stack не моделируется.
+Every native case compares all 32 KB of XRAM F0000..F7FFF with an independent model. Window tests require preservation of SFR FD00..FDFF. Counter/history checks cover the full flag word and adjacent history guard byte. Each fresh emulator executes and verifies startup DPP0..3=2E/2F/3C/3. The callback reads DPP SFRs during addressing and tracks EXTP expiry by instruction. The source program remains unchanged after every group. Only EmulatorHelper memory receives calibration and recipe overlays without checksum recalculation. Explicit PC transfers handle CALLS/RETS. The hardware return stack is omitted.
 
-## Разобранное первоначальное расхождение extended probe
+## Initial extended probe mismatch
 
-`B122HR91_failure.json` сохранён как отрицательное свидетельство prototype harness. В нём неправильный invocation thermal address=F4020, хотя own218 CFG читаетF402B. Причина — единственное слово thermal извлекалось по offsets198-byte reference и принимало AND immediate0x20 за адрес. Callback правильно читал0 изF402B, куда prototype не записал255; это далоactive1 при hostfalse.
+`B122HR91_failure.json` records a prototype harness failure. The harness supplied thermal address F4020 while the 218-byte CFG reads F402B. Extracting the thermal word using 198-byte reference offsets misread AND immediate 0x20 as an address. The callback correctly read 0 from F402B because the prototype wrote 255 elsewhere. Native active was 1 while the host predicted false.
 
-Исправление использует собственный218 CFG для thermal operand и проверяет совпадение opcode при каждом извлечении. Host predicate не менялся. Исправленные три extended representatives прошли1020 cases каждый; затем выполнен полный текущий прогон всех17. Отрицательный файл помечен `prototype_harness_operand_extraction_bug`; он не является hardware anomaly или доказательством иной firmware арифметики.
+The fix extracts the thermal operand from the local 218-byte CFG and checks the opcode on each extraction. The host predicate remained unchanged. Three corrected extended representatives passed 1020 cases each, followed by a full run of all 17 representatives. The failure file is marked `prototype_harness_operand_extraction_bug` and establishes neither a hardware anomaly nor different firmware arithmetic.
 
-## Reference integrity, ограничения и повторение
+## Reference integrity, limitations and reproduction
 
-Все восемь canonical factory checksum mismatches сохранены с точными status/differences; семь имеют исследуемый DK2-рецепт, восьмой B126ES01 — recipe absent. Никакие stock bytes/таблицы КС на диске не исправлялись. Совпадение сырых consumer функций не повышает целостность reference и не доказывает аппаратную пригодность образа.
+All eight canonical factory checksum mismatches retain exact statuses and differences. Seven have a DK2 recipe under study. B126ES01 has none. Stock bytes and checksum tables on disk were unchanged. Matching raw consumer functions cannot improve reference integrity or establish hardware suitability.
 
-На B120EQ16 и B122HR91 [отдельный cache/hold/report proof](../797_dk2_cache/REPORT.md)
-проверяет 17376 сценариев, включая source-selector=1. Class0 не очищает
-старые RAM records; их дальнейший отбор и сериализация зависят от cached
-class/status. Этот двухобразный контракт не перенесён на остальные 38 рецептов.
+[Separate cache/hold/report verification](../797_dk2_cache/REPORT.md) covers 17376 scenarios on B120EQ16 and B122HR91, including source selector=1. Class 0 leaves old RAM records intact. Subsequent selection and serialization depend on cached class/status. These findings do not extend to the remaining 38 recipes.
 
-Отсутствуют hardware/стенд, весь enclosing caller/controller, scheduler/interrupts, диагностика/cache/transport целиком, upstream physical inputs и downstream аппаратные эффекты. Заданы синтетические состояния и startup DPP, но реальный runtime-DPP caller не установлен. Класс0/широкое окно/ранний counter flag не объявляются физическим DK2-off или ошибочным рецептом: конечная роль остаётся unknown.
+Untested areas include hardware, bench runs, full caller/controller, scheduling, interrupts, complete diagnostics/cache/transport, physical inputs and downstream hardware effects. States and startup DPP are specified synthetically. Actual caller runtime DPP remains unknown. Class 0, a wide window and an earlier counter flag establish neither physical DK2 deactivation nor a recipe defect. Their ultimate role remains unknown.
 
 ```sh
 uv run python tools/verify_797_dk2_groups.py --native
 ```
 
-Без `--native` повторяется42 source-byte/operand inventory и сборка manifest при наличии matching native files всех17 групп. Нужны ignored factory BIN и существующая локальная исправленная C166 Ghidra; её установка не меняется. Источники/URL/EEPROM/VIN в артефакты не добавлялись.
+Without `--native` the runner repeats the source-byte/operand inventory for 42 profiles and rebuilds the manifest using matching native files for all 17 groups. It requires ignored stock BIN files and the existing corrected local C166 Ghidra installation, which stays unchanged. Artifacts omit sources, URLs, EEPROM and VIN.

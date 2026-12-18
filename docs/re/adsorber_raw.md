@@ -1,414 +1,256 @@
-# Адсорбер и «сырые» группы разметки: проверка по коду прошивки
+# Canister purge and raw groups · firmware verification
 
-Набор «Адсорбер» (61 адрес, `functions.adsorber` у `I444GI04`) и группы `raw`
-(иммобилайзер, тормоз, сцепление, дроссель, «АЦП дросселя», давление)
-проверены разбором машинного кода `I444GI04`, затем адреса выведены из кода
-каждого из 120 заводских образов и сверены с разметкой.
+English · [Русский](adsorber_raw.ru.md)
 
-Пометки — как в `docs/I444GI04.md`: **ПОДТВЕРЖДЕНО** — по коду;
-**ИЗМЕРЕНО** — по образам; **ГИПОТЕЗА** — по форме и косвенным признакам;
-**НЕ УСТАНОВЛЕНО**. Адреса — смещения в файле. Пересчёт 16-битных адресов
-кода в файл — по DPP (`docs/I444GI04.md` §2): `0x44B7` → `0x804B7`,
-`0x1FA4` → `0x85FA4`, `0xA724` → `0x8A724`.
+This audit checked the 61-address canister purge set (`functions.adsorber` for `I444GI04`) and `raw` groups for immobilizer, brake, clutch, throttle, “throttle ADC” and pressure. It analyzed `I444GI04` machine code, derived addresses independently on 120 stock images and compared them with the definitions.
 
-Воспроизводится:
+Evidence labels follow `docs/I444GI04.md`. **Confirmed** means traced in code, **measured** means checked on images, **hypothesis** indicates structural or indirect evidence, and **unknown** marks an unresolved question. Addresses are file offsets. DPP translates 16-bit operands as in `docs/I444GI04.md` §2, for example `0x44B7` → `0x804B7`, `0x1FA4` → `0x85FA4` and `0xA724` → `0x8A724`.
+
+Reproduction command
 
 ```
 uv run python -I tools/derive_adsorber_raw.py images/stock_public
 ```
 
-Листинг, по которому сделан разбор, снимается `tools/ghidra/ADSListing.java`
-(полный листинг программы в текст; все фрагменты ниже — из него).
+`tools/ghidra/ADSListing.java` exports the complete text listing used for all excerpts below.
 
-## Итог
+## Findings
 
-| Группа | Адреса I444GI04 | Что это по коду | Адрес | «Отключение» разметки |
+| Group | I444GI04 addresses | Code interpretation | Address | Effect of defined replacement |
 |---|---|---|---|---|
-| Адсорбер, карта | `0x85FAC–0x85FE3` (56) | строки 1…7 карты 8×8 скважности клапана продувки `0x85FA4` | ПОДТВЕРЖДЕНО | работает только вместе с `0x804B7`; строка 0 не обнулена |
-| Адсорбер, разрешение | `0x804B7` | флаг разрешения продувки | ПОДТВЕРЖДЕНО | 1 → 0 ПОДТВЕРЖДЕНО: продувка выключена |
-| Адсорбер, мониторы | `0x89526`, `0x89527` | маска idx 55 (P0441), idx 56 (P0443/0444/0458/0459) | ПОДТВЕРЖДЕНО | 3 → 0 гасит коды |
-| Адсорбер, пороги | `0x800EA`, `0x800EB` | пороги двух температур в расчёте условий продувки `FUN_c29d0a` | ПОДТВЕРЖДЕНО | **ОПРОВЕРГНУТО как отключение**: 255 снимает задержку, не запрет |
-| Иммобилайзер | `0x8081B` | флаг «иммобилайзер включён» | ПОДТВЕРЖДЕНО | (пары нет) 0 = пуск без ключа |
-| | `0x804B6` | включает учёт разрешения иммобилайзера в `FUN_c1ac48` | ПОДТВЕРЖДЕНО (чтение), смысл — ГИПОТЕЗА | — |
-| | `0x8952C` ×2 | маска idx 61, P1570 | ПОДТВЕРЖДЕНО | адрес повторён в разметке дважды |
-| Тормоз | `0x80890` | разрешение «тормоз обнуляет педаль» | ПОДТВЕРЖДЕНО (механизм) | — |
-| | `0x8951E` | маска idx 47, P0504 | ПОДТВЕРЖДЕНО | — |
-| Сцепление | `0x8099C` | выбор источника сигнала сцепления | ПОДТВЕРЖДЕНО (чтение), смысл — ГИПОТЕЗА | — |
-| | `0x80A8A` | разрешение сигнала сцепления (0 — флаг всегда сброшен) | ПОДТВЕРЖДЕНО | — |
-| | `0x89523` | маска idx 52, P0830 | ПОДТВЕРЖДЕНО | — |
-| Дроссель | `0x8A724–0x8A7A3` (128) | 2D 8×8 i16: шаг роста заданного положения дросселя | ПОДТВЕРЖДЕНО | — |
-| «АЦП дросселя» | `0x8992C–0x8994B` (32) | 1D 16×u16: характеристика «педаль → заданное положение дросселя». Не АЦП | ПОДТВЕРЖДЕНО | — |
-| Давление | `0x8952E` | маска idx 63, P0522/P0523 (датчик давления масла) | ПОДТВЕРЖДЕНО для I444GI04 | — |
+| Purge map | `0x85FAC–0x85FE3` (56) | Rows 1…7 of 8×8 purge valve duty map `0x85FA4` | Confirmed | Depends on `0x804B7`. Row 0 stays intact |
+| Purge enable | `0x804B7` | Purge enable flag | Confirmed | 1 → 0 disables purge in code |
+| Purge monitors | `0x89526`, `0x89527` | Mask idx 55 (P0441), 56 (P0443/0444/0458/0459) | Confirmed | 3 → 0 suppresses codes |
+| Purge thresholds | `0x800EA`, `0x800EB` | Two temperature thresholds in `FUN_c29d0a` | Confirmed | **Disable interpretation refuted.** 255 removes a delay |
+| Immobilizer | `0x8081B` | Immobilizer enabled | Confirmed | No replacement pair. Zero removes key authorization |
+| | `0x804B6` | Includes immobilizer authorization in `FUN_c1ac48` | Read confirmed, interpretation hypothetical | — |
+| | `0x8952C` ×2 | Mask idx 61, P1570 | Confirmed | Duplicate address |
+| Brake | `0x80890` | Allows brake to zero accelerator request | Mechanism confirmed | — |
+| | `0x8951E` | Mask idx 47, P0504 | Confirmed | — |
+| Clutch | `0x8099C` | Clutch signal source selection | Read confirmed, meaning hypothetical | — |
+| | `0x80A8A` | Clutch enable (0 holds flag clear) | Confirmed | — |
+| | `0x89523` | Mask idx 52, P0830 | Confirmed | — |
+| Throttle | `0x8A724–0x8A7A3` (128) | 2D 8×8 i16 throttle target rise step | Confirmed | — |
+| “Throttle ADC” | `0x8992C–0x8994B` (32) | 1D 16×u16 pedal-to-throttle target curve, unrelated to ADC calibration | Confirmed | — |
+| Pressure | `0x8952E` | Mask idx 63, P0522/P0523 (oil pressure sensor) | Confirmed for I444GI04 | — |
 
-По `I444GI04`: из 230 уникальных адресов (61 + 169 в `raw`) смысл адреса
-подтверждён кодом у всех 230. Ни один адрес не опровергнут. Опровергнуто
-одно утверждение о значении: `0x800EA/0x800EB = 255` не отключает, а
-ослабляет условие. Значение для 56 байт карты ничего не отключает само по
-себе и в 16 образах базы оставляет строку 0 рабочей.
+Code confirms all 230 unique addresses in `I444GI04` (61 + 169 in `raw`). No address was refuted. One replacement interpretation was refuted. `0x800EA/0x800EB = 255` relaxes a condition. Zeroing 56 map bytes alone cannot disable the function and leaves row 0 active on 16 defined images.
 
-По 120 образам — §4: адреса выведены из кода в 119 (кроме досерийного
-`I414DA01`). Везде, где адрес найден и есть в базе, он совпал с разметкой.
-Расхождений по адресу нет. Разметка даёт адрес без потребителя в коде в двух
-случаях: «давление» в 21 образе и таблицы дросселя в 15 образах.
+Across the 120 images (§4), addresses were derived for 119, excluding preproduction `I414DA01`. Every identified address with a definition matched. Two categories have definitions without identified consumers, pressure on 21 images and throttle tables on 15.
 
-## 1. Адсорбер
+## 1. Canister purge
 
-### Функция продувки `FUN_c1de1c`
+### Purge function `FUN_c1de1c`
 
-ПОДТВЕРЖДЕНО. Вызывается из основного цикла `FUN_c07282` (`0xC07456`).
+Confirmed call from main loop `FUN_c07282` at `0xC07456`.
 
 ```
-c1de28  jnb  0xfd66.0xd,0xc1de48       ; продувка не разрешена -> 0
-c1de2c  mov  r12,#0x5f50               ; дескриптор 0x81F50
-c1de34  mov  r13,0x1d68                ; X: нагрузка (RAM, ось как у 0x84752)
-c1de3c  mov  r14,0x1c34                ; Y: обороты
-c1de40  calls 0xc1642c                 ; 2D u16-оси / u8-данные
+c1de28  jnb  0xfd66.0xd,0xc1de48       ; purge disabled -> 0
+c1de2c  mov  r12,#0x5f50               ; descriptor 0x81F50
+c1de34  mov  r13,0x1d68                ; X: load (RAM, axis as at 0x84752)
+c1de3c  mov  r14,0x1c34                ; Y: RPM
+c1de40  calls 0xc1642c                 ; 2D u16 axes / u8 values
 c1de44  movb RL6,RL4
 ...
 c1de48  movb RL6,#0x0
 c1de4a  movbz r1,RL6
-c1de4c  shl  r1,#0x7                   ; далее ограничение скорости изменения
-...                                    ; шаги 0x80818 (вверх) / 0x80816 (вниз)
-c1df70  mov  0x13a0,r7                 ; скважность клапана
+c1de4c  shl  r1,#0x7                   ; rate limiting follows
+...                                    ; steps 0x80818 (up) / 0x80816 (down)
+c1df70  mov  0x13a0,r7                 ; valve duty cycle
 ...
 c1dfc0  movb RL6,0x44b7                ; 0x804B7
 c1dfc4  jmpr cc_EQ,0xc1dfe8
 ...
-c1dfe8  bclr 0xfd66.0xd                ; снять разрешение продувки
-c1dfea  mov  0xc104,ZEROS              ; сбросить таймеры
+c1dfe8  bclr 0xfd66.0xd                ; clear purge enable
+c1dfea  mov  0xc104,ZEROS              ; reset timers
 c1dfee  mov  0xc102,ZEROS
 ```
 
-Дескриптор `0x81F50`: `08 00 | 94 1F | 08 00 | 82 1F | A4 1F` — 2D, X 8 точек
-`0x85F94` (330 … 2700), Y 8 точек `0x85F82` (1250 … 5370 об/мин), данные u8
-8×8 `0x85FA4–0x85FE3`. Это та же карта, что в каталоге `data/maps/I444GI04.json`.
-`0x1C34` — обороты: ПОДТВЕРЖДЕНО, она вход 17 интерполяторов с осью
-`0x84730` (600 … 7500). `0x1D68` — нагрузка, ГИПОТЕЗА того же уровня, что
-ось `0x84752` (`docs/I444GI04.md` §3): вход 7 вызовов с этой осью.
+Descriptor `0x81F50` (`08 00 | 94 1F | 08 00 | 82 1F | A4 1F`) defines a 2D map. X has 8 points at `0x85F94` (330…2700), Y has 8 at `0x85F82` (1250…5370 RPM), and the 8×8 u8 data occupy `0x85FA4–0x85FE3`. This is the map in `data/maps/I444GI04.json`. RPM input `0x1C34` is confirmed by 17 interpolators using axis `0x84730` (600…7500). Load input `0x1D68` remains a hypothesis based on 7 calls with axis `0x84752` (`docs/I444GI04.md` §3).
 
-Кто читает `0x13A0`, не найдено: ни прямых ссылок, ни 16-битного значения
-`0x13A0` в коде, кроме этой записи. Что это скважность клапана — ГИПОТЕЗА:
-так её называет весь вид функции (карта нагрузка×обороты, u8, плавный набор
-и сброс, отдельное разрешение).
+There is no known reader of `0x13A0`. Neither direct references nor the 16-bit value occur elsewhere in code. Valve duty is a hypothesis based on the u8 load × RPM map, gradual rise and decay and separate enable.
 
-### Карта `0x85FA4`, 56 байт `0x85FAC–0x85FE3`
+### Map `0x85FA4` and the 56 bytes at `0x85FAC–0x85FE3`
 
-ПОДТВЕРЖДЕНО: адреса разметки — строки ix = 1…7 карты, `значение[ix*8+iy]`.
-Границы совпадают с концом карты: `0x85FE3` — последний байт данных,
-`0x85FE4` уже чужой. Оси `0x85F82–0x85FA3` и дескриптор не задеты. Строка
-ix = 0 (`0x85FA4–0x85FAB`, нагрузка ≤ 330) **не входит в набор**.
+Confirmed rows ix = 1…7 use `value[ix*8+iy]`. The last data byte is `0x85FE3`, with `0x85FE4` outside the map. Axes `0x85F82–0x85FA3` and the descriptor remain untouched. The set **excludes row ix = 0** (`0x85FA4–0x85FAB`, load ≤ 330).
 
-Обнуление карты при живом флаге `0x804B7` продувку не выключает: в строке 0
-у I444GI04 стоит 8, и при нагрузке до 330 (это ХХ и торможение двигателем) карта
-даёт 8, до 390 — интерполяцию от 8 к 0. ИЗМЕРЕНО по образам: строка 0
-ненулевая у 37 из 119, из них 16 есть в базе разметки (`I444GI04`, `GO09`,
-`GQ10`, `GS10` — восьмёрки; `I464AD04 … GI05`, `GJ06`, `GK07` — 20 … 67;
-`I464SG03` — 21 … 44). При `0x804B7 = 0` карта не вычисляется вовсе
-(`jnb 0xfd66.0xd` в начале), так что в наборе разметки обнуление карты
-избыточно.
+With `0x804B7` enabled, zeroing these rows alone leaves purge active. On I444GI04 row 0 contains 8. Load up to 330 (idle and engine braking) gives 8. Up to 390 the result interpolates from 8 to 0. **Measured.** Row 0 is nonzero in 37 of 119 images. Of those, 16 have definitions (`I444GI04`, `GO09`, `GQ10` and `GS10` contain eights, `I464AD04 … GI05`, `GJ06` and `GK07` contain 20…67, `I464SG03` contains 21…44). With `0x804B7 = 0` the initial `jnb 0xfd66.0xd` prevents map calculation, making the map edits redundant.
 
-### Разрешение `0x804B7`
+### Enable `0x804B7`
 
-ПОДТВЕРЖДЕНО: единственное чтение — `0xC1DFC0`, байтовым поиском по
-всему банку кода других нет. При нуле флаг `fd66.d` снимается и больше
-нигде не ставится: единственный `bset 0xfd66.0xd` — `0xC1E026` в той же
-ветке, после проверки флага. На следующем проходе карта не вычисляется, цель
-скважности 0, выход сходит к нулю с шагом `0x80816`. Значение 1 → 0 —
-рабочее отключение продувки.
+A full code-bank byte search confirms the only read at `0xC1DFC0`. Zero clears `fd66.d`. The only `bset 0xfd66.0xd` is `0xC1E026` after the flag check in that branch. The next pass skips the map, targets zero duty and reduces output toward zero in steps of `0x80816`. The 1 → 0 transition disables the purge calculation.
 
-### Маска мониторов `0x89526`, `0x89527`
+### Monitor mask `0x89526` and `0x89527`
 
-ПОДТВЕРЖДЕНО (сверено ранее, не переразбиралось): idx 55 и 56 маски
-`0x894EF`. Коды по таблицам `0x89572…`: idx 55 — P0441, idx 56 — P0459,
-P0458, P0444, P0443.
+Earlier checks confirmed indices 55 and 56 of mask `0x894EF`. Tables starting at `0x89572` give P0441 for idx 55 and P0459, P0458, P0444 and P0443 for idx 56. This audit did not repeat those checks.
 
-### Пороги `0x800EA`, `0x800EB` и `FUN_c29d0a`
+### Thresholds `0x800EA` and `0x800EB` in `FUN_c29d0a`
 
-ПОДТВЕРЖДЕНО, где читаются:
+Confirmed reads follow.
 
 ```
-c29e9a  movb RL2,0x1fa8                ; температура A, °C+40
+c29e9a  movb RL2,0x1fa8                ; temperature A, °C+40
 c29e9e  cmpb RL2,0x40eb                ; 0x800EB = 130 (90 °C)
 c29ea2  jmpr cc_ULE,0xc29eb8
-c29ea8  movb RL3,0x1400                ; температура B, °C+40
+c29ea8  movb RL3,0x1400                ; temperature B, °C+40
 c29eac  cmpb RL3,0x40ea                ; 0x800EA = 100 (60 °C)
 c29eb0  jmpr cc_ULE,0xc29eb8
-c29eb2  bmov r12.0xf,0xfda2.0x8        ; оба выше -> нужна выдержка
+c29eb2  bmov r12.0xf,0xfda2.0x8        ; both above -> delay required
 c29eb6  jmpr cc_UC,0xc29ebc
-c29eb8  bmov r12.0xf,0xfd3e.0x3        ; иначе -> сразу
+c29eb8  bmov r12.0xf,0xfd3e.0x3        ; otherwise -> immediate
 ```
 
-`fda2.8` ставится, когда `fd3e.3` держится не меньше `0x800E9` = 92 циклов
-(`0xC29E76`–`0xC29E92`), то есть `fda2.8` строже, чем `fd3e.3`. При
-`0x800EA/0x800EB = 255` сравнение `u8 > 255` никогда не выполняется и всегда
-берётся `fd3e.3`. **Значение 255 не запрещает, а снимает выдержку на
-горячем двигателе.** Утверждение «255 = отключение» — ОПРОВЕРГНУТО.
+`fda2.8` requires `fd3e.3` to persist for at least `0x800E9` = 92 cycles (`0xC29E76`–`0xC29E92`). Thus `fda2.8` is stricter. At `0x800EA/0x800EB = 255`, `u8 > 255` is impossible and `fd3e.3` always wins. **255 removes the hot-engine delay.** The disable interpretation is refuted.
 
-`0x1FA8` и `0x1400` — температуры в кодировке °C+40. ГИПОТЕЗА, уверенность
-высокая: обе пишутся функциями пересчёта датчиков (`FUN_c2eea0`, `FUN_c2f722`).
-`0x1400` — по таблице термистора `0x824CE` (165 … 0) из АЦП `0x1488`.
-Какая из них ТВВ, не установлено.
+**Strong hypothesis.** `0x1FA8` and `0x1400` are °C+40 temperatures written by sensor conversion routines `FUN_c2eea0` and `FUN_c2f722`. ADC `0x1488` feeds `0x1400` via thermistor table `0x824CE` (165…0). Which variable represents intake air temperature remains unknown here.
 
-Результат `FUN_c29d0a` — флаг `fd56.c` (`0xC2A088`). Он нужен не только
-продувке. `FUN_c1de1c` разрешает по нему продувку (`0xC1DFF4`), а функции
-расчёта смеси и ХХ `FUN_c14232`, `FUN_c144aa`, `FUN_c15876`, `FUN_c15964` и
-`FUN_c15ac4` при `fd30.d && fd56.c` берут нейтраль `0x80` вместо карты.
-Это похоже на заморозку адаптаций на время продувки (ГИПОТЕЗА). Флаг читает
-и диагностика (`FUN_c31bde`). Поэтому правка `0x800EA/EB` меняет поведение
-кода и вне продувки: на горячем двигателе условие наступает на 92 цикла
-раньше. Насколько это заметно на машине — НЕ УСТАНОВЛЕНО.
+`FUN_c29d0a` outputs `fd56.c` (`0xC2A088`). `FUN_c1de1c` uses it to enable purge (`0xC1DFF4`). Mixture and idle routines `FUN_c14232`, `FUN_c144aa`, `FUN_c15876`, `FUN_c15964` and `FUN_c15ac4` substitute neutral `0x80` for a map when `fd30.d && fd56.c`. This may freeze adaptation during purge (hypothesis). Diagnostics `FUN_c31bde` also read the flag. Thus `0x800EA/EB` affects other paths by allowing the hot-engine condition 92 cycles earlier. The vehicle effect is unknown.
 
-## 2. Иммобилайзер
+## 2. Immobilizer
 
-### `0x8081B` — иммобилайзер включён
+### Authorization field `0x8081B`
 
-ПОДТВЕРЖДЕНО. Семь чтений: четыре в разобранном коде (`0xC4CA0A`,
-`0xC4CB6E` в `FUN_c4c9ec`, `0xC4D884`, `0xC4D92C`) и три в неразобранном
-(`0xC4DED2`, `0xC4DFE2`, `0xC4E024` — дизассемблированы `DisasmFunc.java`;
-это ветки автомата с переходом по таблице `jmpi [r12+#0x225a]`). Все
-устроены одинаково:
+Seven confirmed reads follow one pattern. Four are in analyzed code (`0xC4CA0A`, `0xC4CB6E` in `FUN_c4c9ec`, `0xC4D884` and `0xC4D92C`). `DisasmFunc.java` decoded the remaining three at `0xC4DED2`, `0xC4DFE2` and `0xC4E024` in state machine branches through jump table `jmpi [r12+#0x225a]`.
 
 ```
 c4ca0a  movb RL1,0x481b                ; 0x8081B
-c4ca0e  jmpr cc_EQ,0xc4ca1c            ; 0 -> сразу разрешить
-c4ca14  movb RL2,0x113e                ; иначе по счётчику попыток
+c4ca0e  jmpr cc_EQ,0xc4ca1c            ; 0 -> immediate permission
+c4ca14  movb RL2,0x113e                ; otherwise check attempt count
 c4ca18  cmpb RL2,#0x5
-c4ca1a  jmpr cc_NC,0xc4ca36            ; >= 5 -> запрет (bclr fd6a.8)
-c4ca1c  bset 0xfd6a.0x8                ; разрешение пуска
+c4ca1a  jmpr cc_NC,0xc4ca36            ; >= 5 -> deny (bclr fd6a.8)
+c4ca1c  bset 0xfd6a.0x8                ; start authorization
 ```
 
-`fd6a.8` — разрешение пуска. ПОДТВЕРЖДЕНО: без него подача топлива
-обнуляется. `FUN_c17570` @`0xC17AF4` и `FUN_c3d220` @`0xC3D816` при
-сброшенном `fd6a.8` пишут 0 в `0x195A`. Ставится этот бит штатно только по
-успешному обмену с блоком (`0xC4CB30`). **`0x8081B = 0` — пуск без
-иммобилайзера.** В стоке 1.
+`fd6a.8` is confirmed as start authorization. When clear, `FUN_c17570` at `0xC17AF4` and `FUN_c3d220` at `0xC3D816` zero fuel at `0x195A`. Normal authorization follows successful communication at `0xC4CB30`. **A zero at `0x8081B` removes the immobilizer start interlock.** Stock is 1. This field is for inspection only.
 
 ### `0x804B6`
 
-ПОДТВЕРЖДЕНО чтение (`FUN_c1ac48` @`0xC1AC4A`): при значении 1 в логику
-флага `fd6e.f` входит «нет разрешения пуска (`!fd6a.8`) дольше 300
-циклов». `fd6e.f` ставят и сами функции иммобилайзера при успешном обмене. Его
-читает `FUN_c45ebe`, переключающий выход 7 (`calls 0xc08caa` с 0xFF/0), и
-диагностика. ГИПОТЕЗА: индикация состояния иммобилайзера. На пуск по коду не
-влияет. Что именно делает выход 7 — НЕ УСТАНОВЛЕНО.
+Read confirmed in `FUN_c1ac48` at `0xC1AC4A`. At 1, the `fd6e.f` logic includes missing authorization (`!fd6a.8`) for over 300 cycles. Immobilizer routines also set `fd6e.f` on successful communication. Readers include diagnostics and `FUN_c45ebe`, which switches output 7 (`calls 0xc08caa` with 0xFF/0). Immobilizer status indication is a hypothesis. No effect on starting was found in code. Output 7's precise function remains unknown.
 
 ### `0x8952C`
 
-ПОДТВЕРЖДЕНО: маска idx 61, код P1570 (только в третьей таблице), класс 5.
-В разметке адрес повторён дважды (`Index_Immo = [525494, 526363, 562476,
-562476]`) — дубль.
+Confirmed mask idx 61, P1570 (only in table three), class 5. The definitions duplicate the address (`Index_Immo = [525494, 526363, 562476, 562476]`).
 
-## 3. Тормоз, сцепление, дроссель, давление
+## 3. Brake, clutch, throttle and pressure
 
-### Тормоз: `0x80890`, `0x8951E`
+### Brake · `0x80890` and `0x8951E`
 
-`0x8951E` — маска idx 47, P0504 (рассогласование контактов выключателя
-тормоза). ПОДТВЕРЖДЕНО.
+`0x8951E` is confirmed mask idx 47, P0504 (brake switch contact disagreement).
 
-`0x80890` — ПОДТВЕРЖДЕНО как механизм: `FUN_c3f164` (функция педали,
-пишет `0x2032`, вызывается из основного цикла `0xC07360`):
+`0x80890` has a confirmed mechanism in pedal routine `FUN_c3f164`, which writes `0x2032` and runs from the main loop at `0xC07360`.
 
 ```
 c3fcc0  movb RL7,0x4890                ; 0x80890
 c3fcc4  cmpb RL7,#0x0
-c3fcc6  jmpr cc_ULE,0xc3fcd4           ; 0 -> педаль как есть
-c3fcc8  jnb  0xfd7a.0xc,0xc3fcd4       ; тормоз не нажат -> как есть
+c3fcc6  jmpr cc_ULE,0xc3fcd4           ; 0 -> keep pedal value
+c3fcc8  jnb  0xfd7a.0xc,0xc3fcd4       ; brake released -> keep value
 c3fccc  jnb  r8.0x6,0xc3fcd4
-c3fcd0  mov  r12,#0x0                  ; педаль := 0
+c3fcd0  mov  r12,#0x0                  ; pedal := 0
 ...
-c3fd38  mov  0x2032,r14                ; положение педали 0…50000
+c3fd38  mov  0x2032,r14                ; pedal position 0…50000
 ```
 
-`fd7a.c` собирается в `FUN_c35f2c` из двух отфильтрованных дискретных входов
-(`fd30.a`, `fd24.8`; И/ИЛИ по `0x80AB4`) и бита CAN `0x305E.0`. Что это
-выключатель тормоза — ГИПОТЕЗА, уверенность высокая: два контакта и монитор
-их рассогласования P0504. Итого `0x80890 ≠ 0` — «тормоз приоритетнее газа»:
-при нажатом тормозе запрос педали обнуляется. Условие `r8.6` (с `0xC3F684`:
-`r8.d | r8.c | fd3e.a`) до конца не разобрано.
+`FUN_c35f2c` forms `fd7a.c` from two filtered discrete inputs (`fd30.a`, `fd24.8`, AND/OR selected by `0x80AB4`) and CAN bit `0x305E.0`. Two contacts and disagreement monitor P0504 strongly suggest the brake switch. Thus `0x80890 ≠ 0` gives brake priority over the accelerator, zeroing pedal request during braking subject to `r8.6`. This last condition (from `0xC3F684`, `r8.d | r8.c | fd3e.a`) is only partly understood.
 
-### Сцепление: `0x8099C`, `0x80A8A`, `0x89523`
+### Clutch · `0x8099C`, `0x80A8A` and `0x89523`
 
-`0x89523` — маска idx 52, P0830 (цепь датчика педали сцепления). ПОДТВЕРЖДЕНО.
+`0x89523` is confirmed mask idx 52, P0830 (clutch pedal sensor circuit).
 
-`0x80A8A` — ПОДТВЕРЖДЕНО (`FUN_c3e868` @`0xC3F094`): при нуле итоговый флаг
-сбрасывается безусловно (`bclr r12.15`). Флаг записывается в `fd58.6` и
-`fd64.e`. Его читают основной цикл (рядом с `0x80998`), `FUN_c1469c`,
-`FUN_c20000`, `FUN_c227d4`. В стоке 1.
+At `0x80A8A`, zero unconditionally clears the final flag (`bclr r12.15`, confirmed in `FUN_c3e868` at `0xC3F094`). The flag goes to `fd58.6` and `fd64.e`. Readers include the main loop near `0x80998`, `FUN_c1469c`, `FUN_c20000` and `FUN_c227d4`. Stock is 1.
 
-`0x8099C` — ПОДТВЕРЖДЕНО чтение в начале той же функции (`0xC3E878`):
-`r8.c = (0x8099C > 0)`, и от этого бита зависит, из какого сигнала
-собирается флаг (`0xC3F05A`–`0xC3F084`: прямой `r12.15`, `r8.a` при
-`0x80A62 ≠ 0` или `fddc.3`). В стоке 0. Что «флаг» — это «сцепление выжато»,
-ГИПОТЕЗА.
+The same routine reads `0x8099C` at `0xC3E878`. The confirmed test `r8.c = (0x8099C > 0)` affects source selection at `0xC3F05A`–`0xC3F084` between direct `r12.15`, `r8.a` when `0x80A62 ≠ 0`, and `fddc.3`. Stock is 0. The interpretation “clutch depressed” remains hypothetical.
 
-### Дроссель: `0x8A724–0x8A7A3`
+### Throttle · `0x8A724–0x8A7A3`
 
-ПОДТВЕРЖДЕНО: данные 2D 8×8 **i16**. Дескриптор `0x82554`: `08 00 | 14 A7 |
-08 00 | 02 A7 | 24 A7` — X `0x8A714` (1500 … 15000), Y `0x8A702` (600 … 3500),
-данные 128 байт, ровно диапазон разметки. Читает `FUN_c3879a` через
-интерполятор `FUN_c382f0` (u16-оси, данные со знаковым сравнением):
+Confirmed 2D 8×8 **i16** data. Descriptor `0x82554` (`08 00 | 14 A7 | 08 00 | 02 A7 | 24 A7`) references X `0x8A714` (1500…15000), Y `0x8A702` (600…3500) and 128 bytes of data matching the defined range exactly. `FUN_c3879a` reads through interpolator `FUN_c382f0` with u16 axes and signed data comparison.
 
 ```
-c388d4  mov  r12,#0x656e               ; характеристика педали (ниже)
-c388dc  mov  r13,0x2032                ; педаль
-c388e0  calls 0xc1908e                 ; -> заданное положение r9
+c388d4  mov  r12,#0x656e               ; pedal curve (below)
+c388dc  mov  r13,0x2032                ; pedal
+c388e0  calls 0xc1908e                 ; -> target r9
 ...
-c389f8  sub  r14,r7                    ; прирост к прошлому заданию 0xC36A
+c389f8  sub  r14,r7                    ; delta from previous target 0xC36A
 c389fc  jmpr cc_N,0xc38a22
-c38a02  mov  r12,#0x6554               ; рост: таблица 0x8A724
+c38a02  mov  r12,#0x6554               ; rise table 0x8A724
 c38a0a  mov  r13,0x1bec                ; X
-c38a12  mov  r14,0x1c34                ; Y: обороты
+c38a12  mov  r14,0x1c34                ; Y: RPM
 c38a16  calls 0xc382f0
-c38a26  mov  r12,#0x655e               ; снижение: таблица 0x8A7C8 (-500/-2500)
+c38a26  mov  r12,#0x655e               ; fall table 0x8A7C8 (-500/-2500)
 ...
-c38a52  cmp  r12,r1                    ; |прирост| > шага -> прошлое + шаг
+c38a52  cmp  r12,r1                    ; |delta| > step -> previous + step
 ...
-c38ab0  mov  0x1206,r7                 ; ограниченное заданное положение
+c38ab0  mov  0x1206,r7                 ; limited target
 ```
 
-Это ограничитель скорости заданного положения дросселя. `0x8A724` — шаг на
-открытие (628 … 1811 в первой строке, до 10 … 200 в последних), `0x8A7C8` —
-на закрытие, в разметке его нет. Y — обороты (ПОДТВЕРЖДЕНО). X `0x1BEC` —
-полусумма или выбор из двух каналов с контролем расхождения ±5000
-(`FUN_c2f774`). ГИПОТЕЗА: фактическое положение дросселя по двум ДПДЗ.
+This limits throttle target slew rate. `0x8A724` supplies opening steps (628…1811 in the first row, falling to 10…200 in the last rows). The closing table `0x8A7C8` is absent from the definitions. Y is confirmed RPM. X `0x1BEC` averages or selects between two channels with a ±5000 disagreement check (`FUN_c2f774`). Actual throttle position from two throttle position sensors is a hypothesis.
 
-Флагов вкл./выкл. здесь нет. Это настроечная таблица: отклик дросселя на
-резкое нажатие.
+This table tunes response to rapid pedal movement. It contains no enable/disable flags.
 
-### «АЦП дросселя»: `0x8992C–0x8994B`
+### “Throttle ADC” · `0x8992C–0x8994B`
 
-ПОДТВЕРЖДЕНО: данные 1D 16×u16. Дескриптор `0x8256E`: `10 00 | 0C 99 | 2C 99`
-— ось `0x8990C` (0, 250, 400, 500, 1000 … 25000, 50000), данные `0x8992C`
-(0, 250, 400, 500, 669, 844 … 20000, 50000). Вход — `0x2032`, положение
-педали 0…50000 (`(АЦП − 0x8074A)·50000/0x80608` в `FUN_c190f8`, АЦП каналов
-3/4 из `FUN_c07282`). Выход — заданное положение дросселя до ограничителя
-выше. Это **характеристика «педаль → дроссель»**: ниже диагонали, педаль
-30 % (15000) даёт 18,5 % (9250). Название «АЦП ДЗ» неверно, калибровкой
-ДПДЗ это не является. Что вход — педаль, а не дроссель, ГИПОТЕЗА, уверенность
-высокая: из этой величины строится задание для дросселя.
+Confirmed 1D 16×u16 data. Descriptor `0x8256E` (`10 00 | 0C 99 | 2C 99`) uses axis `0x8990C` (0, 250, 400, 500, 1000…25000, 50000) and data `0x8992C` (0, 250, 400, 500, 669, 844…20000, 50000). Input `0x2032` is pedal position 0…50000 (`(ADC − 0x8074A)·50000/0x80608` in `FUN_c190f8`, ADC channels 3/4 from `FUN_c07282`). Output is the throttle target before rate limiting. This **pedal-to-throttle curve** lies below the diagonal. A pedal value of 30% (15000) gives 18.5% (9250). The “throttle ADC” label incorrectly suggests sensor calibration. The pedal interpretation is a strong hypothesis because the code uses this quantity to generate the throttle request.
 
-**«16 чисел double» против u16 в образе** — ИЗМЕРЕНО: `ADC_DZ` в исходнике
-— 128 байт, это 16 double (0.0, 250.0, … 50000.0). Значения поэлементно
-равны 16 u16 образа по `0x8992C`. В `data/markup.json` группа — 32 адреса
-(16 × u16). Double — внутреннее хранение стоковых значений в разметке,
-противоречия нет. Так же `DZ_Stok` (64 × i32) поэлементно равен 64 u16
-образа по `0x8A724`.
+**Measured storage formats.** The original `ADC_DZ` occupies 128 bytes as 16 doubles (0.0, 250.0, … 50000.0). Each matches a u16 at `0x8992C`. In `data/markup.json` this gives 32 addresses (16 × u16). Doubles are the definitions' internal stock storage format. Likewise `DZ_Stok` (64 × i32) matches 64 u16 values at `0x8A724` element by element.
 
-### Давление: `0x8952E`
+### Pressure · `0x8952E`
 
-ПОДТВЕРЖДЕНО для I444GI04: маска idx 63, P0523 (табл. 1), P0522 (табл. 2),
-класс 5 — датчик давления масла. У 21 образа базы адрес лежит вне
-мониторов — §5.
+I444GI04 has confirmed mask idx 63, P0523 (table 1), P0522 (table 2), class 5, oil pressure sensor. A usable pressure monitor is absent at the defined address in 21 images (§5).
 
-## 4. Обобщение на другие версии
+## 4. Extending the analysis to other versions
 
-`tools/derive_adsorber_raw.py` для каждого образа:
+For each image, `tools/derive_adsorber_raw.py` uses the following checks.
 
-1. раскладка DPP — из кода инициализации (как `verify_checksum.py`);
-2. **карта и разрешение продувки** — по форме кода `FUN_c1de1c`: `mov r12,#дескр;
-   mov r13,[X]; mov r14,[Y]; calls; movb RL6,RL4; …; movbz rN,RL6; shl rN,#7`,
-   регистр N — джокер. Отсюда дескриптор, карта, оси. Разрешение — первое
-   `movb RL6,[калибровка]; jmpr cc_EQ` после вызова;
-3. **пороги EA/EB** — по паре «`cmpb` с калибровкой; `jmpr cc_ULE`» под
-   EXTP с `bmov r12.15` следом;
-4. **маска и таблицы кодов** — из `FUN_c32918` (`movb RL1,[r12+#маска]`) и
-   `FUN_c31b9e` (четыре `mov r4,[r13+#табл]`). Адрес маски для группы — по
-   индексу, у которого в таблицах есть нужный P-код (P0441; P0443/44/58/59;
-   P1570; P0504; P0830; P0522/23);
-5. **иммобилайзер** — все «`movb RL1,[x]`; `jmpr`; `bset <бит>`», бит
-   разрешения — джокер, но один на все чтения. `0x804B6` — `cmpb #1;
-   jmpr cc_NE; bmovn r8.15,<тот же бит>`;
-6. **тормоз, сцепление** — по шаблонам `FUN_c3f164`, `FUN_c3e868` с
-   проверкой, что `movb RLn` и `cmpb RLn,#0` — один регистр;
-7. **дроссель** — по форме ограничителя (`jmpr cc_N`, две одинаковые ветки
-   с одинаковыми входами), педаль — последний 1D-вызов не далее `0x200`
-   байт перед ним.
+1. Derive DPP from initialization as in `verify_checksum.py`.
+2. **Purge map and enable.** Match `FUN_c1de1c` structure (`mov r12,#descriptor; mov r13,[X]; mov r14,[Y]; calls; movb RL6,RL4; …; movbz rN,RL6; shl rN,#7`, N wildcarded). Recover descriptor, map and axes. Enable is the first `movb RL6,[calibration]; jmpr cc_EQ` after the call.
+3. **EA/EB thresholds.** Two calibration `cmpb` and `jmpr cc_ULE` pairs under EXTP followed by `bmov r12.15`.
+4. **Mask and code tables.** Match `FUN_c32918` (`movb RL1,[r12+#mask]`) and `FUN_c31b9e` (four `mov r4,[r13+#table]`). Select each mask index by matching its P-code (P0441, P0443/44/58/59, P1570, P0504, P0830, P0522/23).
+5. **Immobilizer.** Identify reads matching `movb RL1,[x]`, `jmpr` and `bset <bit>`. The permission bit is wildcarded but must agree across reads. For `0x804B6` check `cmpb #1; jmpr cc_NE; bmovn r8.15,<same bit>`.
+6. **Brake and clutch.** Match `FUN_c3f164` and `FUN_c3e868` patterns, requiring the same register for `movb RLn` and `cmpb RLn,#0`.
+7. **Throttle.** Identify the limiter by `jmpr cc_N` and two identical branches with identical inputs. The pedal call is the last 1D call within `0x200` preceding bytes.
 
-ИЗМЕРЕНО, 120 образов `images/stock_public`, 51 из них в базе разметки:
+Measured across 120 images in `images/stock_public`, 51 with definitions.
 
-| Что | Найдено в коде | Сверено с разметкой | Совпало | В разметке, без потребителя |
+| Item | In code | Checked against definitions | Matched | Defined without consumer |
 |---|---|---|---|---|
-| карта продувки (границы набора) | 119 | 51 | 51 | 0 |
-| разрешение продувки | 119 | 51 | 51 | 0 |
-| пороги EA/EB | 119 | 51 | 51 | 0 |
-| маски P0441, P0443, P1570, P0504, P0830 | 119 | 51 | 51 | 0 |
-| маска P0522/23 | 96 | 30 | 30 | **21** |
-| иммобилайзер `0x8081B`, `0x804B6` | 119 | 51 | 51 | 0 |
-| тормоз `0x80890` | 119 | 51 | 51 | 0 |
-| сцепление `0x8099C`, `0x80A8A` | 119 | 51 | 51 | 0 |
-| дроссель 8×8 | 62 | 36 | 36 | **15** |
-| характеристика педали | 60 | 36 | 36 | **15** |
+| Purge map (set bounds) | 119 | 51 | 51 | 0 |
+| Purge enable | 119 | 51 | 51 | 0 |
+| Thresholds EA/EB | 119 | 51 | 51 | 0 |
+| Masks P0441, P0443, P1570, P0504, P0830 | 119 | 51 | 51 | 0 |
+| Mask P0522/23 | 96 | 30 | 30 | **21** |
+| Immobilizer `0x8081B`, `0x804B6` | 119 | 51 | 51 | 0 |
+| Brake `0x80890` | 119 | 51 | 51 | 0 |
+| Clutch `0x8099C`, `0x80A8A` | 119 | 51 | 51 | 0 |
+| Throttle 8×8 | 62 | 36 | 36 | **15** |
+| Pedal curve | 60 | 36 | 36 | **15** |
 
-Не найдено ничего у `I414DA01` (досерийный, другая раскладка — как и в
-`docs/CHECKSUM.md`).
+Nothing matched preproduction `I414DA01`, which uses a different layout (see `docs/CHECKSUM.md`).
 
-Адреса в коде **не одинаковы** для всех версий, хотя у разметки почти везде одни
-и те же: карта бывает `0x85FAC`, `0x85FAA`, `0x85BAC`; разрешение —
-`0x804B7`/`0x804B9`; иммобилайзер — `0x8081B`/`0x8081D`; маска —
-`0x894EF`, `0x89539`, у `I464GJ06_NFR` — `0x8135C` (в окне DPP1). Те, что
-отличаются, приходятся на образы вне базы разметки. Внутри базы шаблонные
-адреса разметки совпали с кодом в каждом случае, где потребитель найден.
+Addresses vary even though definitions use nearly constant offsets. Map starts include `0x85FAC`, `0x85FAA` and `0x85BAC`. Enable uses `0x804B7`/`0x804B9`, immobilizer `0x8081B`/`0x8081D` and mask `0x894EF` or `0x89539`, with `0x8135C` (DPP1) on `I464GJ06_NFR`. Variants differing from the templates occur outside the database. Every defined address with an identified consumer matched code.
 
-Мониторов 82 у 97 образов и 63 у 22. У 63-мониторных цикл обработки идёт
-по индексу 0…61 (`cmpb RL1,#0x3d` после инкремента в `0xC31428` у
-`I444CB02`), у 82-мониторных — 0…80 (`cmp r8,#0x50` в `0xC329D8`).
+97 images have 82 entries and 22 have 63. The shorter layout processes indices 0…61 (`cmpb RL1,#0x3d` after increment at `0xC31428` on `I444CB02`). The longer layout processes 0…80 (`cmp r8,#0x50` at `0xC329D8`).
 
-## 5. Ошибки и расхождения разметки
+## 5. Discrepancies in the definitions
 
-1. **`0x800EA/0x800EB = 255` — не отключение** (§1). Условие на горячем
-   двигателе ослабляется, а результат — флаг `fd56.c` — используется и вне
-   продувки. В наборе «Адсорбер» эти два байта не нужны: продувку
-   выключает `0x804B7`.
-2. **Обнуление карты неполное.** Набор начинается со второй строки карты.
-   В 16 образах базы первая строка (нагрузка ≤ X₀, ХХ) ненулевая и остаётся
-   рабочей. Само по себе обнуление продувку не выключает, при `0x804B7 = 0`
-   оно избыточно.
-3. **«Давление» вне массива мониторов в 20 образах базы.** У 63-мониторных
-   версий (`I414DB02…DE07`, `I444CB02…CE08`, `I444GF01`, `GG02`, `I484DD01`,
-   `DE06`, `DE08`, `DG01`, `DH01`, `GF02`, `GG03`) разметка даёт `0x8952E` —
-   индекс 63, массив кончается на 62, код обрабатывает 0…61. Байт (там 2)
-   принадлежит другим данным. У `I444CI07` индекс 63 существует, но кодов
-   у него нет, значение 0. Писать туда как в маску нельзя.
-4. **Таблицы дросселя без потребителя в 15 образах базы** (`I464AD04 … GK07`,
-   `I464SG03`, `I474DD05`, `I484AC05`, `I484AD06`). Во всём образе нет
-   16-битного указателя ни на адрес из разметки, ни на соседние оси. Ограничителя
-   той формы, что в I444GI04, в коде нет. Содержимое при этом совпадает с
-   таблицами I444GI04. Используются ли они — НЕ УСТАНОВЛЕНО.
-   У `I474DD05` адрес «АЦП ДЗ» `0x8992A` указывает на ряд оси (0, 250, 400,
-   500, 1000 …), а кривая (… 669, 844 …) начинается на 32 байта дальше —
-   ГИПОТЕЗА: ошибка разметки на 32 байта.
-5. **Название «АЦП дросселя» неверно** — это характеристика педали (§3).
-   Ось `0x8990C` и парная таблица закрытия `0x8A7C8` в разметку не входят.
-6. Дубль `0x8952C` в группе иммобилайзера.
+1. **`0x800EA/0x800EB = 255` relaxes the hot-engine condition** (§1). Flag `fd56.c` also serves other paths. Purge is disabled by `0x804B7`, making the two threshold edits unnecessary.
+2. **The map is only partly zeroed.** The set starts at the second row. On 16 defined images, row zero (load ≤ X₀, idle) remains nonzero and active. The map edit alone is insufficient and redundant with `0x804B7 = 0`.
+3. **The pressure field falls outside the array on 20 defined images.** In 63-entry versions (`I414DB02…DE07`, `I444CB02…CE08`, `I444GF01`, `GG02`, `I484DD01`, `DE06`, `DE08`, `DG01`, `DH01`, `GF02` and `GG03`) the definitions give `0x8952E`, index 63. The array ends at 62 and code processes 0…61. The byte (2) belongs to other data. On `I444CI07` index 63 exists but has no codes and contains 0. Do not write to these locations as mask entries.
+4. **No throttle table consumer was found on 15 defined images** (`I464AD04 … GK07`, `I464SG03`, `I474DD05`, `I484AC05`, `I484AD06`). No 16-bit pointer to the defined address or adjacent axes exists anywhere in these images, and the I444GI04 limiter pattern is absent. Table contents match I444GI04. Actual use remains unknown. On `I474DD05` the “throttle ADC” address `0x8992A` points at axis values (0, 250, 400, 500, 1000 …). The curve (… 669, 844 …) starts 32 bytes later, suggesting a 32-byte definition error.
+5. **The “throttle ADC” label is incorrect.** This is the pedal curve (§3). The definitions omit axis `0x8990C` and paired closing table `0x8A7C8`.
+6. The immobilizer group duplicates `0x8952C`.
 
-## 6. Что из этого брать в инструмент
+## 6. Implications for the editor
 
-- **Адсорбер** — да, как функция «отключить продувку». Минимальный верный
-  набор: `0x804B7` 1 → 0 и маски P0441/P0443 (`0x89526`, `0x89527`) 3 → 0.
-  Карту можно не трогать. `0x800EA/EB` из набора убрать. Адреса — из кода
-  образа (§4), не из шаблона.
-- **Иммобилайзер** — только смотреть. Предупреждать, что `0x8081B = 0`
-  снимает противоугонную защиту: пуск без ключа, подача топлива не
-  блокируется. `0x804B6` и маску P1570 без понимания не менять.
-- **Тормоз** — маску P0504 можно дать как обычный монитор. `0x80890`
-  (приоритет тормоза над газом) — только смотреть. Для драга он интересен:
-  при `0x80890 = 0` газ при нажатом тормозе, видимо, не будет сброшен. Но
-  это снятие защитной функции, и действие на машине не проверено (ГИПОТЕЗА).
-- **Сцепление** — маска P0830 как монитор. `0x80A8A`, `0x8099C` — только
-  смотреть: от флага сцепления зависят функции оборотов и топлива, разбор
-  не закончен.
-- **Дроссель и характеристика педали** — не вкл./выкл., а настроечные
-  таблицы: показывать как карты с осями (`0x8A714`/`0x8A702`, `0x8990C`) и
-  парной таблицей закрытия `0x8A7C8`. Края кривой (0 → 0, 50000 → 50000)
-  не трогать.
-- **Давление** — маска P0522/23 только там, где у индекса есть эти коды
-  (по таблицам образа). В 63-мониторных версиях адреса нет.
+- **Canister purge.** The study proposed a minimal purge-disable set of `0x804B7` 1 → 0 and P0441/P0443 masks (`0x89526`, `0x89527`) 3 → 0. Leave the map alone, omit `0x800EA/EB` and derive offsets separately per image (§4).
+- **Immobilizer.** Inspection only. Warn that `0x8081B = 0` removes anti-theft protection by allowing fuel without normal key authorization. Leave `0x804B6` and P1570 untouched without a complete understanding.
+- **Brake.** P0504 can use normal monitor handling. Keep `0x80890` (brake priority) read-only. The drag racing hypothesis that `0x80890 = 0` could preserve throttle under braking removes a protective function and has not been verified on a vehicle.
+- **Clutch.** Treat P0830 as a monitor. Keep `0x80A8A` and `0x8099C` read-only. RPM and fuel functions depend on the flag and analysis remains incomplete.
+- **Throttle and pedal curve.** Display as calibration maps with axes (`0x8A714`/`0x8A702`, `0x8990C`) and paired closing table `0x8A7C8`. Preserve the curve endpoints (0 → 0, 50000 → 50000).
+- **Pressure.** Accept P0522/23 only when the image tables assign those codes to the index. The 63-entry layout lacks this field.
 
-## 7. Не установлено
+## 7. Open questions
 
-- Кто читает `0x13A0` (выход на клапан продувки).
-- Какая из `0x1FA8`/`0x1400` — ТВВ; X ограничителя `0x1BEC`.
-- Назначение выхода 7 (`fd6e.f`, `0x804B6`).
-- Условие `r8.6` в обнулении педали тормозом и полный смысл флага сцепления.
-- Используются ли таблицы дросселя/педали в семействе `I464`, `I474DD05`,
-  `I484AC05/AD06`.
+- Which routine reads `0x13A0`, the proposed purge output?
+- Which of `0x1FA8` and `0x1400` is intake air temperature? What supplies limiter X input `0x1BEC`?
+- What does output 7 control (`fd6e.f`, `0x804B6`)?
+- What does `r8.6` mean in the brake override, and what is the complete meaning of the clutch flag?
+- Are the throttle and pedal tables used in the `I464` family, `I474DD05` and `I484AC05/AD06`?

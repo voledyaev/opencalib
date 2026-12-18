@@ -1,19 +1,45 @@
-# Локальные образы и архивный B13KSS02-ver.2
+# Local images and archived B13KSS02-ver.2
 
-В 213 локальных RAR проекта opencalib обнаружено 219 BIN с 214 различными SHA-256. Все 213 ранее учтённых SHA присутствуют. Единственное добавление — `B13KSS02-ver.2.bin` из `b13kss02.rar`, SHA-256 `9d877dec2244264d0899bf6df12f5686a6421e63c22a81f3760d5e45db52cba5`. Имя архивного варианта и совпадение кода с каноническим B13KSS02 не устанавливают заводское происхождение.
+English · [Русский](LOCAL_ARCHIVES.ru.md)
 
-У варианта фактический вызов `0x3D516` ведёт в near-обёртку `0x2303A` с дескриптором `0xBC328`. Размер 5×4, точки строк s8 — −128, −51, 0, 51, 127; точки столбцов u8 — 20, 35, 65, 125. По этому SHA выполнены 20 заводских узлов, 20 узлов с различными маркерами в памяти эмулятора и две промежуточные проверки. Между строками −51 и 0 для входа −25 в первом столбце получено 96 на заводских ячейках и 110 на маркерах. Far-обёртка `0x23254` при явной подаче тех же аргументов прошла 42 сравнения; прямого перехода к её входу в изученной области не найдено. Такой вызов в эмуляторе не устанавливает использование far-входа прошивкой.
+The 213 local RAR archives in opencalib contain 219 BIN files with 214 distinct SHA-256 hashes.
+All 213 previously recorded hashes are present. The sole addition is `B13KSS02-ver.2.bin` from
+`b13kss02.rar`, SHA-256 `9d877dec2244264d0899bf6df12f5686a6421e63c22a81f3760d5e45db52cba5`.
+Neither the archived variant name nor matching code with canonical B13KSS02 establishes factory
+origin.
 
-Архивный вариант отличается от канонического файла ровно в 40 байтах: 4 в 64-КиБ блоке с `0x20000`, 30 с `0xB0000`, 6 с `0xC0000`. Все 31 байт дескриптора, осей и ячеек разбираемой карты совпадают с каноническим файлом.
+In the variant, actual call `0x3D516` leads to near wrapper `0x2303A` with descriptor
+`0xBC328`. The dimensions are 5×4, s8 row points −128, −51, 0, 51, 127 and u8 column points 20,
+35, 65, 125. Execution on this SHA covered 20 factory nodes, 20 nodes with distinct markers in
+emulator memory and two intermediate checks. Between rows −51 and 0, input −25 in the first
+column returned 96 on factory cells and 110 on markers. Far wrapper `0x23254` passed 42
+comparisons when explicitly supplied the same arguments. No direct branch to its entry was
+found in the studied region. This emulator call cannot establish firmware use of the far entry.
 
-## Охват
+The archived variant differs from the canonical file in exactly 40 bytes, with 4 in the 64 KiB
+block starting at `0x20000`, 30 in the block at `0xB0000` and 6 at `0xC0000`. All 31
+descriptor, axis and cell bytes of the map under study match the canonical file.
 
-Проверены обычные файлы BIN/ROM/ORI/HEX/S19/MOT и архивы RAR, ZIP, WHL и TAR.GZ в деревьях редактора и загрузчика, кроме служебных каталогов Git, виртуальных окружений и кэшей интерпретатора и проверок. В RAR каждый BIN прочитан по индексу с проверкой длины и CRC32. Обнаружены также 113 EEP, 176 текстовых файлов, 33 JPEG и один файл без расширения размером 1024 байта. Они не входят в число BIN. Дистрибутивы двух проектов содержат только три различных BIN коротких стадий загрузчика, совпадающих с исходным деревом загрузчика.
+## Coverage
 
-Среди 406 обычных полноразмерных BIN было 227 SHA, включая 14 сверх исходного корпуса. У 13 дополнительных файлов совпали загрузочная область и обе строки идентификатора ПО I444GI04; ещё один файл остался неопознанным. Среди новых обычных файлов не найдено проверенных тел near/far-обёрток, их точных осевых и табличных процедур и искомой последовательности знаковых сравнений. Другие реализации или контейнеры с неизвестным представлением таким поиском не исключаются. Всего локально учтено 228 SHA полноразмерных BIN, включая архивный вариант. Частные имена дампов, паспортные данные и содержимое файлов в отчёте не сохраняются. [Опись и результаты исполнения](local_archives.json)
+Checks covered regular BIN/ROM/ORI/HEX/S19/MOT files and RAR, ZIP, WHL and TAR.GZ archives in
+the editor and loader trees, excluding Git internals, virtual environments and interpreter and
+test caches. Each BIN in RAR archives was read by index with length and CRC32 checks. The
+search also found 113 EEP files, 176 text files, 33 JPEGs and one extensionless 1024-byte file,
+all excluded from BIN counts. The two projects' distributions contain only three distinct BINs
+of short loader stages matching the loader source tree.
+
+The 406 regular full-size BINs yielded 227 SHAs including 14 beyond the original corpus. Of the
+additional files, 13 matched the boot region and both software ID strings of I444GI04. One
+remained unidentified. None of the new regular files contained verified near/far wrapper
+bodies, their exact axis and table routines or the target sequence of signed comparisons. Other
+implementations or containers of unknown format remain possible. The local full-size BIN
+inventory totals 228 SHAs including the archived variant. The report omits private dump names,
+identification details and file contents. [Inventory and execution
+results](local_archives.json)
 
 ```sh
 uv run python tools/audit_797_local_archives.py --loader-dir PATH/TO/LOADER --headless PATH/TO/analyzeHeadless
 ```
 
-Для распаковки нужны `lsar` и `unar`. Обычный запуск сравнивает результаты с описью.
+Extraction requires `lsar` and `unar`. A normal run compares results with the inventory.

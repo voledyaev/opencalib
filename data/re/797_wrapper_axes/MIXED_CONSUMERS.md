@@ -1,23 +1,53 @@
-# Байтовые матрицы в B103EQ09 и B1C02Q05
+# Byte matrices in B103EQ09 and B1C02Q05
 
-У шести вызовов в двух заводских образах размером 512 КиБ подтверждены входы и запись результата в RAM. Один вызов в B1C02Q05 выбирает из двух матриц, остальные пять используют фиксированные адреса. В таблице адреса кода физические. Для операндов RAM указаны логические адреса C166. Код инициализации обоих образов задаёт DPP2 = `0xE0` и DPP3 = `3`.
+English · [Русский](MIXED_CONSUMERS.ru.md)
 
-| Образ | Вызов | Строка × столбец | Координата строки | Координата столбца | Результат |
+Inputs and result writes to RAM were confirmed for six calls in two 512 KiB factory images. One
+call in B1C02Q05 selects between two matrices. The other five use fixed addresses. The table
+gives physical code addresses and logical C166 addresses for RAM operands. Initialization in
+both images sets DPP2 = `0xE0` and DPP3 = `3`.
+
+| Image | Call | Row × column | Row coordinate | Column coordinate | Result |
 |---|---:|---|---|---|---:|
-| B103EQ09 | 0x8536A8 | 8×8, u8/u16 | байт 0x8B5B | слово 0x9C10 | 0x95C9 |
-| B1C02Q05 | 0x855FCC | 8×8, u8/u16 | байт 0x8BF3 | слово 0x9CB4 | 0x965D |
-| B103EQ09 | 0x84908E | 5×3, u16/u8 | слово 0x92DA | старший байт предыдущего результата R4, сохраняется в 0x898A | 0x898C |
-| B103EQ09 | 0x84927E | 5×3, u16/u8 | слово 0x92D6 | тот же способ, 0x8989 | 0x898B |
-| B1C02Q05 | 0x84AFCC | 5×3, u16/u8 | слово 0x9392 | тот же способ, 0x8A06 | 0x8A08 |
-| B1C02Q05 | 0x84B18A | 5×3, u16/u8 | слово 0x938E | тот же способ, 0x8A05 | 0x8A07 |
+| B103EQ09 | 0x8536A8 | 8×8, u8/u16 | byte 0x8B5B | word 0x9C10 | 0x95C9 |
+| B1C02Q05 | 0x855FCC | 8×8, u8/u16 | byte 0x8BF3 | word 0x9CB4 | 0x965D |
+| B103EQ09 | 0x84908E | 5×3, u16/u8 | word 0x92DA | high byte of previous R4 result, saved at 0x898A | 0x898C |
+| B103EQ09 | 0x84927E | 5×3, u16/u8 | word 0x92D6 | same method, 0x8989 | 0x898B |
+| B1C02Q05 | 0x84AFCC | 5×3, u16/u8 | word 0x9392 | same method, 0x8A06 | 0x8A08 |
+| B1C02Q05 | 0x84B18A | 5×3, u16/u8 | word 0x938E | same method, 0x8A05 | 0x8A07 |
 
-В B1C02Q05 процедура `0x8517AE` записывает селектор в `0xF899`. Её участок с `0x8517BC` прочитал байт `0xB048` (физически `0x383048` при рабочем DPP2). В Ghidra перебраны все 256 входов: ноль даёт индекс 0, каждое ненулевое значение — индекс 1. Установлены три прямых вызова этой процедуры: `0x8517DE`, `0x8517E4`, `0x8517EA`. Индекс выбирает четырёхбайтовый указатель из вектора `0x816152`. Обе заводские матрицы по `0x81C162` и `0x81C1BC` побайтно совпадают. Различимые маркеры в отдельной памяти эмулятора проверяют выбор адреса даже при равных заводских данных. Происхождение исходного байта `0x383048` и порядок исполнения вызывающих функций на ЭБУ остаются открытыми.
+In B1C02Q05 routine `0x8517AE` writes the selector to `0xF899`. The section starting at
+`0x8517BC` read byte `0xB048` (physical `0x383048` under active DPP2). Ghidra tested all 256
+inputs. Zero gives index 0 and every nonzero value gives index 1. Three direct calls to this
+routine were identified at `0x8517DE`, `0x8517E4` and `0x8517EA`. The index selects a four-byte
+pointer from vector `0x816152`. Both factory matrices at `0x81C162` and `0x81C1BC` match byte
+for byte. Distinct markers in separate emulator memory verify address selection despite equal
+factory data. The source of input byte `0x383048` and caller execution order on the ECU remain
+open.
 
-У площадок 8×8 установлен также собственный допуск: установленный младший бит байта `0x8AA2` в B103EQ09 или `0x8B35` в B1C02Q05 ведёт в обход расчёта. Дальнейшее использование результата видно при чтении `0x85393C` и `0x856298` соответственно — байт расширяется нулями и сдвигается влево на 7. Для двух площадок 5×3 в каждом образе проверены отдельные биты `0x40` и `0x80` в слове `0x8BC2` либо `0x8C5A`: при сброшенном бите переход пропускает соответствующую ветвь. После каждого расчёта 5×3 код передаёт байт через R12, второй результат интерполяции через R13 и вызывает `0x006A44`. Этот адрес лежит за пределами обоих файлов. Четыре вхождения полных указателей на внешние функции, в которых расположены шесть площадок, приведены в JSON. Сам обход этих таблиц указателей и физический смысл сигналов не установлены.
+The 8×8 sites also have their own gate. A set low bit in byte `0x8AA2` in B103EQ09 or `0x8B35`
+in B1C02Q05 bypasses calculation. Downstream reads at `0x85393C` and `0x856298` respectively
+zero-extend the result byte and shift it left by 7. For two 5×3 sites in each image, separate
+bits `0x40` and `0x80` were checked in word `0x8BC2` or `0x8C5A`. A clear bit skips the
+corresponding branch. After each 5×3 calculation the code passes the byte through R12 and a
+second interpolation result through R13, then calls `0x006A44`. This address lies outside both
+files. JSON records four occurrences of full pointers to the enclosing functions containing the
+six sites. Traversal of those pointer tables and physical signal meanings remain unknown.
 
-**Проверка связи с обёрткой s8/u8.** Для каждого из семи дескрипторов поиск по 42 исходным образам охватывал непрерывный блок размеров, осей и всех ячеек. Три идентичные внешние матрицы 8×8 дают 42 полных совпадения в 21 образе. Две разные матрицы 5×3 из B1C02Q05 дают по 10, а две из B103EQ09 — ни одного. Все 62 уникальные пары SHA/адрес имеют ранее подтверждённый вызов смешанной беззнаковой обёртки. Эта проверка не выявила вызывающего исходной s8/u8; другие данные и вычисляемые указатели оставались вне такого сопоставления. [Исходные привязки](layouts.json)
+**Checking for a link to the s8/u8 wrapper.** For each of seven descriptors the search across
+42 source images covered the contiguous dimensions, axes and all cells. Three identical
+external 8×8 matrices give 42 full matches in 21 images. The two distinct 5×3 matrices from
+B1C02Q05 give 10 each, and the two from B103EQ09 give none. All 62 unique SHA/address pairs
+have a previously confirmed call to a mixed unsigned wrapper. This comparison found no caller
+of the original s8/u8 wrapper. Other data and computed pointers lay outside scope. [Original
+bindings](layouts.json)
 
-Проба выполняет подготовку аргументов площадки, штатные интерполяторы, восстановление стека и запись результата. На всех узлах с заводскими ячейками и с разными маркерами прошли 504 проверки. Для 5×3 на вход среза подаётся контролируемое предыдущее значение R4. Для двух 8×8 отдельно выполняется пропускающая ветвь, для четырёх 5×3 проверены четыре комбинации битов. Дальние вызовы и возвраты соединяет программный стек эмулятора, а NOP имеет пустую реализацию. [Проверки и адреса по образам](mixed_uses.json)
+The probe runs site argument preparation, stock interpolators, stack restoration and the result
+write. All 504 node checks passed with factory cells and distinct markers. For 5×3 a controlled
+previous R4 value is supplied at slice entry. Both 8×8 sites separately run the bypass branch.
+Four bit combinations were checked for the four 5×3 sites. The emulator's software stack links
+far calls and returns. NOP has an empty implementation. [Checks and addresses by
+image](mixed_uses.json)
 
 ```sh
 uv run python tools/verify_797_mixed_grid_uses.py --headless PATH/TO/analyzeHeadless

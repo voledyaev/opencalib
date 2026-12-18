@@ -1,34 +1,56 @@
-# Bosch 797. Нативная проверка всех 400 таблиц выбранного интерполятора
+# Bosch 797 — native verification of all 400 tables for the selected interpolator
 
-Полный [перечень штатных вызовов](unsigned_vectors.json) построен от машинного кода с выбором пары слов offset/page по селектору. В 40 из 42 заводских образов обнаружено 240 площадок и 400 отдельных дескрипторов. Все площадки вызывают функцию, которая в B120EQ16 находится по 0x22C46. Её структура данных включает два байта размеров, возрастающую ось строк u8, возрастающую ось столбцов u8 и прямоугольный массив u8 в порядке строк. Физические величины и единицы таблиц неизвестны.
+English · [Русский](UNSIGNED_VECTORS_NATIVE.ru.md)
 
-| Размер | По прежнему фильтру | Дополнительно от вызовов | Всего |
+The full [list of stock calls](unsigned_vectors.json) was built from machine code selecting an
+offset/page word pair by selector. Across 40 of 42 factory images, 240 sites and 400 separate
+descriptors were found. All sites call the function located at 0x22C46 in B120EQ16. Its data
+structure includes two dimension bytes, an ascending u8 row axis, an ascending u8 column axis
+and a rectangular row-major u8 array. Physical quantities and table units remain unknown.
+
+| Size | Previous filter | Additional tables from calls | Total |
 |---|---:|---:|---:|
 | 4×4 | 0 | 80 | 80 |
 | 6×3 | 80 | 80 | 160 |
 | 10×8 | 80 | 0 | 80 |
 | 14×14 | 14 | 66 | 80 |
-| **Всего** | **174** | **226** | **400** |
+| **Total** | **174** | **226** | **400** |
 
-### Почему прежний поиск пропускал 226 таблиц
+### Why the previous search missed 226 tables
 
-[Предыдущий поиск](VECTOR_GRIDS_NATIVE.md) начинался с предположения о строго возрастающей оси строк **s8**. В 226 дополнительных таблицах обе оси строго возрастают при чтении как **u8**. В каждой из них у оси строк ровно одна пара последовательных точек пересекает границу 127/128. При трактовке s8 вторая точка этой пары становится отрицательной и нарушает порядок. У остальных 174 дескрипторов рост сохраняется в обеих трактовках. Для всех 400 проверены остальные условия исходного фильтра: минимальное число точек, монотонность второй оси как u8, размер полной матрицы, допустимое калибровочное окно и границы страницы.
+The [previous search](VECTOR_GRIDS_NATIVE.md) assumed a strictly increasing **s8** row axis. In
+the 226 additional tables both axes strictly increase as **u8**. In each table exactly one
+adjacent row point pair crosses 127/128. Under s8 interpretation the second point becomes
+negative and breaks ordering. The remaining 174 descriptors preserve ordering under both
+interpretations. All 400 passed the other original filter conditions, including minimum point
+count, monotonic u8 second axis, full matrix size, permitted calibration window and page
+bounds.
 
-Например, у B120EQ16 слот 0xBB872 указывает на заголовок 14×14 по 0xB0469. Последние две точки строки равны 125 и 150. При чтении как s8 получаются 125 и −106. Реальный код корректно читает 150 как беззнаковую координату. В JSON для каждого исключённого дескриптора записаны его адрес, индекс младшей точки (с нуля) и оба заводских байта в том порядке, в котором они хранятся.
+For example, in B120EQ16 slot 0xBB872 points to a 14×14 header at 0xB0469. The last two row
+points are 125 and 150. Reading them as s8 yields 125 and −106. Actual code correctly reads 150
+as an unsigned coordinate. For each previously excluded descriptor, JSON records its address,
+the lower point's zero-based index and both factory bytes in stored order.
 
-### Исполнение
+### Execution
 
-На всех 400 дескрипторах заново выполнена [та же проба](VECTOR_GRIDS_NATIVE.md): для каждой площадки и обоих селекторов сверяются ROM-слот, указатель на входе фактического CALLS и возвращаемое значение. Для каждого уникального дескриптора исполнены все узлы, целочисленные середины всех прямоугольников и четыре угла диапазона координат 0..255. Эти проверки выполнены на заводских ячейках и в частной памяти с контрольными значениями. В каждой точке возвращаемый результат сравнивается с отдельным расчётом для u8 с аргументами, содержащими также ненулевые старшие байты.
+All 400 descriptors ran [the same probe](VECTOR_GRIDS_NATIVE.md) again. For each site and both
+selectors it checks the ROM slot, pointer at actual CALLS entry and return value. Each unique
+descriptor ran at all nodes, integer midpoints of all rectangles and four corners of coordinate
+range 0..255. Checks used factory cells and control values in private memory. At every point
+the returned result is compared against a separate u8 calculation with arguments also
+containing nonzero high bytes.
 
-| Исполнения | Исходные 174 | Дополнительные 226 | Всего |
+| Executions | Original 174 | Additional 226 | Total |
 |---|---:|---:|---:|
-| Исходная подготовка аргументов на площадке | 254 | 226 | 480 |
-| Узлы | 21 168 | 31 312 | 52 480 |
-| Середины прямоугольников | 16 412 | 25 348 | 41 760 |
-| Углы входного диапазона | 1 392 | 1 808 | 3 200 |
-| **Всего** | **39 226** | **58 694** | **97 920** |
+| Original argument preparation at the site | 254 | 226 | 480 |
+| Nodes | 21 168 | 31 312 | 52 480 |
+| Rectangle midpoints | 16 412 | 25 348 | 41 760 |
+| Input range corners | 1 392 | 1 808 | 3 200 |
+| **Total** | **39 226** | **58 694** | **97 920** |
 
-В B126ES01 и B126ER02 рассматриваемых площадок нет. Проверка ограничена распознанной последовательностью загрузок и этой функцией. [Собственные адреса и результаты, SHA образов, Java-пробы и C166 SLA](unsigned_vectors_native.json).
+B126ES01 and B126ER02 have no such sites. Verification is limited to the recognized load
+sequence and this function. [Addresses and results, image SHAs, Java probe and C166
+SLA](unsigned_vectors_native.json).
 
 ```sh
 uv run --frozen python tools/verify_797_unsigned_vectors.py --headless PATH/TO/analyzeHeadless

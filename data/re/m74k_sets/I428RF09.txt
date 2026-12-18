@@ -2,8 +2,8 @@ Ghidra 12.1.4 / C166:LE:16:default / base 0
 SHA256 daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece
 All instruction bytes and continuity within each range verified.
 
-=== 02c660  функция: FUN_02c5b0 02c5b0
-    вызовы функции из: 01cda2
+=== 02c660  function: FUN_02c5b0 02c5b0
+    called from: 01cda2
 02c660  d7403d00   extp 0x3d, #0x1
 02c664  f2f66200   mov r6,0x62
 02c668  d7401d00   extp 0x1d, #0x1
@@ -114,7 +114,7 @@ All instruction bytes and continuity within each range verified.
 02c7ca  9af80fb0   jnb r8.0xb,0x02c7ec
 02c7ce  d7403c00   extp 0x3c, #0x1
 02c7d2  f2f95604   mov r9,0x456
-=== 049ff0  функция: -
+=== 049ff0  function: -
 049ff0  d7403d00   extp 0x3d, #0x1
 049ff4  f2fc6200   mov r12,0x62
 049ff8  d7401d00   extp 0x1d, #0x1
@@ -149,7 +149,7 @@ All instruction bytes and continuity within each range verified.
 04a060  0d01       jmpr cc_UC,0x04a064
 04a062  6e88       bclr 0xff10.0x6
 04a064  4a88f86e   bmov r8.0xe,0xff10.0x6
-=== 0494b2  функция: -
+=== 0494b2  function: -
 0494b2  d7401d00   extp 0x1d, #0x1
 0494b6  f3f21033   movb RL1,0x3310
 0494ba  4af1f80d   bmov r8.0xd,r1.0x0
@@ -157,7 +157,7 @@ All instruction bytes and continuity within each range verified.
 0494c2  8af802d0   jb r8.0xd,0x0494ca
 0494c6  ea00b899   jmpa cc_UC,0x0499b8
 0494ca  9a111d20   jnb 0xfd22.0x2,0x049508
-=== 03a368  функция: -
+=== 03a368  function: -
 03a368  d7401d00   extp 0x1d, #0x1
 03a36c  f3f2b932   movb RL1,0x32b9
 03a370  4920       cmpb RL1,#0x0
@@ -182,7 +182,7 @@ All instruction bytes and continuity within each range verified.
 03a3ac  0d03       jmpr cc_UC,0x03a3b4
 03a3ae  ae4e       bclr 0xfd9c.0xa
 03a3b0  f68e00a2   mov 0xa200,0xff1c
-=== 04c03e  функция: -
+=== 04c03e  function: -
 04c03e  d7401d00   extp 0x1d, #0x1
 04c042  f3fcb734   movb RL6,0x34b7
 04c046  2d13       jmpr cc_EQ,0x04c06e
@@ -241,7 +241,7 @@ All instruction bytes and continuity within each range verified.
 04c0ec  0000       add r0,r0
 04c0ee  00ff       add r15,r15
 04c0f0  4100       cmpb RL0,RL0
-=== 0445c2  функция: -
+=== 0445c2  function: -
 0445c2  d7403d00   extp 0x3d, #0x1
 0445c6  f3f23b00   movb RL1,0x3b
 0445ca  d7401d00   extp 0x1d, #0x1
@@ -260,12 +260,12 @@ All instruction bytes and continuity within each range verified.
 0445f8  6f88       bset 0xff10.0x6
 0445fa  0d01       jmpr cc_UC,0x0445fe
 0445fc  6e88       bclr 0xff10.0x6
-=== 03d28a  функция: -
+=== 03d28a  function: -
 03d28a  d7401d00   extp 0x1d, #0x1
 03d28e  f3fe9b35   movb RL7,0x359b
 03d292  49e0       cmpb RL7,#0x0
 03d294  eaf03cd3   jmpa cc_ULE,0x03d33c
-=== 04be78  функция: -
+=== 04be78  function: -
 04be78  8890       mov [-r0],r9
 04be7a  8880       mov [-r0],r8
 04be7c  8870       mov [-r0],r7
@@ -406,7 +406,7 @@ All instruction bytes and continuity within each range verified.
 04bff4  6e88       bclr 0xff10.0x6
 04bff6  4a88fc6f   bmov r12.0xf,0xff10.0x6
 04bffa  4afc2ff6   bmov 0xfd5e.0x6,r12.0xf
-=== 0444e0  функция: -
+=== 0444e0  function: -
 0444e0  e6fcb83f   mov r12,#0x3fb8
 0444e4  e6fd0f00   mov r13,#0xf
 0444e8  d7403d00   extp 0x3d, #0x1
@@ -416,8 +416,8 @@ All instruction bytes and continuity within each range verified.
 0444f8  42f46800   cmp r4,0x68
 0444fc  9d02       jmpr cc_NC,0x044502
 0444fe  6f88       bset 0xff10.0x6
-=== 04b2be  функция: FUN_04b2be 04b2be
-    вызовы функции из: 02c6bc 02b348 02bf14 02bf2e 02c04a 02c06a 02c082 0406e2 0446d8 0444f0 04454e
+=== 04b2be  function: FUN_04b2be 04b2be
+    called from: 02c6bc 02b348 02bf14 02bf2e 02c04a 02c06a 02c082 0406e2 0446d8 0444f0 04454e
 04b2be  f03e       mov r3,r14
 04b2c0  dc5d       extp r13, #0x2
 04b2c2  d4ec0200   mov r14,[r12+#0x2]
@@ -483,7 +483,7 @@ All instruction bytes and continuity within each range verified.
 04b34e  00e3       add r14,r3
 04b350  10f1       addc r15,r1
 04b352  00cd       add r12,r13
-=== 047b02  функция: -
+=== 047b02  function: -
 047b02  e6fc2c3a   mov r12,#0x3a2c
 047b06  e6fd1100   mov r13,#0x11
 047b0a  d7403d00   extp 0x3d, #0x1

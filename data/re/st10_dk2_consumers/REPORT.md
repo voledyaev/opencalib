@@ -1,46 +1,50 @@
-# ST10 ДК2: от runtime-флага к выходному слову RAM
+# ST10 DK2 from runtime flag to RAM output word
 
-## Результат
+English · [Русский](REPORT.ru.md)
 
-На обоих M74K и шести M73 закрыт непрерывный участок от чтения изменяемого
-байта 02B9/32B9 через его флаг до записи **F4648**. В нём исполняются
-настоящие арифметические инструкции и, при разрешённой ветке, два настоящих
-вызова u32 multiplication helper. Промежуточные результаты не подставляются.
+## Result
 
-**Сброс этого флага не означает обнуление F4648.** При полном наборе ДК2
-ветка сбрасывает счётчик и флаг, затем читает сохранённое u32 из RAM и пишет
-в F4648 `(remembered >> 8) & FFFF`. Это результат исполнения при заданном
-входном состоянии, а не утверждение о том, какое значение встречается в машине
-или что весь набор отключения ДК2 не работает. Физическая величина F4648,
-достижимость сохранённого значения и предшествующие условия вызова неизвестны.
+On both M74K versions and all six M73 images, the probe executed a
+continuous path from the read of edited byte 02B9/32B9 through its flag
+to the write to **F4648**. It executed the original arithmetic and, on
+the enabled branch, the bodies of two calls to the u32 multiplication
+helper. No intermediate result was substituted.
 
-Дополнительно исполнен конкретный потребитель F428A: настоящий код пишет
-`(F428A >> 5) & FF` в локальный байт `[r0]`. Производитель F428A и этот
-потребитель соединены **явным переносом PC**, а не полным внешним caller.
-Потребитель FD22.6 в этом ограниченном исследовании не установлен.
+**Clearing this flag need not zero F4648.** With the full DK2 set,
+the branch resets the counter and flag, reads a remembered u32 from
+RAM and writes `(remembered >> 8) & FFFF` to F4648. This result depends
+on supplied state. It establishes neither the values seen in a vehicle
+nor failure of the full DK2 set. The physical meaning of F4648,
+reachability of the remembered value and preceding call conditions are
+unknown.
 
-## Воспроизведение
+One native F428A consumer writes `(F428A >> 5) & FF` to local byte `[r0]`.
+The test links the producer and consumer by **explicit PC transfer**.
+It omits the outer caller. This bounded study found no confirmed
+consumer of FD22.6.
+
+## Reproduction
 
 ```sh
 python3 -I tools/verify_st10_dk2_consumers.py
-# только представители
+# Representative images only
 python3 -I tools/verify_st10_dk2_consumers.py --software I428RF09 I303CE05
 ```
 
-На каждом из восьми образов прошли 210 native-сценариев: 180 для
-непрерывного option→F4648 и 30 для композиции F428A→локальный байт.
-Дополнительно на образ выполняются 42 MOV/PSW и 8 BMOV/BMOVN-контролей.
-Временные импорты read-only/noanalysis; проверяются SHA-256 памяти Ghidra,
-стоковые байты всех 13 правок, точная сигнатура multiply helper, структура
-двух CALLS, fallback-источников и окончательной записи F4648. Каждая
-инструкция в сохранённом листинге побайтово сверяется с образом.
+Each of eight images passed 210 native cases, 180 for the continuous
+option-to-F4648 path and 30 for F428A to local byte. Each also underwent
+42 MOV/PSW and 8 BMOV/BMOVN controls. Temporary read-only/noanalysis
+imports check Ghidra memory SHA-256, the stock bytes for all 13 edits,
+the exact multiply helper signature, the structure of both CALLS,
+fallback sources and the final F4648 store. Every saved listing
+instruction is matched byte for byte against the image.
 
-Изменения выполняются только в EmulatorHelper. Образы на диске, продукт,
-разметка и установка Ghidra не меняются; выходной образ не создаётся.
+All changes stay inside EmulatorHelper. Disk images, product, definitions
+and Ghidra remain untouched. No output image is created.
 
-## Непрерывный участок option→F4648
+## Continuous path from option to F4648
 
-| ПО | Начало | Остановка перед | Флаг | Счётчик | Сохранённое u32 | Multiply helper |
+| Software | Start | Stop before | Flag | Counter | Remembered u32 | Multiply helper |
 |---|---|---|---|---|---|---|
 | I428RF09 | 3A368 | 3A462 | FD9C.10 | A200 | A20C | 4CDE0 |
 | I429RF02 | 3A314 | 3A40E | FD9C.10 | A200 | A20C | 4CD7C |
@@ -48,36 +52,36 @@ python3 -I tools/verify_st10_dk2_consumers.py --software I428RF09 I303CE05
 | I/A303CE05 | 3B87E | 3B978 | FDA0.15 | A250 | A254 | 4F826 |
 | I/A303CF06 | 3C3BC | 3C4B6 | FDA2.14 | A256 | A25A | 4FEB6 |
 
-Это непрерывный **выбранный участок реального обработчика**, не его
-доказанная точка входа и не весь обработчик. Остановка следует после записи
-первого выходного канала F4648, перед следующей аналогичной веткой. Более
-ранние условия вызова и дальнейшая обработка других каналов не исполняются.
+This **selected section of the original handler** starts at an internal
+point whose role as an entry is unproven. Execution stops after the
+first output channel writes F4648 and before the next similar branch.
+Earlier call conditions and processing of other channels are excluded.
 
-Начальные условия заданы отдельно:
+The probe supplies these initial conditions.
 
-- F4062=3500 либо 3501; F412C равен штатному порогу 2500.
-- Counter равен порогу T либо T−1; T=150 у M74K и 240 у M73.
-- Начальное входное r2 принимает 8000,FFFF,0,1,7FFF, то есть включает
-  отрицательные signed16, ноль и положительные значения. Его физический
-  источник не установлен.
-- Сохранённое u32 принимает 0,100,12345678,FFFFFFFF (здесь hex).
-  Происхождение и допустимый runtime-диапазон этого RAM-источника не доказаны.
-- Три профиля: готовность счётчика, ещё не достигнутый порог, превышенный
-  предел F4062. Предыдущий флаг в последних двух профилях установлен,
-  чтобы проверялся настоящий сброс.
-- Три варианта: stock; все 13 правок ДК2; только четыре маски мониторов.
+- F4062=3500 or 3501. F412C equals the stock threshold 2500.
+- The counter equals T or T−1. T=150 on M74K and 240 on M73.
+- Initial r2 takes 8000, FFFF, 0, 1 and 7FFF, covering negative signed16,
+  zero and positive values. Its physical source remains unknown.
+- The remembered u32 takes 0, 100, 12345678 and FFFFFFFF in hex.
+  Its origin and valid runtime range remain unproven.
+- Three profiles cover a ready counter, a counter below threshold and
+  F4062 above the limit. The last two start with the flag set to test
+  an actual reset.
+- Three variants cover stock, all 13 DK2 edits and just the four monitor masks.
 
-Итого 3×3×5×4=180 случаев на образ. Прерывания, планировщик, аппаратный стек,
-периферия и целый двигатель не моделируются. CALLS/RETS заменены
-проверенными переносами PC с ровно одним return address; разрешены только
-два конкретных CALLS и точный RETS найденного листового helper. Его инструкции
-умножения и сложения исполняются нативно через pcode. Неожиданный вызов,
-адресация или превышение лимита шагов прерывает проверку.
+This gives 3×3×5×4=180 cases per image. Interrupts, scheduler, hardware
+stack, peripherals and the engine are outside the model. Checked PC
+transfers with exactly one return address stand in for CALLS/RETS.
+Only the two specific CALLS and exact RETS of the identified leaf helper
+are allowed. Its multiplication and addition instructions execute through
+native p-code. Unexpected calls, addressing or step limit overruns abort
+the check.
 
-### Проверяемая арифметика
+### Arithmetic under test
 
-При снятом флаге выход равен `(remembered >> 8) & FFFF`.
-При установленном флаге выполняется расчёт с заводским коэффициентом C=250:
+With the flag clear the output is `(remembered >> 8) & FFFF`.
+With the flag set the calculation uses stock coefficient C=250.
 
 ```text
 X = (abs(s16(r2)) * 256 * C) modulo 2^32
@@ -87,36 +91,35 @@ R = FFFFFFFF if S > FFFF8000 else (S+7FFF) modulo 2^32
 F4648 = (R >> 24) & FFFF
 ```
 
-Коэффициент, его единицы и временной смысл не устанавливаются. Это
-независимая целочисленная модель конкретных машинных операций, включая
-переполнение, насыщение и округление; она не интерпретируется как физическая
-модель регулятора.
+This independent integer model reproduces the specific machine operations,
+including overflow, saturation and rounding. The coefficient's meaning,
+units and timing remain unknown. The model carries no physical
+interpretation of the regulator.
 
-При одинаковом инжектированном готовом входе r2=1 и remembered=12345678:
+For identical injected ready inputs with r2=1 and remembered=12345678,
+all eight images gave these results.
 
-| Вариант | Итоговый флаг | CALLS в helper | Counter | F4648 |
+| Variant | Final flag | Helper CALLS | Counter | F4648 |
 |---|---:|---:|---:|---:|
 | stock | 1 | 2 | T | 008F |
-| только маски | 1 | 2 | T | 008F |
-| полный набор | 0 | 0 | 0 | 3456 |
+| masks only | 1 | 2 | T | 008F |
+| full set | 0 | 0 | 0 | 3456 |
 
-Все восемь образов дали эти значения. Ненулевой результат последней строки
-демонстрирует выбор сохранённого источника при сброшенном флаге в данном
-входном состоянии. Это **не** аппаратное свидетельство продолжения коррекции
-смеси и не опровержение работы полного набора на ЭБУ.
+The last row demonstrates selection of the stored source with the flag
+clear under this input state. It provides **no** hardware evidence of
+continued mixture correction and cannot disprove the set's effect on an ECU.
 
 ### Write scope
 
-В каждой пробе независимо сравниваются все 32 КБ F0000…F7FFF, все 1 КБ
-A000…A3FF и 256 байтов флагов FD00…FDFF. В непрерывном участке допускаются
-только запись F4648, ожидаемая запись counter и изменение его флага.
-Сохранённое u32 и остальные байты этих областей должны остаться прежними.
-Дополнительно проверяются результат в r2 и число вызовов helper.
-Арифметические SFR, PSW и остальные GPR не объявляются неизменными.
+Each case independently compares all 32 KiB F0000…F7FFF, 1 KiB A000…A3FF
+and 256 flag bytes FD00…FDFF. The continuous section may change only
+F4648, the expected counter and its flag. The remembered u32 and every
+other byte in these regions must stay unchanged. The check also covers
+r2 and helper call count. Arithmetic SFRs, PSW and other GPRs may change.
 
-## F428A: настоящий потребитель до локального байта
+## F428A consumer through the local byte
 
-| ПО | Производитель по 022C/322C | Чтение/сдвиг/запись байта |
+| Software | Producer at 022C/322C | Byte read, shift and store |
 |---|---|---|
 | I428RF09 | 2A454 | 2E958…2E965 |
 | I429RF02 | 2A410 | 2E914…2E921 |
@@ -124,54 +127,53 @@ A000…A3FF и 256 байтов флагов FD00…FDFF. В непрерывн�
 | I/A303CE05 | 2B4BE | 30520…3052D |
 | I/A303CF06 | 2B7D2 | 3084C…30859 |
 
-Производитель реально читает 022C/322C и пишет F428A из входного r13 либо
-ноль. Затем с сохранённым F428A тест отдельно входит в потребитель:
+The producer reads 022C/322C and writes either input r13 or zero to
+F428A. Retaining F428A, the test separately enters the consumer
 `EXTP 3D; MOV r12,[028A]; SHR r12,#5; MOV r4,r12; MOVB [r0],RL4`.
-Входной r0=A000 инжектирован. Проверены r13={0,31,32,8191,FFFF}, два прежних
-F428A и три варианта — 30 случаев на образ. Ожидаются только изменение
-F428A и одного байта A000; остальные указанные области памяти сравниваются
-целиком. Флаги FD00…FDFF не меняются.
+Injected r0=A000, r13={0,31,32,8191,FFFF}, two previous F428A values
+and three variants give 30 cases per image. Only F428A and one byte at
+A000 may change. All remaining bytes of the specified regions are
+compared, including unchanged FD00…FDFF flags.
 
-Полный набор даёт ноль и в F428A, и в локальном байте. Только маски сохраняют
-штатный перенос входа и сдвинутого значения. Проверка не включает транспорт,
-ответ диагностике или аппаратный выход; назначение внешнего caller не доказано.
+The full set yields zero in both F428A and the local byte. Masks alone
+preserve stock propagation and shifting of the input. Transport, diagnostic
+replies and hardware output were outside scope. The outer caller's purpose
+is unproven.
 
-## FD22.6 и граница статического поиска
+## FD22.6 and the limits of static search
 
-Предыдущий native-аудит установил писателей FD22.6, например 3BDCA/49FC8
-у I428RF09 и 3D2CA у I303CE05. В текущем ограниченном поиске не найдены
-совпадения четырёх прямых машинных форм чтения: JB/JNB данного бита,
-выбранных битовых копирований и прямого MOV/MOVB слова FD22. Это **не**
-полный каталог читателей и не доказательство, что флаг не используется:
-не исключены указатели, альтернативные адресации и другие формы инструкций.
-Результаты поиска записаны в JSON с
-`search_is_complete_reader_inventory=false`.
+The prior native audit identified FD22.6 writers including 3BDCA/49FC8 on
+I428RF09 and 3D2CA on I303CE05. The bounded search found no matches for
+four direct read forms covering JB/JNB of this bit, selected bit copies
+and direct MOV/MOVB of FD22. This **does not** exhaust possible readers
+or prove the flag unused. Pointers, other addressing modes and instruction
+forms remain possible. JSON records `search_is_complete_reader_inventory=false`.
 
-Аналогично, raw-совпадение `F2 ?? 8A 02` не является доказанным чтением
-F428A. Например, кандидат 4AAF0 у I428RF09 находится внутри целевого операнда
-`EA 00 F2 AB` настоящего JMPA; последующие байты `8A 02` начинают другую
-инструкцию. Поэтому в исполняемую пробу выбран только подтверждённый
-14-байтовый блок чтения/сдвига/записи, найденный точной сигнатурой.
-JSON сохраняет прочие совпадения исключительно как raw-кандидаты.
+Likewise, bytes `F2 ?? 8A 02` alone cannot establish an F428A read. On
+I428RF09 the candidate at 4AAF0 falls inside the actual JMPA target
+operand `EA 00 F2 AB`. The next bytes `8A 02` start another instruction.
+The probe therefore executes only the verified 14-byte read/shift/store
+block identified by an exact signature. JSON retains other matches as
+raw candidates only.
 
-## Что закрыто и что требуется дальше
+## Findings and remaining questions
 
-Ранее доказательство заканчивалось сбросом option-флага. Теперь закрыт его
-конкретный downstream до слова F4648, включая выбор сохранённого источника
-и реальные умножения штатной ветки. Потребитель F428A проверен до локального
-байта, с явно указанным разрывом между производителем и потребителем.
+The earlier result ended at the option flag reset. This check reaches
+F4648, including the stored-source selection and original multiplications
+on the stock branch. The F428A consumer reaches a local byte with the
+explicit producer-to-consumer gap described above.
 
-Полный эффект ДК2 остаётся не установленным по конкретным причинам:
+The full DK2 effect remains unknown for three reasons.
 
-1. Не установлен читатель FD22.6 и не исполнены большие процедуры,
-   которые обходятся переключателем 0310/3310.
-2. Не установлены происхождение remembered-u32, r2 и внешние условия
-   достижения участка option→F4648 при полном наборе.
-3. Не прослежены последующие читатели F4648 до физически установленного
-   расчёта/команды. Локальный байт потребителя F428A не является доказанным
-   транспортным или аппаратным результатом.
+1. No FD22.6 reader was established. The large procedures bypassed by
+   switch 0310/3310 were outside the execution.
+2. The origins of remembered-u32 and r2 and the outer conditions for
+   reaching the option-to-F4648 path with all edits are unknown.
+3. Further F4648 readers have not been traced to a physically identified
+   calculation or command. The F428A local byte has no established
+   transport or hardware role.
 
-Следующий узкий шаг — определить писателей retained-u32 и потребителей
-F4648 с контекстом вызова, либо разобрать одну из больших обходных процедур.
-Обнаруженный сохранённый выход не даёт оснований объявлять набор нерабочим
-или менять пользовательский рецепт. Аппаратных испытаний не было.
+The next focused step is to identify writers of the retained u32 and
+F4648 consumers in their calling context, or analyze one large bypassed
+procedure. The retained output alone justifies neither declaring the set
+ineffective nor changing the user recipe. No hardware tests ran.

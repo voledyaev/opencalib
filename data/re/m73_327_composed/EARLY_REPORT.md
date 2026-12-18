@@ -1,19 +1,20 @@
-# I/A327 RA01/RA02/RB06: собственные непрерывные механизмы
+# I/A327 RA01/RA02/RB06 · continuous paths in early versions
 
-Оставшиеся пять образов исследованы собственными CFG и native probes:
-I327RA01, I327RA02, I327RB06, A327RA02, A327RB06. Они **не** используют
-RC07/RD08 шаблон «window bits→gap→joint». Код ранних версий иначе группирует
-условия, а barrier обновляется внутри исследуемого участка. Результаты
-четырёх RC07/RD08 и их schema сохранены отдельно в `REPORT.md`/старых JSON.
+English · [Русский](EARLY_REPORT.ru.md)
 
-Все пять дали **237 native cases +42 CPU controls на образ**, всего 1395.
-Повторный общий прогон всех девяти прошёл: **2925 native +378 CPU =3303**.
-Продуктовая разметка/recipes по-прежнему отсутствуют; этот результат не
-создаёт off recipe, checked trust, физические единицы или аппаратный эффект.
+Native probes and individual control flow graphs (CFGs) covered the remaining five images,
+I327RA01, I327RA02, I327RB06, A327RA02 and A327RB06. They **do not use** the RC07/RD08 window
+bits→gap→joint pattern. Early code groups conditions differently and updates the barrier inside
+the studied span. The four RC07/RD08 results and their schema remain separate in `REPORT.md`
+and the earlier JSON files.
 
-## Полные собственные тела и relocations
+Each of the five passed **237 native cases and 42 CPU controls**, totaling 1395. A combined
+rerun of all nine passed **2925 native + 378 CPU = 3303**. Product markup and recipes remain
+absent. The result establishes no off recipe, checked trust, physical units or hardware effect.
 
-| ПО | Source entry | Прямое окно | Stop, исключён | Источник curve helper | Gap curve helper | Inhibit / barrier | Counter |
+## Complete bodies and relocations
+
+| Software | Source entry | Direct window | Stop, exclusive | Source curve helper | Gap curve helper | Inhibit / barrier | Counter |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | I327RA01 | 2C502 | 2C5F6 | 2C660 | 2FDEE | 55150 | FD8E.2 / FD8E.3 | A150 |
 | I327RA02 | 2C5F2 | 2C6E6 | 2C750 | 2FEDE | 5518C | FD8E.5 / FD8E.6 | A150 |
@@ -21,22 +22,21 @@ RC07/RD08 шаблон «window bits→gap→joint». Код ранних вер
 | I327RB06 | 2C7A2 | 2C896 | 2C900 | 3086C | 5540C | FD8E.5 / FD8E.6 | A150 |
 | A327RB06 | 2C7A2 | 2C896 | 2C900 | 3086C | 5540C | FD8E.5 / FD8E.6 | A150 |
 
-Адреса hex. На каждом main CFG: **350 байт,108 инструкций**, все статические
-ветви декодированы до stop, без computed flow. Оба helpers декодированы
-до всех **трёх RETS**, включая пути после первого RETS: source helper
-142 байта/62 инструкции, gap helper150 байт/66 инструкций. Их **полные тела**
-побайтно равны между всеми пятью при указанных relocations; совпадение
-короткого prefix не используется как достаточное доказательство.
+Addresses are hexadecimal. Each main CFG covers **350 bytes, 108 instructions**. All static
+branches decode to the stop without computed flow. Both helpers decode through **all three
+RETS**, including paths beyond the first RETS. The source helper contains 142 bytes/62
+instructions and the gap helper 150 bytes/66 instructions. At the listed relocations their
+**complete bodies** match byte for byte across all five images. A short prefix alone would be
+insufficient.
 
-Main bodies I/A одной версии совпадают целиком. Относительно RA01 у RA02
-13 отличающихся байтов, у RB06 —15: собственные descriptor/CALL operands и
-собственные inhibit/barrier bit operands. `early_body_comparison.json`
-перечисляет каждый offset, оба байта и роль relocation/bit change. Никакой
-нормализованный шаблон не разрешает неизвестные образы: `native_layouts.json`
-требует точный SHA **каждого собственного main/helper/secondary/arithmetic
-body**, descriptors, axes, values, калибровочных полей и всего factory.
+Main bodies match exactly between I/A pairs of the same version. Compared with RA01, RA02
+differs in 13 bytes and RB06 in 15, covering descriptor/CALL operands and inhibit/barrier bits.
+`early_body_comparison.json` lists every offset, both bytes and the relocation or bit change
+role. No normalized pattern authorizes unfamiliar images. `native_layouts.json` requires exact
+SHA for **each image's main/helper/secondary/arithmetic body**, descriptors, axes, values,
+calibration fields and complete factory image.
 
-| ПО | Factory SHA256 |
+| Software | Factory SHA256 |
 | --- | --- |
 | I327RA01 | f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724 |
 | I327RA02 | aea14a16b2e7092fa13b047aa10dfc243d2a8704caf4a0a5fd27ed04839d6150 |
@@ -44,102 +44,94 @@ body**, descriptors, axes, values, калибровочных полей и вс
 | I327RB06 | 37126b0c75c8c34636598ef5ff576bfb2d5426afc01f077e2b6b0c06e22243a1 |
 | A327RB06 | 5e34b5d38b930a72ec5625e9b7c9a58ce81ec9649f8dc0139b9bcf3d49040672 |
 
-Все SHA сверены с локальным inventory. Каждый native listing сверяется
-побайтно с собственным образом. CALLS/RETS используют явные проверенные
-bridges; аппаратный call stack и весь ECU не моделируются. `c166_switch_load`
-использует тот же точечный opcode/suffix/PC/EXTP guard, что описан для RC07
-в `REPORT.md`; установка Ghidra не меняется.
+All SHA values matched local inventory. Every native listing is checked against its own image
+byte for byte. CALLS/RETS use explicit verified bridges. The model excludes the hardware call
+stack and full ECU. `c166_switch_load` uses the same precise opcode/suffix/PC/EXTP guard
+described for RC07 in `REPORT.md`. Installed Ghidra remains unchanged.
 
-## Собственные калибровки и порядок gates
+## Per-image calibrations and gate order
 
-Все адреса и layouts получены из собственных operands/descriptor/CALLs.
-На этих пяти stock значения совпадают, но адреса/битовые назначения не
-принимались по умолчанию от RC07:
+Each image's operands, descriptors and CALLs determine addresses and layouts. The five share
+stock values. Addresses and bit assignments were verified independently of RC07.
 
-- ROM `601E4=600`, `601E6=5500`, u16: прямые проверки RAM F4062.
-  При `F4062>=5500` или `F4062<=600` код напрямую переходит в inhibit path.
-  Здесь не вычисляются RC07 r8.14/.15 как window bits.
-- В начале r8.14=`старый FD1C.11 || FD44.10`.
-- Собственная source curve вызывает u16-axis/u16-values helper:
-  count16, axis64730, values66EB6. Descriptor RA01=2B15E,
-  RA02=2B24E, RB06=2B3FE. Из `lookup(F4062)<F4068` вычисляются r8.13
-  и FD64.0. Значения/оси зафиксированы в индивидуальных JSON.
-- Затем из signed input r6, ROM `601EA=630`, signed input r9,
-  ROM `601EC=1200` и RAM F415E, а также **старого** FD1C.11/FD44.10
-  вычисляется r8.15. FD1A.1 хранит результат первой signed проверки.
-  Исследуемый код sign-extends r6 перед subtract; девять boundary controls
-  проверили r6=-1/629/630 и r9=-1/1199/1200 до реального inhibit output.
-- Gap curve: count16, axis u8 65239, values u16 692E6.
-  Descriptor RA01=2B154, RA02=2B244, RB06=2B3F4. Input F402A.
-  Из lookup и RAM/flags **после** расчёта r8.15 пересчитывается текущий
-  FD1C.11. Поэтому этот новый флаг не заменяет старый input уже вычисленного gate.
-- ROM byte `601F6=10` загружается перед bypass/joint. Прочие непосредственные
-  gates включают ROM byte601F7=5, F4016, FD04.7, FD44.10, r8.13 и F0456.0.
+- ROM `601E4=600`, `601E6=5500` are u16 thresholds checked directly against RAM F4062. For
+  `F4062>=5500` or `F4062<=600` code branches directly to inhibit. It never computes the RC07
+  r8.14/.15 window bits here.
+- Initially r8.14=`old FD1C.11 || FD44.10`.
+- The source curve calls a u16-axis/u16-value helper with count 16, axis 64730 and values
+  66EB6. Descriptors are RA01=2B15E, RA02=2B24E, RB06=2B3FE. `lookup(F4062)<F4068` determines
+  r8.13 and FD64.0. Individual JSON files record values and axes.
+- Next, r8.15 depends on signed r6, ROM `601EA=630`, signed r9, ROM `601EC=1200`, RAM F415E and
+  **old** FD1C.11/FD44.10. FD1A.1 stores the first signed check result. Code sign-extends r6
+  before subtraction. Nine boundary controls traced r6=-1/629/630 and r9=-1/1199/1200 through
+  the actual inhibit output.
+- The gap curve uses count 16, u8 axis 65239, u16 values 692E6, descriptors RA01=2B154,
+  RA02=2B244, RB06=2B3F4 and input F402A. The lookup and RAM/flags update current FD1C.11
+  **after** r8.15 is computed. The new flag therefore cannot replace the old input to the
+  existing decision.
+- Code loads ROM byte `601F6=10` before bypass/joint. Other immediate gates include ROM byte
+  601F7=5, F4016, FD04.7, FD44.10, r8.13 and F0456.0.
 
-Отсутствие других потребителей не утверждается. Эти роли являются кодовыми
-условиями, не температурой/оборотами/готовым выключателем monitor.
+Other consumers may exist. These code conditions do not establish temperature, RPM or a monitor
+switch.
 
-## Собственный old-state bypass и обновление barrier
+## Bypass from previous state and barrier update
 
-При `saved old OR=1 && old barrier=0` код пишет A150=10, переходит сразу
-к снятию own inhibit и копирует его в FD1C.12, минуя прямое окно и ряд gates.
-В отличие от исследованного RC07 span, здесь **каждый путь заканчивается
-присваиванием barrier=saved old OR**. RA01 использует .3, остальные .6.
-На следующем вызове этот barrier блокирует повторный bypass при всё ещё
-установленном старом OR; перенос RC07 поведения без этого присваивания
-был бы неверной моделью данного участка.
+For `saved old OR=1 && old barrier=0` the code writes A150=10, jumps directly to clearing its
+inhibit and copies the result to FD1C.12, bypassing the direct window and several gates. Unlike
+the studied RC07 span, **each path ends by setting barrier=saved old OR**. RA01 uses .3 and the
+others .6. On the next call this barrier blocks repeated bypass while the old OR remains set.
+The RC07 model would miss that assignment.
 
-192-case серия пересекает входы600/601/5500, sample1230/1801, oldFD1C.11,
-FD44.10, old barrier, FD04.7 и F415E. Старые flags задаются **до entry**,
-а r8.14/.13/.15 и текущий FD1C.11 вычисляет реальный код. Все пять имеют
-88 локально разрешённых случаев и48 bypass вне окна на этой ограниченной
-матрице. Это positive controls механизма, не статистика аппаратной достижимости.
-Проверены все256 байтов flags по независимому ожиданию, неизменность high RAM
-и stack pointer ABI; весь path main→helpers→stop идёт без межсрезовых инъекций.
+A 192-case matrix combines input 600/601/5500, sample 1230/1801, old FD1C.11, FD44.10, old
+barrier, FD04.7 and F415E. Set old flags **before entry** and let actual code compute
+r8.14/.13/.15 and current FD1C.11. Each image had 88 locally enabled cases and 48 bypasses
+outside the window in this limited matrix. These positive controls provide no hardware
+reachability statistics. Checks covered all 256 flag bytes against an independent expectation,
+unchanged high RAM and stack pointer ABI. The whole main→helpers→stop path ran without
+intermediate injections.
 
-Три последовательных вызова начинаются с clear старого FD1C.11/FD44.10 и
-barrier. Между ними меняются только F4062/F4068 и FD04.7; состояние не восстанавливается:
+Three consecutive calls start with old FD1C.11/FD44.10 and barrier clear. Only F4062/F4068 and
+FD04.7 change between visits. State persists.
 
-| Visit | F4062 | F4068 | FD04.7 | Новый FD1C.11 | A150 | Inhibit | Новый barrier |
+| Visit | F4062 | F4068 | FD04.7 | New FD1C.11 | A150 | Inhibit | New barrier |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 601 | 1801 | 0 | 1 | 20 | 0 | 0 |
 | 1 | 600 | 1230 | 1 | 0 | 10 | 0 | 1 |
 | 2 | 600 | 1230 | 1 | 0 | 0 | 1 | 0 |
 
-Так old-state source для обхода образуется предыдущим исполнением, а не
-ручной инъекцией сохранённого r8.14. Это переход по вызовам, без измеренного
-периода исполнения или утверждения о физическом monitor state.
+The previous execution creates the bypass input without manually injecting saved r8.14. The
+transition reflects calls. Neither execution period nor physical monitor state was measured.
 
-## Вторичные потребители тех же ROM-полей
+## Secondary consumers of the same ROM fields
 
-33 native controls на каждом образе отдельно проверили:
+Each image also ran 33 separate native controls.
 
-- upper consumer `5006E..50082` (20 байт), сравнивает вход r9 с ROM601E6=5500;
-  пишет r8.13 на RA01/RA02 и r8.14 на RB06 — собственные bit operands.
-- альтернативную арифметику с ROM601E4=600, ROM6066A=1800 и FD10.4:
-  RA01/RA02 `5104A..51070` (38 байт), RB06 `510C8..510EC` (36 байт).
-  При `600<F4062<1800 && FD10.4=0` результат r13 сохраняет заданный вклад123;
-  иначе результат0. RA использует иной промежуточный регистр/пересылку, поэтому
-  её границы взяты по собственному CFG, а не RC07 длине.
+- The upper consumer `5006E..50082` (20 bytes) compares r9 against ROM 601E6=5500. Its own bit
+  operands select r8.13 for RA01/RA02 and r8.14 for RB06.
+- Alternative arithmetic uses ROM 601E4=600, ROM 6066A=1800 and FD10.4 at RA01/RA02
+  `5104A..51070` (38 bytes) and RB06 `510C8..510EC` (36 bytes). For `600<F4062<1800 && FD10.4=0`, r13 retains the supplied contribution of 123. Otherwise the result is 0. RA uses a
+  different intermediate register and move, so its own CFG defines the bounds independently of
+  RC07 length.
 
-Входы0,599,600,601,1799,1800,1801,5499,5500,5501,65535; оба состояния FD10.4.
-Найденные явные EXTP references сохранены в JSON, отсутствие вычисляемых
-ссылок не утверждается. Следующие consumers результата r13 не исполнены.
+Inputs were 0,599,600,601,1799,1800,1801,5499,5500,5501,65535 with both FD10.4 states. JSON
+stores explicit EXTP references. Computed references may exist. Subsequent consumers of r13
+were outside execution.
 
-## Ограничения и воспроизведение
+## Limits and reproduction
 
-Внешние inputs заданы до entry: r6/r9 (boundary controls включают signed -1),
-F4062/F4068, F402A75,F402D0,F445E.0=1,F4016=255,F0456=0,F415E0/1,
-FD10.4/FD12.6=0, r15=1, counter20. Для I327RA01 собственный writer FD44.10 и
-consumer inhibit исполнены в [downstream-исследовании](../m73_327_downstream/REPORT.md).
-Upstream происхождение r6/r9 и других RAM inputs, caller/scheduling, raw-event
-producers и сохранение/выдача DTC остаются непроверенными границами. Роль текущего ROM/old-state механизма
-при этих входах подтверждена; полного off recipe и hardware effect нет.
+External inputs set before entry were r6/r9 (including signed -1 in boundary controls),
+F4062/F4068, F402A=75, F402D=0, F445E.0=1, F4016=255, F0456=0, F415E=0/1, FD10.4/FD12.6=0,
+r15=1 and counter=20. A [downstream study](../m73_327_downstream/REPORT.md) executed I327RA01's
+own FD44.10 writer and inhibit consumer. The upstream origins of r6/r9 and other RAM inputs,
+caller and scheduling, raw event producers and DTC storage/reporting remain unverified. These
+inputs confirm the ROM/old-state mechanism without establishing a complete off recipe or
+hardware effect.
 
 ```sh
 uv run python tools/verify_m73_327_composed.py --software I327RA01 I327RA02 I327RB06 A327RA02 A327RB06
 ```
 
-Без `--software` прогоняются все девять; `--inspect` пишет отдельные
-`*.inspect.json` и не перезаписывает native evidence. Все factory и shared
-product/source/docs остаются неизменными. Новых образов/агентов/загрузок нет.
+Omitting `--software` runs all nine. `--inspect` writes separate `*.inspect.json` files,
+preserving native evidence. All factory images and shared product/source/docs remain intact. No
+new images, agents or downloads were used.

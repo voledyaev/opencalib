@@ -1,20 +1,22 @@
-# М74 · поиск чтения результата матрицы во всём окне EXTP и EXTS
+# M74 · Searching the full EXTP and EXTS windows for reads of the matrix result
 
-На I414DA01 и 119 серийных образах локальной описи проверены все четыре возможные позиции команды после непосредственного выбора страницы 0x380 или сегмента 0xE0. Для каждого серийного SHA адрес результата взят из собственной команды записи. На прототипе это E00D24. Поиск охватывает целые файлы, включая участки, где наличие кода не установлено.
+English · [Русский](i414_d24_windows.ru.md)
 
-| Позиция после префикса | Совпадения во всех образах |
+The search covered I414DA01 and 119 production images in the local inventory. It checked all four instruction positions after direct selection of page 0x380 or segment 0xE0. The store instruction in each production image identified its own result address. The prototype uses E00D24. The search included the entire file, even regions without confirmed code.
+
+| Position after prefix | Matches in all images |
 |---|---:|
 | 1 | 121 |
 | 2, 3, 4 | 0 |
 
-120 совпадений — известные записи результата интерполяции, по одной на образ. Последнее совпадение в I414DA01 объясняется проверкой возможного чтения слова с адреса на единицу меньше. Префикс C308A4 выбирает страницу 0x380, но следующая команда C308A8 сохраняет **один байт** RL4 по E00D23. До E00D24 она не доходит. Для интерфейса сохраняется подпись «Результат записывается в E00D24».
+Of these, 120 are known interpolation result stores, one per image. The remaining match in I414DA01 came from checking for a word read starting one byte earlier. Prefix C308A4 selects page 0x380. The following instruction C308A8 stores **byte** RL4 at E00D23 and never reaches E00D24. The UI therefore retains the label “Result stored at E00D24”.
 
-## Что именно исключено
+## What exactly is excluded?
 
-Для EXTP и EXTPR проверены четыре варианта старших битов 16-битного смещения, для EXTS и EXTSR использовано полное смещение сегмента. В слове выбора страницы учитываются младшие десять бит, для сегмента — восемь. При длительности окна от одной до четырёх инструкций перебраны все возможные расстояния до второго слова каждой четырёхбайтовой команды. Каждая предшествующая инструкция может занимать два или четыре байта. Гипотезы из перекрывающегося декодирования также попадают в поиск. Поэтому отсутствие совпадения во второй и последующих позициях не зависит от полноты графа известных процедур.
+For EXTP and EXTPR the search tested all four high-bit variants of the 16-bit offset. For EXTS and EXTSR it used the full segment offset. Page selection uses the low ten bits and segment selection the low eight. For windows of one to four instructions the search enumerated all possible distances to the second word of a four-byte instruction. Each preceding instruction could occupy two or four bytes. Including overlapping decodings makes the negative result at positions two through four independent of the completeness of the known call graph.
 
-Проверка исключает в этих окнах непосредственное чтение с адреса результата и слова, которое могло бы накрыть результат со стороны предыдущего байта. База с добавлением регистра, регистровый выбор страницы и адрес, полученный из RAM, могут вообще не содержать нужного смещения в команде. Для одного регистрового случая ранее проверено восстановление слова после временной записи шаблонов. Связь с потребителем калибровочного расчёта остаётся неизвестной. [Проверка регистровой адресации](i414_page.md) · [Границы блочных операций](i414_d24_blocks.md)
+The search rules out direct reads in these windows, including word reads starting one byte earlier that would overlap the result. A base added via a register, a register-selected page or an address loaded from RAM could avoid encoding the offset in the instruction entirely. One register-based case previously showed a word being restored after temporary pattern writes. Its link to a calibration consumer remains unknown. [Register addressing](i414_page.md) · [Block operation bounds](i414_d24_blocks.md)
 
-## Повторение
+## Reproduction
 
-Из корня opencalib выполнить `python3 tools/audit_i414_d24_windows.py`. Верификатор сверяет все SHA-256 с заводской описью. Контроли проверяют четыре позиции, короткие и длинные предшествующие команды, алиас старших битов, сегментный вариант, другую страницу и окончание окна. Ожидаемый вывод — `images 120 slots [(1, 121)]`. [Верификатор](../../tools/audit_i414_d24_windows.py)
+From the OpenCalib project root, execute `python3 tools/audit_i414_d24_windows.py`. The verifier checks all SHA-256 with the factory inventory. Controls check the four positions, the short and long preceding commands, the high-bit alias, the segment variant, the other page and the end of the window. The expected output is `images 120 slots [(1, 121)]`. The [verifier](../../tools/audit_i414_d24_windows.py)

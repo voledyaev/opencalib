@@ -1,41 +1,41 @@
-# M73: разрешения ДК1 и два набора скалярных порогов
+# M73 — oxygen sensor 1 (DK1) permissions and two sets of scalar thresholds
 
-Проверены шесть образов I/A303CD04, CE05, CF06. На каждом прошло **6150**
-сценариев: 3420 изолированных проверок разрешений, 1260 композиций двух
-кривых с downstream-кодом, 1428 скалярных проверок и 42 проверки MOV/PSW.
-Всего 36900 сценариев на шести образах. Результаты с SHA-256 и листингами
-лежат в соседних JSON. Реальные ЭБУ, исполнительные выходы и аппаратные
-единицы измерения не проверялись.
+English · [Русский](REPORT.ru.md)
 
-Воспроизведение:
+Six I/A303CD04, CE05 and CF06 images were checked. Each passed **6150** scenarios covering 3420
+isolated permission checks, 1260 compositions of two curves with downstream code, 1428 scalar
+checks and 42 MOV/PSW checks. The total was 36900 scenarios across six images. Adjacent JSON
+files contain results with SHA-256 and listings. The tests excluded real ECUs, actuator outputs
+and hardware units of measurement.
+
+## Reproduction
 
 ```sh
 uv run python tools/verify_m73_permission.py
 ```
 
-Путь analyzeHeadless можно передать через --headless; --software позволяет
-выбрать конкретные ПО. Нужны существующие три C166-патча из проекта,
-образы images/stock_public_c166/ и исходные m73_consumers JSON для привязки
-предыдущих адресов. Каждый импорт временный, read-only, исходный SHA-256
-проверяется. В коде и образах ничего не исправляется. Байты предлагаемых
-правок ДК1 загружаются только в RAM эмулятора.
+Supply the analyzeHeadless path via --headless and select specific software with --software.
+The run requires the project's three existing C166 patches, images in images/stock_public_c166/
+and original m73_consumers JSON files to bind previous addresses. Each import is temporary and
+read-only with the original SHA-256 checked. Code and images remain unchanged. Proposed DK1
+edit bytes load only into emulator RAM.
 
-## Найденный путь двух кривых
+## Identified two-curve path
 
-Непосредственные потребители из m73_consumers продолжены до общего
-результата FD04.1/FD1A.2 и ещё двух потребителей этого результата.
+The immediate consumers from m73_consumers were traced to a common FD04.1/FD1A.2 result and two
+additional consumers of that result.
 
-| Версия I/A | Timer network | AND/latch | Прочие запреты | Итоговый gate | Потребители FD04.1 |
+| I/A version | Timer network | AND/latch | Other inhibits | Final gate | Consumers of FD04.1 |
 |---|---|---|---|---|---|
 | CD04 | 45D2C | 45DAE | 45E00 | 45E24 | 491AE, 4A1DA |
 | CE05 | 45DBA | 45E3C | 45E8E | 45EB2 | 49242, 4A26E |
 | CF06 | 469AE | 46A30 | 46A82 | 46AA6 | 49E34, 4AE60 |
 
-Обозначим T результат счётчика: начальное значение >= порога кривой
-65964. Если значение ниже, код увеличивает его на один и оставляет T=0
-до следующего исполнения. Единицы одного шага не установлены.
+Let T be the counter result, true when the initial value is >= the threshold from curve 65964.
+Below the threshold the code increments the counter by one and leaves T=0 until the next
+execution. The units of a step are unknown.
 
-Для CE05 timer network вычисляет:
+The CE05 timer network computes the following values.
 
 ```text
 Z = FD00.7
@@ -44,105 +44,97 @@ P = (!Z && A) || (Z && B)
 r8.12 = FD0C.6 = T && ((P && !C) || (C && D))
 ```
 
-Для CD04 биты A/B/C/D/T сдвинуты на -2: FDBA.13/.6,
-FDBC.0, FDBA.10/.9. CF06 использует FDBC/FDBE вместо FDBA/FDBC,
-номера битов как у CE05. Адреса и биты извлекаются из каждого образа.
-После этого:
+For CD04, bits A/B/C/D/T shift by -2 to FDBA.13/.6, FDBC.0 and FDBA.10/.9. CF06 replaces
+FDBA/FDBC with FDBC/FDBE and uses CE05 bit numbers. Addresses and bits are extracted from each
+image. The next computation follows.
 
 ```text
 r8.13 = FD0C.3 = previous_r8.13 && r8.12 && E
 ```
 
-E у CE05 = FDBA.14, у CD04 = FDBA.12, у CF06 = FDBC.14.
-Отдельная сеть OR пяти запретов вычисляет r8.12 и FD6A.7; она проверена
-по всем 32 сочетаниям. Итоговый gate требует одновременно:
+E is FDBA.14 on CE05, FDBA.12 on CD04 and FDBC.14 on CF06. A separate OR network of five
+inhibits computes r8.12 and FD6A.7. All 32 combinations were checked. The final gate requires
+all of the following.
 
-- F400A == 128;
-- r8.13 == 1 и FD06.15 == 1;
-- предыдущий r8.15 == 0;
-- r8.14 == 0: это результат первой кривой, то есть F4068 <= порога;
-- G == 1: CE05 FDBA.6, CD04 FDBA.4, CF06 FDBC.6;
-- FD48.0 == 0, FD00.15 == 0, r8.12 == 1 и FD0E.5 == 0.
+- F400A == 128
+- r8.13 == 1 and FD06.15 == 1
+- previous r8.15 == 0
+- r8.14 == 0, the first curve result meaning F4068 <= the threshold
+- G == 1, using FDBA.6 on CE05, FDBA.4 on CD04 and FDBC.6 on CF06
+- FD48.0 == 0, FD00.15 == 0, r8.12 == 1 and FD0E.5 == 0
 
-Результат одновременно записывается в FD04.1 и FD1A.2. Два следующих
-исполненных потребителя дают FD6E.11 = FD04.1 && !FD04.0 и
-FD2E.13 = FD04.1 && !FD16.9 && !FD16.10. Это подтверждает участие кривых
-в последующей сети условий, но ещё не назначает флагам физический смысл.
+The result is written simultaneously to FD04.1 and FD1A.2. The next two executed consumers give
+FD6E.11 = FD04.1 && !FD04.0 and FD2E.13 = FD04.1 && !FD16.9 && !FD16.10. This confirms the
+curves contribute to downstream conditions while leaving the physical meaning of the flags
+unknown.
 
-## Что означают спорные байты в исполненном пути
+## Meaning of the disputed bytes on the executed path
 
-Композиция загружает все ROM-правки существующего набора ДК1, исполняет
-оба настоящих интерполятора, их непосредственные потребители, timer network,
-AND/latch, прочие запреты, итоговый gate и два последующих потребителя.
-Между участками PC переносится явно. Прочие входные флаги задаются в
-локально разрешающее сочетание; его достижимость на работающем ЭБУ не доказана.
+The composition loads all ROM edits in the existing DK1 set. It runs both actual interpolators,
+their immediate consumers, the timer network, AND/latch, other inhibits, final gate and two
+downstream consumers. The PC moves explicitly between sections. Other input flags are set to a
+locally permissive combination whose reachability on a running ECU remains unverified.
 
-| Вход 65978 | F4068 | Вход 65964 | Счётчик до исполнения | Сток FD04.1 | Набор FD04.1 |
+| Input 65978 | F4068 | Input 65964 | Initial counter | Stock FD04.1 | Recipe FD04.1 |
 |---|---|---|---|---|---|
 | 125 | 2560 | 0 | 176 | 0 | 1 |
 | 125 | 2561 | 0 | 1200 | 1 | 0 |
 
-В первой строке сток имеет пороги 2700/1200, набор 2560/176.
-Таким образом, набор не даёт тождественного нуля на этом условном пути.
-Остаточная точка 2560 позволяет пройти сравнение для F4068 <= 2560 при
-входе 125, а 1200→176 раньше разрешает T. Во второй строке residual-кривая
-запрещает результат при F4068 > 2560, тогда как сток ещё разрешает.
-Это не доказательство ошибочности всего рецепта на автомобиле: до этих
-участков другие правки могут изменить достижимые входы и флаги.
+In the first row stock thresholds are 2700/1200 and recipe thresholds 2560/176. The set
+therefore does not always yield zero on this conditional path. The residual point 2560 passes
+the comparison at F4068 <= 2560 with input 125, and 1200→176 enables T earlier. In the second
+row the residual curve inhibits the result at F4068 > 2560 while stock still permits it. These
+results cannot establish a defect in the full recipe on a vehicle. Earlier edits may alter
+reachable inputs and flags before these sections.
 
-Композиционная матрица: stock/recipe × вход первой кривой 0/125/140 ×
-вход второй 0/20/100 × F4068 0/1/175/176/177/2559/2560/2561/2700/2701 ×
-начальный счётчик 0/175/176/177/1199/1200/1201 = 1260.
-Выходы кривых независимо сверяются с ожидаемыми точными точками осей.
-Проверка всех 256 входов и межточечной интерполяции остаётся в прежнем
-m73_consumers, здесь без причины не повторяется.
+The composition matrix is stock/recipe × first curve input 0/125/140 × second input 0/20/100 ×
+F4068 0/1/175/176/177/2559/2560/2561/2700/2701 × initial counter 0/175/176/177/1199/1200/1201 =
+1260. Curve outputs are checked independently against expected exact axis points. The previous
+m73_consumers work covers all 256 inputs and interpolation between points. Those checks were
+omitted here to avoid duplication.
 
-3420 изолированных проверок = три заполнения флагов 00/FF/A5 ×
-(64 timer-комбинации + 8 AND/latch + 32 прочих запрета + 1024 итоговых
-gate-комбинации + 4 первого downstream + 8 второго downstream).
-Полное окно FD00..FDFF и r8 сверяются с независимым логическим ожиданием
-после каждого такого участка. Счётчики синтетических успехов в JSON не
-являются частотами событий ЭБУ.
+The 3420 isolated checks comprise three flag fills 00/FF/A5 × (64 timer combinations + 8
+AND/latch + 32 other inhibits + 1024 final gate combinations + 4 first downstream + 8 second
+downstream). After each section the entire FD00..FDFF window and r8 are compared against
+independent logical expectations. Synthetic success counts in JSON carry no information on ECU
+event rates.
 
-## Ind_FuelOff: два порога одного флага
+## Ind_FuelOff — two thresholds for one flag
 
-| Версия I/A | Исполненный участок |
+| I/A version | Executed section |
 |---|---|
 | CD04 | 1D8A0..1D8C8 |
 | CE05 | 1D8CE..1D8F6 |
 | CF06 | 1DB2E..1DB56 |
 
-Оба слова 604CA=6500 и 604CC=6490 сравниваются с одним входом F4062:
+Both words 604CA=6500 and 604CC=6490 are compared with the same input F4062.
 
 ```text
 if F4062 > u16[604CA]: FD6E.1 = 1
 if F4062 < u16[604CC]: FD6E.1 = 0
 ```
 
-Равенство сохраняет прежнее состояние. Второй if выполняется после первого;
-искусственный контроль с верхним порогом ниже нижнего подтверждает
-приоритет снятия, когда срабатывают оба. Проверены сток, 7000/6800 и
-исследовательские 100/200; границы +/-1, 0/65535, прежний флаг 0/1,
-три заполнения окна флагов. Вход F4062 сохраняется.
+Equality preserves the previous state. The second if runs after the first. An artificial
+control with the upper threshold below the lower confirms clearing takes priority when both
+trigger. Tests covered stock, 7000/6800 and experimental 100/200, boundaries +/-1, 0/65535,
+prior flag 0/1 and three fills of the flag window. Input F4062 is preserved.
 
-Категоричные подписи M74 «отсечка впрыска» и «регулятор оборотов» для этих
-двух слов M73 неверно описывают установленный код: они меняют один флаг,
-а не два отдельных регулятора. Из этого участка нельзя вывести, каким
-исполнительным механизмом управляет FD6E.1. Без дальнейшего разбора
-предпочтительны «верхний порог» / «нижний порог» с примечанием об одном
-флаге. Масштаб об/мин из текущей разметки отдельно не подтверждён.
+The categorical M74 labels “injection cutoff” and “speed governor” misdescribe these two M73
+words. They change one flag. No separate regulators were identified. This section cannot
+identify the actuator controlled by FD6E.1. Pending further analysis, prefer “upper threshold”
+and “lower threshold” with a note identifying their shared flag. The RPM scale in the current
+annotations remains independently unverified.
 
-## Ind_Vent: гистерезис с условной коррекцией
+## Ind_Vent — hysteresis with conditional correction
 
-| Версия I/A | Native выбор коррекции | Расчёт порогов | Гистерезис |
+| I/A version | Native correction selection | Threshold calculation | Hysteresis |
 |---|---|---|---|
 | CD04 | 4D212 | 4D222 | 4D2C2 |
 | CE05 | 4D2A4 | 4D2B4 | 4D354 |
 | CF06 | 4DE88 | 4DE98 | 4DF38 |
 
-Код выбирает коррекцию 0 либо byte[606C8]=2 по отдельному флагу.
-Native выбор обоих значений исполнен; реальное происхождение флага не
-исследовано. Далее:
+A separate flag selects correction 0 or byte[606C8]=2. Native selection of both values ran. The
+actual source of the flag remains unexplored. The next steps follow.
 
 ```text
 off = max(byte[60072] - correction, 0)
@@ -150,49 +142,43 @@ on  = max(byte[60073] - correction, 0)
 if inhibit: state = 0
 else if byte[F402A] >= on: state = 1
 else if byte[F402A] <= off: state = 0
-else: state сохраняется
+else: state is preserved
 FD70.7 = state
 ```
 
-State/inhibit у CE05 = FDCC.13/.10, у CD04 = FDCC.11/.8,
-у CF06 = FDD0.1/.3; биты извлекаются из native instructions.
-Промежуточная логика, вычисляющая inhibit, пропущена явным переносом PC;
-она не считается проверенной. 138/141 в стоке дают effective-пороги
-138/141 либо 136/139. В шкале исходной разметки minus40 это 98/101 либо
-96/99, но независимого доказательства физического масштаба °C здесь нет.
-Шкала и связь FD70.7 с реальным реле не доказаны этим экспериментом.
+State/inhibit bits are FDCC.13/.10 on CE05, FDCC.11/.8 on CD04 and FDD0.1/.3 on CF06. These
+bits come from native instructions. An explicit PC transfer skips the intermediate logic
+computing inhibit, leaving it unverified. Stock 138/141 gives effective thresholds of 138/141
+or 136/139. Under the original minus40 scale these become 98/101 or 96/99. This experiment
+establishes neither the physical °C scale nor a connection between FD70.7 and an actual relay.
 
-Проверены ROM-пары 138/141, 130/135 и 0/0; коррекции
-0/1/2/138/139/141/142/255; границы каждого effective-порога +/-1,
-0/255; inhibit 0/1; прежнее состояние 0/1; три заполнения флагов.
-Коррекции, отличные от 0/2, инъецируются как исследовательские контроли
-на насыщение, а не объявляются достижимыми штатно. Вместе с порогами
-ограничения — 1428 скалярных сценариев на образ.
+Tests covered ROM pairs 138/141, 130/135 and 0/0, corrections 0/1/2/138/139/141/142/255, each
+effective threshold +/-1, 0/255, inhibit 0/1, prior state 0/1 and three flag fills. Corrections
+other than 0/2 are injected as experimental saturation controls. Their normal reachability
+remains unknown. Combined with the limiting thresholds this gives 1428 scalar scenarios per
+image.
 
-## Интеграция и оставшийся блокер
+## Integration and remaining blocker
 
-1. Исправить подписи Ind_FuelOff M73: две независимые подсистемы M74 здесь
-   не подтверждены, два порога одного флага подтверждены исполнением.
-2. Примечание Ind_Vent должно говорить о гистерезисе с условным вычитанием
-   коррекции. Не обещать фиксированное физическое включение 101 °C.
-3. Не повышать полный DK1 до semantic verified: текущие правки меняют
-   разрешение неравномерно, а не обнуляют проверенный путь тождественно.
-   Отдельная предупреждающая пометка об остаточной точке и неполном
-   снижении порога оправдана; окончательно объявлять рецепт неверным
-   на реальном ЭБУ пока нельзя.
-4. Не подменять существующий набор исследовательским полным обнулением:
-   это другой рецепт, в этом исследовании не одобренный.
+1. Correct the M73 Ind_FuelOff labels. Execution confirms two thresholds for one flag. Two
+   independent M74 subsystems remain unconfirmed here.
+2. The Ind_Vent note should describe hysteresis with conditional subtraction of a correction.
+   Avoid promising fixed physical activation at 101 °C.
+3. Keep full DK1 below semantically verified status. Current edits change permission unevenly
+   and leave some positive results on the tested path. A separate warning about the residual
+   point and partial threshold reduction is justified. It is too early to declare the recipe
+   defective on a real ECU.
+4. Retain the existing set. Full experimental zeroing would be a different recipe and has no
+   approval from this study.
 
-Точный блокер полного вывода о DK1: не исполнен весь вызывающий контроллер
-с происхождением F402A/F403B/F4068 и остальных gate/latch-флагов под всеми
-ROM-правками набора; достижимость показанных разрешающих профилей не
-установлена. Для физических скаляров дополнительно нужны источник и
-масштаб F4062/F402A, реальный потребитель FD6E.1/FD70.7 и условия inhibit.
-Отдельная байтовая сверка адресов не закрывает эти вопросы.
+A full DK1 conclusion requires executing the entire calling controller including the origins of
+F402A/F403B/F4068 and other gate/latch flags under all ROM edits in the set. Reachability of
+the permissive profiles shown remains unknown. Physical interpretation of scalars additionally
+requires the source and scale of F4062/F402A, the actual consumer of FD6E.1/FD70.7 and inhibit
+conditions. Byte checks at individual addresses cannot resolve those questions.
 
-CALLS/RETS и аппаратный стек между участками не исполняются; helper
-исполняется до RETS, затем PC переносится явно. Полный контроллер, частота
-его вызовов, аппаратные выходы и двигатель не эмулируются. Образы, src,
-исходная разметка, поставляемые DB и общие build/tools не менялись.
-Текущий общий прогон Python: 125 passed, без пропусков. Проверка компиляции
-runner и whitespace пройдена.
+The helper runs up to RETS, then the PC is moved explicitly. CALLS/RETS and the hardware stack
+between sections are omitted. The model excludes the full controller, its call frequency,
+hardware outputs and engine. Images, src, original annotations, distributed DBs and shared
+build/tools remained unchanged. The current full Python run had 125 passed and no skips. Runner
+compilation and whitespace checks passed.

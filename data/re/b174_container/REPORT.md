@@ -1,63 +1,67 @@
-# B174DR04: ограниченный аудит контейнера
+# B174DR04 container audit
 
-Сопоставление контейнера с адресами ROM **не установлено**. Декодированный
-образ не получен; проверка native vectors, идентичности ПО и 48 сумм поэтому
-не выполнялась. Добавлять B174DR04 в поддерживаемые профили по этому файлу нельзя.
+English · [Русский](REPORT.ru.md)
 
-## Измерения
+The mapping from this container to ROM addresses **remains unknown**.
+No decoded image was available for checking native vectors, software
+identity or the 48 checksums. This file cannot support adding a B174DR04
+profile.
 
-Вход: `images/stock_public_797/B174DR04.bin`, 267854 байта.
-SHA256: `54ba5db68e4e7aad9013adb62e04d38cbdc41f0c11bb3499c65eacaa798095e2`.
-Первые 16 байт: ASCII `SMS-SoftBschM797`.
+## Measurements
 
-| Смещение | u32 LE | Статус |
+Input `images/stock_public_797/B174DR04.bin` contains 267854 bytes.
+Its SHA256 digest is
+`54ba5db68e4e7aad9013adb62e04d38cbdc41f0c11bb3499c65eacaa798095e2`.
+The first 16 bytes read `SMS-SoftBschM797` in ASCII.
+
+| Offset | u32 LE | Interpretation |
 | --- | --- | --- |
-| 0x10 | 0xAA06636F | назначение не установлено |
-| 0x14 | 0x000D0000 (851968) | правдоподобная длина ROM, не доказанная схема поля |
-| 0x18 | 0x0DC34B32 | назначение не установлено |
-| 0x1C | 0xC06E030B | назначение не установлено |
-| 0x20 | 0x00003AD4 (15060) | назначение не установлено |
+| 0x10 | 0xAA06636F | Unknown |
+| 0x14 | 0x000D0000 (851968) | Plausible ROM size, field layout unconfirmed |
+| 0x18 | 0x0DC34B32 | Unknown |
+| 0x1C | 0xC06E030B | Unknown |
+| 0x20 | 0x00003AD4 (15060) | Unknown |
 
-Энтропия после 0x24 — 7.999354 бит/байт. Это совместимо с несколькими
-представлениями данных и само по себе не доказывает ни шифрование, ни сжатие.
+Entropy after 0x24 is 7.999354 bits per byte. Several representations
+could produce this result. It establishes neither encryption nor compression.
 
-`audit.json` содержит все 270 ограниченных попыток:
+`audit.json` records all 270 bounded attempts.
 
-- 260 кандидатов zlib по проверке CM=8, CINFO<=7 и FCHECK modulo 31;
-  ни один не принят декодером как полный поток.
-- Raw DEFLATE только на смещениях 0, 16, 20, 24, 28, 32, 36, 40, 48, 64;
-  ни один не декодируется. Эти отрицательные результаты не исключают иной
-  старт raw-потока, иной codec или предварительное преобразование.
-- Сигнатуры gzip, bzip2, xz, ZIP отсутствуют. Декодирование форматов без
-  сигнатуры по всем возможным смещениям не выполнялось.
-- Выход любой попытки ограничен 2 MiB. Выходные payload-файлы не записываются.
+- 260 zlib candidates met CM=8, CINFO<=7 and FCHECK modulo 31. None
+  decoded as a complete stream.
+- Raw DEFLATE failed at the tested offsets 0, 16, 20, 24, 28, 32, 36, 40,
+  48 and 64. This leaves other starting offsets, codecs and preprocessing open.
+- No gzip, bzip2, xz or ZIP signatures occurred. The audit did not attempt
+  signatureless formats at every offset.
+- Each attempt had a 2 MiB output limit. No payload files were written.
 
-Положительные контроли скрипта: сжатые стандартной библиотекой Python
-zlib/gzip/bzip2/xz данные распознаются и полностью декодируются с точной
-длиной; четыре проверки прошли. Это проверка инструмента, а не контейнера.
+All four positive controls passed. The script recognized and fully decoded
+zlib/gzip/bzip2/xz data compressed by the Python standard library, recovering
+the expected length each time. These controls exercise the tool alone.
 
-## Публичная документация и предел вывода
+## Public documentation and limits
 
-Проведён ограниченный поиск точного magic и документации производителя.
-Официальная документация CombiLoader различает обычный BIN, сжатый SMS-BIN
-и новый SMS-Soft Container File; одна из страниц прямо называет SMS-BIN
-закрытым форматом. Найденная документация не задаёт байтовую структуру этого
-заголовка, codec, преобразование payload или контроль целостности.
-Точная принадлежность данной версии magic к описанному варианту формата
-не доказана. Публичная пригодная спецификация/реализация декодера в рамках
-этого поиска не найдена; это не доказательство её отсутствия.
+A limited search covered the exact magic and vendor documentation.
+The official CombiLoader documentation distinguishes ordinary BIN,
+compressed SMS-BIN and the newer SMS-Soft Container File. One page calls
+SMS-BIN a closed format. The material found gives no byte layout for this
+header, codec, payload transformation or integrity check. The exact
+relationship of this magic version to the documented variant remains
+unconfirmed. No usable public specification or decoder surfaced within
+the search scope. One may still exist.
 
-Для продолжения нужен законно полученный открытый BIN с независимой сверкой
-или документированное преобразование именно этой версии контейнера. Простая
-срезка заголовка, назначение 0x14 длиной без спецификации, принятие случайного
-789C за поток или CRC контейнера за доказательство ROM неприемлемы.
-Никаких ключей, обхода лицензии, изменений исходного файла или registry нет.
+Further work requires a lawfully obtained plain BIN with independent
+verification or documentation for this specific container version.
+Stripping the header, assuming 0x14 is a length, treating a random 789C
+as a stream or using a container CRC as proof of ROM contents would be
+unjustified. The audit used no keys or license bypass and changed neither
+the source file nor the registry.
 
-## Воспроизведение
+## Reproduction
 
 ```sh
 uv run python tools/audit_b174_container.py images/stock_public_797/B174DR04.bin --output data/re/b174_container/audit.json
 ```
 
-Скрипт читает вход и пишет только JSON с метаданными и результатами попыток;
-он не реализует декодер SMS-BIN и не утверждает аппаратное поведение.
+The script reads the input and writes only JSON metadata and attempt
+results. It provides no SMS-BIN decoder or evidence of hardware behavior.

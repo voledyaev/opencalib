@@ -1,86 +1,54 @@
-# М74к: гистерезис отсечки и запроса вентилятора
+# M74K · Fuel cut and fan request hysteresis
 
-Проверено 2026-10-21 на `I428RF09` и `I429RF02`: Ghidra 12.1.4,
-`C166:LE:16:default`, база флеша 0. Байты всех инструкций
-в сохранённых листингах сверены с входными образами.
-Листинги и SHA-256 — `data/re/m74k_params/`; сводка — `gates.json`.
-Физическая работа на ЭБУ и масштабы величин независимо не проверялись.
+English · [Русский](m74k_params.ru.md)
 
-## Результат
+Tests ran on 2026-10-21 with `I428RF09` and `I429RF02` using Ghidra 12.1.4, `C166:LE:16:default` and flash base 0. The instruction bytes in all saved listings matched the input images. See `data/re/m74k_params/` for listings and SHA-256 hashes and `gates.json` for the summary. ECU behavior and physical scales have no independent verification here.
 
-| Поле файла | Значение стока | Что установлено по коду обоих образов |
+## The result
+
+| File field | Stock value | What is established by the code of both images |
 |---|---:|---|
-| `0x774CA` u16 LE | 6188 | Установить `FD6E.1`, если RAM `F4062` строго больше поля |
-| `0x774CC` u16 LE | 6178 | Снять **тот же флаг**, если RAM `F4062` строго меньше поля |
-| `0x77073` u8 | 141 | Установить `FDA6.11`, если RAM `F402A` не меньше поля |
-| `0x77072` u8 | 138 | Снять **тот же флаг**, если RAM `F402A` не больше поля |
+| `0x774CA` u16 LE | 6188 | Set `FD6E.1` if RAM `F4062` is strictly larger than the field |
+| `0x774CC` u16 LE | 6178 | Clear **the same flag** if RAM `F4062` is strictly smaller than the field |
+| `0x77073` u8 | 141 | Set `FDA6.11` if RAM `F402A` is at least the field value |
+| `0x77072` u8 | 138 | Clear **the same flag** if RAM `F402A` is no larger than the field |
 
-Адреса совпали с существующими `Ind_FuelOff` и `Ind_Vent`. Это подтверждение
-структуры и ролей порогов, но не независимое доказательство единиц. Формулы
-разметки показывают 6188/6178 об/мин и 101/98 °C; вывод масштаба из измерения
-периода коленвала и преобразования АЦП температуры пока не выполнен.
-Уровни доверия в базе не повышались.
+Addresses coincided with existing `Ind_FuelOff` and `Ind_Vent`. It is a confirmation of the structure and roles of thresholds, but not an independent proof of units. The definition formulas show 6188/6178 rpm and 101/98 °C; The scale derivation from the crankshaft period measurement and the ADC temperature conversion has not yet been performed. Confidence levels in the database have not increased.
 
-**Новая установленная особенность:** два поля отсечки М74к — гистерезис
-одного флага, а не жёсткая отсечка и отдельный мягкий регулятор, как у
-`I444GI04`. При 6178 и при 6188 состояние сохраняется; между порогами — тоже.
-Подпись второго поля «регулятор оборотов» и рекомендация поднимать два
-разных регулятора к этим двум ПО неприменимы. Подписи и пояснение в CLI/GUI
-исправлены только для этих идентификаторов.
+**Both M74K cutoff fields govern hysteresis of a single flag.** At 6178, at 6188 and throughout the interval the flag retains its state. I444GI04 has a hard cutoff and a separate soft limiter. The “rev limiter” label for the second field and guidance for raising two independent limits do not apply to the two M74K versions. The CLI and GUI label and explanation changes cover only these identifiers.
 
-## Отсечка: от сравнения до выходных обработчиков
+## From cutoff comparison to output handlers
 
-В обоих образах `0x01D5EA–0x01D611`:
+Both images contain the following instructions at `0x01D5EA–0x01D611`.
 
 ```text
 extp #0x3D,#1 ; mov r12,[0x0062]   RAM F4062
-extp #0x1D,#1 ; cmp r12,[0x34CA]   файл 774CA
+extp #0x1D,#1 ; cmp r12,[0x34CA]   file 774CA
 jmpr ULE,skip_set ; bset FD6E.1
 extp #0x3D,#1 ; mov r12,[0x0062]
-extp #0x1D,#1 ; cmp r12,[0x34CC]   файл 774CC
+extp #0x1D,#1 ; cmp r12,[0x34CC]   file 774CC
 jmpr NC,skip_clear ; bclr FD6E.1
 ```
 
-Четыре `jb FD6E.1` по `0x018516`, `0x018560`, `0x018596`, `0x0185E0`
-переходят на ветки, которые не прибавляют длительность из RAM `F4060`
-к таймерам `FE90/FE92/FE94/FE96`. Это установлено листингом.
-Интерпретация как подавление импульсов форсунок согласуется с разметкой
-и четырьмя каналами, но физическое назначение выводов в этой работе
-независимо не подтверждено.
+The four `jb FD6E.1` instructions at `0x018516`, `0x018560`, `0x018596` and `0x0185E0` branch around the addition of duration `F4060` to timers `FE90/FE92/FE94/FE96`. The listing confirms this behavior. Suppression of injector pulses is consistent with the definition and four channels, though the physical pin assignments lack independent confirmation.
 
-## Вентилятор: гистерезис и дополнительная задержка
+## Fan: hysteresis and additional delay
 
-Начало температурной пары: `0x03F53E` у I428RF09, `0x03F4EA` у I429RF02.
-Включение при `T >= ON`, выключение при `T <= OFF`; внутри окна флаг
-`FDA6.11` сохраняется. Дальше он объединяется с `FDA6.10` и `FD12.0`,
-а при установленном `FD1C.7` используется другая ветка управления.
-Поэтому температурная пара не описывает все условия включения выхода.
+The beginning of the temperature pair: `0x03F53E` for I428RF09, `0x03F4EA` for I429RF02. On at `T >= ON`, off at `T <= OFF`; The `FDA6.11` flag is retained inside the window. Then it is combined with `FDA6.10` and `FD12.0`, and with `FD1C.7` set, another control branch is used. Therefore, the temperature pair does not describe all the conditions that enable the output.
 
-**Дополнительный кандидат, которого нет в редактируемых параметрах:**
-байт `0x7706F = 30`. По `0x03F58E` / `0x03F53A` код загружает его,
-сравнивает со счётчиком `A2C0`, увеличивает счётчик (`SUB …, ONES`, где
-ONES=FFFF) и формирует `FDA6.9`;
-этот бит влияет на окончательный запрос `FD02.8`. При отсутствии запроса
-счётчик сбрасывается через `ZEROS` (`FF1C`). Роль временного условия
-подтверждена кодом; секунды, период вызова и физический выход —
-**не установлены**. Поле не добавлено в пользовательский редактор.
+**Read-only research candidate.** Byte `0x7706F = 30` is a candidate delay. At `0x03F58E`/`0x03F53A`, the code loads it, compares it to an `A2C0` counter, increments the counter (`SUB …, ONES`, where ONES=FFFF), and forms `FDA6.9`. This bit affects the final `FD02.8` request. In the absence of a request, the counter is reset via `ZEROS` (`FF1C`). The code confirms a timing condition. Its duration in seconds, the call period and the physical output are **unknown**. The field is not added to the user editor.
 
-## Воспроизведение
+## Reproduction
 
-Поиск адресов без чтения базы разметки:
+Search for addresses without reading the definition database:
 
 ```sh
 python3 -I tools/derive_m74k_params.py images/stock_public_c166
 ```
 
-На 47 локальных образах узкая сигнатура нашла две пары в каждом из двух
-М74к. У остальных 45 совпадения нет: это отсутствие совпадения шаблона,
-а не опровержение наличия соответствующих функций. JSON содержит хеши,
-машинные байты, роли порогов и кандидатов переходов по тому же биту.
-Кандидаты переходов найдены по байтам и требуют дизассемблирования.
+Of 47 local images, the narrow signature found both pairs in each of the two M74K images. The other 45 had no match. They may still implement the same functions with different code patterns. JSON records hashes, machine bytes, threshold roles and potential branches testing the same bit. Branch candidates come from byte matches and require disassembly.
 
-После импорта с нулевой базой (инструкция в `docs/REVERSE.md`) получить
-листинг существующим `ListAt.java`:
+After importing with a zero base (instruction in `docs/REVERSE.md`), obtain a listing using `ListAt.java`:
 
 ```sh
 "$GH/support/analyzeHeadless" ghidra_work/C166FAM c166fam \
@@ -89,10 +57,8 @@ python3 -I tools/derive_m74k_params.py images/stock_public_c166
     0x18512 13 0x1855c 13 0x18592 13 0x185dc 13
 ```
 
-Для I429RF02 заменить имя образа и `0x3f518` на `0x3f4c4`.
+For I429RF02, replace the image name and `0x3f518` with `0x3f4c4`.
 
-## Проверка совпадения I455GCT3
+## Match check I455GCT3
 
-Контрольная копия размером 786432 байта совпадает с `images/stock_public/I455GCT3.bin`
-по SHA-256 `6998a3dab36e9d959eb5d1f17f2ef287ee0ebae5d3b4bb51b29778e97efed82e`.
-Повторное совпадение того же файла не увеличивает число проверенных образов.
+The 786432-byte control copy is the same as `images/stock_public/I455GCT3.bin` by SHA-256 `6998a3dab36e9d959eb5d1f17f2ef287ee0ebae5d3b4bb51b29778e97efed82e`. Repeated matching of the same file does not increase the number of verified images.

@@ -1,8 +1,10 @@
-# 797. Оси остальных 1332 прямых вызовов 2D lookup
+# 797 axes for the remaining 1332 direct 2D lookup calls
 
-В 42 заводских ROM из [инвентаризации прямых вызовов](../797_maps_2d/SHARED_AXES.md) после двух опубликованных матриц на каждый SHA остаются 1332 площадки с непосредственными указателями на массив и шаг. Во всех 1332 установлены обе RAM-координаты и найдены производители Q8, использующие собственные адреса осей. Это 1248 различных пар (SHA-256, адрес массива). Два вызова одного массива ни разу не дали разных осей или формы. На один SHA приходится 29–34 массива. Результат относится к офлайн-разбору, в редактор эти 1248 матриц не добавлены.
+English · [Русский](REPORT.ru.md)
 
-| Строки × столбцы | Массивы |
+After excluding two published matrices per SHA, the 42 stock ROMs in the [direct call inventory](../797_maps_2d/SHARED_AXES.md) have 1332 remaining sites with direct array and stride pointers. Both RAM coordinates and the Q8 producers using local axis addresses were identified at all 1332 sites. They represent 1248 distinct (SHA-256, array address) pairs. Calls to the same array always agreed on axes and shape. Each SHA has 29–34 arrays. This offline analysis leaves the 1248 matrices outside the editor.
+
+| Rows × columns | Arrays |
 |---|---:|
 | 5×8 | 84 |
 | 6×5 | 126 |
@@ -15,37 +17,37 @@
 | 12×12 | 46 |
 | 16×4 | 210 |
 
-## Что устанавливают ROM и RAM
+## ROM and RAM evidence
 
-Четыре непосредственные загрузки задают offset/page массива и отдельный указатель на байтовый шаг. Перед ними потребитель загружает два слова и кладёт на стек каждое через тот же регистр. Полный lookup использует верхнее слово как Q8 строки, следующее как Q8 столбца. Смещение байтовой ячейки равно `строка * число_столбцов + столбец`. Все адреса матриц, осей и конструкций вызова получены из соответствующего ROM. Для каждого массива и блока оси проверены число элементов, ограничения страницы 16 КиБ, отсутствие пересечения таблицы контрольных сумм и границы калибровочного окна. Для каждой оси проверен строгий рост точек.
+Four direct loads set the array offset/page and a separate pointer to the stride byte. Immediately beforehand the consumer loads two words and pushes each through the same register. The complete lookup takes the top word as the Q8 row and the next as the Q8 column. The byte offset is `row * column_count + column`. Each ROM supplies its own matrix, axis and call structure addresses. Checks cover element counts, 16 KiB page limits, no overlap with the checksum table and calibration window boundaries for each array and axis block. All axis points are strictly increasing.
 
-Установленная связь через RAM означает, что в коде есть цепочка «ось ROM → Q8 helper → запись слова RAM» и потребитель загружает это же слово. Для каждого из двух слов в распознанных writer все привязки дают одну ось. Стартовые DPP во всех ROM сверены с собственными инструкциями 0x258..0x267. Для префикса EXTP #3D учитывается его явная страница, для near-операндов используется стартовое распределение DPP. Время вызова и фактическое последнее значение RAM в автомобиле не измерялись.
+A confirmed RAM link requires a ROM axis → Q8 helper → RAM word store chain and a consumer loading the same word. All recognized writer bindings agree on one axis for each word. Each ROM's instructions at 0x258..0x267 establish startup DPP values. EXTP #3D supplies an explicit page. Near operands use the startup DPP mapping. Call timing and the last actual RAM value in a vehicle remain unmeasured.
 
-Например, у B120EQ16 по адресам 0x30354 и 0x3039A находятся два вызова одной матрицы 6×5. Начало данных — 0xB0866. Вызов 0x30290 через helper 0x222FE записывает Q8 строки в 0xF4234 по оси с заголовком 0xB3ED2 и точками u16. Вызов 0x302B4 через helper 0x221F6 записывает Q8 столбца в 0xF4236 по оси с заголовком 0xB0955 и точками u8. Указатель шага также приводит к 0xB0955, откуда lookup читает 5. У всего корпуса 84 матрицы имеют ось строк u16 и столбцов u8, остальные 1164 используют две оси u8. Единицы и назначение параметров не устанавливались.
+B120EQ16 calls the same 6×5 matrix at 0x30354 and 0x3039A. Data starts at 0xB0866. Call 0x30290 via helper 0x222FE stores the Q8 row at 0xF4234 using an axis with header 0xB3ED2 and u16 points. Call 0x302B4 via helper 0x221F6 stores the Q8 column at 0xF4236 using header 0xB0955 and u8 points. The stride pointer also targets 0xB0955, where lookup reads 5. Across the corpus, 84 matrices use a u16 row axis and a u8 column axis. The other 1164 use two u8 axes. Units and parameter purposes remain unknown.
 
-## Проверка других записей
+## Checking other stores
 
-Для найденных слов RAM обнаружены 1144 непосредственные записи результата Q8. Расширенный поиск проверяет обе половины слова на прямые MOV/MOVB, MOVBS/MOVBZ, арифметические и побитовые записи с полным 16-битным адресным операндом. Он перебирает каждое выровненное слово в [0, B0000), включая слова внутри других инструкций. Кроме подтверждённых записей остаются 320 таких окон в 14 образах.
+Analysis identified 1144 direct Q8 result stores to these RAM words. An expanded search checks both halves of each word for direct MOV/MOVB, MOVBS/MOVBZ, arithmetic and bitwise writes with full 16-bit address operands. It scans every aligned word in `[0, B0000)`, including operands within other instructions. Beyond confirmed stores, 320 windows remain in 14 images.
 
-Все 320 окон одновременно разбираются как второе слово четырёхбайтовой инструкции, начинающейся двумя байтами раньше. Для 319 окон в том же диапазоне нет даже выровненной кодировки непосредственного перехода или вызова на спорное начало. У B122HR91 переход на 0xABFA2 можно разобрать с 0xAC0A0, но на 0xAC09E начинается четырёхбайтовая MOVB, чей адресный операнд содержит эту кодировку. В линейном чтении непосредственно перед спорными окнами не найдено EXTP/EXTS с достаточным счётчиком для смены страницы в этой точке. Само совпадение байтов не подтверждает выполнение записи.
+All 320 windows can also decode as the second word of a four-byte instruction starting two bytes earlier. For 319 windows there is no aligned encoding in the same range of a direct jump or call to the disputed start. In B122HR91 a jump to 0xABFA2 can decode at 0xAC0A0. However, the four-byte MOVB starting at 0xAC09E contains that encoding in its address operand. Linear decoding just before the disputed windows found no EXTP/EXTS with sufficient count to change the page there. Matching bytes alone cannot confirm an executed store.
 
-Спорные окна затрагивают 16 пар (SHA, слово RAM) и 32 матрицы, у каждой один вызов. Для остальных 1216 матриц с 1300 площадками дополнительных сигнатур прямой записи при описанной адресации нет. У всех 1248 подтверждены собственные непосредственные ROM-операнды, оси и writer. Исключительность writer в работающем ЭБУ остаётся открытой: косвенные записи, вычисляемые переходы, иные DPP и периферийное обновление этим сканером не исключаются.
+Disputed windows affect 16 (SHA, RAM word) pairs and 32 matrices with one call each. The remaining 1216 matrices at 1300 sites have no extra direct store signatures under this addressing scheme. All 1248 have confirmed direct ROM operands, axes and writers. Writer exclusivity on a running ECU remains open. This scanner cannot exclude indirect stores, computed jumps, other DPP values or peripheral updates.
 
-По всем 320 окнам отдельно построен локальный путь Ghidra от конкретного входа к четырёхбайтовой инструкции, содержащей спорное слово. В тех же локальных графах отдельных путей на второе слово не найдено. В числа уже входят 204 окна для индексных матриц. [Входы, проверка границ инструкций и пределы вывода](LOCAL_BOUNDARIES.md).
+For each of the 320 windows, Ghidra traced a local path from a specific entry to the four-byte instruction containing the disputed word. No separate path to its second word appeared in the same graph. These totals already include 204 indexed matrix windows. See [entries, instruction boundaries and limitations](LOCAL_BOUNDARIES.md).
 
-## Исполнение на заводских точках
+## Execution at factory axis points
 
-Во всех 42 образах эмулятор выполнил 1144 штатных вызова осевых интерполяторов вместе с инструкциями, сохраняющими результат в RAM. Входы задавались на заводских точках, в серединах соседних интервалов и на границах диапазона u8 или u16. Для интерполяторов с кешем проверены начальные координаты первой и последней точки. Во всех 23646 случаях записанная в RAM координата Q8 совпала с расчётом. Входной сигнал и указатель на заводскую ось задавались перед вызовом.
+Across 42 images the emulator executed 1144 stock axis interpolator calls and their RAM stores. Inputs included factory points, interval midpoints and u8 or u16 limits. Cached interpolators started at the first and last coordinates. All 23646 Q8 results stored in RAM matched calculations. The runner supplied the input signal and stock axis pointer before each call.
 
-В отдельном прогоне эмулятор исполнил подготовку аргументов и сам двумерный интерполятор для всех 1332 потребителей. На входе в интерполятор сверены порядок двух координат в стеке, указатели на данные и шаг строки, а также значение шага. Результат на заводских байтах совпал с расчётом в 69908 узлах и 51454 внутренних позициях. Внутри каждой ячейки использованы разные дробные части по строке и столбцу (173/256 и 61/256). Физический источник координат и условия вызова потребителя на работающем ЭБУ остаются открытыми. [Результаты по образам](literal_consumers.json)
+A separate run executed argument preparation and 2D interpolation for all 1332 consumers. Checks at interpolator entry covered stack coordinate order, data and row stride pointers and stride value. Factory bytes yielded expected results at 69908 nodes and 51454 interior positions. Each cell used distinct row and column fractions (173/256 and 61/256). Physical coordinate sources and conditions for invoking the consumer on a running ECU remain unknown. See [per-image results](literal_consumers.json).
 
-## Контроли и воспроизведение
+## Controls and reproduction
 
-В каждом ROM выполнены пять отрицательных контролей на копии в памяти. Независимо отклонены изменение указателя шага, несогласованный регистр при передаче координаты на стек, пересечение границы массивом, перенос всех записей столбца на другое слово RAM и нулевой размер оси. Прошли 210 контролей. Каждый исходный файл проверен по полному SHA-256.
+Each ROM underwent five negative controls on in-memory copies. The runner independently rejected a changed stride pointer, inconsistent register for pushing a coordinate, array boundary crossing, relocation of every column store to another RAM word and zero axis length. All 210 controls passed. Every source file was checked by full SHA-256.
 
-У пяти фактически использованных реализаций осевого helper в B120EQ16 отдельно выполнены 154 эмуляторных проверки нативного кода. На синтетических возрастающих осях проверены крайние значения, точные узлы, дробные позиции и старший бит u8/u16. У трёх вариантов с кешем одинаковый результат проверен при четырёх входных индексах. В других ROM сравнивались полные тела этих helpers. CALLS и RETS соединены явным программным стеком. Контроль охватывает ABI и арифметику. Полные задачи планировщика и аппаратный ЭБУ не запускались. [Параметры и отпечатки эмуляции](native.json).
+Five axis helper implementations actually used by B120EQ16 underwent 154 separate native emulation checks. Synthetic increasing axes covered endpoints, exact nodes, fractional positions and the high bit of u8/u16 values. Three cached variants yielded identical results for four starting indices. Other ROMs were checked by comparing complete helper bodies. An explicit software stack links CALLS and RETS. The controls cover ABI and arithmetic. Full scheduler tasks and ECU hardware were not run. See [emulation parameters and fingerprints](native.json).
 
-В [bindings.json](bindings.json) каждая строка группы содержит адрес массива, число строк, число столбцов, адрес заголовка и размер элемента оси строк, те же два поля оси столбцов и список вызовов. Каждый вызов содержит адрес CALLS, физические RAM-адреса строки и столбца, а затем списки пар (вызов writer, адрес его helper) для каждой оси. В `other_possible_stores` сохранены адрес слова RAM и адрес байта записи, спорное начало инструкции, opcode, предшествующий opcode, наличие перекрытия, возможный действующий линейный EXTP/EXTS и сырые адреса возможных входящих переходов. Все адреса числовые, смещения ROM отсчитаны от нуля.
+In [bindings.json](bindings.json), each group row lists array address, row and column counts, header address and element width for each axis and a call list. Calls include the CALLS address, physical RAM row and column addresses and (writer call, helper address) pairs per axis. `other_possible_stores` records the RAM word address, byte address of the write, disputed instruction start, opcode and previous opcode, overlap status, potentially active linear EXTP/EXTS and raw addresses of possible incoming jumps. Addresses are numeric and ROM offsets start at zero.
 
 ```sh
 uv run python tools/audit_797_grid_axes.py
@@ -53,4 +55,4 @@ uv run python tools/verify_797_grid_axis_abi.py --headless PATH/TO/analyzeHeadle
 uv run python tools/verify_797_literal_consumers.py --headless PATH/TO/analyzeHeadless --jobs 3
 ```
 
-Команды по умолчанию сравнивают результат с сохранённым отчётом. Для пересборки указывается `--write`.
+By default these commands compare results with the saved report. Use `--write` to rebuild it.

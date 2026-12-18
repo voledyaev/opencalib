@@ -524,7 +524,7 @@
   "observations": [
     "RESULT 42/42 move/PSW cases passed",
     "RESULT 352/352 797-checksum-native cases passed; 48 mutated blocks detected and repaired; invalid pairs normalized",
-    "=== 0958f0  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 0958f0  function: -",
     "0958f0  f2f1bc87   mov r1,0x87bc",
     "0958f4  f2f2be87   mov r2,0x87be",
     "0958f8  f2f3c287   mov r3,0x87c2",
@@ -641,7 +641,7 @@
     "095a2e  f6f4c687   mov 0x87c6,r4",
     "095a32  f6f5c887   mov 0x87c8,r5",
     "095a36  db00       rets",
-    "=== 095400  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 095400  function: -",
     "095400  f2fca0ac   mov r12,0xaca0",
     "095404  46fc5555   cmp r12,#0x5555",
     "095408  3d09       jmpr cc_NE,0x09541c",

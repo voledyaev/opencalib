@@ -1,56 +1,42 @@
-# I414DA01 · почему переход по педали не меняет произведение
+# I414DA01 · Why the pedal branch leaves the product unchanged
 
-В трёх местах заводская программа читает одну кривую 0x87A9E по коду
-E00C18. Вход отличается от [предыдущего кода E00DC9 и слова E00732](i414_pedal.md).
-В таблице 16 узлов. Для кодов 74 и 77 записаны соответственно 255 и 0.
-Значения в промежутке получены исполнением обоих интерполяторов в Ghidra.
+English · [Русский](i414_blend.ru.md)
+
+The stock program reads curve 0x87A9E at three sites using E00C18. This input differs from [the previous code E00DC9 and word E00732](i414_pedal.md). The table has 16 nodes. Codes 74 and 77 store 255 and 0 respectively. Running both interpolators in Ghidra yielded the intermediate values.
 
 | E00C18 | 74 | 75 | 76 | 77 |
 |---|---|---|---|---|
-| Коэффициент 0x87A9E | 255 | 170 | 85 | 0 |
+| Coefficient 0x87A9E | 255 | 170 | 85 | 0 |
 
-В двух расчётах BBFA результат умножается на нулевой коэффициент 0x877DE,
-а в расчёте BC30 на нулевой 0x877EE. Поэтому переносить форму кривой
-на выход этих ветвей нельзя. Итоговое слово BF16 может быть ненулевым
-за счёт отдельного слагаемого. Физические единицы результатов и условия
-запуска фрагментов на автомобиле не проверены. Карты доступны только
-для точного образа и только для просмотра.
+Both BBFA calculations multiply the result by a zero coefficient from 0x877DE. The BC30 calculation uses a zero coefficient from 0x877EE. These paths therefore suppress the curve's contribution. An independent term can still make BF16 nonzero. The physical units and the conditions under which the vehicle runs these fragments remain unverified. The editor shows these maps read-only for the exact image.
 
-## Вызовы и входы
+## Calls and inputs
 
-Адреса с 0x даны от начала файла. Адреса команд относятся к C166.
+Addresses prefixed with 0x are file offsets. Instruction addresses use the C166 address space.
 
-| Данные | Вызовы | Вход и наблюдаемая роль |
+| Cell data | Calls | Input and observable role |
 |---|---|---|
-| 0x87A9E | C2B432, C2B9EC, C49300 | E00C18. Первые два вызова используют C4FBE8, последний C50D70 |
-| 0x87072 | C2B444, C2BA08 | База по температуре ОЖ E00C1B |
-| 0x828A2 | C2BA08 | Другая база по той же оси, когда установлен FDFA.3 |
-| 0x877DE | C2B464, C2BA3E | Множитель по E00C1B. Байт расширяется нулём для словной оси 0…1200 |
-| 0x879BE | C2B482, C2BA5C, C2BB40 | Коэффициент по BC9C в первых двух вызовах. В третьем входом служат обороты BBDC |
-| 0x877EE | C49324 | Множитель по температуре ОЖ E00C1B |
-| 0x8BAB2 | C49312 | Множитель по [счётчику BE34](i414_timing.md), во всех шести узлах 255 |
-| 0x87292 | C2B728, C2BD1C, C4936A | Во всех трёх случаях код BEBE. В последнем четверть результата добавляется к расчёту BF16 |
+| 0x87A9E | C2B432, C2B9EC, C49300 | E00C18. The first two calls use C4FBE8, the last C50D70 |
+| 0x87072 | C2B444, C2BA08 | Base by coolant temperature E00C1B |
+| 0x828A2 | C2BA08 | Other base on the same axis when FDFA.3 is set |
+| 0x877DE | C2B464, C2BA3E | E00C1B multiplier. Byte is zero-extended for the word axis 0…1200 |
+| 0x879BE | C2B482, C2BA5C, C2BB40 | The BC9C ratio in the first two calls. The third uses engine speed BBDC |
+| 0x877EE | C49324 | Factor by coolant temperature E00C1B |
+| 0x8BAB2 | C49312 | [counter BE34](i414_timing.md) multiplier, 255 at all six nodes |
+| 0x87292 | C2B728, C2BD1C, C4936A | In all three cases, the code is BEBE. In the last call a quarter of the result is added to the calculation of BF16 |
 
-## Цепочки вычислений
+## Computation chains
 
-Обозначим коэффициент по педали через P, выбранную базу через B,
-вес 0x879BE через W, коэффициент 0x877DE через T. При установленном
-FD74.9 на проверенных входах выполняются две операции с отбрасыванием
-младших разрядов.
+We denote the pedal coefficient through P, the selected base through B, the weight of 0x879BE through W, the coefficient of 0x877DE through T. With FD74.9 set, both operations discard the low bits on the tested inputs.
 
 ```text
 V = (P × B × W) >> 16
 BBFA = (V × T) >> 8
 ```
 
-При сброшенном FD74.9 сохраняется старое BBFA. Пример для −35 °C на
-C2BA08 даёт B = 65250 при сброшенном FDFA.3 и 25088 при установленном.
-Для заводского T = 0 обе базы дают нулевое произведение. В первой копии
-результат сохраняется по C2B4E0, во второй по C2BA8E.
+When FD74.9 is clear, the old BBFA is retained. An example for −35 °C on C2BA08 gives B = 65250 when FDFA.3 is clear and 25088 when set. For the factory T = 0, both bases give a zero product. In the first copy, the result is saved by C2B4E0, in the second by C2BA8E.
 
-В C492F4…C4939C вычисление отличается. Пусть C — коэффициент 0x877EE,
-D — коэффициент 0x8BAB2, A — результат 0x87292. По 0x8076B находится
-байт 234, по 0x807C6 верхняя граница 65535.
+In C492F4…C4939C, computation is different. Let C be the coefficient of 0x877EE, D be the coefficient of 0x8BAB2, A be the result of 0x87292. Offset 0x8076B holds byte 234 and 0x807C6 holds the upper bound 65535.
 
 ```text
 BC30 = ((P × C) >> 8) × D
@@ -58,12 +44,11 @@ BF16 = min(65535, (((BC30 × 234) >> 9) + (A >> 2)) & 65535)
 E00B36 = 65535 − BF16
 ```
 
-При BEBE = 246 и заводских коэффициентах A = 3053, BC30 = 0,
-BF16 = 763 и E00B36 = 64772.
+At BEBE = 246 and stock coefficients, A = 3053, BC30 = 0, BF16 = 763 and E00B36 = 64772.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -73,13 +58,6 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414Blend.java
 ```
 
-[VerifyI414Blend](../../tools/ghidra/VerifyI414Blend.java) сверяет SHA-256
-и запускает фрагменты с заданными входами RAM. Для косвенных сравнений
-созданы копии по коротким адресам 0x3000 и 0xA000 в эмуляторе.
-После заводского прогона только в памяти эмулятора нулевые и постоянные
-коэффициенты заменены различимыми метками. Для 0x877DE дополнительно
-поданы все 16 узлов непосредственно в R3. Это проверяет шаг чтения
-без предположения о достижимости кодов выше 255 в двух штатных вызовах.
-У C2BB40, C2B728 и C2BD1C проверены аргументы и результат интерполяции.
+[VerifyI414Blend](../../tools/ghidra/VerifyI414Blend.java) checks SHA-256 and runs fragments with predefined RAM inputs. For indirect comparisons, copies are created at short addresses 0x3000 and 0xA000 in the emulator. After the stock run, the test replaces zero and constant coefficients with distinct markers in emulator memory only. For 0x877DE, all 16 nodes are additionally fed directly to R3. This checks the reading step without assuming that codes above 255 are achievable in two regular calls. Tests at C2BB40, C2B728 and C2BD1C checked the arguments and the result of interpolation.
 
-Контрольная строка `I414_BLEND products=290 additions=82 other=48`.
+Expected output is `I414_BLEND products=290 additions=82 other=48`.

@@ -20,6 +20,23 @@ def u16(b,p):return int.from_bytes(b[p:p+2],'little')
 def pattern(b,offsets):
     return re.compile(b''.join(b'.'if any(a<=i<a+2 for a in offsets)else re.escape(bytes([v]))for i,v in enumerate(b)),re.S)
 
+# Only presentation fields are localized. Keep proof data and editor labels independent.
+SCALAR_TEXT = json.loads(Path(__file__).with_name('report_text.json').read_text(encoding='utf-8'))['scalar']
+
+
+def report_scalar(param):
+    result = param.copy()
+    for key in ('title', 'unit', 'note'):
+        text = result.get(key)
+        if text:
+            for source, target in SCALAR_TEXT.items():
+                text = text.replace(source, target)
+            result[key] = text
+    if 'slot_labels' in result:
+        result['slot_labels'] = [SCALAR_TEXT.get(label, label) for label in result['slot_labels']]
+    return result
+
+
 def inventory():
     ref=(ROOT/'images/stock_public_797/B120EQ16.bin').read_bytes()
     templates={k:pattern(ref[a:a+n],v)for k,(a,n,v)in BLOCKS.items()}
@@ -64,7 +81,7 @@ def inventory():
             assert blocks['counter']['decoded']['source_logical']==blocks['selected']['decoded']['source_logical']
             assert blocks['counter']['decoded']['flags_logical']==blocks['selected']['decoded']['mode_logical']
             assert blocks['hysteresis0']['decoded']['source_logical']==blocks['hysteresis1']['decoded']['source_logical']
-        rows.append(dict(software=sw,source_sha256=sha(data),source_markup=dict(fuel=fuel,vent=vent),fuel_words=fuel_words,fuel_values=[u16(data,p)for p in fuel_words],vent_slots=fan_slots,vent_values=[data[p]for p in fan_slots],blocks=blocks,problems=problems,code_guard=dict(start=0,end_exclusive=0xb0000,sha256=sha(data[:0xb0000])),stock_checksum_status=profile['stock_checksum_status']))
+        rows.append(dict(software=sw,source_sha256=sha(data),source_markup=dict(fuel=report_scalar(fuel),vent=report_scalar(vent)),fuel_words=fuel_words,fuel_values=[u16(data,p)for p in fuel_words],vent_slots=fan_slots,vent_values=[data[p]for p in fan_slots],blocks=blocks,problems=problems,code_guard=dict(start=0,end_exclusive=0xb0000,sha256=sha(data[:0xb0000])),stock_checksum_status=profile['stock_checksum_status']))
     return rows
 
 def native_parameters(row):
@@ -108,7 +125,7 @@ def write_manifest(rows,groups):
             roles=[dict(slot=i,address=a,width='u16le',role='mode'+str(i),raw=row['fuel_values'][i])for i,a in enumerate(fuel)]
             fanroles=[dict(slot=i,address=a,width='u8',role=('off'if i%2==0 else'on')+str(i//2+1),raw=row['vent_values'][i])for i,a in enumerate(vent)]
             ordered=all(row['vent_values'][i]<=row['vent_values'][i+1]for i in (0,2))
-            profiles.append(dict(row,native_representative=group['representative'],native_evidence=group['representative']+'_native.json',full_consumer_slice_bytes_equal_native_representative=True,source_fuel_byte_order=row['source_markup']['fuel']['addr'],source_vent_slot_order=row['source_markup']['vent']['addr'],fuel_slot_roles=roles,vent_slot_roles=fanroles,stock_hysteresis_ordered=ordered,recommended_fuel=dict(format='raw_u16le',slot_labels=['режим 0','режим 1'],ordered_pairs=[],physical_units_verified=False),recommended_vent=dict(format='raw_u8',slot_labels=['снятие флага 1','установка флага 1','снятие флага 2','установка флага 2'],ordered_pairs=[[0,1],[2,3]],physical_units_verified=False),DPP_conditions=dict(hysteresis='explicit EXTP2C; tested DPP0=0/2E/3FF and DPP2=3C/3D',fuel='calibration requires DPP0=2E; tested DPP2=3C/3D and DPP3=3; alternate DPP0 controls read alternate physical bytes'),purpose='unknown',hardware_verified=False))
+            profiles.append(dict(row,native_representative=group['representative'],native_evidence=group['representative']+'_native.json',full_consumer_slice_bytes_equal_native_representative=True,source_fuel_byte_order=row['source_markup']['fuel']['addr'],source_vent_slot_order=row['source_markup']['vent']['addr'],fuel_slot_roles=roles,vent_slot_roles=fanroles,stock_hysteresis_ordered=ordered,recommended_fuel=dict(format='raw_u16le',slot_labels=['mode 0','mode 1'],ordered_pairs=[],physical_units_verified=False),recommended_vent=dict(format='raw_u8',slot_labels=['clear flag 1','set flag 1','clear flag 2','set flag 2'],ordered_pairs=[[0,1],[2,3]],physical_units_verified=False),DPP_conditions=dict(hysteresis='explicit EXTP2C; tested DPP0=0/2E/3FF and DPP2=3C/3D',fuel='calibration requires DPP0=2E; tested DPP2=3C/3D and DPP3=3; alternate DPP0 controls read alternate physical bytes'),purpose='unknown',hardware_verified=False))
     assert len(profiles)==42
     (OUT/'scalar_manifest.json').write_text(json.dumps(dict(profiles=profiles,groups=groups,native_case_count=sum(json.loads((OUT/(g['representative']+'_native.json')).read_text())['case_counts']['total']for g in groups),physical_units_verified=False),ensure_ascii=False,indent=2)+'\n')
 

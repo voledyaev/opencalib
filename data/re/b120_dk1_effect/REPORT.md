@@ -1,75 +1,77 @@
-# B120EQ16 ДК1: приложенческие ROM-правки и native RAM-выходы
+# B120EQ16 DK1 application ROM edits and native RAM outputs
 
-**1058 сценариев прошли:** 1016 приложенческих и 42 MOV/PSW.
-Полный существующий набор из117 ROM-записей загружается в память эмулятора
-для recipe-варианта каждого опыта. Классы ошибок отделены от прикладных
-калибровок; DTC-cache заново не исследуется.
+English · [Русский](REPORT.ru.md)
 
-Повторение: `uv run python tools/verify_b120_dk1_effect.py`.
-Доступен --headless. Образ images/stock_public_797/B120EQ16.bin проверяется
-по SHA-256 и исходным байтам всех117 записей; checksum исходного образа
-сходится. Каждый Ghidra-импорт временный/read-only. Изменённый образ
-существует только в памяти эмулятора, КС в нём не пересчитывается,
-файл прошивки не сохраняется. Сохраняемые результаты — JSON,
-[layouts.json](layouts.json) и этот отчёт.
+**1058 scenarios passed**, including 1016 application scenarios and 42 MOV/PSW scenarios.
+For the recipe variant of each experiment, the emulator loads the complete
+existing set of 117 ROM writes. Diagnostic classes are treated separately
+from application calibrations. The DTC cache was not reinvestigated.
 
-## Состав набора
+Run `uv run python tools/verify_b120_dk1_effect.py` to reproduce the tests.
+The `--headless` option is available. The runner checks the SHA-256 of
+`images/stock_public_797/B120EQ16.bin` and the original bytes of all 117
+entries. The original image checksum matches. Each Ghidra import is
+temporary and read-only. The modified image exists only in emulator memory.
+Its checksum is not recalculated and no firmware file is saved. The
+persisted results consist of JSON, [layouts.json](layouts.json) and this report.
 
-117 записей адресов =87 реально меняющихся байтов +30 no-op.
-Все30 no-op находятся в правках карты.
+## Contents of the set
 
-| Группа | Адреса | Записей | Установленное действие |
+The 117 entries change 87 bytes and include 30 no-ops. All 30 no-ops
+are map edits.
+
+| Group | Addresses | Entries | Observed effect |
 |---|---|---|---|
-| Диагностические классы | B99FE+11/12/17/18/27/32/46 | 7 | 3→0, прежний table/cache-анализ используется без повторения |
-| Карта u8 12×16 | B1BFE..B1CBD | 77 | После рецепта все192 ячейки равны128 |
-| Кривая u8 10точек | B1AED..B1AF6 | 10 | Все выходы0 |
-| Кривая u8 8точек | B0B5C..B0B63 | 8 | 133→0 во всех точках |
-| Кривая u8 8точек | B0B6D..B0B74 | 8 | 3→0 во всех точках |
-| Конфигурационные поля | B834D, B834E, B8365 | 3 | Биты ROM→RAM; блокировка найденного sample-transfer пути |
-| Отдельный порог | B9845 | 1 | 144→255 в gate перед кривой B1AE2 |
-| Другие пороги | B0B76, B0B7A, B0B7B | 3 | Sticky RAM-бит и два byte-гистерезиса |
+| Diagnostic classes | B99FE+11/12/17/18/27/32/46 | 7 | 3→0, reusing the previous table/cache analysis |
+| u8 map, 12×16 | B1BFE..B1CBD | 77 | All 192 cells equal 128 after applying the recipe |
+| u8 curve, 10 points | B1AED..B1AF6 | 10 | All outputs are 0 |
+| u8 curve, 8 points | B0B5C..B0B63 | 8 | 133→0 at every point |
+| u8 curve, 8 points | B0B6D..B0B74 | 8 | 3→0 at every point |
+| Configuration fields | B834D, B834E, B8365 | 3 | ROM→RAM bits block the identified sample transfer path |
+| Separate threshold | B9845 | 1 | 144→255 at the gate before curve B1AE2 |
+| Other thresholds | B0B76, B0B7A, B0B7B | 3 | One sticky RAM bit and two byte-wide hysteresis tests |
 
-Классификация покрывает все117 записей ровно один раз. Получается
-7 классов и110 приложенческих записей; для всех приложенческих групп
-найдены и исполнены перечисленные ниже реальные потребители.
-Это не означает, что исследованы все потребители каждого поля.
+Each of the 117 entries occurs in exactly one group. There are 7 class
+entries and 110 application entries. The native consumers listed below
+were identified and executed for every application group. Other consumers
+of each field may exist.
 
-## Измеренные layout: одна карта и три однoмерные кривые
+## Measured layouts of one map and three one-dimensional curves
 
-Структуры установлены по параметрам вызова, native-разрядности чтения
-и исполнению lookup-helper, а не только по похожим числам.
-Назначения и физические единицы остаются unknown.
+Call arguments, native read widths and execution of the lookup helpers
+establish the structures independently of numerical resemblance.
+Their purposes and physical units remain unknown.
 
-| Структура | Header/count | Ось | Data | Типы |
+| Structure | Header/count | Axis | Data | Types |
 |---|---|---|---|---|
-| Строки карты | B00C8 =12 | B00C9..B00D4 | — | count u8, axis[12] u8 |
-| Столбцы карты | B0090 =16 | B0091..B00A0 | — | count u8, axis[16] u8 |
-| Карта | Два отдельных compact axis-блока | Указанные выше | B1BFE..B1CBD | values[12][16] u8, row stride16 |
-| Кривая A | B0B53 =8 | B0B54..B0B5B | B0B5C..B0B63 | count u8, axis u8, values u8 |
-| Кривая B | B0B64 =8 | B0B65..B0B6C | B0B6D..B0B74 | count u8, axis u8, values u8 |
-| Кривая C | B1AE2 =10 | B1AE3..B1AEC | B1AED..B1AF6 | count u8, axis u8, values u8 |
+| Map rows | B00C8 =12 | B00C9..B00D4 | — | count u8, axis[12] u8 |
+| Map columns | B0090 =16 | B0091..B00A0 | — | count u8, axis[16] u8 |
+| Map | Two separate compact axis blocks | As above | B1BFE..B1CBD | values[12][16] u8, row stride 16 |
+| Curve A | B0B53 =8 | B0B54..B0B5B | B0B5C..B0B63 | count u8, axis u8, values u8 |
+| Curve B | B0B64 =8 | B0B65..B0B6C | B0B6D..B0B74 | count u8, axis u8, values u8 |
+| Curve C | B1AE2 =10 | B1AE3..B1AEC | B1AED..B1AF6 | count u8, axis u8, values u8 |
 
-Оси карты физически раздельные: здесь нет непрерывного ST10-descriptor
-из двух far-pointer и pointer на data. Caller передаёт data B1BFE через
-r12/r13 и count столбцов B0090 через r14/r15. Два предыдущих writer
-вычисляют packed Q8 index/fraction и сохраняют в F41E0/F41E8.
-Native helper221F6 читает u8 count/axis и формирует index<<8|fraction.
-Native helper2351C читает values через MOVB и MOVBZ: данные unsigned u8.
-Интерполяция использует целочисленные signed разности и Q8-доли.
-Строковый индекс берётся из F41E8 (сырой источник F85D), столбцовый —
-из F41E0 (сырой источник F8A0).
+The map axes are physically separate. There is no contiguous ST10 descriptor
+containing two far pointers and a data pointer. The caller passes the data
+address B1BFE via r12/r13 and the column count address B0090 via r14/r15.
+Two preceding writers compute packed Q8 index/fraction pairs and store
+them at F41E0/F41E8. Native helper 221F6 reads the u8 count and axis and
+forms `index<<8|fraction`. Native helper 2351C reads values using MOVB
+and MOVBZ, establishing unsigned u8 data. Interpolation uses signed
+integer differences and Q8 fractions. The row index comes from F41E8
+(raw source F85D) and the column index from F41E0 (raw source F8A0).
 
-Три одномерные кривые используют compact layout:
+The three one-dimensional curves use the compact layout
 `u8 count; u8 axis[count]; u8 values[count]`.
-Helper22590 читает count, ось и values через MOVB/MOVBZ; endpoints
-ограничиваются границами оси. Axis-векторы и ссылки на helpers сохранены
-в layouts.json. Четвёртая одномерная кривая этими правками не установлена.
-Есть другая карта B1B3E..B1BFD, использующая тот же формат осей через
-отдельный caller3C100, но набор ДК1 её не правит и она здесь не исполняется.
+Helper 22590 reads the count, axis and values using MOVB/MOVBZ and clamps
+at the axis endpoints. The axis vectors and helper references are in
+`layouts.json`. The edits do not establish a fourth one-dimensional curve.
+Another map at B1B3E..B1BFD uses the same axis format through a separate
+caller at 3C100. The DK1 set leaves it unchanged and this run does not execute it.
 
-## Кратчайшая композиция до RAM и арифметического потребителя
+## Shortest chain to RAM and an arithmetic consumer
 
-Исполнены реальные участки:
+The following native segments ran in sequence.
 
 ```text
 F8A0/F85D
@@ -81,128 +83,134 @@ F8A0/F85D
   -> F42FC
 ```
 
-Между writer и потребителями PC переносится явно; CALLS/RETS к helpers
-проверяются и заменяются явными PC-мостами. Между этими стадиями значения
-в RAM/регистрах не подменяются. Но исходные F8A0/F85D, F42FA и входной r9
-синтетические; их физическое происхождение не установлено.
+The runner transfers the PC explicitly between writers and consumers.
+It checks CALLS/RETS for helpers and replaces them with explicit PC transfers.
+No RAM or register values are substituted between these stages. The initial
+F8A0/F85D, F42FA and incoming r9 are synthetic. Their physical origins
+remain unknown.
 
-Пример при F85D=107, F8A0=155, F42FA=8000 hex, входном r9=1000 hex:
+Example with F85D=107, F8A0=155, F42FA=8000 hex and incoming r9=1000 hex.
 
-| Вариант | Lookup byte | F42FE | F42FC |
+| Variant | Lookup byte | F42FE | F42FC |
 |---|---|---|---|
-| stock | 104 | 3328 | 7424 |
-| full117 recipe | 128 | 4096 | 8192 |
+| Stock | 104 | 3328 | 7424 |
+| Full 117-entry recipe | 128 | 4096 | 8192 |
 
-Здесь128 — **доказанный ноль добавочного члена в этой арифметике**:
-следующий helper21140 вычитает4096 из F42FE; при raw128 разность0.
-Helper212E4 масштабирует signed разность, поэтому0 остаётся0 при любом
-масштабе. Далее code складывает результат с4096 и входным r9 с насыщением.
-Нельзя называть128 физической lambda1.0 или доказательством выключенного
-closed-loop только из этого.
+Here 128 **provably makes the additive term zero in this calculation**.
+The next helper, 21140, subtracts 4096 from F42FE. At raw 128 the
+difference is 0. Helper 212E4 scales the signed difference, so 0 remains
+0 for any scale. The code then adds 4096 and incoming r9 with saturation.
+This alone cannot establish that 128 represents physical lambda 1.0 or
+that closed-loop control is disabled.
 
-406 композиций проверяют все192 узла, девять внутренних точек и два
-clamp-профиля на stock/recipe. Независимая модель включает оба Q8 axis
-writer и целочисленную билинейную интерполяцию с округлением signed
-разностей вниз. Проверены всё F0000..F7FFF с ожидаемыми RAM-изменениями,
-восстановление r0 и изолированное стековое окно.
+The 406 combined runs cover all 192 nodes, nine interior points and two
+clamping profiles on both stock and recipe variants. The independent model
+includes both Q8 axis writers and integer bilinear interpolation with
+signed differences rounded down. Checks covered the entire F0000..F7FFF
+range against expected RAM changes, restoration of r0 and an isolated
+stack window.
 
-Ещё30 композиций проверяют исходное/нулевое delta и арифметический выход
-при F42FA=0/1/4000/8000/FFFF hex и r9=0/1000/FFFF hex. Это проверка
-неизвестных числовых операндов, а не присвоение им физических единиц.
+Another 30 runs check the original and zero deltas and the arithmetic
+output for F42FA=0/1/4000/8000/FFFF hex and r9=0/1000/FFFF hex. These
+tests exercise unknown numeric operands without assigning physical units.
 
-## Другие приложенческие потребители
+## Other application consumers
 
-### B0B53: постоянное RAM-значение
+### B0B53 constant RAM value
 
-3516C..35180 вызывает22590 с raw-входом из F031D и сохраняет результат
-в F0203. В стоке все восемь точек133, в рецепте0. Проверены все узлы
-и границы raw0/255: 20 stock/recipe сценариев. Последующая роль F0203
-этим опытом не установлена.
+3516C..35180 calls 22590 with raw input from F031D and stores the result
+at F0203. All eight points equal 133 on stock and 0 under the recipe.
+The 20 stock/recipe scenarios cover every node and the raw limits 0/255.
+The downstream role of F0203 remains unknown.
 
-### B0B64: compare/countdown/sticky bit
+### B0B64 comparison, countdown and sticky bit
 
-353C6..35406 вызывает22590 с F8A0, сравнивает результат с raw F85D:
+353C6..35406 calls 22590 with F8A0 and compares the result with raw F85D.
 
-- когда F85D > threshold, положительный F0201 уменьшается; при исходном
-  F0201=0 ставится F01FE.7;
-- иначе F01FE.7 снимается, F0201 загружается из ROM B0B7E.
+- When F85D > threshold, a positive F0201 decrements. An initial F0201=0
+  sets F01FE.7.
+- Otherwise the code clears F01FE.7 and reloads F0201 from ROM B0B7E.
 
-С threshold3→0 сравнение становится истинным для любого положительного
-u8 F85D. Это не тождественный ноль F01FE.7: при F85D>0 и нулевом
-счётчике recipe-путь может поставить этот RAM-бит. Назначение бита неизвестно,
-поэтому это не объявляется сохранением lambda-регулирования/ошибкой набора.
-192 сценария: шесть raw-входов кривой, четыре compare-входа, счётчик0/2,
-прежний бит0/1, stock/recipe; полное RAM-окно сверено.
+Changing the threshold from 3→0 makes the comparison true for any positive
+u8 F85D. This does not force F01FE.7 to zero. With F85D>0 and a zero
+counter, the recipe path can set this RAM bit. Its purpose is unknown.
+This observation establishes neither continued lambda control nor a defect
+in the set. The 192 scenarios cover six raw curve inputs, four comparison
+inputs, counter 0/2, previous bit 0/1 and stock/recipe variants. The entire
+RAM window was checked.
 
-### B1AE2 вместе с B9845
+### B1AE2 and B9845
 
-Непрерывный 39AC2..39B12 сначала проверяет FD10.7 и raw F031D >= B9845,
-потом вызывает22590 с F8A0 и сравнивает выход с F0292. При пройденных
-сравнениях и FD36.13=1 нулевой F0FBE ставит FD4A.2, положительный
-F0FBE уменьшается с сохранением прежнего флага. Неуспех снимает FD4A.2
-и загружает F0FBE из ROM B9846.
+The continuous segment 39AC2..39B12 first checks FD10.7 and raw
+F031D >= B9845, then calls 22590 with F8A0 and compares its output with
+F0292. When the comparisons pass and FD36.13=1, zero F0FBE sets FD4A.2.
+Positive F0FBE decrements and retains the previous flag. Failure clears
+FD4A.2 and reloads F0FBE from ROM B9846.
 
-Полный рецепт делает B9845=255 и кривую0. Для прохождения нужны
-F031D=255 и F0292=0. При этих синтетических значениях и нулевом счётчике
-FD4A.2 всё ещё может стать1; реальная достижимость таких значений неизвестна.
-Проверено240 сценариев с stock/recipe, двумя концами кривой, тремя raw
-значениями вокруг threshold144/255, пятью сравниваемыми величинами,
-двумя счётчиками и прежним флагом0/1. Это условная сеть RAM-флагов,
-не установленная физическая функция ДК1.
+The full recipe sets B9845=255 and the curve to 0. Passing requires
+F031D=255 and F0292=0. With these synthetic values and a zero counter,
+FD4A.2 can still become 1. Whether those values are reachable in practice
+is unknown. The 240 scenarios cover stock/recipe, both curve endpoints,
+three raw values around thresholds 144/255, five comparison values, two
+counter values and previous flag 0/1. These results establish conditional
+RAM flag behavior. The physical DK1 function remains unknown.
 
 ### B0B76, B0B7A/B
 
-351E0..35200 при FD0E.13=1 копирует F0321 в F4094. Если источник меньше
-B0B76, он **ставит** sticky F01FE.2, иначе сохраняет прежний бит.
-0→255 позволяет поставить его при raw0..254; raw255 сохраняет историю.
+With FD0E.13=1, 351E0..35200 copies F0321 to F4094. If the source is below
+B0B76, it **sets** sticky bit F01FE.2. Otherwise it retains the previous
+bit. The change 0→255 allows raw 0..254 to set the bit. Raw 255 retains
+its previous state.
 
-35268..352D8 выполняет два гистерезиса над F031D, сохраняя биты0/1 F0204.
-Верхняя граница = sat_u8(threshold+B0B51), нижняя = threshold.
-При input>=upper бит ставится, при input<lower снимается, середина
-сохраняет историю. threshold111→255 делает оба бита равными условию
-raw==255. Итого104 сценария с явными граничными значениями и историей.
-Физическое значение этих прикладных битов не присваивается.
+35268..352D8 runs two hysteresis tests on F031D and stores bits 0/1 of F0204.
+The upper limit is `sat_u8(threshold+B0B51)` and the lower limit is the
+threshold. At input>=upper the bit is set, at input<lower it is cleared
+and in between it retains its previous state. Changing the threshold
+111→255 makes both bits equal to the condition `raw==255`. The 104 scenarios
+include explicit boundary values and prior states. No physical meaning
+is assigned to these application bits.
 
-### Три конфигурационных поля
+### Three configuration fields
 
-Native initializer96018..96092 переносит биты B8365 в FD0A:
-bit0→FD0A.9, bit1→FD0A.7, далее bits2..7→.3/.5/.10/.8/.4/.6.
-3→0 снимает первые два; остальные исходно0. Потребители961E8..96202
-и96232..9624C переносят младшие биты B834D/E в F07F0.6/F07F2.8.
+Native initializer 96018..96092 transfers B8365 bits to FD0A,
+mapping bit 0→FD0A.9, bit 1→FD0A.7 and bits 2..7→.3/.5/.10/.8/.4/.6.
+The change 3→0 clears the first two bits. The rest were initially 0.
+Consumers 961E8..96202 and 96232..9624C copy the low bits of B834D/E
+to F07F0.6/F07F2.8.
 
-После реального исполнения initializer выполнен native sample-transfer
-2FC2C..2FC8C. FD0A.7 и FD0A.9 разрешают две последовательные операции
-со счётчиком F866, snapshots F868/F86A и F0D22/F0D24. Под полным рецептом
-оба перехода обходятся: счётчик и snapshots сохраняются. Это доказанное
-блокирование найденного RAM-transfer пути, а не полная проверка всех
-ветвей крупных обработчиков или физической адаптации.
-24 сценария проверяют сохранение прочих битов, счётчики0/1/2 и положение
-сравниваемого источника0/1/2. Не повторяется диагностический cache.
+The native sample transfer at 2FC2C..2FC8C ran after the actual initializer.
+FD0A.7 and FD0A.9 enable two sequential operations involving counter F866
+and snapshots F868/F86A and F0D22/F0D24. The full recipe skips both
+operations, preserving the counter and snapshots. This proves that the
+identified RAM transfer path is blocked. It leaves other branches of
+large handlers and physical adaptation unverified. The 24 scenarios
+cover preservation of unrelated bits, counters 0/1/2 and comparison
+source positions 0/1/2. The diagnostic cache was not retested.
 
-## Ограничения и точный следующий блокер
+## Limits and next blocker
 
-Проверка покрывает реальные потребители всех110 приложенческих записей,
-но не доказывает полное отключение ДК1. Для map/curve slices full117 ROM
-загружен, однако весь общий initializer и вызывающий контроллер перед
-каждой ветвью не исполняются: некоторые пути могут не достигаться после
-конфигурационных изменений. Порядок вызовов и runtime DPP могут отличаться.
+The tests cover actual consumers of all 110 application entries but do
+not prove complete DK1 deactivation. The map and curve runs load the
+full 117-entry ROM changes without executing the entire shared initializer
+and calling controller before every branch. Some paths may become
+unreachable after configuration changes. Call order and runtime DPP
+values may differ.
 
-DPP0..3=2E/2F/3C/3 установлены исполнением startup258..268, затем callback
-читает реальные SFR DPP при каждом обращении. Это подтверждает выбранный
-startup-контекст, не все runtime-состояния. r0-стек изолирован напрямую,
-аппаратные CALLS/RETS не моделируются. Прерывания, transport, датчики,
-форсунки и двигатель не эмулируются.
+Executing startup 258..268 sets DPP0..3=2E/2F/3C/3. A callback then reads
+the actual DPP SFRs on every access. This confirms the selected startup
+context only. The r0 stack is isolated directly. Hardware CALLS/RETS,
+interrupts, transport, sensors, injectors and the engine are not emulated.
 
-Чтобы назвать найденный эффект lambda/адаптацией, нужны источники и
-физический смысл F8A0/F85D/F031D/F0292/F42FA, определение входного r9
-до3C18A и потребитель F42FC до измеримого исполнительного/разрешающего
-результата. Сейчас установлены форматы, raw baseline4096, удаление
-арифметического члена, несколько RAM-выходов и условные флаги.
-Названия «лямбда», «обогащение», «топливная коррекция» этим полям пока
-не присваиваются. Сохранять purpose=unknown в каталоге.
+A lambda or adaptation interpretation requires identifying the sources
+and physical meaning of F8A0/F85D/F031D/F0292/F42FA, the definition of
+incoming r9 before 3C18A and the consumer of F42FC through to a measurable
+actuator or enable output. The established results are the layouts, raw
+baseline 4096, removal of an arithmetic term, several RAM outputs and
+conditional flags. The fields remain unlabelled as lambda, enrichment
+or fuel correction. Keep `purpose=unknown` in the catalog.
 
-Не повышать полный набор до semantic verified по одному RAM-выходу;
-не объявлять его ошибочным из-за условного ненулевого RAM-бита.
-Общие src/builders/maps/source/DB, образы и Ghidra installation не менялись.
-Текущий pytest:147 passed, без пропусков; runner компилируется,
-whitespace-проверка пройдена.
+Do not promote the entire set to `semantic verified` based on a single
+RAM output or classify it as defective based on a conditional nonzero RAM bit.
+Shared src/builders/maps/source/DB, images and the Ghidra installation
+were unchanged. At the time of the report, pytest had 147 passes and no
+skips. The runner compiled and the whitespace check passed.

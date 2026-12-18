@@ -1,28 +1,54 @@
-# Два блока записей при индексировании ближней базы
+# Two record blocks indexed from a near base
 
-В штатном коде первое слово используется в [проверках равенства, определяющих ветвь](RECORD_HEADER_USES.md). Для первого чтения общего потребителя установлены [две развилки выбора базы и значения индексов](ROM_BASE_CHOICE.md).
+English · [Русский](INDEXED_ROM_RECORDS.ru.md)
 
-В B120EQ16 константы, записываемые в рабочее слово 0x9156, при стартовых DPP указывают на соседние блоки 0xBC236 и 0xBC290. Между их началами ровно 90 байт. В каждом блоке пять записей по 18 байт. Смещение пары в записи согласуется с вычислением в девяти площадках из [разбора базы](INDIRECT_GRID_BASES.md): два байта до первой пары, четыре байта на столбец и 18 на строку.
+Stock code uses the first word in [equality checks that select a
+branch](RECORD_HEADER_USES.md). For the shared consumer's first read, [two base selection
+branches and index values](ROM_BASE_CHOICE.md) have been identified.
 
-У пяти записей первые слова равны 2, 2, 2, 2, 3. Дальше в каждой лежат четыре пары из двух слов. Например, первая пара в 0xBC238 содержит 0x7764 и 0x000A. В обоих блоках второе слово каждой пары равно 0x000A, первые слова чётные и лежат в 0x7260…0x784E. На том же шаге в 0xBC224 перед первым блоком и в 0xBC2EA за вторым формат меняется. Так устанавливаются границы повторяющихся записей. Значение первого слова как счётчика и допустимые во время работы индексы остаются неизвестными.
+In B120EQ16 with startup DPPs, constants written to working word 0x9156 point to adjacent
+blocks 0xBC236 and 0xBC290. Their starts are exactly 90 bytes apart. Each block has five
+18-byte records. The pair offset within a record agrees with calculations at nine sites from
+the [base analysis](INDIRECT_GRID_BASES.md), with two bytes before the first pair, four bytes
+per column and 18 per row.
 
-На 42 SHA проверены 420 записей и 1680 пар. Ни одно положение пары не совпало с известным калибровочным слотом или началом данных, проверенным по такому слоту в том же образе. Записанные пары выходят за формат калибровочных указателей этих векторов: смещение превышает 0x3FFF, а страницы калибровок здесь 0x2C и 0x2D. При интерпретации двух слов как «сегмент 0x0A и смещение» также нет совпадений с реестром. Достаточных оснований добавить новый калибровочный дескриптор нет. Адресаты пар для этой проверки не требовались.
+The five records begin with words 2, 2, 2, 2, 3. Each then contains four pairs of words. For
+example, the first pair at 0xBC238 holds 0x7764 and 0x000A. In both blocks every second word is
+0x000A, while first words are even and lie in 0x7260…0x784E. At the same stride, the format
+changes at 0xBC224 before the first block and 0xBC2EA after the second. This establishes the
+bounds of the repeating records. Whether the first word is a count and which indices are valid
+at runtime remain unknown.
 
-## Где выбор базы меняет прочитанные слова
+Across 42 SHAs, checks covered 420 records and 1680 pairs. No pair position matched a known
+calibration slot or a data start verified through such a slot in the same image. Stored pairs
+fall outside the calibration pointer format of these vectors. The offset exceeds 0x3FFF and the
+calibration pages here are 0x2C and 0x2D. Interpreting the words as segment 0x0A and offset
+also yielded no inventory matches. Evidence is insufficient to add a calibration descriptor.
+The check required no identification of pair targets.
 
-Сравнение выполнено для каждой допустимой пары индексов отдельно внутри своего SHA. Во всех 42 образах одни и те же 17 из 20 позиций содержат побайтно одинаковые пары слов в обоих блоках. Различия обнаружены только в трёх позициях (нумерация с нуля).
+## Where base selection changes the words read
 
-| Строка | Столбцы с различием |
+Each valid index pair was compared separately within its SHA. In all 42 images the same 17 of
+20 positions hold byte-identical word pairs in both blocks. Only three positions differ, using
+zero-based indices.
+
+| Row | Columns with differences |
 | ---: | --- |
-| 0 | Нет |
+| 0 | None |
 | 1 | 2 |
-| 2 | Нет |
-| 3 | Нет |
-| 4 | 0 и 3 |
+| 2 | None |
+| 3 | None |
+| 4 | 0 and 3 |
 
-В 840 сравнениях получено 714 совпадений и 126 различий. В частности, при установленном столбце 0 знание базы влияет на пару слов только в строке 4. Для доказанного первого чтения с обоими нулевыми индексами значения пары совпадают на каждом SHA. Адреса двух чтений при этом различаются на 90 байтов. Сравнение относится к двум установленным базам и одинаковым индексам в диапазонах строк 0…4 и столбцов 0…3. Оно не определяет, какая ветвь выполняется в работающем ЭБУ. [Отпечатки образов, базы и отличающиеся позиции](record_pair_comparison.json)
+Of 840 comparisons, 714 matched and 126 differed. In particular, with column 0 established, the
+base affects the pair only in row 4. For the verified first read with both indices zero, pair
+values match on every SHA despite the 90-byte difference in read addresses. This comparison
+applies to the two established bases and equal indices within rows 0…4 and columns 0…3. It
+cannot determine which branch runs on a working ECU. [Image fingerprints, bases and differing
+positions](record_pair_comparison.json)
 
-Из корня проекта команда печатает базы и диапазоны первых слов по отдельным SHA и проверяет соседние записи, обе базы и калибровочные слоты по заводским байтам.
+Run from the project root to print bases and first word ranges per SHA and check adjacent
+records, both bases and calibration slots against factory bytes.
 
 ```sh
 uv run python tools/audit_797_indexed_rom_records.py

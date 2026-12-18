@@ -1,51 +1,41 @@
-# I414DA01 · положение педали по двум каналам АЦП
+# I414DA01 · Pedal position from two ADC channels
 
-По диагностике М74 каналы АЦП 4 и 3 соответствуют двум датчикам педали.
-Карты 0x890CA и 0x8AF60 используют [предыдущий принятый код E00DC9](i414_speed.md).
-В таблице 0x8B638 вход другой. Здесь программа сравнивает два показания
-до их объединения. Шкала нажатия в процентах и распиновка предсерийного блока неизвестны.
-Проверки на стенде не проводились.
+English · [Русский](i414_adc_faults.ru.md)
 
-## Как отличить педаль от заслонки
+The M74 diagnostic manual assigns ADC channels 4 and 3 to the two pedal sensors. Maps 0x890CA and 0x8AF60 use the [last accepted value E00DC9](i414_speed.md). Table 0x8B638 compares the sensor readings before the ECU combines them. The pedal travel scale in percent and the prototype ECU pinout remain unknown. No bench tests were performed.
 
-| Пара и ветвь в I414DA01 | Входы проверки | Слова состояния и заводские коды |
+## Distinguishing the pedal from the throttle
+
+| Pair and branch in I414DA01 | Inputs checked | Status words and factory codes |
 |---|---|---|
-| Дорожка A педали, АЦП 4 | C37828 → E0070E. Ещё одно чтение АЦП 4 питает E00B72 → E00DC3 | E0301A, индекс 13 · P2122 (низкий уровень), P2123 (высокий), P2138 (расхождение) |
-| Дорожка B педали, АЦП 3 | C37838 → E00710. Повторное чтение АЦП 3 питает E00B70 → E00DC2 | E0301C, индекс 14 · P2127 (низкий уровень), P2128 (высокий) |
-| Отдельная пара положения заслонки, АЦП 10 и 11 | C34496 → E00738, C344BA → E00736 | E03002, индекс 1 · P0122/P0123/P2135. E03004, индекс 2 · P0222/P0223 |
-| Дополнительный контроль в процедуре выбора E00DC6 | На C383C0…C383CA процедура получает слово E0305A. По C3867C возвращает изменённое слово, затем сохраняет новый E00DC6 | Для индекса 45 селектор четвёртой таблицы возвращает P1388. У трёх остальных селекторов — 0xFFFF |
+| Pedal track A, ADC 4 | C37828 → E0070E. Another reading of ADC 4 feeds E00B72 → E00DC3 | E0301A, index 13 · P2122 (low), P2123 (high), P2138 (difference) |
+| Pedal track B, ADC 3 | C37838 → E00710. Re-reading ADC 3 feeds E00B70 → E00DC2 | E0301C, index 14 · P2127 (low), P2128 (high) |
+| Separate throttle position pair, ADC 10 and 11 | C34496 → E00738, C344BA → E00736 | E03002, index 1 · P0122/P0123/P2135. E03004, index 2 · P0222/P0223 |
+| Additional control in the E00DC6 selection procedure | In C383C0…C383CA, the procedure gets the word E0305A. C3867C returns the modified word, then saves the new E00DC6 | For index 45, the fourth table selector returns P1388. The other three selectors have 0xFFFF |
 
-Названия дорожек привязаны к диагностическим картам серийного М74 для 16-клапанных LADA Granta и Kalina 2. В них P2122 и P2127 относятся к дорожкам A и B педали, P2138 сравнивает A/2 с B, P2135 относится к заслонке. Карта P1388 описывает дополнительную проверку соотношения сигналов педали в мониторинге привода. Для прототипа отдельно проверены номера каналов АЦП, соотношение, программные адреса и результат перевода кода. Технологическая инструкция 2014 года описывает серийный контроллер. [ТИ ИТЦ АВТО 3100.25100.12052, карты P2122, P2127, P2138, P2135 и P1388](https://ru.scribd.com/document/1100664672/58-Elektronnaia-sistema-upravleniia-16-klapannym-dvigatelem-avtomobilei-LADA-GRANTA-LADA-KALINA-2-s-kontrollerom-M74-ustroistvo-i-diagnostika-pdf)
+Track names are tied to the diagnostic charts of the production M74 for the 16-valve LADA Granta and Kalina 2. In them, P2122 and P2127 belong to the pedal tracks A and B, P2138 compares A/2 to B, P2135 refers to the throttle. The P1388 chart describes an additional check of the pedal signal ratio in drive monitoring. For the prototype, the ADC channel numbers, ratio, program addresses and the result of the code translation were separately checked. The 2014 service manual describes the production controller. [TI ITC AVTO 3100.25100.12052 maps P2122, P2127, P2138, P2135 and P1388](https://ru.scribd.com/document/1100664672/58-Elektronnaia-sistema-upravleniia-16-klapannym-dvigatelem-avtomobilei-LADA-GRANTA-LADA-KALINA-2-s-kontrollerom-M74-ustroistvo-i-diagnostika-pdf)
 
-## Что устанавливает код прототипа
+## Prototype fault conditions
 
-При заводском байте 1 по 0x8049C участок C37826…C37844 записывает АЦП 4 в E0070E, АЦП 3 в E00710. При достигнутых порогах счётчиков канал 4 устанавливает тип низкого уровня при значениях **меньше 92**, высокого — **выше 979**. Для канала 3 границы — **меньше 33** и **выше 489**. Равенство границе во всех четырёх случаях остаётся в диапазоне. Сигналы сравниваются раздельно в C1C89A…C1C8E2 и формируют разные типы в словах E0301A/E0301C.
+With the stock value 1 at 0x8049C, C37826…C37844 stores ADC 4 in E0070E and ADC 3 in E00710. Once the counters reach their thresholds, channel 4 reports a low signal **below 92** and a high signal **above 979**. Channel 3 reports low **below 33** and high **above 489**. All four limits are inclusive for valid readings. C1C89A…C1C8E2 compares the two signals separately and sets distinct fault types in E0301A/E0301C.
 
-## Кривая 0x8B638 и P2138
+## Curve 0x8B638 and P2138
 
-На C1C854 сигнал A (АЦП 4) делится на два с отбрасыванием остатка.
-Меньшее из результата и B (АЦП 3) задаёт X при вызове C50B94 на C1C886.
-Дескриптор 0x834EC задаёт пять пар слов без знака.
+C1C854 divides signal A (ADC 4) by two, discarding the remainder. The smaller of this result and B (ADC 3) supplies X for the call to C50B94 at C1C886. Descriptor 0x834EC specifies five pairs of unsigned words.
 
-| X по 0x8B6F6 | 116 | 175 | 176 | 295 | 296 |
+| X at 0x8B6F6 | 116 | 175 | 176 | 295 | 296 |
 |---|---|---|---|---|---|
-| Допуск по 0x8B638 | 37 | 37 | 67 | 67 | 154 |
+| Tolerance at 0x8B638 | 37 | 37 | 67 | 67 | 154 |
 
-Для сравнения каждый из двух кодов поднимается минимум до 104.
-При X = 116 разность 37 допустима, 38 превышает порог. Например, при
-B = 116 и A = 306 или 307 признак сброшен, при A = 308 установлен.
-Флаги и индивидуальные пределы тоже участвуют в проверке C1C8E2…C1C908.
-После подтверждения C1CF56…C1CF66 ставит в E0301A тип для P2138.
+The comparison clamps both codes to a minimum of 104. For X = 116, a difference of 37 is acceptable and 38 exceeds the threshold. For example, with B = 116 the flag is clear for A = 306 or 307 and set for A = 308. C1C8E2…C1C908 also checks flags and individual limits. On confirmation, C1CF56…C1CF66 sets the P2138 fault type in E0301A.
 
-В [отдельной паре АЦП 10/11](i414_dual.md) при заводском байте 1
-по 0x80274 значение ниже 51 устанавливает тип низкого уровня в других
-словах E03002/E03004. Индексы проверены штатным транслятором C52A2E…C52A66.
+For the [separate ADC 10/11 pair](i414_dual.md), with 1 at 0x80274, a reading below 51 sets a low-signal fault type in different words, E03002/E03004. The firmware routine at C52A2E…C52A66 confirmed the indices.
 
-Есть и прямое сравнение двух вычислений. C3D7EE…C3D896 складывает результат в три отдельных слова. E00B66 получает модуль разности между удвоенным E00DC2 и E00710, E00B64 — между учетверённым E00DC3 и E0070E, E00B50 — между учетверённым E00DC9 и E00800. Проверены умеренные значения, где разность помещается в знаковое слово. E00800 формируется в процедуре оценки той же пары по C1CD30. Каналы читаются в разных участках программы. Равенство значений при двух реальных последовательных измерениях не предполагается.
+C3D7EE…C3D896 also compares the two calculations directly. It stores three absolute differences in separate words. E00B66 receives the difference between twice E00DC2 and E00710, E00B64 between four times E00DC3 and E0070E, and E00B50 between four times E00DC9 and E00800. Tests used moderate values for which the difference fits in a signed word. C1CD30 computes E00800 when evaluating the same pair. The program samples the channels at different points, so the test makes no assumption that successive physical readings are equal.
 
-## Воспроизведение
+## Reproduction
 
-В Ghidra 12.1.4 с модулем C166, из корня проекта выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -55,6 +45,6 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414AdcFaults.java
 ```
 
-[Верификатор](../../tools/ghidra/VerifyI414AdcFaults.java) проверяет полный SHA-256. Он подставляет результаты АЦП в регистр возврата, исполняет ветви с заводскими порогами, 36 пограничных комбинаций для АЦП 3/4, 79 проверок согласованности, девять отрицательных контролей АЦП 10/11 и 16 примеров независимой сверки. Для проверки транслятора в RAM эмулятора отдельно задаются четыре селектора для пяти индексов. В тестах фиксации состояния счётчики подготовлены на пороге подтверждения. Это проверка типа состояния, без воспроизведения срока регистрации или хранения кода целиком. Для сравнения по R0 ось допуска продублирована по короткому адресу 0xB6F6 в памяти эмулятора.
+The [verifier](../../tools/ghidra/VerifyI414AdcFaults.java) checks the full SHA-256 and injects ADC readings into the return register. It executes branches with stock thresholds for 36 ADC 3/4 boundary combinations, 79 correlation checks, nine negative ADC 10/11 cases and 16 independent cross-checks. The code lookup test sets four selectors separately for each of five indices in emulated RAM. Fault-state tests start the counters at the confirmation threshold. They verify the fault type only. They do not reproduce the registration delay or storage of the full code. For comparison via R0, the emulator duplicates the tolerance axis at the short address 0xB6F6.
 
-Контрольная строка — `I414_ADC_FAULTS_OK channels=36 residuals=16 selectors=20 correlation=79 negative_pair=9`.
+Expected output is `I414_ADC_FAULTS_OK channels=36 residuals=16 selectors=20 correlation=79 negative_pair=9`.

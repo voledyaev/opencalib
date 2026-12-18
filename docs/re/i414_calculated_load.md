@@ -1,37 +1,39 @@
-# I414DA01 · из слова BC02 рассчитывается передаваемая нагрузка двигателя
+# I414DA01 · Engine load reported from word BC02
 
-В предсерийном М74 **слово BC02 служит источником расчётной нагрузки двигателя PID 04**. Для тех осей, куда интерполятору действительно передаётся BC02, подтверждена подпись **«Расчётная нагрузка, внутренний код BC02»**. В подсказке можно приводить соответствующий процент PID 04 на конкретном узле. Пересчёт ступенчатый, с переполнением. Процент PID 04 сам по себе не устанавливает размерность внутренней величины в терминах давления, массы или наполнения. [Происхождение BC02](i414_axis_state.md) · [Чтение байта для PID 04](i414_air_temperature.md)
+English · [Русский](i414_calculated_load.ru.md)
 
-## Значение PID 04
+In pre-production M74, **word BC02 supplies the calculated engine load for PID 04**. Axes that pass BC02 directly to the interpolator can use the label **Calculated load, internal code BC02**. A tooltip can show the equivalent PID 04 percentage at each node. The conversion is stepwise and can wrap. The PID 04 percentage alone cannot identify the physical units of the internal signal in terms of pressure, mass or cylinder filling. [Origin of BC02](i414_axis_state.md) · [PID 04 byte read](i414_air_temperature.md)
 
-На C2F29C…C2F2A0 код читает BC02 в R13 и сохраняет его через два вызова. При C2F58E…C2F594 умножение на три выполняется с 16-битным переносом по модулю, затем результат сдвигается вправо на один бит. C2F5A8 сохраняет это промежуточное слово в E00BDA. Умножение на 153 даёт 32-битное произведение, которое C2F5BA делит на 2560. C2F5C2 сохраняет **младший байт** частного в E00E27. В обработчике PID 04 C14A96 копирует именно этот байт.
+## Value of PID 04
+
+C2F29C…C2F2A0 loads BC02 into R13 and preserves it across two calls. C2F58E…C2F594 multiplies by three with 16-bit wraparound, then shifts right by one bit. C2F5A8 stores the intermediate word in E00BDA. Multiplying by 153 yields a 32-bit product, which C2F5BA divides by 2560. C2F5C2 stores the low **byte** of the quotient in E00E27. C14A96 copies that byte in the PID 04 handler.
 
 ```text
 W = ((3 × BC02) mod 65536) div 2
 A = ((153 × W) div 2560) mod 256
-Нагрузка PID 04, % = 100 × A / 255
+Load PID 04, % = 100 × A / 255
 ```
 
-| BC02 | Байт PID 04 | Нагрузка PID 04, % |
+| BC02 | Byte PID 04 | Load PID 04, % |
 |---:|---:|---:|
-| 180 | 16 | 6,27 |
-| 450 | 40 | 15,69 |
-| 1000 | 89 | 34,90 |
-| 1950 | 174 | 68,24 |
-| 2400 | 215 | 84,31 |
-| 2700 | 242 | 94,90 |
-| 2855 | 255 | 100,00 |
-| 2856 | 0 | 0,00 |
+| 180 | 16 | 6.27 |
+| 450 | 40 | 15.69 |
+| 1000 | 89 | 34.90 |
+| 1950 | 174 | 68.24 |
+| 2400 | 215 | 84.31 |
+| 2700 | 242 | 94.90 |
+| 2855 | 255 | 100.00 |
+| 2856 | 0 | 0.00 |
 
-Два последних примера проверяют границу байта. Они не устанавливают достижимость таких значений на автомобиле. При BC02=21846 срабатывает отдельный перенос первого 16-битного произведения. У матрицы 0x85D4C с этим сигналом непосредственно связана входная координата X. Значение её ячейки записывается отдельно в E00D24, физическая единица ячейки остаётся неизвестной.
+The last two examples test the byte boundary. They do not determine whether such values occur on the vehicle. At BC02=21846 the first 16-bit product wraps independently. In the matrix 0x85D4C, the input coordinate X is directly related to this signal. The value of its cell is written separately in E00D24, the physical unit of the cell remains unknown.
 
-## Проверка составных ссылок на E00D24
+## Verification of composite references to E00D24
 
-Во всех 851 968 байтах образа, включая нечётные позиции, проверены шесть буквальных представлений указателя: три байта физического адреса в обоих порядках, два 16-битных слова «смещение 0x0D24 и страница 0x0380» в обоих порядках, а также два слова «смещение и сегмент 0x00E0» в обоих порядках. Ни одного совпадения. Этот поиск покрывает смежные поля с указанным точным смещением. Запись с отдельным базовым адресом и относительным индексом или таблица с раздельными массивами старших и младших слов остаются за пределами проверки. Связь значения E00D24 с PID 04 не установлена. [Проверенная запись результата матрицы](i414_weights.md)
+In all 851,968 bytes of the image, including odd positions, six literal representations of the pointer are checked: three bytes of the physical address in both orders, two 16-bit words “offset 0x0D24 and page 0x0380” in both orders, and two words “offset and segment 0x00E0” in both orders. None matched. This search covers adjacent fields with specified exact offset. A record with a separate base address and relative index, or a table with separate arrays of high and low words, remains outside the scope of verification. The relationship of E00D24 to PID 04 has not been established. [Verified store of the matrix result](i414_weights.md)
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта в Ghidra 12.1.4 с модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -41,4 +43,4 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414CalculatedLoad.java
 ```
 
-[Проверочный скрипт](../../tools/ghidra/VerifyI414CalculatedLoad.java) сверяет полный заводской SHA-256. Каждый из 16 входов проходит от загрузки BC02 до записи E00E27 через штатную арифметику и оба промежуточных вызова, включая вложенное деление. Каждый пример повторяется с другими BC04, E00BB2 и E00D24 в памяти эмулятора. Контроли сверяют R13 до и после вызовов, промежуточное слово E00BDA, полный результат деления и записанный байт. Контрольная строка — `I414_LOAD_OK native=32 absent_literal_forms=6`.
+The [Test script](../../tools/ghidra/VerifyI414CalculatedLoad.java) verifies the complete factory SHA-256. Each of the 16 inputs runs from loading BC02 to writing E00E27 through standard arithmetic and both intermediate calls, including nested division. Each example is repeated with different values for BC04, E00BB2 and E00D24 in the emulator memory. Controls compare R13 before and after calls, the intermediate word E00BDA, the full division result, and the written byte. Expected output is `I414_LOAD_OK native=32 absent_literal_forms=6`.

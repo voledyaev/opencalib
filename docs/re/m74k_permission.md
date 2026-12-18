@@ -1,14 +1,16 @@
-# М74к: разрешение регулятора и коэффициент F40C4
+# M74K controller enable logic and coefficient F40C4
 
-Проверено на заводских `I428RF09` и `I429RF02` 2026-10-21.
-Скрипт `tools/verify_m74k_permission.py` проверяет SHA-256 памяти Ghidra,
-однозначность машинных сигнатур и исполняет инструкции через pcode.
-Результаты и листинги: `data/re/m74k_permission/`.
+English · [Русский](m74k_permission.ru.md)
 
-## Условие разрешения
+Verified on stock `I428RF09` and `I429RF02` on 2026-10-21.
+`tools/verify_m74k_permission.py` verifies the SHA-256 of Ghidra memory,
+checks machine code signatures for uniqueness and executes instructions
+via p-code. Results and listings are in `data/re/m74k_permission/`.
 
-На обоих образах участок `0x447F4–0x44836` записывает один результат в
-`FD04.1` и `FD1A.2`. Условие, выраженное через значения на входе участка:
+## Enable condition
+
+In both images the code at `0x447F4–0x44836` writes the same result to
+`FD04.1` and `FD1A.2`. In terms of the values on entry, the condition is
 
 ```text
 r12 == 0x80
@@ -18,249 +20,259 @@ AND FDB6.6 AND NOT FD48.0 AND NOT FD00.15
 AND r8.12 AND NOT FD0E.5
 ```
 
-Исполнены все 1024 сочетания десяти условий на каждом образе, включая
-проверку обеих записей и сохранности остальных битов этих слов.
-Для условия равенства использованы r12=0x80 и r12=0x81; это не перебор
-всех 65536 значений r12. Исходные флаги PSW чередуются между 0 и FFFF.
+All 1024 combinations of ten conditions ran on each image. Checks covered
+both writes and preservation of the other bits in those words. The equality
+test used r12=0x80 and r12=0x81, sampling two of the 65536 possible values
+of r12. Initial PSW flags alternate between 0 and FFFF.
 
-Значения подаются на вход итогового условия. Их происхождение и достижимость
-каждой комбинации при работе двигателя этой проверкой не устанавливаются.
+The test supplies the inputs to the final condition directly. It leaves
+their origin and the reachability of each combination during engine
+operation unresolved.
 
-## Путь к нейтральному коэффициенту
+## Path to the neutral coefficient
 
-| Участок | I428RF09 | I429RF02 |
+| Code fragment | I428RF09 | I429RF02 |
 |---|---|---|
 | BMOVN r8.14, FD04.1 | 4A6C6 | 4A672 |
-| Выбор нейтрального значения | 4AC4E | 4ABFA |
-| EXTP / запись F40C4 | 4AC9C | 4AC48 |
-| Чтение F40C4 и умножение | 2C300 | 2C2BC |
+| Select neutral value | 4AC4E | 4ABFA |
+| EXTP / write F40C4 | 4AC9C | 4AC48 |
+| Read F40C4 and multiply | 2C300 | 2C2BC |
 
-Отдельно исполнены BMOVN при разрешении 0/1 и участок выбора/записи при
-r8.14=1. Во втором случае прежнее r9=0,1,7FFF,8000,FFFF заменяется на
-`0x8000` и записывается в RAM `F40C4`. Между этими участками находится
-длинная процедура: её полный путь от входа до выхода не эмулирован.
-Связь участков остаётся статической трассировкой, а не проверкой целой
-процедуры или всех её режимов.
+Separate tests executed BMOVN with the enable at 0/1 and the selection and
+write fragment with r8.14=1. In the latter case `0x8000` replaces any of
+the tested prior r9 values (0,1,7FFF,8000,FFFF) and is written to RAM
+`F40C4`. A long routine separates these fragments. It has yet to be emulated
+from entry to exit. The connection rests on static tracing and leaves the
+full routine and its operating modes unverified.
 
-Потребитель вычисляет:
+The consumer computes the following result.
 
 ```text
 result = min(65535, (input * F40C4 + 0x4000) >> 15)
 ```
 
-Исполнены 35 сочетаний: коэффициенты 0,4000,8000,C000,FFFF и входы
-0,1,2,7FFF,8000,FFFE,FFFF. Результаты сверены с независимой целочисленной
-формулой. Таким образом, `0x8000` — нейтральный множитель 1 для этой операции;
-это не отключение всех коррекций смеси. Физическая величина входа данной
-операции ещё не установлена.
+The 35 combinations covered coefficients 0,4000,8000,C000,FFFF and inputs
+0,1,2,7FFF,8000,FFFE,FFFF. Results matched an independent integer formula.
+For this operation `0x8000` is the neutral multiplier 1. Other fuel mixture
+corrections may remain active. The physical meaning of the input is unknown.
 
-Адреса SFR MDH/MDL разрешены напрямую; EXTP-чтение коэффициента и его запись
-разрешены только в ожидаемых инструкциях. Другие обращения прерывают пробу.
+The probe allows direct access to SFR addresses MDH/MDL. It allows the EXTP
+read and the write of the coefficient only at the expected instructions.
+Other accesses abort the probe.
 
-## Связь с адаптацией и оставшиеся вопросы
+## Adaptation links and open questions
 
-Побайтово сверенный статический листинг I428RF09 сохранён отдельно в
-`I428RF09_connections.txt`. В нём видны:
+The byte-verified static listing for I428RF09 in `I428RF09_connections.txt`
+shows four connections.
 
-- Чтение первой кривой набора ДК1 через дескриптор `3FFB8` и дальнейшее
-  формирование r8.14, участвующего в итоговом условии.
-- Чтение второй кривой через `3FFC2`, счётчик и формирование r8.13.
-- Проверка `FD04.1` в `47B30`, после чтения третьей кривой через `47A2C`;
-  итог этого условия записывается в `FD6E.11`.
-- Чтение `F40C6` и вычитание `0x8000` в процедуре адаптации; отдельная
-  запись `F40C6` находится в хвосте регулятора. `F40C4` и `F40C6` — разные
-  переменные, их нельзя подменять друг другом в выводах.
+- The first curve of the upstream oxygen sensor (DK1) set is read via
+  descriptor `3FFB8`. The subsequent calculation produces r8.14, used in
+  the final condition.
+- A read of the second curve via `3FFC2` feeds a counter and produces r8.13.
+- The code tests `FD04.1` at `47B30` after reading the third curve via
+  `47A2C`. It writes the resulting condition to `FD6E.11`.
+- The adaptation routine reads `F40C6` and subtracts `0x8000`. A separate
+  write to `F40C6` occurs at the end of the controller routine.
+  `F40C4` and `F40C6` are distinct variables. Conclusions about one cannot
+  be applied to the other.
 
-Эти связи с адаптацией проверены отдельными пробами ниже, но не полным исполнением. Названия
-«регулятор» и «адаптация» описывают рабочую интерпретацию связанного кода;
-физический канал и поведение на ЭБУ требуют дальнейшего подтверждения.
+Separate probes below check these links to adaptation. Full execution is
+still pending. “Controller” and “adaptation” are working interpretations
+of the related code. The physical channel and behavior on the ECU need
+further confirmation.
 
-Нужно проследить последующие ветки `F40C6`, потребителей `FD6E.11` и влияние
-изменённых кривых на достижимые состояния. Нельзя считать обнуление кривых
-доказанным отключением лямбда-контура. Исходный набор ДК1 остаётся заблокирован.
-Рабочие рецепты, исходник разметки и образы этой проверкой не меняются.
+Further analysis should trace downstream branches involving `F40C6`, consumers
+of `FD6E.11` and the effect of edited curves on reachable states. Zeroing
+the curves does not establish that closed-loop lambda control is disabled.
+The original DK1 set remains blocked. The tests leave production recipes,
+the layout source and images unchanged.
 
-## Исполнение хвоста регулятора и условий обучения
+## Executing the end of the controller routine and learning conditions
 
-Дополнительный прогон: `tools/verify_m74k_adaptation.py`, результаты
-`data/re/m74k_adaptation/`. На каждом образе 3278 сценариев: 42 проверки
-MOV/PSW, 320 условий после третьей кривой, 80 вариантов записи F40C6,
-20 проверок выбора коэффициента и разности, 480 состояний таймеров,
-288 сочетаний двух порогов, 1024 варианта выхода адсорбера и 1024 варианта
-цепочки обработчика команды, ограничения входа и этого выхода.
+An additional run of `tools/verify_m74k_adaptation.py` produced
+`data/re/m74k_adaptation/`. Each image ran 3278 scenarios. These comprised
+42 MOV/PSW checks, 320 conditions following the third curve, 80 F40C6 write
+variants, 20 checks of coefficient selection and differences, 480 timer
+states, 288 two-threshold combinations, 1024 canister purge output variants
+and 1024 variants covering the command handler, input clamp and output
+together.
 
-Исправлен модуль C166: MOV сохраняет C/V, MOVB дополнительно выставляет E
-для байта 80, битовые обращения к PSW используют тот же регистр, что и
-арифметические флаги. До патча синтетическая проверка давала 8/42, после —
-42/42. Источник — [Siemens, страницы 82–83](https://docs.rs-online.com/da93/0900766b8002e07f.pdf#page=82).
-Патч `tools/ghidra/c166-move-psw.patch` применён, SLEIGH пересобран.
-Прежние 1048 и 1066 сценариев на каждом образе повторно прошли с новым модулем.
+The corrected C166 module preserves C/V on MOV. MOVB also sets E for byte
+80. Bit accesses to PSW now use the same register as arithmetic flags.
+The synthetic test passed 8/42 checks before the patch and 42/42 afterwards.
+See [Siemens, pages 82–83](https://docs.rs-online.com/da93/0900766b8002e07f.pdf#page=82).
+After applying `tools/ghidra/c166-move-psw.patch` and rebuilding SLEIGH,
+the previous 1048 and 1066 scenarios passed again on each image.
 
-**F40C6 не обязан обнуляться или становиться 8000 при запрете.** В хвосте
-`4B216–4B262` / `4B1C2–4B20E` при FD0C.15=0 берётся сохранённое слово
-A3FA. Ветви FD0E.2/FD0E.1 могут переопределять этот выбор. Проверены все
-16 комбинаций четырёх управляющих битов и пять наборов граничных операндов,
-включая сохранение предыдущего значения, ограничение снизу и переполнение.
-Полный автомат состояний, предшествующий хвосту, не эмулирован.
+**When control is inhibited, F40C6 need not become zero or 8000.** At
+`4B216–4B262` / `4B1C2–4B20E` the code selects the saved word A3FA if
+FD0C.15=0. The FD0E.2/FD0E.1 branches can override that choice. Tests covered
+all 16 combinations of four control bits and five sets of boundary operands,
+including retention of the prior value, lower clamping and overflow. The
+full state machine preceding this fragment has yet to be emulated.
 
-Потребитель в `250B8` / `25074` выбирает F40C6 или 8000 по r8.12.
-В процедуре адаптации из F40C6 вычитается 8000; разность сохраняется на
-стеке, а в F41A2 попадает только при FD18.14=1, иначе туда пишется ноль.
-Это две независимые ветви, а не доказательство сброса накопленных адаптаций.
+At `250B8` / `25074` the consumer selects F40C6 or 8000 based on r8.12.
+The adaptation routine subtracts 8000 from F40C6, saves the difference
+on the stack and writes it to F41A2 only when FD18.14=1. Otherwise it
+writes zero there. These independent branches do not establish that
+accumulated adaptations are reset.
 
-**Нулевая третья кривая не гарантирует запрет.** Условие `47B16` / `47AC2`
-проверяет `curve >= RAM[F4132]`, затем шесть битовых условий. При curve=0,
-RAM=0 разрешены 3 из 64 сочетаний битов; при RAM=1 — ни одно. Нулевой
-вход F4132 здесь инжектирован, его достижимость на двигателе не доказана.
+**Zeroing the third curve does not guarantee inhibition.** The condition
+at `47B16` / `47AC2` tests `curve >= RAM[F4132]`, followed by six bit tests.
+With curve=0 and RAM=0, 3 of 64 bit combinations pass. With RAM=1, none
+pass. The test injected zero at F4132. Whether the engine can reach that
+value remains unknown.
 
-Локальный r8.8 этого условия участвует в двух таймерах обучения:
-`483F2` / `4839E` и `4847A` / `48426`. Дополнительно требуется r8.12=1;
-первый таймер требует FD5E.8=1, второй — FD5E.8=0. При невыполнении
-условий счётчик и соответствующий флаг FDBC.9/10 сбрасываются. Иначе
-счётчик сравнивается с байтом 7716D; при достижении порога ставится флаг,
-а до него счётчик увеличивается через SUB …, ONES. Проверены нулевой и
-ненулевые пороги, границы счётчиков и оба прежних состояния флагов.
-Последующие накопители и сохранение обучения ещё не разобраны целиком.
+Local bit r8.8 from this condition feeds two learning timers at `483F2` /
+`4839E` and `4847A` / `48426`. Both also require r8.12=1. The first requires
+FD5E.8=1 and the second FD5E.8=0. When their conditions fail, the counter
+and corresponding FDBC.9/10 flag are reset. Otherwise the code compares
+the counter with byte 7716D. It sets the flag on reaching the threshold
+and increments the counter via SUB …, ONES while below it. Tests covered
+zero and nonzero thresholds, counter boundaries and both prior flag states.
+The subsequent accumulators and persistence of learned values remain
+partially understood.
 
-## Совместная проверка первых двух кривых
+## Testing the first two curves together
 
-Исполнены три участка с сохранением произведённых r8.14 и r8.13:
-сравнение первой кривой с F4068, сравнение второй с тем же словом и
-обработка задержки, итоговое условие FD04.1. Интерполяторы и промежуточный
-код в этом прогоне пропускаются; выходы кривых и прочие разрешения
-инжектируются. Следовательно, это проверка композиции участков при неизменном
-F4068, а не непрерывное исполнение всей процедуры.
+Three fragments ran in sequence, preserving the resulting r8.14 and r8.13.
+They compared the first curve with F4068, compared the second with the same
+word and handled the delay, then evaluated the final FD04.1 condition.
+This run skips interpolators and intervening code, injecting curve outputs
+and other enables. It tests the fragments together at constant F4068.
+The full routine did not run continuously in this probe.
 
-При неизменном F4068 разрешение требует
-`second_curve < F4068 <= first_curve` и выполнения задержки; при двух
-нулевых выходах эти условия несовместимы. Реальный код читает слово дважды:
-в общем случае условия имеют вид `L1 <= first_curve` и `L2 > second_curve`.
-Отсутствие вмешательства между чтениями требует отдельного доказательства;
-эта композиционная проба его не даёт. Нулевые кривые остаются исследовательским
-контролем, остальные правки набора не подтверждены. При оставшейся точке
-first_curve=2560 и second_curve=0 окно 1…2560 сохраняется. Проверены 288
-сочетаний порогов, нагрузки и состояния задержки; это не полный перебор u16.
+With F4068 unchanged, the enable requires `second_curve < F4068 <= first_curve`
+and an elapsed delay. Two zero outputs make the conditions incompatible.
+The actual code reads the word twice, so the general conditions are
+`L1 <= first_curve` and `L2 > second_curve`. Ruling out interference
+between reads requires separate evidence. Zeroed curves remain an
+experimental control. The other edits in the set remain unverified.
+At the residual point first_curve=2560 and second_curve=0, the window
+1…2560 remains open. Tests sampled 288 combinations of thresholds, load
+and delay state without exhausting the u16 range.
 
-Это окно само по себе не описывает эффект полного набора: он также меняет
-три порога F402A с 50 на 255. Непрерывная композиция 444C4…4483A с реальными
-интерполяторами на обоих образах даёт запрет разрешения для полного исходного
-набора во всех 7168 состояниях стабильных входов. При восстановлении только
-трёх порогов разрешение появляется в 424 состояниях. Поэтому оставшийся пик
-не доказывает сохранение разрешения после всех правок. Асинхронные изменения
-F402A/F4068 и весь эффект ДК1 этим не подтверждены.
-[Матрицы и исследовательский вариант](../../data/re/m74k_dk1_composed/REPORT.md).
+This window alone cannot describe the complete set, which also changes
+three F402A thresholds from 50 to 255. Continuous execution at 444C4…4483A
+with the actual interpolators on both images produced no enable for the
+full original set in any of the 7168 stable input states. Restoring only
+the three thresholds produced an enable in 424 states. The residual peak
+alone therefore cannot establish that the enable survives all edits.
+Asynchronous F402A/F4068 changes and the overall effect on DK1 remain
+unverified. [Matrices and experimental variant](../../data/re/m74k_dk1_composed/REPORT.md).
 
-Статический обход четырёх промежуточных вызовов на обоих образах ограничил
-их записи регистрами SFR FE0C/FE0E/FF0E: F4068 эти тела не меняют.
-Вмешательство прерываний этим не исключается.
-[Листинги и границы проверки](../../data/re/round2_m74k/REPORT.md).
+Static tracing of four intervening calls on both images found writes
+confined to SFRs FE0C/FE0E/FF0E. These function bodies leave F4068 intact.
+Interrupts could still intervene.
+[Listings and verification limits](../../data/re/round2_m74k/REPORT.md).
 
-## Альтернативный выход адсорбера
+## Alternative canister purge output
 
-Исполнен участок `4BFAC–4BFDA` / `4BF48–4BF76` для обоих состояний FD3C.6,
-всех 256 значений F0F19 и двух обычных выходов r6 (0 и 1234).
-При FD3C.6=0 пишется обычный r6, при единице:
+Tests at `4BFAC–4BFDA` / `4BF48–4BF76` covered both states of FD3C.6,
+all 256 values of F0F19 and two ordinary r6 outputs (0 and 1234).
+When FD3C.6=0 the code writes the ordinary r6. When the bit is set, it uses
 
 ```text
 RAM[F4122] = (RAM_u8[F0F19] * 655) >> 8
 ```
 
-При инжектированном байте 255 результат 652 даже при обычном r6=0.
-Обнуление карты не исключает этот путь записи.
+An injected byte of 255 produces 652 even with the ordinary r6 at 0.
+Zeroing the map leaves this write path available.
 
-**Источник флага найден.** Участок `56922` на обоих образах сравнивает байт A2F4
-с 43, затем A2F8 с 7. При таком сочетании он переносит прежний F0F19 в
-F0F1A, записывает A2F9 в F0F19 и ставит FD3C.6. При A2F8=0 флаг и оба
-байта F0F19/F0F1A сбрасываются. Полный транспортный протокол и условия
-вызова этого обработчика здесь не установлены.
+**The source of the flag was identified.** On both images the code at
+`56922` compares byte A2F4 with 43 and then A2F8 with 7. When both match,
+it copies the old F0F19 to F0F1A, writes A2F9 to F0F19 and sets FD3C.6.
+When A2F8=0 it clears the flag and both bytes F0F19/F0F1A. The full
+transport protocol and the conditions for calling this handler remain
+unknown.
 
-Сразу после этого вызывается процедура `1CDD8` на обоих образах. Её начальный
-участок при FD3C.6=1 ограничивает F0F19 сверху значением 100, затем код
-обращается к SFR, включая FE30. Исполнена композиция: обработчик до вызова,
-начальное ограничение до обращений к периферии, найденная запись F4122.
-Перебраны оба режима 0/7, все 256 входных байтов и оба прежних состояния
-флага. Для этого пути после ограничения максимальный выход F4122 — 255.
-Периферия не эмулируется, физический вывод и достижимость команды на
-реальном блоке ещё не подтверждены.
+Both images then immediately call `1CDD8`. With FD3C.6=1 the routine first
+caps F0F19 at 100, then accesses SFRs including FE30. A combined test
+executed the handler up to the call, the initial clamp up to peripheral
+access and the identified F4122 write. It covered modes 0/7, all 256 input
+bytes and both previous flag states. After clamping, the maximum F4122
+output on this path is 255. The test excludes peripherals. The physical
+output and reachability of the command on a real ECU remain unconfirmed.
 
-Повторение: та же команда, что ниже, с именем
-`tools/verify_m74k_adaptation.py`. Нужны все три патча модуля.
+To reproduce, use the command below with `tools/verify_m74k_adaptation.py`.
+All three module patches are required.
 
-## Запись массива адаптаций в RAM и оставшиеся скаляры
+## Writing the adaptation array to RAM and the remaining scalars
 
-Проверено 2026-10-22 на обоих образах. Повторение:
+Verified on both images on 2026-10-22. Reproduce with
 
 ```sh
 python3 -I tools/verify_m74k_storage.py \
   --headless /opt/homebrew/Cellar/ghidra/12.1.4/libexec/support/analyzeHeadless
 ```
 
-Артефакты `data/re/m74k_storage/` включают SHA-256, найденные сигнатуры,
-побайтово сверенные листинги и результаты исполнения. На образ прошли
-3242 сценария: 42 проверки MOV/PSW и 3200 проверок участков прошивки.
-Данные инжектируются в изолированную память EmulatorHelper; образ не меняется.
+`data/re/m74k_storage/` contains SHA-256 digests, identified signatures,
+byte-verified listings and execution results. Each image passed 3242
+scenarios comprising 42 MOV/PSW checks and 3200 firmware fragment checks.
+Data are injected into isolated EmulatorHelper memory. The image stays
+unchanged.
 
-### Массив 16×u32
+### 16×u32 array
 
-Участок `48620–4866E` / `485CC–4861A` выбирает по текущему локальному
-r8.12 между двумя режимами. Значение этого регистра здесь не следует
-отождествлять с его значением в более раннем условии разрешения:
-в процедуре регистр переиспользуется.
+The code at `48620–4866E` / `485CC–4861A` selects one of two modes based
+on the current local r8.12. The routine reuses the register, so this bit
+can differ from its value in the earlier enable condition.
 
-- При r8.12=0 два слова r9/r6 записываются в одну ячейку
-  `F0090 + offset`, где offset берётся из `[r0+3E]`.
-- При r8.12=1 счётчик A388 обнуляется и цикл записывает `0x80000000`
-  в каждую из 16 ячеек, заканчивая на `F00CC–F00CF`. Итоговый счётчик — 16.
+- With r8.12=0 the code writes two words r9/r6 to one cell at `F0090 + offset`.
+  It reads the offset from `[r0+3E]`.
+- With r8.12=1 the code clears counter A388 and loops over all 16 cells,
+  writing `0x80000000` to each and ending at `F00CC–F00CF`. The final count is 16.
 
-Проверены все индексы 0…15, оба режима, два набора остальных битов r8,
-три записываемых u32 и два прежних состояния счётчика — 384 сценария.
-В обычном режиме остальные 15 ячеек сохраняются. В обоих режимах
-контрольные слова перед массивом и после него не меняются; старший байт
-слова A388 сохраняется. Для неверного индекса проверка границ вызывающим
-кодом здесь не доказана. Это запись RAM, не подтверждение сохранения в EEPROM.
-Физический масштаб u32 не установлен.
+The 384 scenarios covered indices 0…15, both modes, two patterns for the
+other r8 bits, three u32 values to write and two prior counter states.
+Normal mode preserves the other 15 cells. Both modes preserve the guard
+words before and after the array and the high byte of word A388. Caller
+bounds checking for an invalid index remains unproven. The tests establish
+a RAM write only. EEPROM persistence and the physical u32 scale remain
+unknown.
 
-### `773FA`: выбор источников величины F4068
+### `773FA` selects sources for F4068
 
-В `2B964–2B988` / `2B920–2B944`, после прохождения предшествующего guard
-F406C=FFFF:
+At `2B964–2B988` / `2B920–2B944`, after the preceding F406C=FFFF check passes,
+the following table applies.
 
-| Значение 773FA | FD00.6 | Источник записи в F4068 |
+| 773FA value | FD00.6 | Source written to F4068 |
 |---|---|---|
-| 0 | любой | r6 |
+| 0 | Either | r6 |
 | 1…255 | 0 | r12 |
 | 1…255 | 1 | F406C |
 
-Предшествующий код от 2B956 / 2B912 при F406C!=FFFF выбирает F406C,
-минуя 773FA. Этот guard исполнен отдельно с различимыми источниками;
-таблица не является безусловной схемой записи F4068 для всей процедуры.
+Earlier code starting at 2B956 / 2B912 selects F406C directly when
+F406C!=FFFF, bypassing 773FA. A separate test of this check used distinct
+source values. The table therefore applies only to the conditional path.
 
-В `2BFB6–2BFD0` / `2BF72–2BF8C` тот же байт выбирает другой источник:
-при нуле r12 получает F4068, при ненулевом — F424A.
-Проверены все 256 значений байта, оба состояния FD00.6 в первой ветке и
-различимые контрольные значения всех источников: 512+256 сценариев.
+At `2BFB6–2BFD0` / `2BF72–2BF8C` the same byte selects a different source.
+When zero it routes F4068 to r12, otherwise F424A. The 512+256 scenarios
+covered all 256 byte values, both FD00.6 states in the first branch and
+distinct test values for all sources.
 
-Набор ДК1 меняет 773FA с 1 на 0. Это изменение источников данных,
-включая величину, с которой сравниваются первые две кривые ДК1;
-полное физическое назначение r6/r12/F406C/F424A ещё не установлено.
-При оценке всего набора нельзя считать F4068 неизменным внешним входом.
+The DK1 set changes 773FA from 1 to 0. This changes data sources, including
+the value compared with the first two DK1 curves. The full physical meaning
+of r6/r12/F406C/F424A remains unknown. An assessment of the complete set
+cannot assume that F4068 is a fixed external input.
 
-### `77530`: копирование младшего бита
+### `77530` copies the low bit
 
-В `3B4CC–3B4E6` / `3B478–3B492` младший бит байта копируется в FD9E.6
-и локальный r8.11. Проверены все 256 значений и оба прежних состояния
-битов назначения — 512 сценариев. Остальные биты назначения сохраняются.
-Это подтверждает конкретные записи. Влияние на монитор P0133 проверено
-ниже; влияние на исполнительные функции ещё не установлено.
+At `3B4CC–3B4E6` / `3B478–3B492` the low bit of the byte is copied to
+FD9E.6 and local r8.11. Tests covered all 256 values and both prior states
+of the destination bits, for 512 scenarios. The remaining bits stay intact.
+These tests establish specific writes. The effect on the P0133 monitor is
+checked below. Effects on actuator functions remain unknown.
 
-### `776F0` и `7716E`: допуск равенства и арифметика
+### `776F0` and `7716E` equality and arithmetic
 
-По `47ABC` / `47A68` и `47ADA` / `47A86` формируется r12.15 по условию
-`input_u8 >= threshold_u8`. Проверены все 256 входов, стоковые пороги
-90/125 и изменённый 255 — 1024 сценария. При пороге FF вход FF проходит.
-Достижимость такого входа на работающем блоке не установлена.
+At `47ABC` / `47A68` and `47ADA` / `47A86` the code sets r12.15 according
+to `input_u8 >= threshold_u8`. The 1024 scenarios covered all 256 inputs,
+stock thresholds 90/125 and edited threshold 255. At threshold FF, input
+FF passes.
+Whether a running ECU can reach this input remains unknown.
 
-7716E используется также в расчёте, результат которого записывается в F41B4:
+7716E also enters a calculation that writes its result to F41B4.
 
 ```text
 denominator = max(7716E - 7718E, 0)
@@ -268,291 +280,286 @@ bounded = min(7716E, max(input_F402A, 77198))
 F41B4 = ((7716E - bounded) << 15) / denominator
 ```
 
-Исполнены участок формирования знаменателя `47E74–47E90` / `47E20–47E3C`
-и участок `47F02–47F72` / `47EAE–47F1E`, без промежуточных вызовов и расчётов.
-Проверены все 256 входов при 7716E=125 и 255, при штатных 7718E=60 и
-77198=40 — 512 сценариев. Результаты в F41B4 и `[r0+14]` сверены с
-независимой целочисленной формулой. При этих параметрах знаменатели 65/195,
-поэтому деление на ноль в данный прогон не входит. Масштаб результата
-и поведение при других калибровках не установлены.
+The probe ran the denominator calculation at `47E74–47E90` / `47E20–47E3C`
+and the fragment at `47F02–47F72` / `47EAE–47F1E`, skipping intervening
+calls and calculations. All 256 inputs were tested at 7716E=125 and 255
+with stock 7718E=60 and 77198=40, for 512 scenarios. Results at F41B4 and
+`[r0+14]` matched an independent integer formula. These parameters give
+denominators 65/195, so division by zero was outside this run. The result
+scale and behavior with other calibrations remain unknown.
 
-Таким образом, правка 7716E меняет несколько механизмов. Её полный эффект
-не сводится к запрету обучения. Потребители локальной копии F41B4 и
-диагностический путь FD9E.6 проверены ниже. Происхождение выбранных
-источников F4068 и полный путь физической записи адаптаций ещё требуют
-разбора. Состав сериализуемого блока проверен ниже. Набор ДК1 остаётся
-заблокирован.
+Editing 7716E therefore changes several mechanisms beyond learning
+inhibition. Tests below cover consumers of the local copy of F41B4,
+the FD9E.6 diagnostic path and the contents of the serialized block.
+The origins of the selected F4068 sources and the complete physical
+adaptation write path still need analysis. The DK1 set remains blocked.
 
-## Потребители коэффициента и диагностического разрешения
+## Consumers of the coefficient and diagnostic enable
 
-Проверено 2026-10-22. `tools/verify_m74k_consumers.py` выполняет на каждом
-образе 217 сценариев: 42 проверки MOV/PSW, 36 проверок умножения u32,
-63 проверки взвешивания, 64 проверки диагностических веток и 12 проверок
-двух дополнительных циклов сброса RAM. Всего 434 сценария на двух образах.
-Хеши, сигнатуры, листинги и результаты находятся в `data/re/m74k_consumers/`.
+Verified on 2026-10-22. `tools/verify_m74k_consumers.py` runs 217 scenarios
+per image, comprising 42 MOV/PSW checks, 36 u32 multiplication checks,
+63 weighting checks, 64 diagnostic branch checks and 12 checks of two
+additional RAM reset loops. This gives 434 scenarios across both images.
+`data/re/m74k_consumers/` contains hashes, signatures, listings and results.
 
-### `77530` → `FD9E.6` → монитор P0133
+### `77530` → `FD9E.6` → P0133 monitor
 
-Участок `3B8FC–3B918` / `3B8A8–3B8C4` использует FD9E.6 вместе с тремя
-локальными битами r8 и формирует r8.15 / FD20.12. При FD9E.6=0 результат
-в этом участке всегда 1. При FD9E.6=1 результат зависит от локальных флагов.
+The code at `3B8FC–3B918` / `3B8A8–3B8C4` combines FD9E.6 with three
+local r8 bits to produce r8.15 / FD20.12. With FD9E.6=0 the result here
+is always 1. With FD9E.6=1 it depends on the local flags.
 
-Хвост `3B986–3B9CC` / `3B932–3B978` при r8.15=1 изменяет слово F0436:
+With r8.15=1 the final fragment at `3B986–3B9CC` / `3B932–3B978` updates
+word F0436 as follows.
 
 ```text
 state = (state & ~0x0301) | 0x0002
 ```
 
-При нуле r8.15 этот хвост оставляет слово без изменений. Извлечённая из
-самого образа раскладка мониторов даёт для F0436 индекс 27 и код **P0133**.
-Проверены все 16 сочетаний входных битов и четыре прежних слова состояния.
-Между условием и хвостом находится ещё код обновления этого слова;
-он пропускается, прежнее состояние подаётся непосредственно перед хвостом.
-Это проверка двух связанных участков, не полное исполнение монитора.
+With r8.15 clear this fragment leaves the word unchanged. The monitor
+layout extracted from the image maps F0436 to index 27 and code **P0133**.
+Tests covered all 16 input bit combinations and four previous state words.
+Other code between the condition and this final fragment also updates the
+word. The probe skips it and supplies the previous state immediately before
+the fragment. The test covers two linked fragments of the monitor only.
 
-Следовательно, изменение 77530 с 1 на 0 имеет подтверждённое действие на
-диагностическое состояние P0133. Считать его самостоятельным отключением
-лямбда-регулирования на основании этих участков нельзя. Отсутствие других
-путей влияния этим исследованием не доказано.
+Changing 77530 from 1 to 0 therefore has a confirmed effect on P0133
+diagnostic state. These fragments cannot establish that the edit disables
+closed-loop lambda control on its own. Other effects remain possible.
 
-### Локальная копия F41B4 → арифметика коррекции
+### Local copy of F41B4 → correction arithmetic
 
-Результат расчёта F41B4 также хранится в `[r0+14]`. Найдено его чтение
-по `48378` / `48324` в той же процедуре. Проверен участок
-`4836A–4839E` / `48316–4834A`, который получает raw через r12, вес через
-этот локальный слот и пишет результат в `[r0]` и F002A:
+The F41B4 calculation also stores its result in `[r0+14]`. The same
+routine reads it at `48378` / `48324`. The tested fragment at
+`4836A–4839E` / `48316–4834A` takes raw via r12 and weight via this
+local slot and writes the result to `[r0]` and F002A.
 
 ```text
 result = (0x8000 + (((raw_u16 - 0x8000) * weight_u16) >> 15)) & 0xFFFF
 ```
 
-Сдвиг знаковый. При весе 0 или raw=8000 результат 8000; при весе 8000
-сохраняется raw. На проверенных границах арифметика оборачивается по u16,
-а не насыщается. Физический масштаб raw/F002A и рабочие ограничения входов
-в этом проходе не установлены.
+The shift is arithmetic. With weight 0 or raw=8000 the result is 8000.
+Weight 8000 preserves raw. At the tested limits the arithmetic wraps
+modulo u16 without saturation. This pass left the physical scale of
+raw/F002A and the operating input limits unresolved.
 
-Исполнен и вызываемый помощник `4CDE0` / `4CD7C`: он вычисляет младшие
-32 бита произведения двух u32. У помощника есть побайтово совпадающая копия;
-скрипт выбирает экземпляр по фактической цели CALLS, а не по первому
-совпадению сигнатуры. Его 36 граничных пар и 63 сочетания raw/веса сверены
-с независимыми целочисленными формулами; среди весов есть 42850 из ранее
-проверенного расчёта при штатных калибровках.
+The called helper at `4CDE0` / `4CD7C` also ran. It computes the low 32
+bits of the product of two u32 values. The helper has a byte-identical
+copy, so the script selects the actual CALLS target even when another
+signature match comes first. Independent integer formulas verified 36
+boundary pairs for the helper and 63 raw/weight combinations. The weights
+include 42850 from the previously verified stock calibration calculation.
 
-В пробе CALLS/RETS к этому единственному листовому помощнику заменены
-явным переходом и возвратом; все арифметические инструкции помощника
-исполнены. Аппаратный стек вызовов и вся предшествующая процедура не
-моделируются. Значение локального слота подаётся на вход, а не получается
-непрерывным исполнением от расчёта F41B4.
+The probe replaces CALLS/RETS for this single leaf helper with an explicit
+jump and return, executing every arithmetic instruction in the helper.
+It omits the hardware call stack and the preceding routine. It supplies
+the local slot value directly, skipping the path from the F41B4 calculation.
 
-### Ещё два цикла записи массива
+### Two more array write loops
 
-Участки `1AF66–1AF82` (одинаковый адрес в обоих образах) и
-`39EE0–39EFE` / `39E8C–39EAA` тоже записывают в 16 ячеек F0090…F00CF
-константу 80000000. Проверены три начальных набора данных и два набора
-посторонних битов регистров на каждом участке; соседние контрольные слова
-сохраняются. Для первого участка счётчик инжектирован нулём после
-наблюдаемой инструкции его обнуления, без промежуточной посторонней записи.
+The code at `1AF66–1AF82` (same address in both images) and
+`39EE0–39EFE` / `39E8C–39EAA` also writes 80000000 to all 16 cells at
+F0090…F00CF. Three initial data patterns and two sets of unrelated
+register bits were tested per fragment. Adjacent guard words remained
+unchanged. For the first fragment the probe injected a zero counter after
+the observed instruction clearing it, with no intervening unrelated write.
 
-В этих циклах нет чтения энергонезависимых данных: это дополнительные
-механизмы сброса RAM. Полные условия вызова процедур и физическая запись
-адаптаций в EEPROM пока не установлены; упаковка/восстановление буфера
-проверены в следующем разделе. Из наличия сброса нельзя выводить,
-что адаптации не сохраняются или что исходный набор очищает их после записи.
+These loops reset RAM without reading nonvolatile data. The complete call
+conditions and physical EEPROM write of adaptations remain unknown.
+The next section checks buffer packing and restoration. The reset alone
+does not establish whether adaptations persist or whether the original
+set clears them after flashing.
 
-Для повторения использовать команду выше с именем
-`tools/verify_m74k_consumers.py`. Нужны все три патча C166.
+To reproduce, use the command above with `tools/verify_m74k_consumers.py`.
+All three C166 patches are required.
 
-## Состав сохраняемого блока и перенос между RAM и буфером
+## Saved block contents and transfers between RAM and the buffer
 
-Проверено 2026-10-22 на обоих образах. Скрипт
-`tools/verify_m74k_persistence.py` находит блок описателей по сигнатуре,
-проверяет ссылающийся вызов, разбирает все записи и исполняет настоящие
-циклы упаковки/распаковки. Результаты: `data/re/m74k_persistence/`.
+Verified on both images on 2026-10-22. `tools/verify_m74k_persistence.py`
+locates the descriptor block by signature, checks the call referencing it,
+parses all entries and executes the actual packing and unpacking loops.
+Results are in `data/re/m74k_persistence/`.
 
-| Участок | I428RF09 | I429RF02 |
+| Fragment | I428RF09 | I429RF02 |
 |---|---|---|
-| Блок описателей | 399DC | 39988 |
-| Подготовка вызова с этим блоком | 38DD4 | 38D80 |
-| Вызываемая процедура | 38698 | 38644 |
-| Распаковка в RAM | 3885A–388BE | 38806–3886A |
-| Упаковка из RAM | 388D6–3894A | 38882–388F6 |
+| Descriptor block | 399DC | 39988 |
+| Call setup for this block | 38DD4 | 38D80 |
+| Called routine | 38698 | 38644 |
+| Unpack into RAM | 3885A–388BE | 38806–3886A |
+| Pack from RAM | 388D6–3894A | 38882–388F6 |
 
-После восьми байтов заголовка расположены 45 описателей по восемь байтов:
-`ram_offset:u16, ram_page:u16, size:u16, packed_offset:u16`. Затем идёт
-завершающая запись с нулевым размером. Код считывает длины как байты;
-в проверенном блоке все размеры укладываются в u8. Их сумма — 340 байт.
-Позиции последовательны, участки RAM не пересекаются.
+An eight-byte header precedes 45 eight-byte descriptors of the form
+`ram_offset:u16, ram_page:u16, size:u16, packed_offset:u16`. A zero-size
+entry terminates the list. The code reads lengths as bytes. Every size
+in this block fits in u8. The lengths total 340 bytes. The positions are
+consecutive and the RAM regions do not overlap.
 
-Два установленных соответствия:
+Two confirmed mappings follow.
 
-| RAM | Размер | Смещение в упакованных данных |
+| RAM | Size | Offset in packed data |
 |---|---:|---:|
-| F002A | 2 байта | 35 |
-| F0090…F00CF, все 16×u32 | 64 байта | 68…A7 |
+| F002A | 2 bytes | 35 |
+| F0090…F00CF, all 16×u32 | 64 bytes | 68…A7 |
 
-Адреса и смещения в таблице шестнадцатеричные. Буфер данных расположен
-по F4C38. Таким образом, F002A и весь массив адаптаций участвуют в одном
-формате переноса. Смещения 35/68 — позиции в буфере, не доказанные
-физические адреса ячеек EEPROM. Прямой топливный потребитель RAM-слова
-F002A в этом проходе ещё не установлен.
+Addresses and offsets in the table are hexadecimal. The data buffer
+starts at F4C38. F002A and the entire adaptation array therefore use
+a common transfer format. Offsets 35/68 identify buffer positions.
+Physical EEPROM addresses and a direct fuel calculation consumer of RAM
+word F002A remain unconfirmed.
 
-Вызов по 38DD4/38D80 передаёт режим 2 и far-указатель на этот блок.
-В процедуре 38698/38644 код режима 2 включает чтение в буфер и его
-распаковку, режим 1 — упаковку и дальнейший путь записи. В статическом
-листинге после упаковки видны вызовы записи и обратного чтения, затем
-побайтовое сравнение полученных данных. Тела низкоуровневых процедур
-обращаются к SFR; они в пробе не исполняются. Этот участок сохранён
-отдельно в JSON как `device_boundary` с `executed: false`.
+The call at 38DD4/38D80 passes mode 2 and a far pointer to the block.
+In routine 38698/38644 mode 2 reads into the buffer and unpacks it.
+Mode 1 packs the data and continues to the write path. After packing,
+the static listing shows write and readback calls followed by a bytewise
+comparison. The low-level routines access SFRs. The probe skips them and
+records this fragment separately in JSON as `device_boundary` with
+`executed: false`.
 
-На каждом образе прошли шесть переносов: оба направления для заполнений
-00, FF и последовательности `(i*73+19) & 255`. Для каждого переноса
-сверены все 340 байт буфера и вся страница RAM F0000…F3FFF, включая
-непереносимые данные; проверены контрольные байты с двух сторон буфера.
-Адреса под EXTP вычисляются по исполняемым инструкциям, в том числе по
-регистровым страницам. Неожиданный CALLS или обращение через неизвестный
-DPP прерывают проверку. С датчиками и устройством хранения обмена нет.
+Each image passed six transfers covering both directions for fills 00,
+FF and the sequence `(i*73+19) & 255`. Each transfer was checked against
+all 340 buffer bytes, the entire RAM page F0000…F3FFF including data
+outside the transfer and guard bytes on both sides of the buffer.
+Addresses under EXTP are derived from executed instructions, including
+register-specified pages. An unexpected CALLS or access via an unknown
+DPP aborts the test. There is no communication with sensors or storage.
 
-Дополнительно исполнен расчёт суммы 3894C–38970 / 388F8–3891C:
-сумма 340 беззнаковых байтов по модулю 65536. Для тех же трёх заполнений
-результат сверен с независимым расчётом; заполнение FF проверяет переполнение
-(86700 → 21164). Это сумма блока данных, отдельная от КС образа прошивки.
+A separate run at 3894C–38970 / 388F8–3891C calculated the sum of 340
+unsigned bytes modulo 65536. All three fills matched an independent
+calculation. FF exercised overflow (86700 → 21164). This checksum covers
+the data block separately from the firmware image checksum.
 
-Ветка сравнения 3882E–38856 / 387DA–38802 проверена вместе с последующей
-полной распаковкой. Перебраны совпадение/несовпадение суммы, исходный
-FD70.8=0/1 и три заполнения — 12 сценариев на образ. При совпадении код
-записывает статус 1; при несовпадении — статус 6 и FD70.8=1. В обоих случаях
-все описанные данные распаковываются в RAM. Успешная ветка не снимает
-ранее установленный FD70.8. Проверены остальные биты этого слова и вся
-страница RAM. В пробе сравнения суммы подаются явно: чтение из устройства
-и вычисление суммы на пути чтения здесь не исполняются.
+The comparison branch at 3882E–38856 / 387DA–38802 was tested together
+with the full unpacking loop that follows. Matching and mismatching
+checksums, initial FD70.8=0/1 and three fills yielded 12 scenarios per
+image. A match writes status 1. A mismatch writes status 6 and FD70.8=1.
+Both paths unpack all described data into RAM. Success leaves a previously
+set FD70.8 intact. Checks covered the other bits of the word and the entire
+RAM page. The probe supplies checksums directly, skipping device reads
+and checksum calculation on the read path.
 
-Перенос и проверка суммы дают 63 сценария на образ с учётом 42 проверок
-MOV/PSW, всего 126.
-Набор ДК1 и заводские файлы не меняются. Подтверждены перенос RAM/буфер,
-расчёт суммы на пути записи и локальная реакция на её несовпадение.
-Полная реакция вызывающего кода, расписание записи и сохранность после
-отключения питания требуют отдельных проверок. Локальные ветки сравнения,
-повтора и выбора сброса описаны ниже.
-Распаковка при статусе 6 сама по себе не устанавливает итоговое поведение
-ЭБУ при повреждении данных: дальнейшее восстановление здесь не исполнено.
+Transfers and checksum tests give 63 scenarios per image including 42
+MOV/PSW checks, or 126 in total. The DK1 set and stock files stay unchanged.
+The results confirm RAM/buffer transfers, the write-path checksum calculation
+and the local mismatch response. The full caller response, write schedule
+and persistence across power loss require separate tests. The following
+sections examine local comparison, retry and reset selection branches.
+Unpacking under status 6 alone cannot establish the ECU's final response
+to data corruption because this test omits subsequent recovery.
 
-Путь после обратного чтения дополнительно проверяет
-`ProbePersistenceFailures.java`. Физические операции не исполняются:
-ожидаемые байты и результат чтения задаются явно.
+`ProbePersistenceFailures.java` also checks the path after readback.
+It supplies expected and read-back bytes directly, skipping physical I/O.
 
-| Участок | I428RF09 | I429RF02 |
+| Fragment | I428RF09 | I429RF02 |
 |---|---|---|
-| Сравнение прочитанных байтов | 38A60–38A82 | 38A0C–38A2E |
-| Уменьшение счётчика и решение о повторе | 38AC6–38ADA | 38A72–38A86 |
-| Проверка 63 слов перед вызовом сброса | 38DF4–38E16 | 38DA0–38DC2 |
+| Compare read-back bytes | 38A60–38A82 | 38A0C–38A2E |
+| Decrement counter and decide whether to retry | 38AC6–38ADA | 38A72–38A86 |
+| Check 63 words before the reset call | 38DF4–38E16 | 38DA0–38DC2 |
 
-Для сравнения исполнены длины 1, 2 и 16, совпадение и несовпадение в
-каждой позиции, исходный r8.15=0/1 — 44 сценария на образ. Несовпадение
-записывает статус 3 и r8=8003; цикл продолжает проверку до конца блока.
-При полном совпадении статус и r8 сохраняются, включая прежний r8.15.
-Входные данные не меняются. Это локальное сравнение одного блока,
-не исполнение полного обмена с устройством.
+Comparison ran at lengths 1, 2 and 16 with a full match and a mismatch
+at each possible position and initial r8.15=0/1, giving 44 scenarios per
+image. A mismatch writes status 3 and r8=8003. The loop continues checking
+through the end of the block. A full match preserves the status and r8,
+including the old r8.15. Input data stay intact. This test covers local
+comparison of one block only. A full device transaction remains untested.
 
-В шести сценариях остаток попыток 1/2/3 пересечён с r8.15=0/1.
-Младший байт счётчика уменьшается на один; повтор упаковки выбирается
-только при ненулевом остатке после уменьшения и установленном r8.15.
-Иначе управление идёт к возврату статуса. Начальная установка счётчика
-в 3 видна в байтах перед упаковкой; в этих сценариях входной счётчик
-задаётся явно, весь цикл записи не исполняется.
+Six scenarios combined 1/2/3 attempts remaining with r8.15=0/1.
+The low byte of the counter decreases by one. Packing repeats only when
+the remaining count after decrement is nonzero and r8.15 is set. Otherwise
+execution proceeds to return the status. The bytes before packing show
+counter initialization to 3. These scenarios supply the starting counter
+directly and skip the full write loop.
 
-В вызывающей процедуре отдельно исполнен просмотр 63 слов
-F0400…F047D: все FFFF и по одному отличающемуся слову в каждой позиции,
-всего 64 сценария на образ. Вызов сброса 39F86/39F32 достигается только
-при всех FFFF. При любом отличии он пропускается. Проба останавливается
-перед этим CALLS; действие сброса и последующее снятие флагов здесь
-не исполняются. Статический листинг показывает, что ошибка результата
-чтения меняет r8 на 6, после чего проверка слов всё равно достижима.
-Таким образом, этот выбор ветки зависит от содержимого слов, а не от
-одного лишь статуса суммы. Полное восстановление после повреждения
-данных по-прежнему не установлено.
+A separate caller test scanned 63 words at F0400…F047D. The 64 scenarios
+per image covered all FFFF and one differing word at each position.
+Only all FFFF reaches reset call 39F86/39F32. Any difference skips it.
+The probe stops before this CALLS, omitting the reset and subsequent
+flag clearing. The static listing shows that a read result error changes
+r8 to 6 and still allows execution to reach the word check. Word contents
+therefore influence the branch decision beyond the checksum status alone.
+Full recovery after corruption remains unresolved.
 
-Полное тело сброса 39D72–39F80 / 39D1E–39F2C исполнено отдельно
-до RETS, без моделирования стека вызовов. Обёртка 39F86/39F32 содержит
-CALLS этого тела и RETS; цели получены из байтов каждого образа.
-`ProbePersistenceReset.java` сравнивает всю страницу F0000…F3FFF с
-независимо заданным ожидаемым результатом для заполнений 00, FF и
-`(i*73+19)&255`. Три сценария на каждом образе прошли.
+The complete reset body at 39D72–39F80 / 39D1E–39F2C ran separately up to
+RETS, without a call stack model. Wrapper 39F86/39F32 contains a CALLS to
+this body followed by RETS. Targets were decoded from each image.
+`ProbePersistenceReset.java` compares all of page F0000…F3FFF with an
+independently specified result for fills 00, FF and `(i*73+19)&255`.
+All three scenarios passed on each image.
 
-Подтверждены, в частности:
+Confirmed effects include the following.
 
-- F002A/F002C/F002E становятся 8000;
-- все 16×u32 F0090…F00CF становятся 80000000;
-- F0400…F047D, 63 слова, обнуляются;
-- F0048…F0067 заполняются байтами 80;
-- F0018/F001A получают калибровку 7739A (3584), F001E — 773D0 (100),
-  F0034…F0037 — значение байта 7748B (43), сдвинутое влево на 15;
-- обнуляются дополнительные служебные поля, F0011 становится 82,
-  F0047 — 80; полная ожидаемая карта задаётся в пробе, остальные байты
-  страницы сохраняются.
+- F002A/F002C/F002E become 8000.
+- All 16×u32 cells at F0090…F00CF become 80000000.
+- All 63 words at F0400…F047D are cleared.
+- F0048…F0067 fill with byte 80.
+- F0018/F001A receive calibration 7739A (3584), F001E receives 773D0 (100)
+  and F0034…F0037 receive byte 7748B (43) shifted left by 15.
+- Additional internal fields are cleared. F0011 becomes 82 and F0047
+  becomes 80. The probe defines the full expected map. Other page bytes
+  remain intact.
 
-Числа калибровок выше десятичные, адреса и прочие значения —
-шестнадцатеричные. Это проверка тела сброса, отдельно от ветки его вызова;
-чтение из устройства и возврат всей процедуры здесь не исполняются.
-Объединённая проверка решения и сброса описана ниже.
-Физическое хранилище этим телом не вызывается.
+Calibration values above are decimal. Addresses and other values are
+hexadecimal. This test covers the reset body separately from the branch
+that calls it. It omits the device read and return from the entire
+routine. A combined decision and reset test follows. The reset body does
+not call physical storage.
 
-Внешний вызов обёртки с режимом 1 найден по байтам каждого образа.
-После него стоят EXTR, две битовые операции, NOP и PWRDN. Этот участок
-сохранён как `external_write_boundary` с `executed: false` и
-`entry_conditions_verified: false`. Наличие PWRDN устанавливает соседство
-с инструкцией остановки процессора, но не доказывает, при каких условиях
-и насколько регулярно выполняется запись. Физическую схему питания и
-успешное завершение записи по нему установить нельзя.
+The bytes of both images identify an external call to the wrapper with
+mode 1, followed by EXTR, two bit operations, NOP and PWRDN. This fragment
+is recorded as `external_write_boundary` with `executed: false` and
+`entry_conditions_verified: false`. PWRDN establishes proximity to a
+processor shutdown instruction. Write conditions and frequency, the
+physical power circuit and successful write completion remain unknown.
 
-`ProbePersistenceRecovery.java` исполняет объединённый участок
-38DF4–38E1E / 38DA0–38DCA: просмотр 63 слов, оба вложенных вызова
-сброса, возврат к вызывающему коду и снятие FD70.7/FD70.8. CALLS/RETS
-связаны явно разрешённым стеком адресов возврата в пробе; аппаратный
-стек и физическое чтение не моделируются. Неожиданный вызов или возврат
-прерывает проверку.
+`ProbePersistenceRecovery.java` executes the combined fragment at
+38DF4–38E1E / 38DA0–38DCA. It scans 63 words, executes both nested reset
+calls, returns to the caller and clears FD70.7/FD70.8. The probe connects
+CALLS/RETS through an explicit stack of permitted return addresses. It
+omits the hardware stack and physical reads. Unexpected calls or returns
+abort the test.
 
-На каждом образе проверены 72 сочетания: три заполнения RAM, все слова
-FFFF либо одно отличающееся слово в позиции 0/62, четыре начальных
-комбинации FD70.7/FD70.8 и входной r8=1/6. При всех FFFF исполняется
-полный сброс и снимаются оба флага; при отличии сброс пропускается,
-страница RAM и флаги сохраняются. В обоих случаях r8 сохраняется.
-Результат сравнивается со всей страницей RAM и полным словом FD70.
-Статус r8 подан явно; участок от физического чтения до этого места
-по-прежнему не исполняется.
+Each image ran 72 combinations of three RAM fills, all words FFFF or
+one differing word at position 0/62, four initial FD70.7/FD70.8 patterns
+and input r8=1/6. All FFFF triggers the full reset and clears both flags.
+A difference skips reset and preserves the RAM page and flags. Both paths
+preserve r8. Checks compare the entire RAM page and full FD70 word.
+The probe supplies status r8 directly. The path from the physical read
+to this point remains untested.
 
-Текущий объединённый прогон: 252 сценария на образ, всего 504
-(42 MOV/PSW + 21 перенос/сумма + 114 сравнение/повторы/выбор сброса
-+ 3 полных сброса RAM + 72 объединённых восстановления).
-Статическая цепочка внешнего вызова дополнена: процедура 1CB50 в обоих
-образах содержит подготовку данных и найденный вызов режима 1 перед
-PWRDN. Её единственный прямой CALLS расположен в обёртке
-33F70 / 33F1C. Обёртка содержит ATOMIC, сброс бита PSW, две NOP,
-знаковое расширение младшего байта аргумента, вызов 1CB50 и бесконечный
-цикл после него. Все эти байты сверены с каждым образом; участок не
-исполнялся. Три прямых вызова обёртки найдены по байтам:
+The current combined run totals 252 scenarios per image and 504 overall
+(42 MOV/PSW + 21 transfer/checksum + 114 comparison/retry/reset selection
++ 3 complete RAM resets + 72 combined recoveries).
 
-| Образ | Места CALLS обёртки |
+Further static tracing of the external call shows that routine 1CB50 in
+both images prepares the data and contains the identified mode 1 call
+before PWRDN. The only direct CALLS to 1CB50 is in wrapper 33F70 / 33F1C.
+This wrapper contains ATOMIC, a PSW bit clear, two NOPs, sign extension
+of the argument's low byte, the call to 1CB50 and an infinite loop after
+it. All bytes were checked against each image without execution. Three
+direct calls to the wrapper were identified from the bytes.
+
+| Image | CALLS sites targeting the wrapper |
 |---|---|
 | I428RF09 | 188AE, 33914, 3392C |
 | I429RF02 | 188AE, 338B4, 338CC |
 
-Прямой поиск CALLS не исключает косвенные переходы. Условия в этих
-трёх местах и поведение устройства при сбое питания остаются открытыми. Пользовательские наборы правок не расширены.
+A direct CALLS search cannot rule out indirect jumps. Conditions at these
+three sites and device behavior during power failure remain open questions.
+User-facing edit sets have not been expanded.
 
-Повторение — команда ниже с именем `tools/verify_m74k_persistence.py`.
-Нужны все три патча C166.
+To reproduce, use the command below with `tools/verify_m74k_persistence.py`.
+All three C166 patches are required.
 
-## Повторение
+## Reproduction
 
-Нужны патчи C166 из `docs/REVERSE.md` и свежий проект
-`ghidra_work/M74K_followup/audit` с обоими образами, base=0,
-`C166:LE:16:default`. Затем:
+Apply the C166 patches in `docs/REVERSE.md` and prepare a fresh
+`ghidra_work/M74K_followup/audit` project containing both images with
+base=0 and `C166:LE:16:default`. Then run
 
 ```sh
 python3 -I tools/verify_m74k_permission.py \
   --headless /opt/homebrew/Cellar/ghidra/12.1.4/libexec/support/analyzeHeadless
 ```
 
-Ожидается 1066 сценариев на образ: 1024 условия, 2 инверсии разрешения,
-5 записей нейтрального значения, 35 арифметических операций. Всего 2132.
-Образы обрабатываются read-only, результат записывается после успеха обоих.
+Expect 1066 scenarios per image, comprising 1024 conditions, 2 enable
+inversions, 5 neutral value writes and 35 arithmetic operations. Total
+2132. Both images are processed read-only. Results are written only
+after both pass.

@@ -1,55 +1,57 @@
-# I414DA01 · составляющие E00C20, предел BE40 и пять весов смешивания
+# I414DA01 · E00C20 components, BE40 limit and five blend weights
 
-В заводском I414DA01 три таблицы входят в расчёт байта E00C20. Ещё шесть в этой процедуре задают предел BE40 и веса смешивания. Источники координат подтверждены на вызовах. Физическое назначение итоговых слов и байта E00C20 остаётся открытым. [Ранее проверенная основная матрица 0x86C04](i414_singles.md)
+English · [Русский](i414_air.ru.md)
 
-| Данные | Дескриптор | Вызов / интерполятор | Формат осей → ячеек | Действие |
+In stock I414DA01, three tables are included in the calculation of the E00C20 byte. Six more in this procedure set the BE40 limit and mixing weight. The call sites confirm the coordinate sources. The physical purpose of the final words and the E00C20 byte remains open. [Previously tested main matrix 0x86C04](i414_singles.md)
+
+| Cell data | Descriptor | Call/interpolator | Axes → cells | Action |
 |---|---|---|---|---|
-| 0x87EFA | 0x83084 | C1880C / C4FBE8 | 3, u8 → u8 | Вычитаемая поправка по обработанной температуре воздуха на впуске |
-| 0x86F48 | 0x82AEE | C18876 / C46F4E | 6×6, u8 × u16 → u8 | Добавка к E00C20. X — отношение из BC90 и E00C34, Y — BC36 |
-| 0x86F6C | 0x82AF8 | C1889C / C46F4E | 6×6, u8 × u16 → u8 | Вычитаемая поправка к E00C20. X — E00BEB, Y — BC36 |
-| 0x8B6E2 | 0x8308A | C189AA / C4EF68 | 5, u8 → u16 | Верхний предел BE40 по температуре ОЖ |
-| 0x87DDB | 0x83090 | C189C6 / C4F3B6 | 7, u16 → u8 | Вес смешивания двух слов по BC36, делитель 256 |
-| 0x87AEA | 0x83096 | C189DA / C4F93E | 7, u16 → u16 | Вес нового значения относительно предыдущего C2DA по BC36, делитель 65536 |
-| 0x87B22 | 0x8309C | C189EC / C4F93E | 7, u16 → u16 | Общий вес смешивания с предыдущими значениями C2D6, C2D4 и C2D8 |
-| 0x87ACE | 0x830A2 | C18A00 / C4F93E | 7, u16 → u16 | Вес сглаживания положительной разности с предыдущим C2D2 |
-| 0x87AF8 | 0x830A8 | C18A14 / C4F93E | 7, u16 → u16 | Вес смешивания RL6×256 с предыдущим C2DC |
+| 0x87EFA | 0x83084 | C1880C / C4FBE8 | 3, u8 → u8 | Subtracted correction based on processed intake air temperature |
+| 0x86F48 | 0x82AEE | C18876 / C46F4E | 6×6, u8 × u16 → u8 | Addition to E00C20. X – ratio of BC90 and E00C34, Y – BC36 |
+| 0x86F6C | 0x82AF8 | C1889C / C46F4E | 6×6, u8 × u16 → u8 | Subtracted correction to E00C20. X — E00BEB, Y — BC36 |
+| 0x8B6E2 | 0x8308A | C189AA / C4EF68 | 5, u8 → u16 | Upper limit BE40 based on coolant temperature |
+| 0x87DDB | 0x83090 | C189C6 / C4F3B6 | 7, u16 → u8 | Weight for blending two words as a function of BC36, divisor 256 |
+| 0x87AEA | 0x83096 | C189DA / C4F93E | 7, u16 → u16 | The weight of the new value relative to the previous C2DA by BC36, the divisor 65536 |
+| 0x87B22 | 0x8309C | C189EC / C4F93E | 7, u16 → u16 | Shared blend weight with previous values of C2D6, C2D4 and C2D8 |
+| 0x87ACE | 0x830A2 | C18A00 / C4F93E | 7, u16 → u16 | Weight for smoothing the positive difference from the previous C2D2 |
+| 0x87AF8 | 0x830A8 | C18A14 / C4F93E | 7, u16 → u16 | Weight for blending RL6×256 with previous C2DC |
 
-Расстояния от вызова до начала MOV R2 в порядке строк — 6, 16, 20, 16, 12, 12, 12, 12 и 12 байт. Каждая матрица адресует свои ячейки как `6 × индекс_X + индекс_Y`.
+The distances from the call to the beginning of MOV R2 in the order of rows are 6, 16, 20, 16, 12, 12, 12, 12 and 12 bytes. Each matrix addresses its cells as `6 × index_X + index_Y`.
 
-## Источники осей
+## Sources of axes
 
-- У 0x87EFA код 0, 30 или 60 на оси соответствует −40, −10 или +20 °C. C186DC и C1870A получают байт из E00C1C. По C1870E…C1871E дополнительные условия разрешают замену. В частности, на ветви от C186FE при сброшенном FD86.12 код ограничен сверху прежним E00E06, при установленном сохраняет текущее значение. C18722 сохраняет выбранный байт в E00E06, C1880A передаёт тот же RL0 кривой. Заводские значения по этим трём узлам — 4, 2 и 0. [Привязка E00C1C к температуре впуска](i414_air_temperature.md)
-- У 0x86F48 по C18726…C1876A вычисляется `min(255, BC90 div E00C34)`. Когда делитель равен нулю, получается 255. Копия по [R15+4] передаётся в RL3; то же значение записывается в E00C1F. У 0x86F6C другой байтовый вход, E00BEB. Для этих двух осей физические единицы не установлены.
-- Ось 0x8B6E2 получает E00C1B. Пять координат соответствуют −10, +20, +30, +50 и +90 °C. Все заводские значения равны 43520 (0xAA00). [Проверка температуры ОЖ по PID 05](i414_air_temperature.md)
-- Слово BC36 непосредственно связано с массовым расходом воздуха по PID 10. При расчёте диагностического представления произведение сначала сокращается до младшего слова. Все пять кривых весов имеют узлы 80, 200, 400, 800, 1500, 2400 и 3600. При 3600 уже переполняется промежуточное 16-битное произведение в PID 10; переносить его показания на всю ось как линейную шкалу нельзя. [Точная формула PID 10](i414_air_temperature.md)
+- On the 0x87EFA axis, codes 0, 30 and 60 correspond to −40, −10 and +20 °C. C186DC and C1870A load a byte from E00C1C. C1870E…C1871E allows conditional substitution. On the branches from C186FE, clearing FD86.12 caps the code at the previous E00E06. Setting it retains the current value. C18722 saves the selected byte in E00E06 and C1880A passes the same RL0 to the curve. The three stock values are 4, 2 and 0. [E00C1C and intake temperature](i414_air_temperature.md)
+- For 0x86F48, C18726…C1876A computes `min(255, BC90 div E00C34)`. When the divisor is zero, we get 255. A copy from [R15+4] is passed to RL3. The same value is written in E00C1F. 0x86F6C has a different byte input, E00BEB. For these two axes, no physical units have been established.
+- The 0x8B6E2 axis gets E00C1B. The five coordinates correspond to −10, +20, +30, +50 and +90 °C. All factory values are equal to 43520 (0xAA00). [Testing coolant temperature by PID 05](i414_air_temperature.md)
+- PID 10 links word BC36 to mass air flow. The diagnostic calculation truncates the product to its low word. All five weight curves use nodes 80, 200, 400, 800, 1500, 2400 and 3600. At 3600 the intermediate 16-bit product in PID 10 overflows, so this conversion cannot supply a linear scale across the entire axis. [Exact PID 10 formula](i414_air_temperature.md)
 
-## Потребители и ограничения
+## Consumers and restrictions
 
-C1882C вычитает результат 0x87EFA из байта основной матрицы 0x86C04. Отрицательная разность заменяется нулём. После других добавок C1887C прибавляет 0x86F48 с насыщением в 255; C188A0…C188AC вычитает 0x86F6C с нижней границей 0. После ещё одного знакового слагаемого и ограничения C188D4 сохраняет результат в E00C20. При установленном FDFE.4 показанную группу вызовов обходит отдельная ветвь.
+C1882C subtracts the 0x87EFA result from the byte of the main matrix 0x86C04. Negative differences are clamped to zero. After other additive terms, C1887C adds the result of 0x86F48 and clamps the sum to 255. C188A0…C188AC subtracts 0x86F6C with the lower boundary 0. After adding another signed term and clamping the result, C188D4 stores it in E00C20. With FDFE.4 set, the shown call group is bypassed by a separate branch.
 
-Для 0x8B6E2 вызов C189AA возвращает слово в R2. Оно переносится в R8. C18B2C…C18B30 выбирает минимум кандидата R4 и R8, C18B48 сохраняет результат в BE40.
+For 0x8B6E2, the call at C189AA returns a word in R2, which the code copies to R8. C18B2C…C18B30 selects the smaller of candidate R4 and limit R8. C18B48 stores the result in BE40.
 
-Для 0x87DDB байт W сохраняется по [R15+6]. При установленном FD5A.7 участок C18D18…C18D60 складывает две отдельно округлённые вниз части: `(R10 × ((−W) mod 256)) div 256` и `([R15+0x10] × W) div 256`. Сумма ограничивается значением 65535. Заводские W находятся в пределах 90…218.
+For 0x87DDB the code stores byte W at [R15+6]. With FD5A.7 set, C18D18…C18D60 sums two terms rounded down independently, `(R10 × ((−W) mod 256)) div 256` and `([R15+0x10] × W) div 256`. The sum saturates at 65535. Stock W values range from 90…218.
 
-Для 0x87AEA слово W помещается в R10. При установленном FDA2.14 и сброшенном FD74.10 участок C18A26…C18A78 смешивает текущее значение RL6×256 и слово C2DA в пропорции W к 65536−W. При обычных заводских W=172…1092 получается `(RL6 × 256 × W + C2DA × (65536−W) + 32767) div 65536`. При обходе участка выбирается прежнее C2DA. Все пять кривых весов имеют общую ось X по адресу 0x87B30 и отдельные массивы ячеек.
+For 0x87AEA, the word W is placed in R10. With FDA2.14 set and FD74.10 reset, the C18A26…C18A78 portion mixes the current value of RL6×256 and the word C2DA in the proportion of W to 65536−W. For stock W=172…1092, `(RL6 × 256 × W + C2DA × (65536−W) + 32767) div 65536` is obtained. When this block is bypassed, the previous C2DA is selected. All five weight curves have a common axis X at 0x87B30 and separate arrays of cells.
 
-## Три соседних словных веса
+## Three neighboring word weights
 
-Во всех трёх вызовах X непосредственно загружается из BC36. Каждый коэффициент W — беззнаковое слово. Для заводских положительных весов выполняется одна операция смешивания в формате с 16 дробными разрядами:
+All three calls load X directly from BC36. Each weight W is an unsigned word. For the positive stock weights the blend uses 16 fractional bits.
 
 ```text
 F(S, X, W) = (S × (65536 − W) + X × W + 32767) div 65536
 ```
 
-- **0x87B22**, заводской диапазон 312…5461. C189F0 сохраняет W по [R15+0x0C]. Когда R0.0 установлен, C18EC2 применяет F к C2D6 и текущему R8; C18F26 — к C2D4 и выбранному R9; C190DC — к C2D8 и выбранному R6. При сброшенном бите каждая операция возвращает прежнее слово. В промежутках возможна замена входа по состоянию флагов. В пробе отдельно проверены каждая из трёх операций и её обход, в том числе композиция с передачей результатов.
-- **0x87ACE**, 52…468. C18A04 сохраняет W по [R15+0x12]. В активной ветви R0.0 соседняя кривая вызывается по C18F7E, затем программа вычисляет X = max(0, R8 − возвращённое слово). C18F8E…C18FE4 формирует F(C2D2, X, W); при обходе берётся C2D2. Далее на пути к BC6A есть другие условия выбора. Проба подтверждает вычитание, равенство и нижнее ограничение при трёх значениях R8 относительно результата соседней кривой.
-- **0x87AF8**, 32…410. C18A18 сохраняет W в R0. При установленном FD64.8 и сброшенном FD74.10 ветвь C18CB6…C18D08 вычисляет F(C2DC, RL6×256, W) в R10. При других трёх сочетаниях R10 получает C2DC. Условия отличаются от разрешения ранее описанной кривой 0x87AEA, которая смешивает с C2DA.
+- **0x87B22**, stock range 312…5461. C189F0 stores W at [R15+0x0C]. With R0.0 set, C18EC2 applies F to C2D6 and current R8, C18F26 to C2D4 and selected R9, and C190DC to C2D8 and selected R6. With the bit clear each operation returns the previous word. Flags may substitute inputs between operations. The probe checked all three operations and bypass paths separately and with results passed along the chain.
+- **0x87ACE**, 52…468. C18A04 stores W at [R15+0x12]. With R0.0 set, the adjacent curve is called by C18F7E, then the program calculates X = max(0, R8 − returned word). C18F8E…C18FE4 forms F(C2D2, X, W). The bypass path uses C2D2. There are other options on the way to BC6A. The probe confirms the subtraction, equality and lower limit at three values of R8 relative to the result of the adjacent curve.
+- **0x87AF8**, 32…410. C18A18 retains W in R0. With FD64.8 set and FD74.10 reset, branch C18CB6…C18D08 calculates F(C2DC, RL6×256, W) in R10. With the other three combinations, R10 gets C2DC. The conditions differ from the enable conditions for the 0x87AEA curve, which mixes with C2DA.
 
-Перед выходом C19160…C19178 сохраняет рабочие регистры в C2DC, C2DA, C2D6, C2D2, C2D4 и C2D8. Для всех шести записей выполнена проба с различными словами в регистрах. Она подтверждает адреса состояния, сохраняя оговорку о возможных промежуточных заменах результата. Формула устанавливает вес за вызов. Период обновления и постоянная времени в секундах остаются неизвестными.
+Before exiting, C19160…C19178 stores the working registers in C2DC, C2DA, C2D6, C2D2, C2D4, and C2D8. The probe used distinct register values for all six stores. This confirms the state addresses. Intermediate code may still substitute other results. The formula sets the weight per call. The update period and the time constant in seconds remain unknown.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -59,6 +61,6 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414Air.java
 ```
 
-[Скрипт](../../tools/ghidra/VerifyI414Air.java) сверяет полный заводской SHA-256 и исполняет девять точек вызова на всех узлах. Для плоского заводского предела повторно проверены пять различных асимметричных слов в памяти эмулятора. Для модуля C166 значение первого узла словной оси продублировано в памяти эмулятора по 0x3B30 для сравнения через R0. Отдельно исполняются участки потребителей с контрольными входами, включая насыщение, оба произведения при смешивании, восемь вариантов входа по температуре и четыре варианта отношения. Фрагменты не моделируют расписание работы ЭБУ.
+The [script](../../tools/ghidra/VerifyI414Air.java) checks the full SHA-256 of the stock image and runs nine call sites at all nodes. It retests the flat stock limit with five distinct asymmetric words in emulator memory. For the C166 module the emulator duplicates the first word-axis node at 0x3B30 for comparison via R0. Separate consumer tests cover saturation, both products in the blend, eight temperature inputs and four ratio inputs. These snippets do not model ECU scheduling.
 
-Контрольная строка — `I414_AIR_MAPS_OK grids=72 factory_curves=22 differential_curves=5 intake_controls=8 ratio_controls=4 word_nodes=21 word_consumers=98 state_stores=6`.
+Expected output is `I414_AIR_MAPS_OK grids=72 factory_curves=22 differential_curves=5 intake_controls=8 ratio_controls=4 word_nodes=21 word_consumers=98 state_stores=6`.

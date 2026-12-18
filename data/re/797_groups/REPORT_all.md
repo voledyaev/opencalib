@@ -1,104 +1,68 @@
-# 797: 42 canonical profiles независимо от factory table consistency
+# 797 coverage of 42 canonical profiles regardless of factory table consistency
 
-`guardmanifest_all.json` содержит **42 canonical primary ID** с измеренной
-арифметикой, полным code binding и фиксированными BOUNDS. Из них у 34 файлов
-stored table совпадает с расчётом, у восьми — нет. **Несовпадение stored field
-само по себе не опровергает алгоритм**, исполненный из собственного кода.
-Оно сохраняется отдельным входным статусом, а не подменяется отказом
-идентифицировать известную checksum procedure.
+English · [Русский](REPORT_all.ru.md)
 
-Это proof host-математики и основание для отдельного policy review, а не
-объявление прошивок повреждёнными, обязательного отказа ECU или аппаратной
-корректности repair. Production registry, DB, trust и исходные BIN не менялись.
-Прежние `guardmanifest.json` на 34 ID, его reference JSON и `REPORT.md`
-побайтово сохранены; их SHA проверены до и после этого шага.
+`guardmanifest_all.json` lists **42 canonical primary IDs** with measured arithmetic, full code bindings and fixed BOUNDS. Stored tables match calculations in 34 cases and differ in eight. **A stored mismatch alone cannot refute the algorithm executed from each image's own code.** It remains a separate input status while the known checksum procedure is still recognized.
 
-## Повторение
+This host-side arithmetic verification supports separate policy review. It establishes neither firmware damage nor mandatory ECU rejection nor hardware correctness after repair. The production registry, DB, trust and original BIN files were unchanged. SHA checks before and after confirmed byte-for-byte preservation of the previous 34-ID `guardmanifest.json`, its reference JSON files and `REPORT.md`.
+
+## Reproduction
 
 ```sh
 .venv/bin/python tools/verify_797_groups.py --all-canonical
 ```
 
-Режим пишет только новые `<SW>_all_reference.json` и `guardmanifest_all.json`.
-Нормализация/repair выполняются в Python bytearray и emulator memory, **не
-в BIN-файлах**. Ghidra imports read-only, source program bytes дополнительно
-сверяются с original после native repair. Новые архивы и внешние данные
-не нужны. Default mode прежнего 34-manifest не вызывается этим флагом.
+This mode writes only new `<SW>_all_reference.json` files and `guardmanifest_all.json`. Normalization and repair operate in a Python bytearray and emulator memory. **No BIN files are written.** Ghidra imports are read-only. The runner rechecks source program bytes against the original after native repair verification. No new archives or external data are needed. This flag skips the default 34-profile manifest mode.
 
-## Новые native cases и полные границы
+## New native cases and complete boundaries
 
-| Native source | Original helper vs independent model | Original table comparison в 96 stock cases | Selector | Native после RAM repair |
+| Native source | Original helper vs independent model | Original table comparison in 96 stock cases | Selector | Native after RAM repair |
 |---|---:|---:|---:|---:|
 | B174DR03 | 100/100 | 94 match, 2 mismatch (47/48 ×2 DPP0) | 16/16 | 48/48 |
 | B126ES01 | 100/100 | 88 match, 8 mismatch (44/48 ×2 DPP0) | 16/16 | 48/48 |
 
-B174DR03 имеет побайтово тот же полный helper/selector/caller, что прежний
-B174DT07, но собственные данные и одно stored mismatch. B126ES01 — отдельная
-восьмая DPP0 code group: она также получила полные CFG boundaries, selector
-и native repair proof, поэтому в all-manifest нет неизмеренной последней группы.
+B174DR03 matches the full B174DT07 helper/selector/caller byte for byte but has distinct data and one stored mismatch. B126ES01 forms an eighth DPP0 code group. Its complete CFG boundaries, selector and native checks after repair complete coverage of all groups.
 
-Для каждого нового source измерены caller `2A0` байт/218 instructions,
-helper `5A`/31, selector `EE`/85, всего 334 инструкции. Все bytes этих spans
-покрыты CFG и совпали с исходным образом. Selector имеет три terminal RETS,
-caller и helper по одному. CALLS из caller на собственные helper/selector
-зафиксированы; тела вызываемых routines в caller CFG не включаются.
+Each new source has a caller of `2A0` bytes/218 instructions, helper `5A`/31 and selector `EE`/85, totaling 334 instructions. CFGs cover every byte and match the original image. The selector has three terminal RETS instructions, the caller and helper one each. CALLS to the local helper and selector are recorded without including callee bodies in the caller CFG.
 
 - B174DR03: caller `95310..955B0`, helper `957B0..9580A`, selector `9580A..958F8`.
 - B126ES01: caller `951E4..95484`, helper `95684..956DE`, selector `956DE..957CC`.
 
-Original 100-case matrix и guards сохранены: 48 stock blocks × DPP0 `0/3FF`,
-четыре zero/count/carry/page-end controls, DPP1=`2F`, DPP2=`3C`, DPP3=`3`,
-полная RAM `F0000..F7FFF`, preserved GPR и ROM вне SFR window `FE00..FFFF`.
-Selector проверяется на index `0/1/2/47` × FF12.10 `0/1` × DPP0 `0/3FF`.
-После repair все 48 blocks исполняются при DPP0 `3FF`.
+The 100-case matrix retains 48 stock blocks × DPP0 `0/3FF` and four zero/count/carry/page-end controls. Guards cover DPP1=`2F`, DPP2=`3C`, DPP3=`3`, all RAM `F0000..F7FFF`, preserved GPRs and ROM outside SFR window `FE00..FFFF`. Selector checks cover index `0/1/2/47` × FF12.10 `0/1` × DPP0 `0/3FF`. All 48 blocks ran after repair at DPP0 `3FF`.
 
-Итого текущий шаг: **200 original helper +32 selector +96 repaired-block
-native cases**. Итоговые RETS/аппаратный стек и полный caller нативно не
-исполняются. Чтение flash и SFR — изолированная модель, не стенд ECU.
+This stage totals **200 original helper + 32 selector + 96 repaired-block native cases**. Native execution excludes final RETS, hardware stack and the full caller. Flash and SFR reads use an isolated model. ECU bench behavior remains untested.
 
-## RAM-only normalization и независимая сверка
+## RAM-only normalization and independent verification
 
-Для всех 42 исходных файлов независимо выполнена следующая операция
-на отдельной копии:
+For each of 42 source files the runner performs four independent steps on a separate copy.
 
-1. Все 48 пар sum/inverse нормализованы к `0/FFFFFFFF`.
-2. По фиксированным диапазонам рассчитана u32 сумма LE16 words.
-3. Записаны согласованные sum/~sum и повторно проверены все 48 записей.
-4. Проверено, что изменились только bytes `+8..+15` checksum descriptors.
+1. Normalize all 48 sum/complement pairs to `0/FFFFFFFF`.
+2. Calculate the u32 sum of LE16 words over each fixed range.
+3. Write consistent sum/~sum pairs and recheck all 48 records.
+4. Verify that changes are confined to descriptor bytes `+8..+15`.
 
-Это важно для блока 41, который содержит собственную таблицу: вклад каждой
-канонической пары постоянен (`1FFFE` в сумме LE16), а первоначально
-повреждённую инверсию нельзя оставлять в вычисляемом input.
+Block 41 contains the table itself. Each canonical pair contributes a constant `1FFFE` to the LE16 sum, so damaged complements must be removed before calculation.
 
-Для B174DR03 и B126ES01 **каждая из 48 итоговых сумм** совпала между
-независимым Python host calculation, Java host model и исполнением реального
-helper на repaired emulator-memory copy. `REPAIR_VALUE` в reference JSON
-содержит actual original stored и native/independent repaired value.
+On B174DR03 and B126ES01 **each of the 48 sums** agreed across independent Python host calculations, the Java host model and native helper execution on the repaired emulator memory copy. `REPAIR_VALUE` records original stored and native/independently repaired values in the reference JSON.
 
-У 34 matching files repair RAM copy совпадает с original SHA и не меняет
-байты. У восьми mismatching files меняются только записи из явного
-`stock_mismatch_indices`. Все original file SHA проверены, BIN output не
-создаётся. Repair не называется восстановлением «повреждённой прошивки».
+The 34 matching files retained their exact bytes and SHA after in-memory repair. In the eight mismatching files changes were confined to `stock_mismatch_indices`. All original SHAs were verified. No BIN output was created. The experiment makes no claim of recovering damaged firmware.
 
-## Guards и статус отделены друг от друга
+## Separate guards and input status
 
-Каждый из 42 профилей имеет:
+Each of the 42 profiles records these fields.
 
-- canonical primary ID по `B8337`, размер `D0000`;
-- четыре собственных anchors и SHA **полных** caller/helper/selector,
-  побайтово равных измеренному reference той же группы;
-- startup DPP anchor, nonzero LE u32 guard по `1E0` для исключения иной таблицы;
-- таблицу `B7800` с точно теми же 48 BOUNDS;
-- `algorithm_native_verified=true` отдельно от `stock_checksum_status`;
-- actual stored/calculated values и indices для каждого factory-table mismatch;
-- RAM-repair результат и ссылку на native mathematical reference;
-- unchanged purpose/DB trust и отсутствие production enablement.
+- Canonical primary ID at `B8337` and size `D0000`
+- Four local anchors and SHAs for the **complete** caller/helper/selector, byte-identical to the measured group reference
+- Startup DPP anchor and nonzero LE u32 guard at `1E0` excluding the alternate table
+- Table `B7800` with exactly the same 48 BOUNDS
+- `algorithm_native_verified=true` separate from `stock_checksum_status`
+- Actual stored and calculated values and indices for every stock table mismatch
+- RAM repair result and reference to native arithmetic evidence
+- Unchanged purpose/DB trust and no production enablement
 
-Whole-image source SHA — identity исследованного stock input, не условие
-запрета обычных calibration edits в будущем registry. Проверяемые при работе
-с отредактированным файлом guards — перечисленные code/ID/format/BOUNDS.
+Whole-image SHAs identify studied stock inputs. Future registry checks on edited images use the listed code/ID/format/BOUNDS guards to allow ordinary calibration edits.
 
-## Восемь factory-table mismatch inputs
+## Eight factory-table mismatch inputs
 
 | Canonical ID | Stored matches | Exact indices | RAM repair changed records |
 |---|---:|---|---|
@@ -111,11 +75,9 @@ Whole-image source SHA — identity исследованного stock input, н
 | B133ER17 | 44/48 | 40, 41, 42, 43 | 40, 41, 42, 43 |
 | B121ER17 | 44/48 | 40, 41, 42, 43 | 40, 41, 42, 43 |
 
-Полные actual values, без интерпретации аппаратного состояния. Нативная сверка
-каждого repaired field выполнена на двух representatives; остальные строки
-проверены независимым host calculation и побайтовой эквивалентностью кода:
+The table lists actual values without inferring hardware state. Two representatives underwent native checks of every repaired field. Other entries rely on independent host calculations and byte-for-byte code equivalence.
 
-| ID | Index | Диапазон | Actual stored | Independent host computed |
+| ID | Index | Range | Actual stored | Independent host computed |
 |---|---:|---|---:|---:|
 | B174DR03 | 42 | 0xb8000..0xbbfff | 0xa163933 | 0xa166a8d |
 | B173CR03 | 40 | 0xb0000..0xb3fff | 0x70f5a26 | 0x6f649e8 |
@@ -144,22 +106,13 @@ Whole-image source SHA — identity исследованного stock input, н
 | B121ER17 | 42 | 0xb8000..0xbbfff | 0x9ff37f8 | 0x9f7e19f |
 | B121ER17 | 43 | 0xbc000..0xbffff | 0x1b04b131 | 0x1b04ba43 |
 
-`stock_checksum_status=stored_table_mismatch` — status исходного input.
-Он не означает UnknownECU, invalid hardware, гарантированный P0601 или
-обязательную проверку этих fields на машине. Нельзя скрывать этот status
-при policy, которая разрешит host repair.
+`stock_checksum_status=stored_table_mismatch` describes original input. It implies neither UnknownECU, faulty hardware, guaranteed P0601 nor mandatory checking of these fields on a vehicle. A policy allowing host repair must keep this status visible.
 
-## Gate 55 и границы утверждения
+## Gate 55 and approval limits
 
-В измеренном caller logical byte `0341==55` ведёт к bypass. Если DPP0
-на входе равен стартовому `2E`, это читает файл `B8341`; во всех 42 stock
-inputs там `55`. Но actual runtime DPP0, входные flags и scheduling caller
-не установлены. Поэтому `runtime_context_verified=false` и
-`hardware_check_enforcement_verified=false` сохранены в каждом профиле.
-Нельзя ни утверждать, что ECU обязательно проверяет четыре различающихся
-блока, ни объявлять КС на железе отключённой.
+In the measured caller, logical byte `0341==55` skips the check. With initial DPP0 equal to startup value `2E` the byte maps to file offset `B8341`, which holds `55` in all 42 stock inputs. Actual runtime DPP0, entry flags and caller scheduling remain unknown. Each profile records `runtime_context_verified=false` and `hardware_check_enforcement_verified=false`. This establishes neither mandatory ECU checks of four mismatching blocks nor disabled hardware checksum verification.
 
-## Полный canonical список по восьми measured code groups
+## Full canonical list on eight measured code groups
 
 | Native representative | Canonical ID |
 |---|---|
@@ -172,24 +125,15 @@ inputs там `55`. Но actual runtime DPP0, входные flags и scheduling
 | 22YC041S | 22YC041S, 22YB072S |
 | B126ER02 | B126ER02 |
 
-## Что не повышено и что исключено
+## Unchanged ratings and exclusions
 
-У B119DR02/B119DQ01/B109DR02 остался отдельный adsorber mismatch
-`B9A31`: DB stock 0, input 3. Эти fields не исправлены и находятся в
-`unresolved_markup_fields`; checksum mathematics не разрешает применять
-recipe вопреки expected bytes. `checked`/purpose trust не повышаются.
+B119DR02/B119DQ01/B109DR02 retain an adsorber mismatch at `B9A31`, with DB stock 0 and input 3. These unchanged fields remain in `unresolved_markup_fields`. Checksum arithmetic cannot authorize recipes that fail expected-byte checks. `checked` and purpose trust remain unchanged.
 
-Четыре строки DB не становятся самостоятельными canonical DPP0 profiles:
+Four DB rows remain outside the canonical DPP0 profile list.
 
-- 22XC052S — duplicate BIN с primary ID B122HR01; secondary token наблюдается,
-  но это не новая отдельная версия.
-- 33XCO305 — не подтверждённый primary ID, duplicate B120ER17; canonical
-  B120ER17 теперь присутствует в all-manifest с честным mismatch status.
-- B174DR04 — vendor container, decoded image address map/primary slot не установлены.
-- B1C02Q05 — иной external EXTP layout и недостающий physical internal ROM,
-  не полный DPP0/48-record формат.
+- 22XC052S duplicates the BIN with primary ID B122HR01. A secondary token is present without establishing a separate version.
+- 33XCO305 is an unconfirmed primary ID duplicating B120ER17. The canonical B120ER17 entry in the full manifest retains its mismatch status.
+- B174DR04 is a vendor container with unknown decoded address map and primary ID slot.
+- B1C02Q05 has a different external EXTP layout and missing physical internal ROM. It lacks the complete DPP0/48-record format.
 
-Решение разрешить production host checksum repair с явным предупреждением
-о stock table принимает координатор. Этот артефакт поддерживает такое
-разделение политики: native-verified arithmetic/guards, input consistency
-и аппаратное поведение представлены раздельно. Registry и DB не изменялись.
+The coordinator decides whether to allow production host repair with an explicit stock table warning. This artifact distinguishes native arithmetic and guards, input consistency and hardware behavior. Registry and DB remained unchanged.

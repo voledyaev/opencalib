@@ -1,67 +1,46 @@
-# I414DA01 · подстановка по оборотам и множитель нагрузки
+# I414DA01 · RPM-based substitution and the load factor
 
-Одна кривая 0x87BE2 участвует в двух разных расчётах. Например, при
-1200 об/мин она возвращает 340. Если период равен 31248, то в одной ветви
-в BC08 попадёт 1416, в другой 340. Для проверки взяты заводские делитель
-и ограничитель. Это пример работы кода с заданными входами эмулятора.
-Достижимость сочетания на автомобиле не проверялась.
+English · [Русский](i414_flow.ru.md)
 
-## Кривая 0x87BE2
+One 0x87BE2 curve is involved in two different calculations. For example, at 1200 rpm, it returns 340. If the period is equal to 31248, then in one branch BC08 will get 1416, in the other 340. The test used the stock divisor and limit. This is an example of how code works with given emulator inputs. Whether the vehicle can reach this combination remains untested.
 
-C0C9FE и C1F2F2 вызывают C4F93E с дескрипторами 0x8346E и 0x833D2.
-Ось 0x87B76 содержит 400, 800, 1200, 1600, 2000 и 3200 об/мин. Первые
-три узла дают 340, остальные три дают 375. Ось и результаты хранятся
-по два байта. Аргумент поступает из [BBDC](i414_rpm.md).
+## Curve 0x87BE2
 
-- На C0C9E0 при сброшенном FDCC.1 и установленных FDDE.2 и FDDE.0
-  результат подставляется в BC36. Далее C0CA18…C0CA70 умножает BC36
-  на период (младшее слово BA6A, старшее BA6C), удваивает с сохранением
-  младших 32 бит и делит на 15000. Делитель образован из 375 и байта 40
-  по 0x8076A, загруженного на C0BF8E. Частное ограничивается сначала
-  до 65535, затем до 6000 по 0x80760. Результат записывается в BC08.
-- На C1F2DA в BC36 уже записан другой вход. Если FD86.9 и FD8A.9
-  установлены одновременно, кривая заменяет результат деления. Иначе
-  C1F2F8…C1F332 выполняет расчёт с теми же множителями и делителем.
-  C1F336 ограничивает младшее слово R2 до 6000. Выбранное значение
-  попадает в R8, а на C1F42A в BC08.
+C0C9FE and C1F2F2 call C4F93E with 0x8346E and 0x833D2 descriptors. The 0x87B76 axis contains 400, 800, 1200, 1600, 2000 and 3200 rpm. The first three nodes give 340, the other three give 375. The axis and results are stored in two bytes. The argument comes from [BBDC](i414_rpm.md).
 
-## Множитель 0x88F42
+- At C0C9E0 with FDCC.1 clear and both FDDE.2 and FDDE.0 set,
+  the curve result replaces BC36. C0CA18…C0CA70 multiplies BC36
+  by the period (low word BA6A, high word BA6C), doubles the product,
+  keeps the low 32 bits and divides by 15000. The divisor combines 375
+  with byte 40 at 0x8076A, loaded at C0BF8E. The quotient is capped
+  first at 65535, then at 6000 from 0x80760. BC08 receives the result.
+- C1F2DA has a different input in BC36. If FD86.9 and FD8A.9
+  are both set, the curve replaces the quotient. Otherwise
+  C1F2F8…C1F332 performs the calculation with the same factors and divisor.
+  C1F336 caps the low word R2 at 6000. The selected value
+  goes to R8 and then to BC08 at C1F42A.
 
-C47B46 возвращает слово из матрицы 10×10. По X идут байты 0x8B750,
-по Y слова 0x8AB78 с оборотами от 800 до 5000 об/мин. Индекс ячейки
-равен `10 × строка + столбец`. Все три дескриптора ссылаются на одни данные.
+## Multiplier 0x88F42
 
-| Вызов | Дескриптор | Вход X | Где применяется результат |
+C47B46 returns a word from the 10×10 matrix. X uses bytes at 0x8B750. Y uses words at 0x8AB78 spanning 800 to 5000 rpm. The cell index is `10 × row + column`. All three descriptors refer to the same data.
+
+| Call | Descriptor | X input | Where results are applied |
 |---|---|---|---|
-| C0C528 | 0x82D50 | E00C45 или расчёт по E00906 | Сохранение в кадре по +0x1A, умножение на C0CC62, запись BEA2 и E009B4 |
-| C0CB62 | 0x82D64 | E00C45 | Умножение слова из кадра по +6, запись E009AA и E009B0 |
-| C1F3D4 | 0x82D1E | E00C45 | Умножение значения BC06 из R10, запись BEA2 и BC04 |
+| C0C528 | 0x82D50 | E00C45 or E00906 calculation | Save in the frame at +0x1A, multiply at C0CC62, write BEA2 and E009B4 |
+| C0CB62 | 0x82D64 | E00C45 | Multiplication of word from the frame at +6, writing E009AA and E009B0 |
+| C1F3D4 | 0x82D1E | E00C45 | Multiply the BC06 value from R10, write BEA2 and BC04 |
 
-В первом вызове кроме [кода дросселя](i414_air_temperature.md) возможен
-`min(255, (E00906 × 42799) div 8388608)`. Эта ветвь проверена отдельно
-со входами 0, 1530, 5050 и 65535. Единица E00906 не установлена.
+In the first call, `min(255, (E00906 × 42799) div 8388608)` is possible in addition to [throttle](i414_air_temperature.md). This branch is tested separately with inputs 0, 1530, 5050 and 65535. The unit of E00906 is unknown.
 
-Для беззнакового входа V и коэффициента K первый результат равен
-`((V × K) div 32768) mod 65536`. После вычитания смещения B с ограничением
-снизу нулём следует второе умножение на G и деление на 131072.
-В проверке B и G заданы явно. Для C1F3D4 проверен также путь от разности
-R8 и BC04 через накопитель BA76/BA78 и деление на 2456 до BC06.
-Участки, выбирающие результат для BC02, описаны в
-[проверке состояния осей](i414_axis_state.md).
+For an unsigned input V and a coefficient K, the first result is `((V × K) div 32768) mod 65536`. The code subtracts offset B, clamps the result to zero from below, multiplies by G and divides by 131072. B and G are clearly defined. For C1F3D4, the path from the difference between R8 and BC04 through the BA76/BA78 accumulator and the division by 2456 to BC06 was also tested. The regions selecting the result for BC02 are described in [axis-testing](i414_axis_state.md).
 
-## Диагностическое представление
+## Diagnostic representation
 
-Для 33 матриц на 37 разных адресах вызова проверена прямая загрузка
-BC02 в R3. Отдельно [для 0x87112](i414_tables.md) проверено прохождение
-R3 через две ветви. [У 0x86265 и 0x86325](i414_vertical.md) BC02 передаётся
-в R4 и соответствует столбцам. Поэтому [проекция PID 04](i414_calculated_load.md)
-открыта для 34 матриц по X и двух по Y. У 0x847EC два из четырёх вызовов
-получают расчётный аргумент. Общая ось не даёт оснований показывать
-процент для этой матрицы.
+For 33 matrices on 37 different call addresses, BC02’s direct load to R3 has been verified. A separate test traced R3 through two branches [for 0x87112](i414_tables.md). For [0x86265 and 0x86325](i414_vertical.md), BC02 is transmitted to R4 and corresponds to columns. Therefore, the [PID 04 conversion](i414_calculated_load.md) is available for 34 matrices in X and two in Y. In 0x847EC, two out of four calls get a calculated argument. The general axis does not give grounds to show the percentage for this matrix.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта в Ghidra с модулем C166 выполнить
+Run from the project root with Ghidra and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -71,11 +50,4 @@ work=$(mktemp -d)
   -scriptPath tools/ghidra -postScript VerifyI414Flow.java
 ```
 
-[Скрипт](../../tools/ghidra/VerifyI414Flow.java) проверяет SHA-256, исполняет
-фрагменты кода C166 с контролируемыми значениями регистров и памяти.
-Для сравнения на C4F94C в памяти эмулятора продублированы узлы 0x87B76
-по младшему смещению 0x3B76. Образ не меняется. У C0C528 обе ветви X
-запускаются после развилки. Между сохранением множителя и его чтением
-на C0CC5E промежуточный код пропущен, R2 задан явно. Проверяются 300
-комбинаций узла и вызова, 12 подстановок, 24 варианта обратной связи
-и 74 передачи BC02. Контрольная строка — `I414_FLOW feedback=24 gains=300 fallbacks=12 inputs=74`.
+The [script](../../tools/ghidra/VerifyI414Flow.java) checks SHA-256, executes C166 code fragments with controlled register and memory values. For the comparison at C4F94C, emulator memory duplicates the 0x87B76 nodes at low offset 0x3B76. The image does not change. In C0C528, both branches of X are launched after a fork. Between saving the multiplier and reading it on C0CC5E, the intermediate code is omitted, R2 is set explicitly. 300 node and call combinations, 12 substitutions, 24 feedback variants and 74 BC02 transfers are checked. Expected output is `I414_FLOW feedback=24 gains=300 fallbacks=12 inputs=74`.

@@ -1,67 +1,70 @@
-# B120EQ16: что делают полные наборы adsorber и misfire
+# B120EQ16 effects of the full adsorber and misfire sets
 
-## Результат и пользовательские примечания
+English · [Русский](REPORT.ru.md)
 
-Набор `adsorber` состоит из двух различных действий: порог B1D46=144→255
-блокирует конкретное разрешение FD52.8 и зависимые флаги исследованного
-обработчика; B9A2C=3→0 меняет диагностический **класс 46**. В проверенной
-таблице кодов класс 46 соответствует **P0171/P0172**, а не P0441/P0443,
-и та же правка входит в DK1. Нельзя описывать этот набор как доказанное
-отключение клапана адсорбера или как простое снятие его DTC.
+## Findings for users
 
-Набор `misfire` содержит пять диагностических классов P030x, два порога
-конкретных runtime-условий и шесть **данных u8-кривой**. Он не ограничивается
-диагностическими классами. Полный набор меняет выход кривой и реальные
-потребители её результата; совместное исполнение порогов изменяет состояние
-таймера/FD6C.7. Это подтверждённое поведение отдельных путей, не доказательство
-полного отключения обнаружения пропусков или всех связанных защит на ЭБУ.
+The `adsorber` set performs two distinct operations. B1D46=144→255
+blocks a specific FD52.8 permission and dependent flags in the handler
+examined. B9A2C=3→0 changes diagnostic **class 46**. The verified table
+maps class 46 to **P0171/P0172**, rather than P0441/P0443. DK1 contains
+the same edit. Neither complete purge valve deactivation nor simple
+removal of the valve's DTCs describes the established effect.
 
-Для пользователя полезны именно эти границы: названия наборов исторические;
-диагностический класс и аппаратная функция не тождественны. Изменение класса
-не означает немедленное удаление уже существующего диагностического кэша.
+The `misfire` set includes five P030x diagnostic classes, two thresholds
+for specific runtime conditions and six **u8 curve values**. The full set
+changes the curve output and the behavior of its native consumers.
+Combining the thresholds changes timer and FD6C.7 state. These effects
+on individual paths cannot establish complete deactivation of misfire
+detection or all related ECU protections.
 
-## Проверка и воспроизведение
+Treat set names as historical labels. Diagnostic class and hardware
+function are distinct, and changing a class need not remove existing
+diagnostic cache entries immediately.
+
+## Verification and reproduction
 
 ```sh
 python3 -I tools/verify_b120_aux_sets.py
 ```
 
-Образ: SHA-256
+The image SHA-256 is
 `ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`.
-Прошли 772 native-сценария: 384 adsorber, 308 кривая misfire с потребителем,
-80 совместных срезов двух порогов. Дополнительно 42 MOV/PSW и 8 BMOV/BMOVN
-контролей. Память Ghidra сверяется по SHA, байты всех исходных правок — с
-образом, инструкции листинга — побайтово. Временный импорт read-only,
-база 0, C166, без автоанализа. Исходные образы не изменяются.
+All 772 native cases passed, comprising 384 adsorber cases, 308 misfire
+curve and consumer cases and 80 combined threshold cases. There were
+42 additional MOV/PSW and 8 BMOV/BMOVN controls. Checks cover Ghidra
+memory SHA, all original edit bytes and the bytes of every listed
+instruction. Imports use temporary read-only C166 projects at base 0
+without autoanalysis. Original images stay untouched.
 
-Во всех новых native-пробах применяется фактический полный набор соответствующего
-имени, а не только выбранные значения в регистрах. Сравниваются четыре
-варианта: stock; full_recipe; только классы; только неклассовые правки.
-Таким образом, проверяется связь нового runtime-эффекта с неклассовой частью.
+Each new native probe tests the actual complete set in memory. Comparing
+stock, full_recipe, classes only and non-class edits only isolates effects
+associated with the non-class changes.
 
-Callback использует фактические SFR DPP0…DPP3 при каждом обычном обращении
-и учитывает истечение EXTP. Входные DPP инжектированы 2E/2F/3C/3; runtime
-контекст планировщика этим не доказан. В каждой пробе сравниваются все
-32 КБ XRAM F0000…F7FFF и 256 байтов флагов FD00…FDFF с независимой моделью,
-а также сохранность четырёх DPP. Допускаются только перечисленные выходы
-конкретного среза. GPR, арифметические SFR и вся память ЭБУ неизменными
-не объявляются. Прерывания, реальная периферия и двигатель не моделируются.
+The callback reads actual DPP0…DPP3 SFRs on every ordinary access and
+accounts for EXTP expiry. Initial DPP values 2E/2F/3C/3 are injected.
+The scheduler's runtime context remains unknown. Each probe compares
+all 32 KiB of XRAM F0000…F7FFF and 256 flag bytes FD00…FDFF against an
+independent model and checks preservation of all four DPPs. Only listed
+outputs of the current section may change within these regions. GPRs,
+arithmetic SFRs and the rest of ECU memory carry no preservation guarantee.
+Interrupts, physical peripherals and the engine are outside the model.
 
-## Adsorber: обе правки и полный выбранный обработчик
+## Adsorber edits and the complete selected handler
 
-| Поле | Сток → набор | Подтверждение |
+| Field | Stock → edited | Evidence |
 |---|---|---|
-| B1D46 u8 | 144 → 255 | Настоящий CMPB и непрерывный обработчик |
-| B9A2C, class46 | 3 → 0 | Совпадение адреса с class-base B99FE+46; существующие native cache-пробы |
+| B1D46 u8 | 144 → 255 | Actual CMPB and continuous handler execution |
+| B9A2C, class 46 | 3 → 0 | Class base B99FE+46 and earlier native cache probes |
 
-Вариант только класса сохраняет stock-runtime-поведение порога. Полный набор
-и только неклассовая правка дают одинаковый эффект в исследованном срезе.
+The class-only variant preserves the stock threshold behavior. The full
+set and the non-class edit alone produce the same local effect.
 
-### Нативная композиция
+### Combined native execution
 
-Исполнен непрерывный путь **3CF0C → RETS 3D018/3D01C**, с остановкой перед
-самим RETS. Промежуточные flags не подставляются. Вход F031D читается
-настоящим MOVB. Для FD52.8 нужны:
+The probe executes continuously from **3CF0C to RETS at 3D018/3D01C**,
+stopping before RETS. It supplies no intermediate flags. The original
+MOVB reads F031D. FD52.8 requires
 
 ```text
 NOT FD52.6
@@ -72,61 +75,59 @@ AND NOT word[F300A].0
 AND (NOT FD68.14 OR NOT B1D44.0)
 ```
 
-При пороге FF условие unsigned u8 `input>255` невозможно. Это закрывает
-именно данный писатель FD52.8, не доказывая отсутствие иных писателей.
+No unsigned u8 satisfies `input>255` with threshold FF. This blocks the
+tested FD52.8 writer. Other writers remain possible.
 
-Матрица: четыре варианта × входы 143/144/145/255 × шесть профилей отдельных
-разрешений/запретов × два альтернативных режима FD52.7 × два прежних набора
-выходных flags = 384. Профили покрывают разрешающий вход и поочерёдные
-запреты FD52.6, F1054.0, F3074.0, F300A.0, FD68.14 при штатном B1D44.0=1.
+The 384 cases combine four variants, inputs 143/144/145/255, six
+permission profiles, two alternative FD52.7 modes and two prior output
+flag sets. The profiles include a permissive input and individual blocks
+by FD52.6, F1054.0, F3074.0, F300A.0 and FD68.14 with stock B1D44.0=1.
 
-Последующий участок сам вычисляет окно слова F0FB2 по B5458/B545A
-(сток 3400…5120). Инжектирован F0FB2=4000; исполняется настоящая запись
-F1054.1. Прочие входы выбраны явно: FD36.13=1, FD4A.7=1, FD30.5=0,
-FD38.3=0, FD48.15=0. При этих условиях произведённый FD52.8 также управляет
-FD52.9 и FD52.10. Full_recipe обнуляет все три в выбранном пути.
+The next section derives a window for word F0FB2 from B5458/B545A
+(stock 3400…5120). The probe supplies F0FB2=4000 and executes the native
+F1054.1 store. Other inputs are FD36.13=1, FD4A.7=1, FD30.5=0,
+FD38.3=0 and FD48.15=0. Under these conditions the produced FD52.8 also
+controls FD52.9 and FD52.10. Full_recipe clears all three on this path.
 
-**Есть альтернативное условие FD52.7.** При байте F02F1>0 и FD54.2=0
-он устанавливается даже при FD52.8/9=0. Это также исполнено: 96 случаев
-полного/неклассового вариантов сохранили FD52.7=1. Назначение этого флага
-как конечной команды клапану не установлено; это конкретная альтернативная
-runtime-ветка, а не аппаратный вывод о работе клапана.
+**FD52.7 has an alternative condition.** F02F1>0 with FD54.2=0 sets it
+even when FD52.8/9=0. In 96 full-set or non-class-only cases FD52.7
+remained 1. This demonstrates an alternative runtime branch. Whether
+the flag carries a final valve command is unknown.
 
-Ожидаемые RAM-записи всего среза: F1054.1 и сброс F40C9.0 при выбранных
-условиях. Остальная XRAM сохраняется; проверяется весь word FD52 и остальные
-слова указанной области flags.
+Expected RAM writes across the section are F1054.1 and clearing F40C9.0
+under the selected conditions. The rest of XRAM stays intact. Checks
+include the entire FD52 word and the remaining words in the flag region.
 
-### Shared class46 и существующий диагностический кэш
+### Shared class 46 and existing diagnostic cache
 
-Адрес B9A2C входит и в DK1 с теми же stock/off байтами. Это пересечение
-наборов, а не два независимых выключателя. Данные таблицы кодов извлечены
-по ранее проверенному native layout BC2FC с **шагом 8 байтов на индекс**
-(четыре слова, а не одно): class46 даёт `[0171,0172,0171,0171]`.
+DK1 uses the same B9A2C stock and replacement bytes. These sets overlap
+at one address. The previously verified native layout at BC2FC uses
+**8 bytes per index** (four words). Class 46 yields `[0171,0172,0171,0171]`.
 
-Повторно не исполнялись тысячи уже сохранённых cache-сценариев. Использованы
-`797_classzero/B120EQ16.json` и `797_reply/B120EQ16.json` с тем же SHA;
-первый включает индексы 35…39 и 46. Он подтверждает обход новой активации
-при class0 в исследованном caller. Исследование готового кэша отдельно
-показывает, что смена класса не равна мгновенному исчезновению сохранённой
-записи из всех последующих ответов. Поэтому «класс=0» нельзя переводить в
-обещание физического отключения клапана или удаления всех старых кодов.
+Instead of rerunning thousands of saved cache cases, this analysis uses
+`797_classzero/B120EQ16.json` and `797_reply/B120EQ16.json` for the same
+SHA. The first covers indices 35…39 and 46 and confirms that class 0
+bypasses new activation in the tested caller. Separate cache tests show
+that changing the class need not immediately remove a stored entry from
+all later replies. Class 0 therefore guarantees neither physical valve
+deactivation nor deletion of all prior codes.
 
-## Misfire: все 13 правок
+## All 13 misfire edits
 
-| Состав | Адреса | Stock → full_recipe |
+| Group | Addresses | Stock → full_recipe |
 |---|---|---|
-| Пять классов | B9A21…B9A25 | 2 → 0 |
-| Нижнее условие | B2126 | 12 → 255 |
-| Верхнее условие | B2127 | 115 → 0 |
-| Данные кривой, 6×u8 | B1046…B104B | FF,FF,FF,FF,FF,99 → C0,C0,C0,C0,C0,7F |
+| Five classes | B9A21…B9A25 | 2 → 0 |
+| Lower condition | B2126 | 12 → 255 |
+| Upper condition | B2127 | 115 → 0 |
+| Curve data, 6×u8 | B1046…B104B | FF,FF,FF,FF,FF,99 → C0,C0,C0,C0,C0,7F |
 
-Классы 35…39 соответствуют P0300,P0301,P0303,P0304,P0302 — в таком порядке.
-Все 13 stock-байтов сверяются и все 13 правок применяются в памяти full_recipe.
+Classes 35…39 correspond in order to P0300, P0301, P0303, P0304 and
+P0302. The probe verifies all 13 stock bytes and applies all 13 edits
+in full_recipe memory.
 
-### Полная форма inline-кривой для каталога
+### Complete inline curve layout for the catalog
 
-Это **выведенный из инструкций и проверенный исполнением формат**, а не
-тип, угаданный по виду массива:
+The layout comes from **decoded instructions and execution checks**.
 
 ```text
 B103F: 06                      u8 N=6
@@ -134,97 +135,99 @@ B1040: 14 23 32 4B 69 6C       N×u8 axis = 20,35,50,75,105,108
 B1046: FF FF FF FF FF 99       N×u8 values = 255,255,255,255,255,153
 ```
 
-13-байтовый factory guard:
-`061423324b696cffffffffff99`.
-Нет far-полей между заголовком, осью и данными: все три части inline.
+The 13-byte factory guard is `061423324b696cffffffffff99`.
+Header, axis and data are inline without intervening far pointers.
 
-Helper **22590…22603**:
+Helper **22590…22603** works as follows.
 
-- вход r12=103F, r13=2C задаёт страницу/смещение B103F;
-- r14 передаёт вход, в helper используется его младший байт;
-- `MOVB RL1,[r12+]` читает u8 N и переводит r12 к оси;
-- указатель поиска оси копируется из r12, N участвует в поиске конца;
-- `ADD r12,r1` переводит адрес на начало данных после N байтов оси;
-- ось и значения читаются байтами под EXTP r13;
-- результат возвращается в r4 как zero-extended u8;
-- внутри интерполяции выполняются настоящие MULU/DIVU. При убывании
-  `v0 - floor((v0-v1)*(x-x0)/(x1-x0))`, края ограничиваются крайними значениями.
+- r12=103F and r13=2C supply the offset and page of B103F.
+- The helper uses the low byte of input r14.
+- `MOVB RL1,[r12+]` loads u8 N and advances r12 to the axis.
+- The axis search pointer is copied from r12. N helps locate the end.
+- `ADD r12,r1` advances to the data after N axis bytes.
+- EXTP r13 applies to byte reads of both axis and values.
+- r4 returns the zero-extended u8 result.
+- Native MULU/DIVU perform interpolation. On descending segments the
+  result is `v0 - floor((v0-v1)*(x-x0)/(x1-x0))`. Inputs outside the
+  range clamp to the endpoint values.
 
-Полные bytes и SHA-256 тела helper сохранены в JSON как `helper_body_hex`
-и `helper_body_sha256`; prefix guard:
+The JSON records complete helper bytes and SHA-256 in `helper_body_hex`
+and `helper_body_sha256`. The prefix guard is
 `f03edc4d992cf02cc021e004e005e00fdc4d496a`.
 
-Реальные callers **37C96** и **A437C** задают r12/r13 константами выше,
-читают `MOVBZ r14,[F8A0]` и вызывают helper в **37CA2 / A4388**.
-32-байтовые срезы обоих caller до завершения потребителя побайтово идентичны;
-скрипт проверяет это равенство. Native-исполнение выполнено для первого
-caller; отдельная достижимость второго из планировщика не доказана.
+Callers **37C96** and **A437C** load the above constants into r12/r13,
+execute `MOVBZ r14,[F8A0]` and call the helper at **37CA2 / A4388**.
+The script verifies that both 32-byte sections through the consumer
+are byte-identical. Native execution covered the first caller. Separate
+scheduler reachability of the second remains unproven.
 
-Непрерывно исполнены caller + helper + сравнение с F0292 до записи FD40.12
-(остановка 37CB6). CALLS/RETS соединены явным return-PC для единственного
-проверенного leaf helper; аппаратный стек не исполняется. Условие результата:
+Continuous execution includes the caller, helper and F0292 comparison
+through the FD40.12 write, stopping at 37CB6. An explicit return PC
+models CALLS/RETS for one verified leaf helper without executing the
+hardware stack. The resulting condition is
 
 ```text
 FD40.12 = byte[F0292] > curve(byte[F8A0])
 ```
 
-308 случаев: четыре варианта × 11 входов, включая все узлы оси и обе
-внутренние точки последнего сегмента × семь граничных значений F0292.
-При input=105, F0292=193: stock/только классы возвращают 255 и FD40.12=0;
-full_recipe/только неклассовые правки возвращают 192 и FD40.12=1.
-Это изменение реального условия; физический смысл флага не устанавливается.
-Формат/структуру этой **одной** кривой можно переносить в каталог с
-назначением unknown, exact helper guard и проверкой оси; новые единицы или
-физическое имя карты из этих данных не следуют.
+The 308 cases combine four variants, 11 inputs covering every axis node
+and both interior points of the last segment, and seven F0292 boundary
+values. For input=105 and F0292=193, stock and classes alone return 255
+with FD40.12=0. Full_recipe and non-class edits alone return 192 with
+FD40.12=1. The flag condition changes. Its physical meaning remains
+unknown. The catalog can include this **one** curve with unknown purpose,
+an exact helper guard and axis checks. The evidence supplies neither
+new units nor a physical map name.
 
-### Два порога с настоящими ROM-байтами и ближайшей общей RAM-веткой
+### Two ROM thresholds and the nearest shared RAM branch
 
-Оба участка реально читают байт F8A0:
+Both sections read byte F8A0 directly.
 
-- 495DC…495F3: FD6C.1 = `input < B2126`;
-- 498DE…498FD/49907: FD6C.2 = `input > B2127`, затем соответствующее
-  состояние переносится в бит 2 F014A3.
+- 495DC…495F3 produces FD6C.1 = `input < B2126`.
+- 498DE…498FD/49907 produces FD6C.2 = `input > B2127` and copies the
+  resulting state to bit 2 of F014A3.
 
-После верхнего участка тест отдельно входит в нижний и сохраняет
-произведённые FD6C.2/F014A3. Между ними **явный перенос PC**: порядок реальных
-вызовов не доказан. Нижний участок продолжает исполняться до 4961A,
-производя настоящий байт F0149E и FD6C.7:
+After the upper section the probe enters the lower section separately,
+preserving FD6C.2/F014A3. The **explicit PC transfer** leaves real call
+order unproven. The lower section runs through 4961A and produces the
+actual F0149E byte and FD6C.7.
 
 ```text
-если lower_condition OR F014A3 != 0:
+if lower_condition OR F014A3 != 0:
     F0149E = F00362; FD6C.7 = 1
-иначе если F0149E > 0:
+else if F0149E > 0:
     F0149E -= 1; FD6C.7 = 1
-иначе:
+else:
     FD6C.7 = 0
 ```
 
-F014A3 первоначально нулевой, F00362=7, счётчик первоначально 0/1.
-Проверены 10 boundary-входов 0,1,11,12,13,114,115,116,254,255, четыре
-варианта и два состояния счётчика — 80 случаев.
+F014A3 starts at zero, F00362=7 and the initial counter is 0/1.
+Ten boundary inputs 0, 1, 11, 12, 13, 114, 115, 116, 254 and 255 across
+four variants and two counter states give 80 cases.
 
-Full_recipe даёт условия `input<255` и `input>0`. В проверенной композиции
-их объединение перезагружает счётчик 7 и ставит FD6C.7 на всех выбранных
-входах, включая 0 и 255. Математически объединение покрывает u8; native-тест
-проверяет перечисленные границы, а не все 256×все RAM-состояния.
-Значение FD6C.7 не переименовывается в глобальное «misfire disabled»:
-следующая история/FD6C.6 и другие caller-условия здесь не исполняются.
+Full_recipe yields `input<255` and `input>0`. Their union reloads the
+counter to 7 and sets FD6C.7 on every chosen input including 0 and 255.
+The union mathematically covers u8. Native tests cover the listed
+boundaries rather than all 256 inputs and every RAM state. FD6C.7
+cannot be labeled a global misfire disable. Later history, FD6C.6 and
+other caller conditions were outside scope.
 
-## Что остаётся не установленным
+## Open questions
 
-У adsorber есть доказанное неклассовое воздействие на runtime-разрешения,
-но не доказанный бинарный выключатель физического клапана. Следующий крупный
-обработчик с началом 3D02C читает FD52.10 в **3D184** для ограничения r9
-словом/байтом из RAM и FD52.9/10 в **3D1EE/3D1F2** для FD52.14. Эти
-инструкции выданы непрерывным побайтово сверенным листингом; этот большой
-путь целиком и его связь с аппаратным выводом не исполнялись. Это конкретные
-следующие потребители, а не отсутствие кода или доказательство неработающего
-набора. Альтернативные писатели/команды клапана пока не исключены.
+Adsorber non-class edits affect runtime permissions. A binary switch
+for the physical valve remains unproven. The next large handler starts
+at 3D02C and reads FD52.10 at **3D184** to limit r9 using a RAM word or
+byte. It reads FD52.9/10 at **3D1EE/3D1F2** for FD52.14. A continuous
+byte-checked listing contains these instructions. Full execution and
+connection to hardware remain open. These are specific subsequent
+consumers to investigate. Other writers or valve commands may exist,
+and the evidence does not establish a failed recipe.
 
-У misfire подтверждены данные кривой, два условия и связанные RAM/flag
-выходы. Не установлены полное назначение FD40.12, работа всей истории/
-исполнительных защит, реальный порядок caller и конечный эффект на ЭБУ.
-Переносить семантику M74/M74K на эти флаги нельзя.
+For misfire, the curve data, two conditions and linked RAM and flag
+outputs are confirmed. The full meaning of FD40.12, history and
+protective actions, actual caller order and final ECU effect remain
+unknown. M74/M74K meanings cannot be transferred to these flags.
 
-Общие исходники, исходная разметка, документы проекта, Ghidra и образы
-не менялись. Аппаратной валидации и нового пользовательского рецепта нет.
+Shared source, definitions, general project documentation, Ghidra and
+images stayed unchanged. The work included no hardware validation and
+created no new user recipe.

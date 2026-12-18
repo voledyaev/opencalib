@@ -1,8 +1,10 @@
-# I444GI04 · передача R12 шести интерполяторам
+# I444GI04 · Passing R12 to six interpolators
 
-На заводском образе Ghidra декодирует 282 выровненных прямых вызова шести целей из `INTERP`. На 280 площадках последнее `MOV R12,#imm16` (код `E6 FC`) находится не далее 24 байтов до `CALLS`. Две другие площадки также имеют восстановимый источник R12.
+English · [Русский](i444gi04_interpolator_calls.ru.md)
 
-| Цель `CALLS` | Площадок | С загрузкой R12 в пределах 24 байт | Уникальных PC в исходном `callsites.csv` |
+Ghidra decodes 282 aligned direct calls to the six targets in `INTERP` on the stock image. At 280 sites the last `MOV R12,#imm16` (opcode `E6 FC`) occurs within 24 bytes before `CALLS`. The source of R12 can also be recovered at the other two sites.
+
+| `CALLS` target | Sites | R12 loaded within 24 bytes | Unique PCs in original `callsites.csv` |
 |---|---:|---:|---:|
 | C16142 | 70 | 70 | 70 |
 | C16552 | 69 | 68 | 68 |
@@ -10,28 +12,28 @@
 | C165C4 | 33 | 33 | 33 |
 | C1FA64 | 17 | 17 | 17 |
 | C1642C | 31 | 31 | 31 |
-| Всего | 282 | 280 | 279 |
+| Total | 282 | 280 | 279 |
 
-Проверено 592 промежуточные инструкции на коротких участках. Все проходят последовательно от загрузки до вызова и сохраняют R12. Расстояние в байтах от начала загрузки до начала вызова: 4 (6 случаев), 6 (21), 10 (10), 12 (210), 14 (2), 16 (1), 20 (28), 24 (2). Сканирование выровненных прямых переходов и вызовов в первых 512 КиБ не обнаружило действительной цели внутри этих участков после загрузки. Пять сырых совпадений (C1D290, C1D48A, C1D5F4, C35574, C40402) оказались вторыми словами четырёхбайтовых инструкций. Косвенные переходы и аппаратные входы эта проверка не перечисляет.
+All 592 intervening instructions on the short paths execute sequentially from load to call and preserve R12. Distances in bytes from the start of the load to the start of the call were 4 (6 cases), 6 (21), 10 (10), 12 (210), 14 (2), 16 (1), 20 (28) and 24 (2). Scanning aligned direct jumps and calls in the first 512 KiB found no valid target inside these paths after the load. Five raw matches (C1D290, C1D48A, C1D5F4, C35574, C40402) were the second words of four-byte instructions. This check does not enumerate indirect jumps or hardware entry points.
 
-В CSV содержится 308 строк на указанные шесть целей. Для 29 мест записано два разных указателя. Во всех 29 случаях ближайший реальный операнд R12 совпадает с последней строкой CSV. У 28 более ранних кандидатов до загрузки правильного указателя выполняется другой вызов. На C3BC56 ранний кандидат 0x5000 лежит на ветви, безусловно перепрыгивающей через проверяемый вызов. Каждая строка списка вызовов сама по себе ещё не доказывает привязку карты.
+The CSV contains 308 rows for these six targets. At 29 sites it lists two different pointers. In all 29 cases the nearest actual R12 operand matches the last CSV entry. For 28 earlier candidates another call runs before the correct pointer is loaded. At C3BC56 the earlier candidate 0x5000 lies on a branch that unconditionally jumps over the call under review. A single call list entry is therefore insufficient evidence for a map reference.
 
-## Четыре площадки, требующие отдельной интерпретации
+## Four sites requiring separate interpretation
 
-| Вызов | Установленный источник и граница |
+| Call | Established source and limits |
 |---|---|
-| C34248 → C16552 | C3423C загружает 0x64DC. Запись есть в исходном CSV. Дескриптор 0x824DC задаёт 4 точки, но оба указателя (0xC010 и 0xC01C) при рабочем DPP3=3 ведут за пределы калибровочного участка ROM. Представлять их байты как заводскую карту из файла оснований нет. |
-| C43B18 → C35794 | C43B0C загружает 0x69F4, после чего R13 получает байт E0252E. Дескриптор 0x829F4 указывает на 5 узлов по 0x8A6F5 и данные по 0x8A6FA. В исходном CSV этот PC отсутствует. |
-| C16B04 → C16552 | C16ADE загружает 0x5DF8 за 38 байтов до вызова. Развилка C16AEE меняет R6, обе ветви сходятся в C16AFC и сохраняют R12. Дескриптор 0x81DF8 задаёт 70 узлов u16 по 0x8994E и 70 значений u16 по 0x899DA. В исходном CSV этот PC отсутствует. |
-| C15526 → C35794 | R12 передаётся в обёртку C1551C вызывающим кодом. Перед двумя прямыми вызовами обёртки C1550A и C1574C стоят соответственно `MOV R12,#0x5D66` и `MOV R12,#0x5D9C`. Пролог сохраняет R6, загружает R13 из E02114 и вызывает интерполятор с исходным R12. Два разных дескриптора 0x81D66 и 0x81D9C указывают на одну ось из 16 байтов 0x851E7 и одни данные 0x851F7. В исходном CSV этот PC отсутствует. |
+| C34248 → C16552 | C3423C loads 0x64DC. The original CSV contains this entry. Descriptor 0x824DC specifies 4 points, but with runtime DPP3=3 both pointers (0xC010 and 0xC01C) resolve outside the ROM calibration region. The file gives no basis for presenting their bytes as a stock map. |
+| C43B18 → C35794 | C43B0C loads 0x69F4, then R13 receives byte E0252E. Descriptor 0x829F4 points to 5 nodes at 0x8A6F5 and data at 0x8A6FA. The original CSV omits this PC. |
+| C16B04 → C16552 | C16ADE loads 0x5DF8 38 bytes before the call. The branch at C16AEE changes R6. Both paths converge at C16AFC and preserve R12. Descriptor 0x81DF8 specifies 70 u16 nodes at 0x8994E and 70 u16 values at 0x899DA. The original CSV omits this PC. |
+| C15526 → C35794 | The caller passes R12 into wrapper C1551C. Its direct calls at C1550A and C1574C are preceded by `MOV R12,#0x5D66` and `MOV R12,#0x5D9C` respectively. The prologue saves R6, loads R13 from E02114 and calls the interpolator with the original R12. Two distinct descriptors 0x81D66 and 0x81D9C point to the same 16-byte axis 0x851E7 and data 0x851F7. The original CSV omits this PC. |
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта, Ghidra 12.1.4 с модулем C166. Проверен полный заводской SHA-256 `166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b`.
+Run from the project root with Ghidra 12.1.4 and the C166 module. The verified full stock SHA-256 is `166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b`.
 
 ```sh
 project_dir=$(mktemp -d)
 "$GHIDRA_HOME/support/analyzeHeadless" "$project_dir" calls -import images/I444GI04_stock.bin -readOnly -noanalysis -loader BinaryLoader -loader-baseAddr 0xC00000 -processor C166:LE:16:default -scriptPath tools/ghidra -postScript AuditI444InterpolatorCalls.java "$PWD/data/re/I444GI04/callsites.csv"
 ```
 
-Проба начинает с поиска `CALLS` по всему BIN независимо от списка CSV, декодирует операнды, а затем сверяет адреса с CSV. Она печатает все 280 коротких привязок в строках `INTERP`; успешный итог содержит `INTERP_OK calls=282 short=280 CSV=279 other=2 intermediate=592`. Числа относятся только к указанным прямым целям; они не характеризуют количество уникальных калибровочных таблиц.
+The probe searches the entire BIN for `CALLS` independently of the CSV, decodes operands and then checks addresses against the CSV. It prints all 280 short-path references on `INTERP` lines. The success summary contains `INTERP_OK calls=282 short=280 CSV=279 other=2 intermediate=592`. Counts apply only to the specified direct targets. They do not measure the number of unique calibration tables.

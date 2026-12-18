@@ -1,190 +1,102 @@
-# М74к: аудит наборов ДК1, ДК2, пропусков и адсорбера
+# M74K audit of DK1, DK2, misfire and canister purge sets
 
-Проверка 2026-10-21, образы `I428RF09` и `I429RF02`, Ghidra 12.1.4,
-`C166:LE:16:default`, база 0. Хеши, машинные байты и листинги находятся
-в `data/re/m74k_sets/`. Байты каждой сохранённой инструкции сверены с образом,
-последовательность адресов проверена внутри каждого участка. Исходная
-разметка в `data/source/` не изменялась. Испытаний на блоке не было.
+English · [Русский](m74k_sets.ru.md)
 
-## Состояние наборов
+Audit date 2026-10-21. Images `I428RF09` and `I429RF02`, Ghidra 12.1.4, `C166:LE:16:default`, base 0. See `data/re/m74k_sets/` for hashes, machine bytes and listings. Every saved instruction matched the image bytes. Addresses were checked for continuity within each region. The original definitions in `data/source/` remained unchanged. There were no ECU tests.
 
-| Набор | Правок на образ | Результат |
+## Set status
+
+| Set | Edits per image | Result |
 |---|---:|---|
-| ДК2 | 13 | Все стоковые байты совпали. Подтверждены четыре маски мониторов, роли окна оборотов и ветвлений разрешения. Полный эффект всех полей ещё не установлен |
-| ДК1 | 60 | Все стоковые байты совпали, но набор нарушает порядок оси интерполятора. Применение **заблокировано** для обоих ПО |
-| Пропуски | 9 | Подтверждены две границы окна и пять масок мониторов. Установлена невозможность входа в окно после предложенных правок. Полный эффект на исполнительные функции не проверен |
-| Адсорбер | 61 | Подтверждены карта 8×8, ветка разрешения и две маски мониторов. Есть дополнительные условия, которые ещё нельзя считать доказанным способом отключения |
+| DK2 (downstream oxygen sensor) | 13 | All stock bytes matched. Four monitor masks, the RPM window and enable branches were confirmed. The combined effect of all fields remains unresolved |
+| DK1 (upstream oxygen sensor) | 60 | All stock bytes matched, but the set breaks interpolation axis order. Application is **blocked** on both versions |
+| Misfire | 9 | Both window bounds and five monitor masks were confirmed. The proposed edits make entry impossible. The full effect on actuator functions remains untested |
+| Canister purge | 61 | An 8×8 map, enable branch and two monitor masks were confirmed. Additional conditions remain unproven as a way to disable purge |
 
-Это проверка отдельных механизмов, а не повышение доверия всему набору.
-Сверка стоковых значений сама по себе не подтверждает правильность новых.
+These findings cover individual mechanisms. Confidence in each complete set remains unchanged. Matching the original bytes does not validate the replacements.
 
-## ДК1: повреждение оси существующим набором
+## DK1 damages an interpolation axis
 
-Дескриптор `0x3FFB8` у I428RF09 / `0x3FF64` у I429RF02:
+The descriptor is at `0x3FFB8` in I428RF09 and `0x3FF64` in I429RF02.
 
 ```text
 08 00 | 6F 19 1C 00 | 78 19 1C 00
-N=8     ось 0x7196F   значения 0x71978
+N=8     axis 0x7196F  values 0x71978
 ```
 
-По `0x444E0` обе прошивки передают адрес этого дескриптора интерполятору:
-`0x4B2BE` / `0x4B26A`. Его код загружает указатели из смещений +2/+4 и
-+6/+8, читает ось через `movb`, а значения — словами; перебирает ось по
-одному байту с сравнением на возрастание. Таким образом, это не предположение
-по внешнему виду таблицы: ось u8 и значения u16 установлены кодом.
+At `0x444E0` both versions pass this descriptor address to the interpolator at `0x4B2BE` / `0x4B26A`. It loads pointers from +2/+4 and +6/+8, reads the axis with `movb` and reads values as words. It traverses the axis one byte at a time with an ascending comparison. The code establishes a u8 axis and u16 values independently of table appearance.
 
-Стоковая ось: `9, 25, 41, 60, 81, 100, 125, 140`.
-Набор ДК1 содержит `0x71971: 41 → 0`, поэтому получается
-`9, 25, 0, 60, 81, 100, 125, 140`. Этот байт не относится к значениям кривой.
-Нарушение порядка установлено; точное влияние на работу двигателя не измерено.
+The factory axis is `9, 25, 41, 60, 81, 100, 125, 140`. DK1 includes `0x71971: 41 → 0`, producing `9, 25, 0, 60, 81, 100, 125, 140`. This byte belongs to the axis. The order violation is confirmed. The precise engine effect has not been measured.
 
-Исполнение интерполятора на всех 256 входах уточнило эффект: восстановление
-только оси не меняет выход относительно исходного набора. При этом в данных
-остаётся пик 2560 из-за неизменённого байта `0x71985`. Подробности,
-проверка модели BMOV и результаты — в `m74k_dk1_followup.md`.
+Running the interpolator for all 256 inputs showed that restoring only the axis leaves output unchanged relative to the original set. A peak of 2560 remains because byte `0x71985` stays unchanged. See `m74k_dk1_followup.md` for the BMOV model check and results.
 
-В `tools/build_db.py` установлен запрет через существующее поле `error`.
-`Firmware.plan('dk1')` отказывает, GUI не предлагает кнопку применения.
-Запрет действует и при CLI `--force`; этот флаг не исправляет набор.
-Исходные 60 правок сохранены для исследования. Автоматически убирать один
-байт и объявлять остальные 59 правильными оснований пока нет.
+`tools/build_db.py` uses the existing `error` field to block application. `Firmware.plan('dk1')` refuses, the GUI offers no Apply button and CLI `--force` cannot override the block or correct the set. The original 60 edits remain available for research. There is no basis for removing one byte and accepting the other 59 automatically.
 
-## Диагностика: что именно выключают маски
+## Diagnostic mask effects
 
-Раскладка извлекается существующим `opencalib.dtc.find_layout` из кода каждого
-образа: маска `0x754EF`, 62 монитора, четыре таблицы кодов. По обоим ПО:
+`opencalib.dtc.find_layout` derives the layout from each image. Both versions have mask `0x754EF`, 62 monitors and four code tables.
 
-| Набор | Индексы | Коды |
+| Set | Indices | Codes |
 |---|---|---|
-| ДК2 | 15, 16, 19, 31 | P0141; P0036/37/38; P0422; P0136/37/38/40 |
-| ДК1 | 12, 17, 18, 27, 32, 46 | P0171/72; P0135; P0030/31/32; P0133; P0130/31/32/34; P2187/88 |
-| Пропуски | 35–39 | P0300/P0363; P0301/P1301; P0303/P1303; P0304/P1304; P0302/P1302 |
-| Адсорбер | 55, 56 | P0441; P0444/P0445 |
+| DK2 | 15, 16, 19, 31 | P0141, P0036/37/38, P0422, P0136/37/38/40 |
+| DK1 | 12, 17, 18, 27, 32, 46 | P0171/72, P0135, P0030/31/32, P0133, P0130/31/32/34, P2187/88 |
+| Misfire | 35–39 | P0300/P0363, P0301/P1301, P0303/P1303, P0304/P1304, P0302/P1302 |
+| Canister purge | 55, 56 | P0441, P0444/P0445 |
 
-Значение всех этих байтов меняется с 3 на 0. Нельзя переносить подписи
-мониторов с М74: наборы кодов у того же индекса отличаются. В частности,
-здесь набор пропусков затрагивает P0363, а клапан адсорбера — P0444/P0445.
+All these bytes change from 3 to 0. Avoid copying M74 labels across families. The same index can map to different codes. Here the misfire set affects P0363 and the purge valve maps to P0444/P0445.
 
-## ДК2: что установлено по управляющему коду
+## DK2 control code
 
-- `0x77310`, бит 0: код по `0x494B2` / `0x4945E` переносит бит во флаг
-  `FD22.15` и при нуле обходит участок до `0x499B8` / соответствующей
-  цели второй версии. Что именно делает весь обходимый участок,
-  в этом проходе не разобрано до конца.
-- `0x77238` и `0x7723E`: по `0x49FF0` / `0x49F9C` одна и та же RAM
-  `F4062` сравнивается с верхней и нижней границами. Допускается
-  `LOW <= X <= HIGH`. В стоке 1790…3750 сырых единиц; после правки
-  65535…0 — пустое окно. За ним идут ещё ограничения по двум кривым.
-- `0x77236` — порог другого входа в предшествующем условии. Значение
-  65535 не следует автоматически называть безусловным запретом: сравнение
-  с равным 65535 значением не исключено одной только разрядностью.
-- `0x772B9`: ноль обходит условную ветку и сбрасывает `FD9C.10`;
-  назначение конечного эффекта ещё не установлено.
-- `0x7722C` используется побитно несколькими потребителями и входит в оба
-  набора с разными целевыми значениями (ДК1 → 0, ДК2 → 2). Найдены чтения,
-  но полный смысл битов на М74к пока не подтверждён.
+- Code at `0x494B2` / `0x4945E` copies bit 0 of `0x77310` into `FD22.15`. Zero skips to `0x499B8` or the equivalent target in the second version. The skipped section has only been partially analyzed.
+- At `0x49FF0` / `0x49F9C`, the code compares RAM `F4062` against the bounds `0x77238` and `0x7723E`. It accepts `LOW <= X <= HIGH`. The stock window is 1790…3750 raw units. The edit yields an empty 65535…0 window. Two curves impose further restrictions downstream.
+- `0x77236` is the threshold for another input in a preceding condition. A threshold of 65535 alone cannot establish an unconditional block. The field width allows equality at 65535.
+- Zero at `0x772B9` skips a conditional branch and clears `FD9C.10`. The final effect remains unknown.
+- Several routines read individual bits of `0x7722C`. The two sets have different targets (DK1 → 0, DK2 → 2). The complete meaning of the M74K bits remains unconfirmed.
 
-## Пропуски: окно и сопутствующие коды
+## Misfire window and related codes
 
-В I428RF09 по `0x2C660`, в I429RF02 по `0x2C61C`:
-RAM `F4062` сравнивается сначала с `0x771E6` (условие X < HIGH), затем
-с `0x771E4` (условие X > LOW). Результаты попадают в r8.14 и r8.15;
-оба используются в последующих условиях. Сток — 600 и 5500 сырых единиц.
-После правки LOW=65535, HIGH=0: оба сравнения ложны для любого u16.
-Это подтверждает закрытие данного окна, но не доказывает отсутствие
-всех других путей обработки пропусков и отключения цилиндров.
+At `0x2C660` in I428RF09 and `0x2C61C` in I429RF02, RAM `F4062` is compared first with `0x771E6` (X < HIGH), then `0x771E4` (X > LOW). Both results, r8.14 and r8.15, feed later conditions. Stock bounds are 600 and 5500 raw units. With LOW=65535 and HIGH=0, both comparisons fail for every u16. This closes the window. Other paths for misfire processing and cylinder shutdown may still exist.
 
-## Адсорбер: карта, разрешение, дополнительные условия
+## Canister purge map, enable and additional conditions
 
-Дескриптор `0x4BE68` / `0x4BE04` передаётся функции `0x31216` / `0x31184`.
-Содержит две размерности по 8, оси `0x71F94` и `0x71F82`, данные `0x71FA4`.
-Предлагаемые 56 правок `0x71FAC–0x71FE3` покрывают строки 1…7 этой сетки;
-нулевая строка не правится и в стоке уже нулевая. Физическое назначение
-оси и выходного сигнала в этом проходе независимо не установлено.
+Descriptor `0x4BE68` / `0x4BE04` goes to routine `0x31216` / `0x31184`. Both dimensions are 8. The axes are `0x71F94` and `0x71F82`, with data at `0x71FA4`. The 56 proposed changes at `0x71FAC–0x71FE3` cover rows 1…7. Row zero already contains zeros and stays untouched. This pass did not independently establish the physical meanings of the axis and output.
 
-Байт `0x774B7`: по `0x4C03E` / `0x4BFDA` значение 0 переводит управление
-на снятие `FD5E.8` и очистку `A422/A424`. В другой процедуре `FD5E.8`
-определяет, вызывать ли интерполятор карты или подставить ноль. Это
-подтверждённая связь флага с расчётом карты; итоговый привод полностью
-не прослежен.
+At `0x4C03E` / `0x4BFDA`, a zero byte at `0x774B7` leads to clearing `FD5E.8` and `A422/A424`. Another routine uses `FD5E.8` to choose between interpolating the map and substituting zero. The flag's link to map calculation is confirmed. The final actuator path remains incomplete.
 
-`0x770EB`: сравнивается с байтом RAM `F403B` условием X > порога. При 255
-это условие всегда ложно; код переходит на **другой источник разрешения**
-`FD06.15`, а не обязательно в запрет. Называть эту правку самостоятельным
-отключением нельзя. `0x7759B=0` обходит участок `0x3D28A–0x3D33B`
-(со смещением во второй версии); его конечная роль ещё не установлена.
+The comparison of RAM byte `F403B` with `0x770EB` requires X > threshold. At 255 this always fails and selects **another enable source**, `FD06.15`. An unconditional disable cannot be inferred. `0x7759B=0` skips `0x3D28A–0x3D33B` (shifted on the second version). Its ultimate role remains unknown.
 
-## Воспроизведение и границы инструмента
+## Reproduction and tool limits
 
 ```sh
 python3 -I tools/audit_st10_sets.py images/stock_public_c166/I428RF09.bin
 python3 -I tools/audit_st10_sets.py images/stock_public_c166/I429RF02.bin
 ```
 
-Инструмент не пишет прошивку. Проверяет стоковые значения, выводит коды
-мониторов, кандидаты прямых чтений под EXTP и изменения осей, чьи форматы
-подтверждены сигнатурой разобранного интерполятора. Отсутствие сигнатуры
-не означает отсутствия карты. Кандидат чтения по байтам не равен доказанному
-назначению. Сохранённые JSON сокращены до таблиц, пересекающихся с правками;
-полный вывод инструмента содержит и остальные найденные дескрипторы.
+The tool writes no firmware. It checks stock values, lists monitor codes and possible direct reads under EXTP, and identifies changes to axes whose formats match the analyzed interpolator signature. An absent signature cannot rule out a map. A candidate byte pattern alone cannot establish purpose. Archived JSON retains only tables overlapping edits. The full tool output includes the other descriptors found.
 
-Аргументы повторного запуска `ListAt.java` — в `ghidra_runs.json`.
-Для I428RF09 участок с началом `0x4BE78` декодирован на 140 из 180
-запрошенных инструкций: продолжение `0x4BFFE` не декодировалось в существующем
-проекте. Этот пробел не трактуется как отсутствие кода. Остальные участки
-выданы в запрошенном количестве; итого 476 и 516 проверенных инструкций.
-На свежем импорте обеих прошивок теперь получены полные 209 инструкций
-этой процедуры и установлена альтернативная ветка записи выхода;
-листинги и выводы — в `m74k_dk1_followup.md`.
-`ListAt.java` печатает STOP при невозможности продолжить и больше не
-перескакивает через такой пробел к дальней уже размеченной инструкции.
+See `ghidra_runs.json` for `ListAt.java` arguments. The existing I428RF09 project decoded 140 of 180 requested instructions starting at `0x4BE78`. Decoding stopped at `0x4BFFE`. This gap cannot establish absence of code. All other sections returned the requested counts, giving 476 and 516 checked instructions in total. Fresh imports of both images yielded all 209 instructions in that procedure and revealed an alternate output write branch. See `m74k_dk1_followup.md` for listings and findings. `ListAt.java` now prints STOP when it cannot continue, without jumping over a gap to a later defined instruction.
 
-## Классификация группы 797+
+## Classification of the 797+ group
 
-Историческая метка `797+` не доказывает платформу ME17.9.7/TriCore.
-Например, B103ER12, B174DT07 и B120ER17 перечислены в
-[каталоге серийного ПО M7.9.7](https://almisoft.ru/romecuvaz_bosch.htm),
-а ME17.9.7 вынесено в другую группу. Там же B120ER17 указан для Нивы.
-Это исправляет утверждения о полном отсутствии Нив и единой платформе
-46 записей, но не заменяет сверку каждого идентификатора с бинарным образом.
-В базе сохранены прежние ключи и метка группы, убрана неподтверждённая
-архитектура из причины отказа. КС группы остаётся неподдерживаемой.
+The historical `797+` label cannot establish ME17.9.7/TriCore. The [M7.9.7 production software catalog](https://almisoft.ru/romecuvaz_bosch.htm) lists B103ER12, B174DT07 and B120ER17 separately from ME17.9.7. It identifies B120ER17 as a Niva version. This rules out the assumptions that no Niva is represented and that all 46 entries share one platform. Each ID still needs checking against a binary. The database retains the original keys and group label. The refusal reason no longer names an unverified architecture. At the time of this audit, checksums for this group were unsupported.
 
-Следующий этап М74к: пересобрать обоснованный набор ДК1, проследить оставшиеся
-битовые поля ДК2 и выход продувки, затем перенести методы на I303/I327.
+The proposed next M74K steps were to reconstruct a justified DK1 set, trace remaining DK2 bits and the purge output, then transfer the methods to I303/I327.
 
-## Проверка существующих наборов через редактор
+## Checking existing sets through the editor
 
-`tools/verify_existing_sets.py` проверяет восемь доступных заводских
-M73/M74K-образов через текущий `Firmware`, не сохраняя изменённые образы
-в проект. Отчёт: `data/re/existing_sets/audit.json`.
+`tools/verify_existing_sets.py` uses the current `Firmware` implementation on eight available stock M73/M74K images without storing edited images in the project. See `data/re/existing_sets/audit.json`.
 
-На каждом образе проверяются все четыре набора. 30 доступных наборов
-проходят сверку исходных байтов, применение, сохранение с обязательной КС
-и повторное открытие. Два набора ДК1 M74K отклоняются существующим запретом.
-Для каждого доступного набора дополнительно намеренно нарушается последний
-ожидаемый байт: весь набор обязан отказать, не изменив ни байт, ни журнал.
+All four sets are checked on each image. The 30 available sets pass original-byte checks, application, saving with mandatory checksum recalculation and reopening. The existing block rejects both M74K DK1 sets. The test then deliberately changes the last expected byte of each available set. The entire operation must fail without changing any byte or log entry.
 
-Результат сохранения сравнивается побайтово с исходным образом, к которому
-применены ровно целевые байты и пересчёт КС. Проверяются неизменность размера,
-идентификации ПО, исходного файла и отсутствие правок вне набора/поля КС.
-Изменённые образы существуют только во временном каталоге, затем удаляются.
-Ожидаемая КС вычисляется тем же модулем, что у редактора: это проверка
-целостности пути сохранения, а не независимое доказательство алгоритма КС.
+Each saved file is compared byte for byte against the original with only the target bytes and recalculated checksum applied. Checks cover unchanged size, software identity, original file and absence of edits outside the set and checksum field. Edited images exist only in a temporary directory and are removed afterwards. The editor's own checksum module supplies the expected value, so this verifies the integrity of the save path without independently proving the arithmetic.
 
-Статус `byte_pipeline_passed` означает только прохождение этого пути.
-В отчёте явно стоит `ecu_functional_effect_verified: false`. В частности,
-доступность ДК1 M73 не снимает открытые вопросы: после правок остаётся
-точка 2560, а соседняя кривая меняется с 1200 на 176 только в одной точке.
-Считать эти числа ошибочными или достаточными для отключения без разбора
-потребителей нельзя. Наборы M74K ДК1 остаются заблокированными.
+`byte_pipeline_passed` means only that this path passed. The report explicitly states `ecu_functional_effect_verified: false`. M73 DK1 remains available with open questions. A point of 2560 remains after the edits, and an adjacent curve changes from 1200 to 176 at just one point. Deciding whether these values are wrong or sufficient to disable the function requires analysis of their consumers. M74K DK1 stays blocked.
 
-Повторение:
+To reproduce the check, run the following command.
 
 ```sh
 .venv/bin/python tools/verify_existing_sets.py images/stock_public_c166 \
   --out data/re/existing_sets/audit.json
 ```
 
-Отсутствие любого из восьми образов прерывает аудит, а не даёт успешный
-частичный отчёт. Физический ЭБУ и поведение двигателя здесь не проверяются.
+A missing image among the eight stops the audit. A partial run cannot pass. This audit does not test a physical ECU or engine behavior.

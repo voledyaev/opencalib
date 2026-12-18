@@ -1,49 +1,53 @@
-# M73: доверие к текущей разметке
+# M73 definition trust, round 1
 
-Повторение: `uv run python tools/round1_m73_trust.py`.
+English · [Русский](REPORT.ru.md)
 
-Все шесть I303/A303 CD04, CE05, CF06: 143/143 исходных байта четырёх
-предлагаемых функций совпали; выходов за образ нет; штатная КС совпала
-с расчётом текущего checksum. SHA-256 и полные результаты — `trust.json`.
-Алгоритм КС в этом эксперименте не проверяется независимо.
+Reproduce the audit with `uv run python tools/round1_m73_trust.py`.
 
-Причина checked=false — устаревший `verified.status` в исходной разметке:
-«нет стоковой прошивки для проверки». build_db.py вычисляет checked только
-из verified.markup_full и verified.checksum. Подстановка свежего результата
-в памяти даёт checked=true и уровень checked у четырёх функций всех шести
-ЭБУ. Но build_db также присваивает checked параметрам Ind_FuelOff и
-Ind_Vent: verify_markup не сверяет их исходные значения. Поэтому повышать
-общий checked сейчас нельзя: merge откладывается до раздельного учёта
-доверия либо получения доказательств для параметров. Для четырёх функций
-результат достаточен как байтовая сверка, но не как semantic verified:
-функциональная правильность полного набора этим экспериментом не установлена.
+All six I303/A303 CD04, CE05 and CF06 images matched 143/143 expected
+bytes across the four proposed functions. No address lay outside the
+image. Stored checksums matched the current checksum module. See
+`trust.json` for SHA-256 digests and full results. The experiment did
+not independently verify the checksum algorithm.
 
-После устранения ограничения доверия параметров интеграция технически
-выполняется так: создать временную папку только с шестью .bin (ссылки на
-images/stock_public_c166/I303CD04.bin, I303CE05.bin, I303CF06.bin,
-A303CD04.bin, A303CE05.bin, A303CF06.bin), выполнить
-`uv run python tools/verify_markup.py ПАПКА --merge`, затем
-`uv run python tools/build_db.py`. Не запускать merge по всей коллекции:
-это меняет verified у каждого распознанного файла в папке. В этом раунде
-исходник и обе поставляемые копии базы не изменялись.
+At the time of the audit, `checked=false` came from a stale
+`verified.status` reporting no stock firmware for verification.
+`build_db.py` derived `checked` solely from `verified.markup_full` and
+`verified.checksum`. Substituting fresh evidence in memory produced
+`checked=true` and checked status for all four functions on all six ECUs.
+It also promoted Ind_FuelOff and Ind_Vent, although `verify_markup` had
+not checked their original values. The overall flag therefore stayed
+false pending separate trust accounting or evidence for those parameters.
+The four functions passed a byte check only. Their complete functional
+behavior remained unverified.
 
-Предел сверки: raw-группы Index_DZ/Index_ADC_DZ содержат указатели-заглушки
-0xFFFFFFFF, для них нет применимого набора исходных значений. verify_markup
-фактически пропускает их (неполная пара адресов для u16, слишком короткий
-float64). Они не входят в 143 байта; build_db оставляет raw trust=unknown.
-Их нельзя трактовать как проверенные адреса после повышения checked.
+The proposed integration after resolving parameter trust was to create a
+temporary directory with links to six files under `images/stock_public_c166/`,
+namely I303CD04.bin, I303CE05.bin, I303CF06.bin, A303CD04.bin, A303CE05.bin
+and A303CF06.bin. Run `uv run python tools/verify_markup.py DIRECTORY --merge`
+and then `uv run python tools/build_db.py`. Avoid merging the full collection
+because this updates `verified` for every recognized file in that directory.
+This round left the source and both shipped database copies unchanged.
 
-До паритета функций с M74: требуется раздельное доверие к проверенным
-наборам и ещё не проверенным параметрам; общий checked пока остаётся false. Для DK1 остаётся нужен потребитель уже найденного флага:
-FDBA.9 у CD04, FDBA.11 у CE05, FDBC.11 у CF06; проверить его чтение и
-условие разрешения/состояния, включая обходные ветви. Имеющаяся проба
-m73_consumers исполняет интерполяцию и непосредственный пороговый участок,
-с инъекцией входов, но не полный набор. Остаточная точка 2560 и замена
-1200 на 176 не объяснены как корректный способ отключения. Исследовать
-это следует до независимого semantic verified. Адреса/масштабы отсечки
-и вентилятора I303 также требуют собственного разбора, перенести роли
-M74/M74K автоматически нельзя.
+Raw groups Index_DZ/Index_ADC_DZ contain placeholder pointers 0xFFFFFFFF
+and lack applicable original values. At this stage `verify_markup` skipped
+them due to an incomplete u16 address pair and a short float64. The
+143 bytes exclude them. `build_db` keeps raw `trust=unknown`. Even if
+the overall flag changes, these addresses still lack verification.
 
-Новый downstream эксперимент не выполнялся: ограниченный раунд использован
-на воспроизводимую проверку доверия. Аппаратный эффект и достижимость
-входов не установлены; образы не изменялись.
+## Work remaining at the end of the round
+
+Reaching M74 feature parity required separate trust for the checked edit
+sets and unchecked parameters. For DK1, identify the consumer of FDBA.9 on
+CD04, FDBA.11 on CE05 and FDBC.11 on CF06. Check where the flag is read
+and how it affects permission or state, including alternative branches.
+The `m73_consumers` probe executes interpolation and the immediate threshold
+logic with injected inputs. It does not exercise the full set. The remaining
+point 2560 and replacement of 1200 with 176 still lack an explanation as
+a valid disabling mechanism. Resolve both before independently verifying
+the effect. I303 cutoff and fan addresses and scales also require their own
+analysis. M74/M74K roles cannot be assumed.
+
+This round focused on a reproducible trust check. It added no downstream
+experiment, established neither hardware effect nor input reachability,
+and left all images unchanged.

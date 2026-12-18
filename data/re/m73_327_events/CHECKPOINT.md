@@ -1,72 +1,69 @@
 # I327RC07 / I327RA01: limited pre-tail checkpoint
 
-Scope: stop сразу после первого diagnostic CALLS, **до tail и RETS**.
-Этот файл не описывает результат полного возврата. Актуальный full-function
-результат с условной200-window очисткой находится в [REPORT.md](REPORT.md).
+English · [Русский](CHECKPOINT.ru.md)
 
-У обоих образов найден и исполнен собственный producer четырёх raw counters.
-В выбранном CFG он **сам вызывает diagnostic routine**, поэтому путь
-input bytes→raw increment→capture→monitor-state write не требует
-исследовательского PC-перехода между producer и diagnostic.
+This checkpoint stops immediately after the first diagnostic CALLS, **before the tail and
+RETS**. See [REPORT.md](REPORT.md) for the full function result including conditional clearing
+at the 200-window boundary.
 
-На каждом прошли **66 producer controls +121 state-history visits +42 CPU
-controls**, всего **458** на двух образах. Raw counters в event histories
-начинаются с0 и набираются реальным кодом; значения38/39 туда не инъецируются.
-Физическое происхождение event bytes и полный цикл вызывающей функции ещё
-не доказаны. Off recipe/trust/product/source/docs не менялись, BIN не пишутся.
+Each image ran its own producer of four raw counters. In the selected CFG **the producer itself
+calls diagnostics**, so input bytes→raw increment→capture→monitor state write requires no
+manual PC jump from producer to diagnostics.
 
-## Собственные образы, CFG и граница исполнения
+Each passed **66 producer controls, 121 state history visits and 42 CPU controls**, totaling
+**458** across both images. Raw counters start at 0 and code accumulates 38/39 without
+injecting counts. Physical event byte sources and the caller's complete cycle remain unverified
+here. Off recipe/trust/product/source/docs stayed unchanged. No BIN files are written.
 
-| ПО | Factory SHA256 |
+## Images, CFG and execution boundaries
+
+| Software | Factory SHA256 |
 | --- | --- |
 | I327RC07 | fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457 |
 | I327RA01 | f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724 |
 
-SHA сверяются с inventory, новым `native_layouts.json`, предыдущим downstream
-binding и импортированными Ghidra bytes. Сохранены SHA собственных prologues,
-всего исследуемого prefix, полного diagnostic callee, CALL instructions,
-ROM mask/thresholds. Предыдущий binding дополнительно защищает полный
-callee, его калибровки и все четыре таблицы DTC. Каждый listing byte
-сопоставляется с исходным файлом.
+Check SHA values against inventory, the new `native_layouts.json`, prior downstream binding and
+imported Ghidra bytes. Stored SHA values cover per-image prologues, entire studied prefix, full
+diagnostic callee, CALL instructions, ROM mask and thresholds. Prior binding also guards the
+full callee, its calibrations and four DTC tables. Each listing byte matches the source image.
 
-| Поле | I327RC07 | I327RA01 |
+| Field | I327RC07 | I327RA01 |
 | --- | --- | --- |
-| Реальный function entry | 51FFA | 51CAE |
-| Прямой caller | 1CC7C | 1C9AE |
-| Исполняемый prefix entry после prologue | 52004 | 51CB4 |
+| Actual function entry | 51FFA | 51CAE |
+| Direct caller | 1CC7C | 1C9AE |
+| Prefix entry after prologue | 52004 | 51CB4 |
 | CALLS diagnostic | 520B6→51AA0 | 51D66→51754 |
-| Stop после возврата из CALLS | 520BA | 51D6A |
+| Stop after returning from CALLS | 520BA | 51D6A |
 
-Адреса hex. Prefix: полный CFG **182 байта/51 инструкция**, все его branches
-до stop. Callee: полный CFG **1014 байт/288 инструкций/4 RETS**. Неожиданные
-CALLS/computed flow отклоняются. CALLS/RETS bridge проверяет реальные bytes и
-собственный target, аппаратный call stack не исполняется.
+Hex addresses. The prefix CFG covers **182 bytes/51 instructions**, including all branches to
+stop. The full callee CFG covers **1014 bytes/288 instructions/4 RETS**. Unexpected CALLS and
+computed flow cause rejection. The CALLS/RETS bridge checks actual bytes and targets without
+executing the hardware call stack.
 
-**Это не вся event function.** Её prologue и хвост начиная с520BA/51D6A
-не исполняются. Prologue отдельно найден, привязан к собственному caller и
-защищён SHA: RC07 сохраняет четыре регистра и выделяет stack local, RA01 —
-три регистра. Probe начинает после него с известным r0, callee в этом scope
-не требует исследовательской подмены аргументов. В histories PC вновь
-ставится на prefix entry; хвост, epilogue и настоящий scheduler между
-посещениями пропущены. Дальнейшее изменение состояния этим хвостом неизвестно.
-Измеренные monitor words — checkpoint после настоящего CALLS, не итог
-полного прохода ECU function или аппаратного цикла.
+**Only part of the event function ran.** Its prologue and tail from 520BA/51D6A were excluded.
+The separately identified prologue is bound to its caller and SHA-guarded. RC07 saves four
+registers and allocates a stack local, RA01 saves three registers. Execution begins after the
+prologue with known r0. The callee requires no manual argument substitution. Histories restart
+PC at prefix entry, skipping tail, epilogue and scheduler between visits. Subsequent state
+changes in the tail remain outside this measurement. Monitor words describe the checkpoint
+after the original CALLS. They cannot establish the final ECU function or hardware cycle
+outcome.
 
-## Реальный producer и ROM input
+## Producer and ROM input
 
-На обоих prefix вычисляет u8:
+Both prefixes compute this u8 value.
 
 ```
 F44D0 = (F4450 | F4446) & ROM[603F2]
 ```
 
-Stock ROM603F2=FF. Это AND-mask, не числовой порог и не маска DTC monitors.
-Назначение F4450/F4446 до entry не установлено: они выступают входными bytes
-эксперимента, а не объявлены оборотами, ускорением или событием сгорания.
-**F4446 и monitor state F0446 — разные RAM адреса/EXTP pages.**
+Stock ROM 603F2=FF is an AND mask, distinct from a numeric threshold or DTC monitor mask.
+F4450/F4446 serve as test input bytes. Their pre-entry role as speed, acceleration or
+combustion events remains unverified. **F4446 and monitor state F0446 occupy different RAM
+addresses and EXTP pages.**
 
-Далее читается mode byte F4593. При соответствующем set bit masked input
-увеличивается ровно один u16 counter:
+Next the code reads mode byte F4593. If the corresponding masked input bit is set, exactly one
+u16 counter increments.
 
 | Mode | Bit input | I327RC07 increment | I327RA01 increment | Raw counter |
 | --- | --- | --- | --- | --- |
@@ -75,110 +72,96 @@ Stock ROM603F2=FF. Это AND-mask, не числовой порог и не м�
 | 2 | 2 | 52090 | 51D40 | F46CC |
 | 3 | 3 | 520B2 | 51D62 | F46CE |
 
-Инструкция `SUB [counter],FFFF` даёт увеличение modulo65536, не saturation:
-отдельно измерен wrap FFFF→0. Даже input0F не увеличивает четыре counters
-за один visit: выбирается один текущим mode. Upper input bit80 не является
-одним из этих четырёх increment bits.
+`SUB [counter],FFFF` increments modulo 65536. A separate check measured wrap FFFF→0. Even input
+0F increments only one counter per visit, selected by mode. Upper input bit 80 lies outside the
+four increment bits.
 
-При input mask0 callee вызывается сразу; при nonzero input и mode0..3 —
-после выбранной ветви; при nonzero input и проверенном invalid mode4 CALLS
-пропускается. Это точное наблюдение этой ветви, не утверждение о всех
-возможных значениях/назначении mode.
+With masked input 0 execution calls the callee immediately. Nonzero input and mode 0..3 lead to
+CALLS after the selected branch. Nonzero input and tested invalid mode 4 skip CALLS. The
+observation covers only the tested branch, leaving general mode values and meaning open.
 
-50 controls проверили modes0..4, отсутствие/совпадение/несовпадение input bit,
-0F/80 и каждый источник OR по отдельности. Ещё12 controls изменяли **только
-emulator ROM mask** на0/1/80 при inputFF и четырёх valid modes; четыре
-контроля подтвердили wrap. Эти значения — проверка причинной связи AND,
-не предлагаемая правка прошивки или отключение диагностики.
+The 50 controls cover modes 0..4, absent/matching/nonmatching input bits, 0F/80 and each OR
+source separately. Another 12 controls changed **only the emulator ROM mask** to 0/1/80 with
+input FF and four valid modes. Four controls confirmed wrap. These causal tests of AND do not
+recommend firmware changes or disabling diagnostics.
 
-Во всех66 случаях capture inhibit FD1C.12 был1: реальный producer всё равно
-увеличивал raw counter при подходящем input bit. Таким образом inhibit
-**не прекращает это образование raw counts**, хотя callee не захватывает их.
+With capture inhibit FD1C.12=1 in all 66 cases, the producer still incremented raw counts on
+the appropriate input bit. Inhibit **does not stop this accumulation** even when the callee
+skips capture.
 
-## Native события → snapshot → monitor states
+## Native events → snapshot → monitor states
 
-Полный callee и собственная раскладка проверены предыдущим downstream probe
-и защищены здесь. Текущий `dtc.find_layout/read` снова проверяет маску и все
-четыре таблицы. State array F0400, mask694EF,62 записи. Индексы:
-35=P0300/P0363;36=P0301/P1301;37=P0303/P1303;38=P0304/P1304;
-39=P0302/P1302. Два кода общего индекса — варианты перевода, не одновременная
-запись обоих DTC. Бит0200 рассматривается как реальный state bit, не как
-подтверждённый persistent DTC/MIL/hardware effect.
+The previous downstream probe verified the complete callee and layout, both guarded here.
+Current `dtc.find_layout/read` rechecks the mask and four tables. State array F0400, mask
+694EF, 62 records. Indices 35=P0300/P0363, 36=P0301/P1301, 37=P0303/P1303, 38=P0304/P1304,
+39=P0302/P1302. Paired codes are translation alternatives. Simultaneous DTC recording is
+unproven. Bit 0200 records state. Persistent DTC/MIL/hardware effects remain unverified.
 
-В histories выбран один настоящий producer, mode0/input bit0.
-Все raw counters и snapshots изначально0. Другие разрешающие inputs:
-FD1C.12=0,FD04.3=1,FD46.10=0,FD4E.2=0,FD68.5=0,F0456=0,
-ready-summary FD44.6=0, fault-visit byte F4591=5.
-Начальный capture-window counter F458C=1000−N задаётся до первого visit;
-далее он изменяется только исполненным кодом. Из ROM читаются:
+Histories use the mode 0/input bit 0 producer. All raw counters and snapshots begin at 0. Other
+enabling inputs are FD1C.12=0,FD04.3=1,FD46.10=0,FD4E.2=0,FD68.5=0,F0456=0, ready summary
+FD44.6=0 and fault visit byte F4591=5. Set initial capture window counter F458C=1000−N before
+the first visit. Only executed code changes it thereafter. The code reads three ROM fields.
 
-- 60476=1000, u16: момент capture window;
-- 6047E=38, u16: порог суммы snapshot для проверяемого0200-path;
-- 6047C=5, u8: следующий fault-visit gate, исходный5 увеличивается native кодом.
+- 60476=1000, u16, capture window boundary.
+- 6047E=38, u16, snapshot sum threshold for the selected 0200 path.
+- 6047C=5, u8, subsequent fault visit gate. Native code increments the initial 5.
 
-Результаты двух histories:
+Two history results
 
-| Native input visits | Raw0 в конце | Snapshot0 /total | State35 | State36 |
+| Native input visits | Raw0 at end | Snapshot0 /total | State35 | State36 |
 | --- | --- | --- | --- | --- |
 | 38 | 0 | 38 | 1040 | 1050 |
 | 39 | 0 | 39 | 1240 | 1250 |
 
-State words hex, исходные1040/1050 сохраняются, при39 добавляется0200.
-Перед последним capture raw0 последовательно равен1..N−1; snapshot остаётся0.
-Другие raw counters остаются0, другие monitor words не получают0200.
-Это native вычисление event counts и snapshot, а не подстановка counts100
-из предыдущего downstream эксперимента. Между visits RAM counters,
-snapshot, window и monitor state не восстанавливаются.
+State words are hex. Initial 1040/1050 bits persist. At 39, code adds 0200. Before the final
+capture raw0 takes values 1..N−1 and snapshot stays 0. Other raw counters stay 0 and other
+monitor words receive no 0200. Code computes events and snapshot without supplying counts of
+100 as in the downstream experiment. RAM counters, snapshot, window and monitor state persist
+between visits.
 
-## История backlog при inhibit
+## Backlog under inhibit
 
-39 visits с mode0/input1 и **FD1C.12=1** начинают с raw0=0, window999.
-Native producer набирает raw0=1..39, callee оставляет snapshot0/window999,
-state35 остаётся1040. Затем меняются только внешние inputs: event bytes
-становятся0, inhibit снимается. Следующий настоящий CALLS:
+With mode 0/input 1 and **FD1C.12=1**, 39 visits start with raw0=0 and window 999. The native
+producer accumulates raw0=1..39. The callee keeps snapshot 0/window 999 and state35 stays 1040.
+Only external inputs then change. Event bytes drop to 0 and inhibit clears. The next native
+CALLS performs three operations.
 
-- захватывает raw39 в snapshot39 без нового increment;
-- обнуляет raw0;
-- ставит state35=1240 и state36=1250.
+- Capture raw 39 in snapshot 39 without another increment.
+- Reset raw0.
+- Set state35=1240 and state36=1250.
 
-Это ещё одна измеренная граница роли inhibit: он замораживает capture,
-но накопленные raw values могут быть обработаны после его снятия.
-Как долго/с какими реальными flags это состояние живёт в целом ECU,
-не установлено, поскольку хвост event function и scheduler не исполнены.
+Inhibit freezes capture but accumulated raw values can be processed after release. The duration
+and actual flags governing this state in the ECU remain unknown because the event tail and
+scheduler did not run.
 
-## Mode участвует и в capture gate
+## Mode also controls capture
 
-В prefix modes1/3 тоже имеют собственные increment writers, но diagnostic
-capture допускается при F4593=0/2. Поэтому отдельные четыре visits проверили
-history mode1,1,1,0: первые три input-bit1 visits набирают raw1=3 без
-увеличения window999; четвёртый с mode0/input0 захватывает snapshot1=3,
-raw1 становится0. Raw values и snapshots между этими visits не инъецируются.
-Назначение этого mode как физического номера цилиндра/фазы не утверждается.
+Prefix modes 1/3 have their own increment writers, but diagnostics permit capture at F4593=0/2.
+Four extra visits tested modes 1,1,1,0. Three visits with input bit 1 accumulate raw1=3 while
+window stays 999. The fourth at mode 0/input 0 captures snapshot1=3 and resets raw1 to 0. No
+raw values or snapshots were injected between visits. A physical cylinder/phase interpretation
+of mode remains open.
 
-## Остаток и интеграционные ограничения
+## Open questions and integration limits
 
-Главный upstream blocker теперь конкретен: writers F4450/F4446 и происхождение
-F4593 не исполнены, их физическое значение неизвестно. После native checkpoint
-также остаётся настоящий function tail520BA/51D6A с дальнейшими routines,
-а не только ещё один неизвестный caller. Он может менять последующие flags,
-счётчики и диагностическое состояние; full-function итог здесь не доказан.
+Upstream writers of F4450/F4446 and origin of F4593 remain outside execution here, with
+physical meaning unknown. After this checkpoint the actual function tail at 520BA/51D6A
+includes further routines which can affect flags, counters and diagnostic state. The complete
+function result is beyond this test.
 
-Для продукта нельзя приравнивать FD1C.12 к полному прекращению raw event
-accounting или отсутствию последующей диагностики. ROM603F2 — измеренный
-u8 AND-mask в одном producer, из него не следует полный off recipe.
-Четыре counter bindings установлены кодом, но полного end-to-end threshold
-history здесь достаточно только для одного mode0 producer на каждом образе;
-на прочие I/A327 native результат автоматически не переносится.
+Product logic cannot equate FD1C.12 with stopping raw event accounting or preventing subsequent
+diagnostics. ROM 603F2 is a measured u8 AND mask in one producer, insufficient for a full off
+recipe. Code establishes four counter bindings. Complete end-to-end threshold history covers
+only one mode 0 producer per image. Other I/A327 images require separate native checks.
 
-## Воспроизведение
+## Reproduction
 
 ```sh
 uv run python tools/verify_m73_327_events.py
 ```
 
-Пишутся только own JSON и listing/guards в этой папке. Breakdown на образ:
-66 controls +38/39 threshold visits +39 inhibited visits/1 release visit
-+3 mode1 visits/1 capture visit =187 native, плюс42 CPU controls.
-`--software I327RC07` ограничивает один образ; `--inspect` пишет отдельный
-`*.inspect.json` и не перезаписывает native evidence. Заводские BIN,
-product/source/shared core/docs и Ghidra installation не изменяются.
+Only per-image JSON and listings/guards in this directory are written. Per image, 66 controls +
+38/39 threshold visits + 39 inhibited visits/1 release visit + 3 mode 1 visits/1 capture visit
+= 187 native plus 42 CPU controls. `--software I327RC07` selects one image. `--inspect` writes
+a separate `*.inspect.json` preserving native evidence. Factory BIN files,
+product/source/shared core/docs and Ghidra installation remain unchanged.

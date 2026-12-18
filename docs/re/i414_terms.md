@@ -1,34 +1,36 @@
-# Предсерийный I414DA01 · база выбора множителя и добавка к порогу
+# Pre-production I414DA01 · Base for factor selection and additive term threshold term
 
-| Ячейки | Подпись для просмотра | Сток | Дескриптор и вызов |
+English · [Русский](i414_terms.ru.md)
+
+| Cells | Display label | Stock values | Descriptor and call |
 |---|---|---|---|
-| 0x84F4C | База выбора множителя порога | 34…254 | 0x82EC2, C285E4 |
-| 0x8564C | Добавка к расчёту порога четырёхканального детектора | 24…76 | 0x82ED6, C288AA |
+| 0x84F4C | Basis of selection of threshold multiplier | 34…254 | 0x82EC2, C285E4 |
+| 0x8564C | Addition to the calculation of the threshold of the four-channel detector | 24…76 | 0x82ED6, C288AA |
 
-Обе матрицы 16×16 используют оси u16 по 0x87232 и 0x87392, ячейки u8 и интерполятор C474C8. Установлено их участие в конкретных ветвях. Текущие обороты, вероятность события и физические единицы самой ячейки из этой арифметики не следуют. Адреса вида `2:3D2A` обозначают смещение в странице EXTP 2 (физический адрес 0xBD2A). [Как конечный порог участвует в четырёхканальном решении](i414_factors.md).
+Both 16×16 matrices use the u16 axes over 0x87232 and 0x87392, the u8 cells and the C474C8 interpolator. Their participation in specific branches has been established. This arithmetic alone cannot identify the current RPM, the probability of an event or the physical units of a cell. Addresses of the type `2:3D2A` denote the offset in the EXTP 2 page (physical address 0xBD2A). [How the final threshold affects the four-channel decision](i414_factors.md).
 
-## 0x84F4C · выбор множителя
+## 0x84F4C · Multiplier selection
 
-По C285E8 результат карты переходит в RH6. При сброшенном FD54.12 к нему прибавляется байт кривой с дескриптором 0x836F6 по входу 2:3BDC, при установленном — ноль. Далее прибавляется результат кривой 0x836FC по входу E00C1B. Оба сложения насыщаются на 255. Код C2862E…C28654 сдвигает эту сумму влево на восемь, получая цель для слова 2:3D2A. При цели строго выше прежнего состояния записывается цель, в остальных случаях записывается `max(0, прежнее − 126)`. **При равенстве действует вычитание**. Есть предшествующая ветвь, на которой базу образуют две другие кривые вместо матрицы.
+C285E8 copies the map result to RH6. With FD54.12 clear, the code adds the byte returned by descriptor 0x836F6 for input 2:3BDC. With the flag set it adds zero. Next it adds the result of curve 0x836FC for input E00C1B. Both sums saturate at 255. C2862E…C28654 shifts the sum left by eight to obtain the target for word 2:3D2A. If the target strictly exceeds the previous state, the code stores the target. In all other cases it stores `max(0, previous − 126)`. **Equality triggers subtraction.** An earlier branch can also derive the base from two other curves instead of the matrix.
 
-Если FDBC.10 сброшен, код C28662…C28694 сравнивает старший байт нового состояния с байтом 2:3D29. Строго меньше — коэффициент берётся из матрицы 0x84B4C (в этом стоке 51); больше или равно — используется 255. При установленном FDBC.10 коэффициент равен байту 0x802BA (230). Он сохраняется в RH7, а копия — в E00CC4.
+With FDBC.10 clear, C28662…C28694 compares the high byte of the new state with byte 2:3D29. A strictly smaller value selects the coefficient from matrix 0x84B4C (51 in this image). Equality or a larger value selects 255. With FDBC.10 set, byte 0x802BA supplies the coefficient (230). RH7 receives the coefficient and E00CC4 holds a copy.
 
-При выборе первых узлов обеих осей значение матрицы равно 38. В проверке с прежним состоянием 0, первой добавкой 0, второй 10 и границей 30 получен коэффициент 255: старший байт состояния равен 48. Замена одного узла 38 на 1 только в памяти эмулятора дала 11 и переключила коэффициент на 51. Тот же эталонный случай с прежним словом 12 288 и равной целью дал новое слово 12 162.
+When selecting the first nodes of both axes, the value of the matrix is equal to 38. In the test with the previous state of 0, the first addition of 0, the second 10 and the threshold of 30, the 255 coefficient was obtained: the high byte of the state is 48. Replacing one node 38 with 1 only in the emulator memory gave 11 and switched the coefficient to 51. The same reference case with the former word 12,288 and an equal target gave the new word 12,162.
 
-## 0x8564C · добавка к порогу
+## 0x8564C · Addition to the Threshold
 
-C288AE…C288C2 непосредственно прибавляет байт карты к RH6 с насыщением до 255. Сумма остаётся в RH6 и копируется в E00C64. До первого сложения отсутствует дополнительный множитель. На ветви с FDBC.6 = 0 прибавляется ещё один байт из кривой 0x8372C по E00C1B, также с насыщением. При установленном FDBC.6 две другие кривые формируют новую сумму независимо от результата матрицы.
+C288AE…C288C2 directly adds a map byte to RH6 with saturation to 255. The sum remains in RH6 and is copied to E00C64. There is no additional multiplier before the first addition. With FDBC.6 = 0 the code adds another byte from curve 0x8372C using input E00C1B, again with saturation. When FDBC.6 is set, the other two curves form a new sum regardless of the result of the matrix.
 
-C28922…C2894C сдвигает выбранный байт влево на восемь и обновляет рабочее слово 2:3D20. Цель, равная или превышающая прежнее слово, принимается сразу. Иначе записывается `max(0, прежнее − 180)`. В C28944…C2896A код умножает обновлённое слово на выбранный ранее RH7 и после двух сдвигов записывает `floor(слово × RH7 / 512)` в конечный порог 2:3E78 (0xBE78).
+C28922…C2894C shifts the selected byte left by eight and updates the 2:3D20 working word. A goal equal to or greater than the previous word is accepted immediately. Otherwise, it's `max(0, previous − 180)`. In C28944…C2896A, the code multiplies the updated word by the previously selected RH7 and after two shifts writes `floor(word × RH7 / 512)` to the final threshold 2:3E78 (0xBE78).
 
-В первых узлах заводской байт равен 28. При начальном RH6=0, следующей добавке 20 и прежнем слове 12 288 цель и прежнее значение совпали. Рабочее слово осталось 12 288, а при RH7=51 порог составил 1224. В отдельной проверке замена этого узла на ноль в памяти эмулятора изменила конечный порог на ветви с FDBC.6 = 0. На ветви замены суммы при тех же прочих входах конечный порог сохранился.
+In the first nodes, the factory byte is equal to 28. With the initial RH6=0, the next addition 20, and the former word 12,288, the goal and the former value coincided. The working word remained 12,288, and at RH7=51 the threshold was 1224. In a separate test, replacing this node with a zero in the emulator memory changed the final threshold on the branch with FDBC.6 = 0. On the path that replaces the sum, the same inputs left the final threshold unchanged.
 
-## Проверка
+## Verification
 
 ```sh
 uv run python tools/audit_i414_terms.py --headless "$GHIDRA_HOME/support/analyzeHeadless"
 ```
 
-Проверены полный SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`, собственные дескрипторы, вызовы обеих карт, порядок осей, арифметика ветвей и связанный путь конечного порога. Без headless выполняются структурные проверки и 17 отрицательных контролей без проверки SHA на изменённых копиях. Для интеграции `roles(rom)` возвращает `{0x84F4C: "selection", 0x8564C: "addition"}` на точном заводском образе.
+Complete SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`, own descriptors, calls of both maps, axis order, branch arithmetic and bound path of the final threshold are checked. Without headless, structural checks and 17 negative controls are performed without SHA checking on modified copies. For integration, `roles(rom)` returns `{0x84F4C: "selection", 0x8564C: "addition"}` on an exact stock image.
 
-Проба Ghidra 12.1.4 с модулем C166 исполняет C285D0…C28698 и C28896…C2896E с контролируемыми исходными регистрами и памятью. Тела всех трёх вызываемых интерполяторов исполняются из заводского BIN; проба обслуживает переходы CALLS/RETS. Для различных узлов, дополнительных кривых, флагов, состояния, насыщения и меток в памяти проверены слово выбора, коэффициент, байт суммы, рабочее слово и конечный порог. Проверены оба случая точного равенства при обновлении состояния. Критерий успешного завершения — `I414_TERMS_OK 332`. Достижимость всех комбинаций на конкретном автомобиле этой проверкой не измерялась.
+Ghidra 12.1.4 with C166 executes C285D0…C28698 and C28896…C2896E with controlled source registers and memory. The bodies of all three called interpolators are executed from factory BIN. The probe handles CALLS/RETS transitions. For various nodes, additional curves, flags, state, saturation, and in-memory tags, the choice word, coefficient, byte sum, working word, and final threshold are checked. Both cases of exact equality in updating the state have been checked. The criterion for successful completion is `I414_TERMS_OK 332`. The test does not establish whether a particular vehicle can reach all combinations.

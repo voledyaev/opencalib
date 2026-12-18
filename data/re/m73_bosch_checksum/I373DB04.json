@@ -6,7 +6,7 @@
   "observations": [
     "RESULT 42/42 move/PSW cases passed",
     "RESULT 2048/2048 CRC byte cases; 32/32 buffers; 7/7 masks; 4/4 native phase initializations; 3760 native updater invocations passed",
-    "=== 08a554  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 08a554  function: -",
     "08a554  f04a       mov r4,r10",
     "08a556  d08a       movbs r10,RL4",
     "08a558  f048       mov r4,r8",

@@ -1,51 +1,36 @@
-# М74 · прямые вызовы двумерного интерполятора C1642C
+# M74 · Direct calls to two-dimensional interpolator C1642C
 
-Для 119 заводских файлов с известной схемой М74 найдено 3692 прямых вызова интерполятора, всё тело которого побайтно совпадает с диапазоном `0x1642C…0x16551` в I444GI04. Его 294 байта имеют SHA-256 `1d8eb613f52ba5251c0c91e7eb338ac5ea1b86d4294f40f585ae770b4a041fb0`. 120 полных заводских SHA проверяются по описи; предсерийный I414DA01 исключён из счётчиков.
+English · [Русский](m74_u8_grid_call_sites.ru.md)
 
-| От загрузки R12 до CALLS, байт | Площадок | Промежуточные инструкции |
+Across 119 stock files with the known M74 layout, the search found 3692 direct calls to an interpolator whose entire body matches range `0x1642C…0x16551` in I444GI04 byte for byte. Its 294 bytes have SHA-256 `1d8eb613f52ba5251c0c91e7eb338ac5ea1b86d4294f40f585ae770b4a041fb0`. All 120 full stock SHA digests are checked against the inventory. Counts exclude preproduction I414DA01.
+
+| Bytes from R12 load to CALLS | Sites | Intervening instructions |
 |---:|---:|---|
-| 14 | 238 | R13 получает R8, под EXTP загружается R14 |
-| 20 | 3335 | Под двумя EXTP загружаются R13 и R14 |
-| 24 | 119 | После загрузок R13 и R14 выполняется ещё одно чтение в R6 либо R7 |
-| **Всего** | **3692** | Все сохраняют R12 от присваивания до вызова |
+| 14 | 238 | R13 receives R8 and R14 is loaded under EXTP |
+| 20 | 3335 | R13 and R14 are loaded under two EXTP instructions |
+| 24 | 119 | An additional read into R6 or R7 follows the R13 and R14 loads |
+| **Total** | **3692** | All preserve R12 from assignment to call |
 
-**Вторые экземпляры функции.** У 90 образов есть одно точное вхождение 294 байтов, у 29 — два. В каждом из этих 29 файлов второй экземпляр имеет один прямой вызов, отдельный дескриптор 8×8 и отдельный адрес массива ячеек. Например, в I474DD05 второй экземпляр находится по файловому адресу `0x1DF80`, площадка `0x1E3E4` передаёт дескриптор `0x82FBA`. Если остановиться на первом вхождении, все 29 таблиц пропускаются.
+**Second copies of the function.** The exact 294-byte sequence occurs once in 90 images and twice in 29. In each of the latter 29 files the second copy has one direct call, a separate 8×8 descriptor and its own cell array address. In I474DD05, for example, the second copy is at file address `0x1DF80` and call site `0x1E3E4` passes descriptor `0x82FBA`. Stopping at the first match would miss all 29 tables.
 
-**Дескрипторы и ячейки.** При отдельном подсчёте на каждом SHA получено 3691 различных адресов дескрипторов и 3057 различных адресов массивов ячеек. В I464SN02_NFR обе площадки `0x1D502` и `0x1D54E` используют один дескриптор `0x81FC6`. Там, где разные дескрипторы ссылаются на одни ячейки, размеры и указатели на обе оси совпадают. Байтовые массивы укладываются в образ, оси строго возрастают при чтении узлов как беззнаковых 16-битных слов. При учёте прослеживаемости нужно сохранять все площадки.
+**Descriptors and cells.** Counting distinct addresses separately for each SHA yields 3691 descriptor addresses and 3057 cell array addresses. In I464SN02_NFR sites `0x1D502` and `0x1D54E` share descriptor `0x81FC6`. Whenever different descriptors point to the same cells, dimensions and pointers to both axes agree. The byte arrays fit within the image. Both axes increase strictly when their nodes are read as unsigned 16-bit words. Retain every call site for traceability.
 
-## Проверка
+## Verification
 
 ```sh
 python3 tools/audit_m74_u8_grid_calls.py --headless /path/to/ghidra/support/analyzeHeadless
 ```
 
-Можно указать отдельный каталог образов через `--images`. Требуется Ghidra с установленным языком `C166:LE:16:default`. Проверено на Ghidra 12.1.4. Скрипт самостоятельно находит все точные копии тела, затем среди выровненных байтов ищет каждый дальний прямой вызов по фактическому CPU-адресу каждой копии. На каждую площадку нашлось ровно одно начало из трёх проверяемых расстояний. Ближний адрес из первого `MOV` разрешается через таблицу DPP соответствующего файла.
+Use `--images` to specify another image directory. Ghidra must have the `C166:LE:16:default` language installed. The test used Ghidra 12.1.4. The script independently finds all exact copies of the body and searches aligned bytes for every direct far call to the actual CPU address of each copy. Each site has exactly one matching start among the three distances checked. The near address from the first `MOV` is resolved through that file's DPP table.
 
-1770 побайтно различных последовательностей от `MOV R12,#imm16` до `CALLS` включительно передаются во временный проект. Каждая получает отдельный 32-байтный слот. Ghidra независимо декодирует инструкции по длинам до конца слота с полезными данными, проверяет загрузку реального операнда, допустимые промежуточные записи, отсутствие промежуточного перехода и точную цель `CALLS`. Четыре контрольных копии с заменой регистра начальной загрузки, промежуточной перезаписью R12, добавленным переходом и изменённой целью вызова отклонены. Исходные образы доступны только для чтения, временный бинарник и проект удаляются после проверки.
+A temporary project receives 1770 byte-distinct sequences from `MOV R12,#imm16` through `CALLS` inclusive, each in its own 32-byte slot. Ghidra independently decodes instructions by length to the end of the used part of each slot. It verifies the actual operand load, permitted intervening writes, absence of intervening branches and exact `CALLS` target. Four control copies were rejected after changing the initial load register, overwriting R12 before the call, inserting a branch or changing the call target. Source images are read-only. The temporary binary and project are deleted after verification.
 
-**Граница вывода.** Подтверждена локальная передача указателя при последовательном исполнении от найденной загрузки. Достижимость всех площадок из reset, фактическое использование каждой ветви на автомобиле, физическое назначение таблиц и единицы осей здесь не установлены. Поиск покрывает прямые вызовы точных копий данного тела. Он не оценивает иные интерполяторы, косвенные вызовы или альтернативные входы после загрузки указателя.
+**Scope.** The tests confirm local pointer propagation during sequential execution from the identified load. They leave reachability of all sites from reset, actual use of each branch on a vehicle, the physical purpose of the tables and axis units unresolved. The search covers direct calls to exact copies of this body. Other interpolators, indirect calls and alternative entry points after the pointer load are outside its scope.
 
-## Индекс просмотра
+## Viewer index
 
-`uv run python tools/build_m74_grids.py` сверяет опись и полный SHA-256
-каждого образа, раскладку DPP, все экземпляры интерполятора и
-роли по коду потребителей. Проверены [множитель и добавка](m74_threshold_terms.md),
-[выбор множителя](m74_factor_selection.md), [порог четырёх сравнений](m74_four_comparisons.md),
-[вес события и производная величина](m74_grid_roles.md). У седьмой карты
-проверены соседнее окно оборотов детектора и запись RL4 в RAM. Дальнейшее
-использование не установлено. [Границы поиска для I444GI04](i444gi04_cylinder_weights.md).
-У I444GI04 сверяются адреса, размеры, ячейки, вызовы и копии дескрипторов
-25 матриц с основным каталогом. Этот файл исключён из второго индекса.
+`uv run python tools/build_m74_grids.py` checks the inventory, full SHA-256 of each image, DPP layout, every copy of the interpolator and roles inferred from consumer code. Verified roles include [multiplier and addend](m74_threshold_terms.md), [multiplier selection](m74_factor_selection.md), [threshold for four comparisons](m74_four_comparisons.md), and [event weight and derived value](m74_grid_roles.md). For the seventh map, checks cover the adjacent detector speed window and the write of RL4 to RAM. Subsequent use remains unknown. See [search limits for I444GI04](i444gi04_cylinder_weights.md). For I444GI04 the addresses, dimensions, cells, calls and descriptor copies of 25 grids are checked against the main catalog. This file is excluded from the second index.
 
-Для 118 остальных заводских образов в `src/opencalib/data/m74_grids.json`
-записаны контрольные признаки и адреса, без самих таблиц. Для каждого
-отпечатка редактор снова находит прямые вызовы, проверяет дескрипторы,
-возрастание осей и границы полей. 3661 вызов соответствует 3032 массивам.
-У 2678 матриц каждый вызов читает в R14 ту же переменную оборотов, которая
-используется для сравнения порога в регуляторе. Лишь в этих случаях Y
-подписана в об/мин. Физическая единица X остаётся открытой.
+For the other 118 stock images `src/opencalib/data/m74_grids.json` stores verification data and addresses without the tables themselves. For each fingerprint the editor locates direct calls again and verifies descriptors, increasing axes and field boundaries. The 3661 calls correspond to 3032 arrays. For 2678 grids every call loads R14 from the same engine speed variable used for threshold comparison in the governor. Only those Y axes are labeled in rpm. The physical unit of X remains unknown.
 
-Два разных образа с одним первичным ID выбираются по своему полному SHA-256.
-У 118 образов 116 значений первичного ID. Просмотр не даёт права на запись
-матриц. Правка любых байтов выводит файл из этого индекса, даже когда его
-контрольная сумма пересчитана.
+Full SHA-256 identifies each of two distinct images sharing a primary ID. The 118 images have 116 primary IDs. Viewing grids does not grant permission to write them. Any change to the file bytes removes the image from this index, even after recalculating its checksum.

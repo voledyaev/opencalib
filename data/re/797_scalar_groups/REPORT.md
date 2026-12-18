@@ -1,49 +1,51 @@
-# 797: собственные scalar consumers 42 canonical word-профилей
+# 797 native scalar consumers in 42 canonical word profiles
 
-## Результат и рекомендации для UI
+English · [Русский](REPORT.ru.md)
 
-Для всех42 canonical D0000 word-профилей собственные markup slots сопоставлены с собственными полными исследуемыми consumer slices. Тринадцать групп прошли native emulation: **6268 случаев**. Перенос ограничен сырыми функциями кода; физические RPM/температура, назначение вентилятора и физический эффект отсечки не установлены. После native review интегрированы только tools/build_db.py, две generated DB копии и профильные регрессии. Source DB/core/params/maps/shared docs и образы этой веткой не менялись.
+## Results and UI recommendations
 
-Рекомендации применимы только к конкретным per-profile адресам и code guards из `scalar_manifest.json`; не выбирать их по общему ярлыку797 или совпадению короткого prefix. `checked` не повышать.
+Each of 42 canonical D0000 word profiles has its definition slots matched to complete local consumer slices. Thirteen groups passed **6268 native emulation cases**. The results cover raw code behavior only. Physical RPM, temperature, fan purpose and cutoff effects remain unknown. Integration after native review covered only tools/build_db.py, two generated DB copies and profile regressions. Source DB/core/params/maps/shared docs and images were unchanged in this branch.
 
-- `Ind_FuelOff`: два u16 LE raw-слота, подписи «режим0» и «режим1». Не вводить отношения `slot1 < slot0`: в коде это выбор альтернативных уставок, не доказанная пара включения/возврата. Технический диапазон0..65535, физическая шкала неизвестна.
-- `Ind_Vent`: четыре u8 raw-слота **в собственном исходном порядке**: снятие флага1, установка флага1, снятие флага2, установка флага2. Для обычного редактора пары `[[0,1],[2,3]]` с `OFF<=ON`; равенство допускается. Технический диапазон0..255; minus40, °C и название конкретного физического исполнительного устройства не подтверждены.
-- В текущем snapshot42/42 stock удовлетворяют `OFF1<=ON1` и `OFF2<=ON2`. Это измерение штатных байтов, не доказанный физический safe range.
-- Первая исходная пара байтов `Ind_FuelOff` во всех42 составляет LE mode0, вторая — LE mode1; адреса и исходный byte order записаны явно. Для `Ind_Vent` порядок не сортируется: каждый исходный индекс сопоставлен собственным ON/OFF-read, а не унаследован с EQ16.
+Apply these recommendations only at the profile-specific addresses with code guards from `scalar_manifest.json`. Neither a generic 797 label nor a short prefix match suffices. Keep `checked` unchanged.
 
-Формат `raw_u16le`/`raw_u8` в рекомендациях — описание контракта, не новое имя формулы production API. Нельзя просто поставить старую u16-формулу raw на четыре u8 адреса. Сохранять атомарное применение, expected-byte checks и обязательный пересчёт КС существующего движка.
+- `Ind_FuelOff` has two raw u16 LE slots labeled “mode 0” and “mode 1”. Do not impose `slot1 < slot0`. The code chooses alternative setpoints. An activation/return pair is unproven. Technical range is 0..65535 and the physical scale remains unknown.
+- `Ind_Vent` has four raw u8 slots **in their original order**. They clear flag 1, set flag 1, clear flag 2 and set flag 2 respectively. The ordinary editor should use pairs `[[0,1],[2,3]]` with `OFF<=ON`, including equality. The technical range is 0..255. A minus 40 offset, °C and the specific physical actuator remain unconfirmed.
+- All 42/42 stock images in this snapshot satisfy `OFF1<=ON1` and `OFF2<=ON2`. These observed byte values do not establish a physically safe range.
+- In all 42 profiles the first original `Ind_FuelOff` byte pair encodes LE mode 0 and the second LE mode 1. Addresses and original byte order are explicit. `Ind_Vent` retains its original order without sorting. Each index is matched to its own ON/OFF read independently of EQ16.
 
-## Что измерено
+`raw_u16le` and `raw_u8` describe formats here without renaming production API formulas. Applying the old raw u16 formula to four u8 addresses would be incorrect. Retain atomic application, expected-byte checks and mandatory checksum recalculation in the existing engine.
 
-Источник slot inventory — текущий `markup.get(sw)["params"]`, без изменения source DB. Для каждого образа подтверждены canonical factory sourceSHA из `guardmanifest_all.json`, собственные markup адреса, значения и точная привязка к typed чтениям кода. Никакие неизвестные адреса не выводятся по разнице баз двух образов.
+## What is measured
 
-По полным EQ16 slices найдены собственные участки, с проверкой всех неизменяемых opcode/branch bytes и декодированием всех изменяемых адресов/битов:
+The slot inventory uses current `markup.get(sw)["params"]` without modifying the source DB. Each image was checked against its canonical factory source SHA from `guardmanifest_all.json`, definition addresses, values and exact bindings to typed reads. No unknown address was inferred from differences between image bases.
 
-| Участок EQ16 | Размер | CFG инструкции | Доказанная сырая функция |
+Complete EQ16 slices provided templates to locate local segments. All invariant opcode and branch bytes were checked and all variable addresses and bits decoded.
+
+| Section EQ16 | Size | CFG instructions | Proven raw function |
 |---|---:|---:|---|
-| 3C884..3C8B2 |46|13|u8 hysteresis, флаг канала1, bit7|
-| 3C9D0..3C9FC |44|13|u8 hysteresis, флаг канала2, bit0|
-| 9D282..9D2B2 |48|15|mode1 threshold, counter и flags.bit2|
-| 9D2F2..9D32C, внешний выход9D464 |58|18|mode selection, saturating sum, request bits|
-| helper20FDC..20FEA |14|6, два RETS|насыщаемое unsigned u16 сложение|
+| 3C884..3C8B2 |46|13|u8 hysteresis, channel flag 1, bit 7|
+| 3C9D0..3C9FC |44|13|u8 hysteresis, channel flag 2, bit 0|
+| 9D282..9D2B2 |48|15|Mode 1 threshold, counter and flags.bit2|
+| 9D2F2..9D32C, external exit 9D464 |58|18|Mode selection, saturating sum, request bits|
+| Helper 20FDC..20FEA |14|6, two RETS|Saturating unsigned u16 addition|
 
-End addresses exclusive. Полный helper CFG и полные ограниченные slice CFG измерены в каждом из13 представителей; все байты покрыты достигнутыми инструкциями и сверены с собственным BIN. Всего **845 byte-checked инструкций** (65×13). Все прямые branch exits slices проверяются на точное совпадение с объявленными; indirect flow запрещён. У enclosing functions полный CFG не заявляется.
+End addresses are exclusive. Each of 13 representatives has a complete helper CFG and complete bounded slice CFGs. Reachable instructions cover every byte and match local BIN files, totaling **845 byte-checked instructions** (65×13). All direct exits must match declared targets exactly. Indirect flow is prohibited. Complete CFGs for enclosing functions remain outside scope.
 
-Каждая из42 строк manifest содержит собственные entry/end/SHA каждого slice, все decoded operands, SHA полного14-byte helper и полный conservative ROM guard `[0,B0000)`. Внутри группы все четыре полные consumer slice byte sequences и invocation operands побайтно/численно равны своему native-представителю. Различия штатных значений калибровок сохраняются отдельно, а не маскируются нормализацией образа.
+Each of 42 manifest rows records entry/end/SHA per slice, decoded operands, full 14-byte helper SHA and conservative ROM guard `[0,B0000)`. Within each group all four complete consumer slices and invocation operands match the representative byte for byte and numerically. Stock calibration differences remain visible without normalizing images.
 
-## Функции и ограничения контекста
+## Behavior and context limits
 
-Оба u8 гистерезиса исполняют `input>ON => set; else input<OFF => clear; else preserve`. Источник у двух каналов одного профиля совпадает, выходы — разные собственные logical bytes. Явный EXTP2C привязывает threshold reads к своим B1xxx-адресам независимо от DPP0. Контекст входа/выхода зависит от DPP2; в тестах3C/3D дают разные реальные RAM aliases. Инверсия OFF>ON не является обычным упорядоченным гистерезисом: первая ветка установки имеет приоритет; обычный UI должен её отклонять.
+Both u8 hysteresis paths implement `input>ON => set; else input<OFF => clear; else preserve`. Two channels in a profile share one source and write distinct logical bytes. Explicit EXTP 2C binds threshold reads to local B1xxx addresses independently of DPP0. I/O depends on DPP2. Values 3C/3D select different actual RAM aliases. With OFF>ON the first set branch takes priority, breaking ordinary ordered hysteresis. The standard UI should reject this inversion.
 
-Два u16 выбираются bit0 собственного mode RAM word; mode0/1 записывается в собственный selected RAM word. Полный helper насыщает сумму выбранной уставки и собственной дополнительной калибровки. Если собственный IRAM input строго больше суммы, выставляются два собственных SFR bits и сбрасывается собственное RAM word; иначе request bit снимается. Равенство не считается превышением.
+Bit 0 of the local mode RAM word selects between two u16 values. The mode 0/1 selection is written to the local selected RAM word. The full helper saturates the sum of the selected setpoint and an additional calibration. An IRAM input strictly above the sum sets two SFR bits and clears a RAM word. Otherwise the request bit is cleared. Equality does not exceed the threshold.
 
-Отдельный counter slice использует **mode1** threshold. При input>threshold counter увеличивается пока ниже собственного limit, затем ставится flags.bit2; во время увеличения прежний bit2 сохраняется. При input<=threshold counter и bit2 сбрасываются. Период вызова и физические единицы счётчика неизвестны.
+A separate counter slice uses the **mode 1** threshold. At input>threshold the counter increments while below its limit, retaining the previous bit 2 during increments. Once at the limit, flags.bit2 is set. At input<=threshold the counter and bit 2 clear. The call period and counter units remain unknown.
 
-u16 calibration reads требуют **DPP0=2E**, поскольку адресуются обычными logical offsets, а не явным EXTP. Четыре native alias controls в каждой группе устанавливают DPP0=2C/2F и различимые слова именно по альтернативным физическим адресам: исполняемый код читает их. Нельзя выдавать выбранную физическую BAXXX-калибровку за независимо установленный runtime-DPP caller.
+Reading these u16 calibrations requires **DPP0=2E** because the code uses ordinary logical offsets without explicit EXTP. Four native alias controls per group set DPP0=2C/2F and place distinct words at the alternative physical addresses. Execution reads those words. Selecting a physical BAXXX calibration cannot independently establish the caller's runtime DPP.
 
-## Реальные группы и различия
+## Group differences
 
-| Представитель | Профилей | own u16 source | Request / also-set SFR bits | own hysteresis input |
+| Representative | Profiles | u16 source | Request / additional SFR bits set | Hysteresis input |
 |---|---:|---|---|---|
 |B120EQ16|6|F8A2|FD14.11 / FD14.10|831D|
 |B174DT07|4|F810|FD14.11 / FD14.10|831C|
@@ -59,11 +61,11 @@ u16 calibration reads требуют **DPP0=2E**, поскольку адрес�
 |22YB072S|1|F810|FD16.5 / FD16.4|8342|
 |B11KSS01|2|F810|FD14.11 / FD14.10|831C|
 
-В частности, B126ES01/B122HR91/22YB072S используют FD16.5 и FD16.4, а 22YC041S/B126ER02 — FD16.6 и FD16.5. Перенос названия EQ16 FD14.11/FD14.10 на эти пять профилей был бы неверен. Общие нейтральные подписи режимов и каналов описывают роль кода, а не идентичность физического устройства или одинаковый выходной бит.
+B126ES01/B122HR91/22YB072S use FD16.5 and FD16.4. The pair for 22YC041S/B126ER02 is FD16.6 and FD16.5. Applying EQ16 labels FD14.11/FD14.10 to any of these five profiles would be incorrect. Neutral mode and channel labels describe code roles without implying identical devices or output bits.
 
-Полный canonical перечень с собственными slots и значениями:
+### Canonical profiles, slots and values
 
-| Профиль | fuel mode0/mode1 LE addr | fuel raw | vent off1/on1/off2/on2 addr | vent raw | native группа |
+| Profile | Fuel mode 0/mode 1 LE addresses | Fuel raw | Vent OFF1/ON1/OFF2/ON2 addresses | Vent raw | Native |
 |---|---|---|---|---|---|
 |B120EQ16|BAD86/BAD88|24960/24960|B1D3B/B1D39/B1D3C/B1D3A|189/195/223/224|B120EQ16|
 |B103ER12|BAD86/BAD88|24960/24960|B1D3B/B1D39/B1D3C/B1D3A|195/200/223/224|B120EQ16|
@@ -108,58 +110,41 @@ u16 calibration reads требуют **DPP0=2E**, поскольку адрес�
 |B11KSS01|BAD88/BAD8A|25000/24200|B1D3B/B1D39/B1D3C/B1D3A|195/197/195/202|B11KSS01|
 |B13KSS02|BAD88/BAD8A|25000/24200|B1D3B/B1D39/B1D3C/B1D3A|195/197/195/202|B11KSS01|
 
-## Native проверки
+## Native checks
 
-**4752 hysteresis +624 counter +840 selected-output +52 DPP0 alias =6268**, все прошли. Различия числа случаев групп связаны с различимыми границами собственных stock threshold/addend и устранением дубликатов граничных входов.
+All **4752 hysteresis + 624 counter + 840 selected-output + 52 DPP0 alias = 6268** cases passed. Group counts differ because stock threshold and addend boundaries vary and duplicate boundary inputs are removed.
 
-- Hysteresis: собственные stock пары и контроль100/90;0/255, соседние и равные значения порогов, оба прежних состояния, DPP0=0/2E/3FF и DPP2=3C/3D.
-- Counter: собственные stock threshold/limit и контроль1000/2; threshold−1/threshold/threshold+1, counter limit−1/limit, оба прежних bit2 и DPP2=3C/3D.
-- Selected: собственная stock пара, различимая1000/2000 и65500/65535; оба режима, saturating sum с собственным addend, соседние/равные значения суммы, оба прежних request bit и DPP2=3C/3D.
-- Alias controls: DPP0=2C/2F, оба режима и различимые значения альтернативных ROM addresses.
+- Hysteresis checks use stock pairs and control 100/90, inputs 0/255 and values adjacent or equal to thresholds, both previous states, DPP0=0/2E/3FF and DPP2=3C/3D.
+- Counter checks cover stock threshold/limit and control 1000/2, threshold−1/threshold/threshold+1, counter limit−1/limit, both prior bit 2 values and DPP2=3C/3D.
+- Selected-output checks use stock pairs and distinct 1000/2000 and 65500/65535 controls, both modes, saturating addition with the local addend, values adjacent or equal to the sum, both prior request states and DPP2=3C/3D.
+- Alias controls use DPP0=2C/2F, both modes and distinguishable values at alternative ROM addresses.
 
-В каждой пробе независимая host expected RAM model сравнивается со всеми32KB XRAM F0000..F7FFF; дополнительно сохраняются DPP0..3 и собственное IRAM input word. Selected проверяет весь собственный SFR flag word. Остальные SFR/GPR неизменными не заявляются. Весь исходный Ghidra program в конце группы сравнивается с исходными bytes. Калибровочные контроли записываются только в память EmulatorHelper; BIN/образ на диске не пишется. CALLS/RETS saturating helper соединены явными PC bridges, аппаратный return stack не проверен.
+Every probe compares all 32 KB of XRAM F0000..F7FFF against an independent host RAM model. DPP0..3 and the local IRAM input word must be preserved. Selected-output tests cover the entire SFR flag word. Other SFR/GPR preservation is unverified. Each group ends by comparing the complete Ghidra program against original bytes. Calibration controls modify only EmulatorHelper memory. No BIN or image is written to disk. Explicit PC transfers handle CALLS/RETS for the saturating helper. The hardware return stack remains unverified.
 
-## Повторение и машинный контракт
+## Reproduction and machine contract
 
 ```sh
 uv run python tools/verify_797_scalar_groups.py --native
 ```
 
-Без `--native` повторяется42 byte/operand inventory и сборка manifest при наличии matching native reports всех13 представителей. Нужны ignored factory BIN и существующая локальная C166 Ghidra. Установка Ghidra не менялась.
+Without `--native` the runner repeats the 42-profile byte/operand inventory and rebuilds the manifest using matching native reports for all 13 representatives. Ignored stock BIN files and the existing local C166 Ghidra installation are required. The installation stayed unchanged.
 
-`scalar_manifest.json` содержит per-profile sourceSHA, source byte/slot order, slot-index→role, own incoming logical addresses, RAM/SFR outputs, own threshold/limit/addend pointers, native group, complete slice/helper evidence и conservative code guard. После root review builder применяет этот контракт к42 canonical профилям: raw labels, собственные ordered_pairs и experimental trust. Физические единицы и checked/verified не добавляются. Param runtime guard реализован отдельной работой root; builder передаёт ему собственный SHA ROM0..B0000 для каждого measured параметра.
+`scalar_manifest.json` records per-profile source SHA, original byte/slot order, slot index→role, logical input addresses, RAM/SFR outputs, threshold/limit/addend pointers, native group, complete slice/helper evidence and a conservative code guard. After review the builder applied this contract to 42 canonical profiles with raw labels, profile-specific `ordered_pairs` and experimental trust. No physical units or checked/verified ratings were added. The Param runtime guard was implemented separately. The builder supplies a ROM 0..B0000 SHA for each measured parameter.
 
-## Чего результат не доказывает
+## Limits of the evidence
 
-Нет hardware/стендовых запусков, полного enclosing caller, scheduler/interrupt execution, доказанного runtime-DPP каждого caller, источников/масштаба входов до собственных logical IRAM/XRAM reads, физической температуры/частоты/RPM, выводов периферии или влияния на двигатель. Логические входы/выходы установлены, физическая цепочка до них и после них — нет. Следующий шаг для физических labels требует отдельных source-writer и hardware-chain доказательств, а не узнаваемого названия DB поля.
+There were no hardware or bench runs. The full enclosing caller, scheduler, interrupts, each caller's runtime DPP, input sources and scales before logical IRAM/XRAM reads, physical temperature/frequency/RPM, peripheral pins and engine effects remain unverified. The logical inputs and outputs are established. Physical labels require separate evidence for source writers and the hardware chain beyond a familiar DB field name.
 
-Восемь factory checksum mismatches остаются отдельным исходным reference status. Они не исправлялись и не влияют на structural group transfer; native scalar execution не доказывает их аппаратную пригодность. Нормализованные checksum-образы здесь не используются. Алиасы22XC052S/33XCO305 и другие форматы B1C02Q05/B174DR04 не включены в42 canonical scope.
+Eight original stock checksum mismatches retain separate reference status. They remain unchanged and do not affect structural equivalence within groups. Native scalar execution cannot establish hardware suitability. No checksum-normalized images were used. Aliases 22XC052S/33XCO305 and other formats B1C02Q05/B174DR04 remain outside the 42 canonical profiles.
 
-## Интеграционная проверка
+## Integration verification
 
-`tools/build_db.py` перед применением подписей проверяет exact42 canonical scope,
-sourceSHA и checksum-reference status, уникальное13-group ownership,6268 native
-case totals и конкретный RESULT каждой группы, полный14-byte arithmetic helper,
-все четыре полных consumer slices, decoded/invocation operands, собственные
-slot-index/role/address и исходный byte order. Missing field/proof либо
-несовпадение вызывает явный ValueError `797 scalar proof`, не молчаливую
-публикацию измеренной подписи. Две generated DB воспроизводятся из неизменной
-source DB.
+Before labeling, `tools/build_db.py` checks the exact 42-profile scope, source SHA and reference checksum status, unique membership across 13 groups, the 6268 native case total and each group's RESULT, complete 14-byte arithmetic helper, all four full consumer slices, decoded and invocation operands, slot indices, roles, addresses and original byte order. Missing evidence or a mismatch raises an explicit ValueError `797 scalar proof` and prevents silent publication of a measured label. Both generated DBs reproduce from the unchanged source DB.
 
-Каждый measured scalar получает code_guards SHA `[0,B0000)`, а калибровочные
-слоты проверяются выше этой границы. Runtime Param.read проверяет guard до
-выдачи ролей/значений; core.set_param идёт через read и отклоняет stale code до
-изменения bytes/log. Это консервативная привязка всего кода, а не частичный prefix.
+Each measured scalar receives a `code_guards` SHA for `[0,B0000)`. Calibration slots are checked above this boundary. Runtime `Param.read` verifies the guard before exposing roles or values. `core.set_param` calls read and rejects stale code before changing bytes or logs. The conservative guard covers the entire code region.
 
 ```sh
 uv run pytest tests/test_797_scalar_labels.py tests/test_params.py tests/test_markup_coverage.py -q -rs
 ```
 
-**291 passed,0 skipped,1.32s**. Проверены42 собственных role/format/context
-контракта,42 атомарных отказа OFF>ON с сохранением bytes/log и разрешением
-равенства, независимость двух mode значений,126 изменений собственного
-hysteresis/counter/helper-tail кода с отказом read и set до mutation, пять разных
-SFR output mappings,42 per-profile builder reproduction,11 missing/mixed proof
-отказов и clean-build byte equality обеих generated DB. Source bytes остались
-исходными. Полный общий suite/build выполняет координатор; этот targeted
-результат его не подменяет.
+**291 passed, 0 skipped, 1.32 s**. Coverage includes 42 role/format/context contracts, 42 atomic OFF>ON rejections preserving bytes and logs while allowing equality, independent mode values, 126 changes to hysteresis/counter/helper-tail code with read and set rejected before mutation, five SFR output mappings, 42 per-profile builder reproductions, 11 rejections of missing or mixed evidence and clean-build byte equality for both generated DBs. Source bytes stayed unchanged. The coordinator runs the full suite and build separately.

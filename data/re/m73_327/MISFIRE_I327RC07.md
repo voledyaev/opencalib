@@ -1,97 +1,91 @@
-# I327RC07: пороговое окно и реальные потребители
+# I327RC07 · threshold window and consumers
 
-Установлены собственные ROM operands I327RC07 и исполнены три потребителя,
-а также условная композиция window→joint до изменяемых RAM outputs.
-Product recipe не создан: существующей разметки для этого ПО нет.
-Непрерывный путь и зависимость от предыдущего вызова измерены в
-[составном исследовании RC07/RD08](../m73_327_composed/REPORT.md).
-Ниже описан контракт отдельного runner с ограниченными slices.
+English · [Русский](MISFIRE_I327RC07.ru.md)
 
-## Калибровки и точные сравнения
+The runner identified I327RC07's own ROM operands, executed three consumers and conditionally
+connected the window to the joint decision and its RAM outputs. This software lacks existing
+markup, so the study produced no product recipe. The [combined RC07/RD08
+study](../m73_327_composed/REPORT.md) measured the continuous path and dependence on the
+previous call. This report covers a separate runner with bounded slices.
 
-| Поле | ROM | u16 LE stock | Исполненный потребитель |
+## Calibrations and exact comparisons
+
+| Field | ROM | u16 LE stock | Executed consumer |
 | --- | --- | --- | --- |
-| нижний порог | 0x601E4 | 600 | window 0x2C41C и арифметика 0x51112 |
-| верхний порог | 0x601E6 | 5500 | window 0x2C41C и второй consumer 0x5006A |
-| альтернативный верхний предел | 0x6066A | 1800 | арифметика 0x51112 |
+| Lower threshold | 0x601E4 | 600 | Window 0x2C41C and arithmetic 0x51112 |
+| Upper threshold | 0x601E6 | 5500 | Window 0x2C41C and second consumer 0x5006A |
+| Alternative upper limit | 0x6066A | 1800 | Arithmetic 0x51112 |
 
-Это значения кода; физические единицы и назначение входа здесь не установлены.
-ROM адреса следуют из EXTP 0x18 и operands 0x1E4/0x1E6/0x66A.
-Вход первого окна и арифметики читается из RAM 0xF4062
-(EXTP 0x3D, operand 0x62). Второй consumer получает вход в r9; источник r9
-перед этим slice не исследован.
+The values are raw codes. Physical units and input purpose remain unknown. EXTP 0x18 with
+operands 0x1E4/0x1E6/0x66A determines the ROM addresses. The first window and arithmetic read
+RAM 0xF4062 (EXTP 0x3D, operand 0x62). The second consumer receives r9. Its source before this
+slice was outside the study.
 
-Все байты полных используемых slices совпали с ранее исполненными slices
-I303CE05: window 56 байт (0x2E01E), second upper 20 байт (0x46802),
-арифметика 36 байт (0x478B2). Это точные ограниченные участки, не полные
-функции. Полный helper здесь не вызывается: в этих трёх slices нет CALLS.
-В I303CE05 верхний порог 4800 и альтернативный 2000; переносить значения
-I303 в 327 было бы неверным структурным предположением.
+All slice bytes matched previously executed I303CE05 slices. The window covers 56 bytes
+(0x2E01E), the second upper consumer 20 bytes (0x46802) and arithmetic 36 bytes (0x478B2).
+These bounded sections contain no CALLS and invoke no complete helper. I303CE05 uses upper
+threshold 4800 and alternative 2000. The shared structure cannot justify transferring those
+values from I303 to 327.
 
-По явной EXTP-reference форме найдены по два чтения каждого из основных
-порогов и одно чтение 0x6066A. JSON хранит точные адреса и байты ссылок.
-Это не утверждение об отсутствии вычисляемых/иных потребителей.
+Explicit EXTP references show two reads per main threshold and one read of 0x6066A. JSON
+records the exact reference addresses and bytes. Computed or other consumers may exist.
 
-## Измеренное native поведение
+## Measured native behavior
 
-`tools/audit_m73_327_misfire.py` запускает отдельный read-only Ghidra import,
-`VerifyImage`, 42 MOV/PSW контроля и `Probe327Misfire.java` из этой папки.
-Результат: **220 native cases + 42 CPU controls прошли**.
+`tools/audit_m73_327_misfire.py` runs an isolated read-only Ghidra import, `VerifyImage`, 42
+MOV/PSW controls and `Probe327Misfire.java` from this directory. **220 native cases and 42 CPU
+controls passed.**
 
-Проверены stock и три исследовательских контроля: только нижний порог=65535,
-только верхний=0, оба вместе. Это изолированные контроли причинной связи,
-**не предлагаемый набор отключения**. Варианты меняют только emulator ROM.
-По 11 входов: 0,599,600,601,1799,1800,1801,5499,5500,5501,65535.
+The test compared stock with three isolated causal controls in emulator ROM only. It set just
+the lower threshold to 65535, just the upper to 0, then both together. **These controls offer
+no disable recipe.** Each variant used 11 inputs,
+0,599,600,601,1799,1800,1801,5499,5500,5501,65535.
 
-- Window: r8.14=(input<upper), r8.15=(input>lower); равенства исключены.
-  Остальные биты r8 и 256-байтовое окно flags сохраняются.
-- Второй upper consumer: r8.14=(r9<upper), остальные биты r8 и flags
-  сохраняются. Это реальный альтернативный потребитель того же ROM-порога.
-- Арифметика: начальное r13=123 сохраняется только при input>lower,
-  input<1800 и FD10.4=0; иначе r13=0. Проверены оба состояния FD10.4,
-  flags сохраняются. Основной upper=5500 в эту ветвь не входит.
+- The window sets r8.14=(input<upper) and r8.15=(input>lower), excluding equality. Other r8
+  bits and the 256-byte flags window remain intact.
+- The second upper consumer sets r8.14=(r9<upper) while preserving all other r8 bits and flags.
+  It independently consumes the same ROM threshold.
+- Arithmetic preserves initial r13=123 only for input>lower, input<1800 and FD10.4=0. Otherwise
+  r13=0. Both FD10.4 states were tested and flags preserved. The main upper=5500 does not enter
+  this branch.
 
-## Условная композиция до RAM
+## Conditional composition through RAM
 
-Joint slice I327RC07 `0x2C546..0x2C626` исполнен собственными байтами;
-он отличается от I303 адресами counter/reason и bit operands. Полное
-байтовое равенство joint не заявлено. Listing и SHA своего участка в JSON.
+The joint slice `0x2C546..0x2C626` ran with I327RC07's own bytes. Its counter/reason addresses
+and bit operands differ from I303. The JSON gives its listing and SHA. Full byte equality is
+not claimed.
 
-44 случая сначала исполняют окно, затем сохраняют полученные r8.14/.15,
-задают остальные локальные условия разрешения и явно переводят PC на joint.
-В этом runner промежуточные `0x2C454..0x2C546` не исполняются. Это связь двух slices с явным
-PC bridge, **не непрерывный путь всей функции**.
+In 44 cases the runner executed the window, kept the resulting r8.14/.15, set the remaining
+local enable conditions and explicitly moved PC to the joint decision. The intervening
+`0x2C454..0x2C546` did not run. **The explicit PC jump breaks continuity across the function.**
 
-Injected inputs: r8.10=0/.11=1/.13=0, r12=2,r14=0,r15=65535,
-FD1C.11=1,FD44.10=1,FD04.7=0, F4016=255,F0456=0,
-исходный counter A14A=5, reason F48E4=0x54. Другие flags исходно нулевые.
-Происхождение/достижимость этих входов не доказаны.
+Injected inputs were r8.10=0/.11=1/.13=0, r12=2,r14=0,r15=65535, FD1C.11=1,FD44.10=1,FD04.7=0,
+F4016=255,F0456=0, initial counter A14A=5 and reason F48E4=0x54. Other flags started at zero.
+Input origin and reachability remain unproven.
 
-Измерено:
+Measured results
 
-- Внутри stock окна: A14A остаётся 5, FD8E.5=0, FD1C.12=0,
-  reason F48E4=0xD4.
-- При input<=600: counter=0, оба флага=1, reason=0x55.
-- При input>=5500: counter=0, оба флага=1, reason=0x56.
-- Нижний контроль 65535 или верхний контроль 0 не допускает совместного
-  разрешения двух window bits на проверенных входах; при обоих ложных bits
-  reason=0x57. Контроль не доказывает полноту какого-либо recipe.
+- Inside the stock window A14A stays at 5, FD8E.5=0, FD1C.12=0, reason F48E4=0xD4.
+- At input<=600, counter=0, both flags=1, reason=0x55.
+- At input>=5500, counter=0, both flags=1, reason=0x56.
+- Either lower control 65535 or upper control 0 prevents both window bits from being enabled
+  together on the tested inputs. Both bits false give reason=0x57. The control cannot establish
+  recipe completeness.
 
-## Остаток
+## Open questions
 
-Нельзя объявлять набор misfire восстановленным или весь монитор отключаемым.
-Отсутствуют source recipe и проверка обязательных сопутствующих правок/масок.
-Непрерывный промежуточный код и источники r8.11/.12 исполнены в связанном
-составном исследовании. Происхождение внешних разрешений и расписание вызовов
-остаются неустановленными; сохранённый флаг допускает переходный обход окна.
-Для влияния альтернативной арифметики дальше нужен её следующий потребитель
-r13. Это конкретные границы доказательства, а не опровержение разметки,
-которой для этого ПО пока нет. Эффект на железе не исследован.
+Neither reconstruction of a misfire recipe nor disabling the full monitor has been established.
+A source recipe and verification of required companion edits and masks are missing. The linked
+study executed the continuous intermediate code and sources of r8.11/.12. External enable
+sources and call timing remain unknown. A retained flag permits transient window bypass.
+Assessing the alternative arithmetic requires tracing the next r13 consumer. These limits
+cannot disprove markup that does not yet exist for this software. Hardware effects remain
+untested.
 
-Воспроизведение:
+## Reproduction
 
 ```sh
 uv run python tools/audit_m73_327_misfire.py
 ```
 
-Source/DB/product trust, исходные образы и установленная Ghidra не изменяются.
+Source, database, product trust, original images and installed Ghidra remain unchanged.

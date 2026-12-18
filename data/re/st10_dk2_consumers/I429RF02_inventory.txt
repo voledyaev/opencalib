@@ -15,7 +15,7 @@ OUTPUT variant=2 F4648=8f remembered=12345678 calls=2 PASS
 OPTION_TO_OUTPUT cases=180 coefficient=250 PASS
 SIGNAL_TO_BUFFER cases=30 explicit_gap=true RAM_A000=(F428A>>5)&FF PASS
 RESULT cases=210 PASS
-=== 03a314  функция: -
+=== 03a314  function: -
 03a314  d7401d00   extp 0x1d, #0x1
 03a318  f3f2b932   movb RL1,0x32b9
 03a31c  4920       cmpb RL1,#0x0
@@ -107,7 +107,7 @@ RESULT cases=210 PASS
 03a406  d7403d00   extp 0x3d, #0x1
 03a40a  f6f24806   mov 0x648,r2
 03a40e  9a4e46a0   jnb 0xfd9c.0xa,0x03a49e
-=== 04cd7c  функция: -
+=== 04cd7c  function: -
 04cd7c  1b5a       mulu r5,r10
 04cd7e  f2f50efe   mov r5,0xfe0e
 04cd82  1b4b       mulu r4,r11
@@ -118,7 +118,7 @@ RESULT cases=210 PASS
 04cd92  db00       rets
 04cd94  8810       mov [-r0],r1
 04cd96  f015       mov r1,r5
-=== 02a410  функция: -
+=== 02a410  function: -
 02a410  d7401d00   extp 0x1d, #0x1
 02a414  f3fe2c32   movb RL7,0x322c
 02a418  4af7fc0f   bmov r12.0xf,r7.0x0
@@ -129,7 +129,7 @@ RESULT cases=210 PASS
 02a428  d7403d00   extp 0x3d, #0x1
 02a42c  f68e8a02   mov 0x28a,0xff1c
 02a430  9afc03f0   jnb r12.0xf,0x02a43a
-=== 02e914  функция: -
+=== 02e914  function: -
 02e914  d7403d00   extp 0x3d, #0x1
 02e918  f2fc8a02   mov r12,0x28a
 02e91c  7c5c       shr r12,#0x5

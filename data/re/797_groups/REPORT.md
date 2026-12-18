@@ -1,41 +1,32 @@
-# 797: native-группы и строгий manifest canonical profiles
+# 797 native groups and strict manifest of canonical profiles
 
-Четыре недостающие DPP0-группы проверены на собственных representatives:
-**B174DT07, B105DQ09, 22YC041S, B122HR91**. Все **400/400 primary cases**
-и **64/64 selector cases** прошли. Дополнительно для трёх прежних references
-измерены полные CFG-границы и пройдены ещё **48/48 selector cases**.
+English · [Русский](REPORT.ru.md)
 
-Итог: **34 canonical checksum profiles**, включая пять исходных и
-**29 дополнительных кандидатов**. Они перечислены в `guardmanifest.json`.
-Это вход для отдельного production review, а не регистрация в редакторе.
-Source, DB, production registry, прежние отчёты и образы не менялись.
+Representatives **B174DT07, B105DQ09, 22YC041S and B122HR91** covered four missing DPP0 groups. All **400/400 primary cases** and **64/64 selector cases** passed. Three earlier references also received full CFG boundary measurements and passed another **48/48 selector cases**.
 
-## Повторение
+`guardmanifest.json` lists **34 canonical checksum profiles**, including five originals and **29 additional candidates** for a separate production review. This audit did not register them in the editor. Source, DB, production registry, earlier reports and images remained unchanged.
+
+## Reproduction
 
 ```sh
 .venv/bin/python tools/verify_797_groups.py
 ```
 
-Нужны локальные verified BIN из предыдущего coverage и установленный Ghidra.
-Runner создаёт отдельные временные read-only проекты и копирует в отдельный
-scriptPath только `Probe797Groups.java`, чтобы компиляция чужих рабочих
-скриптов не влияла на этот probe. BIN не записываются, сеть не используется.
+The runner requires verified local BIN files from the previous coverage audit and an installed Ghidra. It creates temporary read-only projects and copies only `Probe797Groups.java` to a separate scriptPath to isolate compilation from unrelated scripts. No BIN files are written and no network access is used.
 
-`--baseline-only` повторяет три прежних reference measurement/selector checks;
-это не замена полного прогона четырёх новых representatives.
+`--baseline-only` repeats measurement and selector checks for the three earlier references. A full run is needed for the four new representatives.
 
-Артефакты:
+### Artifacts
 
-- четыре `<SW>.json` — native primary+selector и полный CFG-листинг;
-- три `<SW>_reference.json` — прежний reference, полные границы и selector;
-- `guardmanifest.json` — 34 защищённых canonical profile и 12 исключений;
-- `tools/ghidra/Probe797Groups.java` — нативный probe;
-- `tools/verify_797_groups.py` — проверка байтов, equivalence и manifest.
+- Four `<SW>.json` files contain native primary and selector results and complete CFG listings.
+- Three `<SW>_reference.json` files cover earlier references, full boundaries and selector results.
+- `guardmanifest.json` lists 34 guarded canonical profiles and 12 exclusions.
+- `tools/ghidra/Probe797Groups.java` runs the native probe.
+- `tools/verify_797_groups.py` checks bytes, equivalence and the manifest.
 
-## Что нативно исполнено
+## Native execution
 
-Для каждого из четырёх новых representatives исполняются неизменённые
-инструкции его helper, с его реальными RAM operands:
+Each new representative runs its unchanged helper instructions with its actual RAM operands.
 
 | Representative | Helper | Accumulator low | Pointer low | Group count |
 |---|---:|---:|---:|---:|
@@ -44,55 +35,33 @@ scriptPath только `Probe797Groups.java`, чтобы компиляция �
 | 22YC041S | 957E6 | 87EE | 87F4 | 87FC |
 | B122HR91 | 957E6 | 87EA | 87F0 | 87F8 |
 
-100 primary cases на representative:
+Each representative ran 100 primary cases.
 
-- 48 stock блоков при исходном DPP0 `0` и `3FF` — 96 cases;
-- нулевой счётчик с младшим адресом 0000;
-- перенос от аккумулятора `FFFFFFF0` на четырёх байтах;
-- последние четыре байта страницы;
-- полный 16-КБ блок с переносом.
+- 48 stock blocks with initial DPP0 `0` and `3FF` for 96 cases
+- A zero counter with low address word 0000
+- Carry from accumulator `FFFFFFF0` over four bytes
+- The final four bytes of a page
+- A full 16-KB block with carry
 
-Четыре дополнительных контроля используют исходные DPP0 `2E/3D/3FF/0`.
-DPP1=`2F`, DPP2=`3C`, DPP3=`3`. Guard проверяет все четыре DPP, всю RAM
-`F0000..F7FFF`, сумму и возвращаемый указатель, GPR
-`r0/r6/r7/r8/r9/r13/r14/r15`, ROM вне CPU/SFR окна `FE00..FFFF`.
-Независимая Java-модель суммирует исходные LE16 слова modulo `2^32`.
-Все 96 stock результатов у каждого representative совпали и с моделью,
-и с сохранёнными checksum fields.
+Additional controls start with DPP0 `2E/3D/3FF/0`. DPP1=`2F`, DPP2=`3C` and DPP3=`3`. Guards check all four DPP registers, all RAM `F0000..F7FFF`, the sum and returned pointer, GPRs `r0/r6/r7/r8/r9/r13/r14/r15` and ROM outside CPU/SFR window `FE00..FFFF`. An independent Java model sums original LE16 words modulo `2^32`. All 96 stock results per representative matched both model and stored checksums.
 
-Selector отдельно исполнен на семи references, по 16 cases:
-индекс `0/1/2/47` × `FF12.10=0/1` × DPP0 `0/3FF`.
-Проверяются собственные входной index и выходные pointer operands,
-полная RAM, DPP0..3, сохранность инъецированного FF12 и результат `3800/2D`.
-Низкая альтернативная таблица отвергается по фактическим исходным байтам.
-У selector **три RETS**: конец не определяется первым линейным return,
-а native остановка учитывает фактический выход reject-alternative/default.
-RETS не исполняются; аппаратный стек не моделируется.
+Seven references ran 16 selector cases each, covering index `0/1/2/47` × `FF12.10=0/1` × DPP0 `0/3FF`. Checks include local input index and output pointer operands, full RAM, DPP0..3, preservation of injected FF12 and result `3800/2D`. Original bytes rule out the low alternate table. The selector has **three RETS instructions**. Its boundary extends beyond the first linear return. The native run stops at the actual reject-alternative/default exit before RETS. The hardware stack is omitted.
 
-Суммарно в текущем proof: **400 primary +112 selector executions**.
-Основные helper прежних B120EQ16/B120ER19/B126ER02 повторно не исполнялись:
-их предыдущие native evidence сохранены и указаны в reference JSON.
+This stage totals **400 primary + 112 selector executions**. Main helpers for B120EQ16/B120ER19/B126ER02 were not rerun. Reference JSON files retain the earlier native evidence.
 
-## Полные границы, а не helper-only fingerprint
+## Complete function boundaries
 
-Для caller, helper и selector выполнен CFG-обход от реальной точки входа.
-Caller находится по уникальному прологу и условию входа. Прямые ветви и
-fallthrough обходятся, тела CALLS не включаются в вызывающую routine,
-но их точные адреса записываются; вызовы измеренных helper и selector
-из caller проверяются отдельно. Непрямые переходы и выход из ограниченного
-диапазона прерывают measurement.
+CFG traversal starts at each actual caller, helper or selector entry. A unique prologue and entry condition identify the caller. Traversal follows direct branches and fallthroughs, recording CALLS targets without including callee bodies in the caller CFG. Calls to the helper and selector are checked separately. Indirect jumps or exits beyond the bounded range stop measurement.
 
-В каждой тройке весь contiguous span покрыт декодированными CFG instructions:
+Decoded CFG instructions cover the entire contiguous span of each routine.
 
-| Routine | Байт | Инструкций | Терминальных RETS |
+| Routine | Bytes (hex) | Instructions | Terminal RETS |
 |---|---:|---:|---:|
 | Caller | 2A0 | 218 | 1 |
 | Helper | 5A | 31 | 1 |
 | Selector | EE | 85 | 3 |
 
-Измерены **21 полная routine на семи файлах**, побайтово сверены
-**2338 инструкций**. Полный caller при этом **не исполнялся**: CFG и SHA
-не заменяют проверку runtime условий, вызываемых error/OS routines или ECU.
+The audit measured **21 complete routines across seven files** and checked **2338 instructions** against original bytes. The full caller **was not executed**. CFG and SHA checks leave runtime error handling, OS routines and ECU conditions unverified.
 
 | Reference | Caller [start,end) | Helper [start,end) | Selector [start,end) |
 |---|---|---|---|
@@ -104,35 +73,19 @@ fallthrough обходятся, тела CALLS не включаются в вы
 | B126ER02 | 0x951e4..0x95484 | 0x95684..0x956de | 0x956de..0x957cc |
 | B174DT07 | 0x95310..0x955b0 | 0x957b0..0x9580a | 0x9580a..0x958f8 |
 
-## Условия включения в guardmanifest
+## Conditions for inclusion in guardmanifest
 
-Для каждого canonical ID проверены размер `D0000`, собственный primary ID
-по `B8337`, полное совпадение 48 stored sums, отсутствие missing ranges,
-четыре прежних anchors и **полное побайтовое равенство всех трёх измеренных
-function spans** одному из native references. Не только helper, но и
-selector и весь caller совпадают в пределах каждой принятой группы.
+Each canonical profile requires size `D0000`, matching primary ID at `B8337`, all 48 stored sums matching, no missing ranges, the four earlier anchors and **complete byte equality of all three measured function spans** with one native reference. This includes the selector and entire caller.
 
-В manifest входят четыре исходных anchors, три full-function SHA anchors,
-startup DPP anchor `258..268`, фиксированные 48 BOUNDS и их digest.
-Дополнительно требуется ненулевой LE u32 по `1E0`: это исключает выбор
-низкой альтернативной таблицы, не исследованной как отдельный формат.
-Observed value во всех canonical файлах — `01E000FA`.
+The manifest includes four original anchors, three full-function SHA anchors, a startup DPP anchor at `258..268`, 48 fixed BOUNDS and their digests. A nonzero LE u32 at `1E0` excludes selection of the low alternate table, an unexamined separate format. All canonical files contain `01E000FA` there.
 
-Первоначальные stock SHA служат identity исследованных inputs. Для
-редактируемого профиля используются перечисленные format/code/bounds guards,
-а не требование неизменного SHA всего BIN. Остальная арифметика и strategy
-repair общие с ранее проверенным B120: нормализовать все 48 sum/inverse pairs
-на копии, вычислить, записать согласованные пары, проверить все записи.
-Ни один новый stock-файл этим runner не исправляется.
+Original stock SHAs identify the studied inputs. Editable profiles use format/code/bounds guards so calibration edits can change the whole BIN digest. Arithmetic and repair follow the verified B120 approach. Normalize all 48 sum/complement pairs in a copy, calculate sums, write consistent pairs and verify all records. The runner leaves stock files unchanged.
 
-Это checksum-profile eligibility, а не отметка доверия всем рецептам,
-паспорту, картам или физическому ECU. `checked` не меняется, firmware save
-не включается. Аппаратный результат, runtime DPP и достижимость всех путей
-остаются за пределами proof.
+Eligibility applies to checksums only. It cannot establish trust in recipes, identification data, maps or physical ECU behavior. The `checked` status and save behavior remain unchanged. Hardware, runtime DPP and complete path reachability remain outside this evidence.
 
-## Точный список canonical profiles
+## Exact list of canonical profiles
 
-| Native reference | Canonical ID с 48/48 и полным code match |
+| Native reference | Canonical ID with 48/48 and full code match |
 |---|---|
 | B120EQ16 | B120EQ16, B103ER12, B103EQ12, B104DQ17, B104DR17, B120ER16 |
 | B174DT07 | B174DT07, B174DT06, B174DT05, B174CT04, B174CR03, B173DR01, B105DR10, B109DR02 |
@@ -142,44 +95,35 @@ repair общие с ранее проверенным B120: нормализо�
 | 22YC041S | 22YC041S, 22YB072S |
 | B126ER02 | B126ER02 |
 
-34 ID включают исходные B120EQ16/B120ER16/B120ER19/B122HR01/B126ER02;
-остальные 29 — дополнительные кандидаты для координатора. Даже при
-побайтовом совпадении кода чужой ID не разрешается без явной записи профиля.
+The 34 IDs include B120EQ16/B120ER16/B120ER19/B122HR01/B126ER02. The other 29 are candidates for separate review. Even identical code requires an explicit profile entry for each ID.
 
-## Три неустранённых recipe fields
+## Three outstanding recipe fields
 
-| ID | Function | Адрес | DB stock | В файле |
+| ID | Function | Address | DB stock | In the file |
 |---|---|---:|---:|---:|
 | B119DR02 | adsorber | B9A31 | 0 | 3 |
 | B119DQ01 | adsorber | B9A31 | 0 | 3 |
 | B109DR02 | adsorber | B9A31 | 0 | 3 |
 
-Их checksum profiles соответствуют условиям manifest, но это не разрешает
-adsorber recipe вопреки mismatch. Поля не исправлялись и не замалчивались;
-они сохранены в `unresolved_markup_fields` каждого профиля. Проверка ожидаемых
-байтов и атомарный отказ при несовпадении должны оставаться обязательными.
+These profiles meet the checksum requirements. Their adsorber recipes remain subject to the mismatch. Each profile records the unchanged fields in `unresolved_markup_fields`. Expected-byte checks and atomic rejection on mismatch remain mandatory.
 
-## Исключения и неоднозначности
+## Exceptions and ambiguities
 
-| ID | Измеренный блокер |
+| ID | Measured blocker |
 |---|---|
-| B174DR04 | Vendor container; decoded payload map и primary-ID slot не установлены |
-| B174DR03 | 47/48; stored fields расходятся с расчётом |
-| B173CR03 | 44/48; stored fields расходятся с расчётом |
-| B114ER17 | 44/48; stored fields расходятся с расчётом |
-| B126ES01 | 44/48; stored fields расходятся с расчётом |
-| 22XC052S | Тот же BIN, что B122HR01; primary ID B122HR01, не новая canonical version |
-| B1C02Q05 | Иной EXTP layout: 28/32 доступных сумм; физические 0..7FFF отсутствуют |
-| B103CU03 | 47/48; stored fields расходятся с расчётом |
-| B120ER17 | 44/48; stored fields расходятся с расчётом |
-| 33XCO305 | Неверифицированный alias B120ER17; declared ID отсутствует; 44/48 |
-| B133ER17 | 44/48; stored fields расходятся с расчётом |
-| B121ER17 | 44/48; stored fields расходятся с расчётом |
+| B174DR04 | Vendor container with unknown decoded payload map and primary ID slot |
+| B174DR03 | 47/48, stored fields differ from calculated sums |
+| B173CR03 | 44/48, stored fields differ from calculated sums |
+| B114ER17 | 44/48, stored fields differ from calculated sums |
+| B126ES01 | 44/48, stored fields differ from calculated sums |
+| 22XC052S | Same BIN as B122HR01 with primary ID B122HR01, no separate canonical version |
+| B1C02Q05 | Different EXTP layout, 28/32 available sums, physical range 0..7FFF missing |
+| B103CU03 | 47/48, stored fields differ from calculated sums |
+| B120ER17 | 44/48, stored fields differ from calculated sums |
+| 33XCO305 | Unverified alias of B120ER17, declared ID absent, 44/48 |
+| B133ER17 | 44/48, stored fields differ from calculated sums |
+| B121ER17 | 44/48, stored fields differ from calculated sums |
 
-Ни одно расхождение stored checksum не трактуется как доказательство
-неисправности железа или обязательного отказа ECU. Условия запуска проверок
-могут ограничивать путь. Неизвестный формат не назван неверным образом.
+Stored checksum mismatches establish neither hardware faults nor certain ECU rejection. Entry conditions may limit execution of these checks. Unknown formats are left unclassified.
 
-Следующий шаг — отдельный review и интеграция координатором конкретного
-manifest. Generic `797+`, alias ID, vendor container и legacy incomplete
-layout не включаются автоматически.
+The next step is separate coordinator review and integration of this specific manifest. Generic `797+`, aliases, vendor containers and incomplete legacy layouts remain excluded from automatic enablement.

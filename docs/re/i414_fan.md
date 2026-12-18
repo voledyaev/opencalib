@@ -1,28 +1,30 @@
-# I414DA01 · температура ОЖ и два температурных запроса вентилятора
+# I414DA01 · Coolant temperature and two temperature-based fan requests
 
-В прототипе оба запроса читают температуру ОЖ из **E00C1B**. На проверенной ветви запрос устанавливается при температуре, равной верхнему порогу или превышающей его, снимается на нижнем пороге и ниже него. Между порогами сохраняется предыдущее состояние.
+English · [Русский](i414_fan.ru.md)
 
-| Запрос | Нижний порог, файл | Верхний порог, файл | Выкл. / вкл. в стоке | Хранимый бит |
+In the prototype, both requests read the coolant temperature from **E00C1B**. On the verified branch, the request is set at a temperature equal to or exceeding the upper threshold, removed at the lower threshold and below it. The previous state is maintained between the thresholds.
+
+| Request | Lower threshold, file | Upper threshold, file | Stock off / on | Stored bit |
 |---|---|---|---|---|
 | 1 | 0x80741 = 138 | 0x80740 = 141 | 98 / 101 °C | FD26.15 |
-| 1 с поправкой | те же адреса | те же адреса | 96 / 99 °C | FD26.15 |
+| 1 with correction | same address | same address | 96 / 99 °C | FD26.15 |
 | 2 | 0x8000F = 138 | 0x8000E = 143 | 98 / 103 °C | FD2C.5 |
 
-**Поправка 0x80011** равна 2 °C. В C2C8AC…C2C8D4 прототип по FD22.9 выбирает её либо ноль и независимо вычитает из обоих порогов первого запроса. При превышении порога поправкой результат ограничивается нулём. C2C93E…C2C956 сравнивает один байт температуры с результатами. Предшествующий переход при установленном FD2E.8 принудительно сбрасывает этот запрос. C2C958 и C2C95C копируют бит в R11.1 и FDD2.6. В C2C5F8…C2C614 второй запрос сравнивает тот же вход с двумя непосредственными калибровками, без указанной поправки.
+**Correction 0x80011** is equal to 2 °C. In C2C8AC…C2C8D4, FD22.9 selects this correction or zero. The code subtracts the selected value separately from both thresholds of the first request. If the threshold is exceeded by the correction, the result is limited to zero. C2C93E…C2C956 compares one byte of temperature to the results. The previous transition, when FD2E.8 is set, forcibly resets this request. C2C958 and C2C95C copy the bit to R11.1 and FDD2.6. In C2C5F8…C2C614, the second request compares the same input to two direct calibrations, without the specified correction.
 
-Названия каналов следуют назначению таких же двух запросов в [серийном М74](m74_fan_channels.md). У прототипа подтверждены собственные адреса, условия, состояния и единицы. Файл не устанавливает соответствие двум реле, скоростям или отдельным электромоторам, а также фактическое состояние бита поправки на машине.
+Channel names follow the assignment of the same two [production M74](m74_fan_channels.md) requests. The prototype has its own addresses, conditions, states and units confirmed. The file does not establish the matching of two relays, speeds, or individual electric motors, nor the actual state of the correction bit on the vehicle.
 
-## Как подтверждена температура
+## How the temperature is confirmed
 
-C5276C читает результат АЦП по адресу BC54. При 20…1000 включительно C52782 загружает в R2 указатель 0x723A, а C52786 вызывает C4F3B6 с аргументом АЦП в R3. При выходе за этот диапазон выбирается байт 0x8024F, в стоке 50 (10 °C). Три последовательные записи копируют результат в E00C55, E00C24 и E00C1B; последнюю выполняет C5279E. Есть и другая запись E00C1B по C2942C внутри расчёта с промежуточной арифметикой. Сравнения запросов работают с текущим байтом, поэтому одной характеристики датчика недостаточно для вывода о времени переключения.
+C5276C reads ADC result BC54. From 20…1000 inclusive, C52782 loads pointer 0x723A into R2 and C52786 calls C4F3B6 with the ADC input in R3. Outside that range the routine selects byte 0x8024F, which is 50 (10 °C) in the stock image. Three consecutive stores copy the result to E00C55, E00C24 and E00C1B. C5279E performs the last store. C2942C also writes E00C1B during an intermediate calculation. The request logic compares the current byte, so the sensor curve alone cannot establish switching times.
 
-Второй вызов C290FC получает слово BC54 через R3 и дескриптор 0x8322E через R2. Он использует ту же кривую и записывает результат в E00C55. В этой ветви даже за пределами 20…1000 проверен вызов интерполятора. Дальнейшая обработка может изменить значение.
+The second C290FC call gets the word BC54 through R3 and the descriptor 0x8322E through R2. It uses the same curve and records the result in E00C55. In this branch, even outside of 20…1000, the interpolator call has been tested. Further processing may change the value.
 
-Дескриптор 0x8323A состоит из трёх little-endian слов `33, 0x29FE, 0x2F90`. При штатных DPP они обозначают **33 узла АЦП u16 по 0x869FE и 33 температурных байта u8 по 0x86F90**. Шкала результата °C = байт − 40. Обе последовательности целиком совпали с таблицей датчика ОЖ I444GI04. Например, при коде АЦП 640 узел содержит 60 (20 °C), при 416 — 80 (40 °C). Перевод в градусы опирается на эту характеристику, а не на одни лишь значения порогов. [Проверка шкалы серийного датчика](misfire_params.md#смещение-40)
+The 0x8323A descriptor consists of three little-endian words `33, 0x29FE, 0x2F90`. With standard DPP, they denote **33 u16 ADC nodes at 0x869FE and 33 u8 temperature bytes at 0x86F90**. The result scale °C = byte − 40. Both sequences matched the table of the I444GI04 coolant sensor. For example, with ADC 640, the node contains 60 (20 °C), with 416, 80 (40 °C). Translation to degrees is based on this characteristic, and not only on the values of thresholds. [Verification of the production sensor scale](misfire_params.md#the-40-offset)
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта:
+Run from the project root.
 
 ```sh
 python3 tools/audit_i414_fan.py
@@ -32,4 +34,4 @@ work=$(mktemp -d)
   -processor C166:LE:16:default -scriptPath tools/ghidra -postScript VerifyI414Fan.java
 ```
 
-Python сверяет два заводских SHA и 23 отрицательных контроля. Эмулятор исполняет штатную инициализацию DPP, интерполятор с обоими дескрипторами на всех 33 узлах и запись по девяти входам АЦП, включая 19, 20, 1000 и 1001. Все 256 кодов температуры проверяются при обоих предыдущих состояниях запроса. Для первого канала дополнительно перебирается бит поправки и проверяется принудительный сброс. Подстановка поправки 255 в памяти эмулятора проверяет нижнюю границу обоих вычитаний. Нативная контрольная строка — `I414_FAN_OK nodes=33 second_copy=33 sensor_writes=9 first=1024 inhibit=1024 second=512 clip=1`. Проверка отдельно исполняет подготовку порогов и конечные сравнения. Промежуточные разрешения и задержки не моделируются.
+Python compares two factory SHA and 23 negative controls. The emulator performs standard DPP initialization, an interpolator with both descriptors on all 33 nodes and writing on nine ADC inputs, including 19, 20, 1000 and 1001. All 256 temperature codes are checked for both previous request states. For the first channel, the correction bit is varied as well and the forced reset is checked. Substituting the 255 correction in the emulator memory checks the lower bound of both subtractions. The native control line is `I414_FAN_OK nodes=33 second_copy=33 sensor_writes=9 first=1024 inhibit=1024 second=512 clip=1`. Verification separately performs the preparation of thresholds and final comparisons. Intermediate enable conditions and delays are not modeled.

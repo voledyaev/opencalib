@@ -1,113 +1,100 @@
-# I/A327: инвентаризация и структурный аудит
+# I/A327 inventory and structural audit
 
-Все девять локальных заводских образов читаются, совпадают с inventory SHA
-и проходят текущую проверку КС по параметрам, выведенным из собственного кода.
-**Ни одного из девяти ID нет ни в исходнике markup, ни в текущей product DB.**
-Поэтому существующих четырёх наборов/скаляров для этих ПО нет: это отсутствие
-разметки, а не непроверенная копия I303. Переносить доверие или применять
-I303 recipe по найденному сходству нельзя.
+English · [Русский](REPORT.ru.md)
 
-## Измерения
+All nine local factory images are readable, match inventory SHA values and pass the current
+checksum check using parameters derived from their own code. **None of the nine IDs appears in
+the markup source or current product database.** The four sets and scalar parameters therefore
+lack markup for these versions. There is no I303 copy to verify. Similarity alone cannot
+justify transferring confidence or applying an I303 recipe.
 
-| ПО | Размер | КС | Descriptor/caller candidates | Точные I303 listing slices |
+## Measurements
+
+| Software | Size | Checksum | Descriptor/caller candidates | Exact I303 listing slices |
 | --- | --- | --- | --- | --- |
-| I327RA01 | 589824 | совпала | 199 | 2/17 |
-| I327RA02 | 589824 | совпала | 199 | 2/17 |
-| I327RB06 | 589824 | совпала | 199 | 2/17 |
-| I327RC07 | 589824 | совпала | 200 | 4/17 |
-| I327RD08 | 589824 | совпала | 203 | 4/17 |
-| A327RA02 | 589824 | совпала | 199 | 2/17 |
-| A327RB06 | 589824 | совпала | 199 | 2/17 |
-| A327RC07 | 589824 | совпала | 200 | 4/17 |
-| A327RD08 | 589824 | совпала | 203 | 4/17 |
+| I327RA01 | 589824 | match | 199 | 2/17 |
+| I327RA02 | 589824 | match | 199 | 2/17 |
+| I327RB06 | 589824 | match | 199 | 2/17 |
+| I327RC07 | 589824 | match | 200 | 4/17 |
+| I327RD08 | 589824 | match | 203 | 4/17 |
+| A327RA02 | 589824 | match | 199 | 2/17 |
+| A327RB06 | 589824 | match | 199 | 2/17 |
+| A327RC07 | 589824 | match | 200 | 4/17 |
+| A327RD08 | 589824 | match | 203 | 4/17 |
 
-Все девять образов содержат ровно свой ID среди проверяемых девяти ID.
-Это узкая проверка, не утверждение об отсутствии любых других известных ID.
-В JSON приведены индивидуальные SHA, checksum stored/expected/field/routine,
-собственные адреса descriptor/caller/helper и ссылки axis/data candidates.
-Нового исполнения CPU не проводилось: checksum использует текущую Python
-реализацию выведенной из кода процедуры. Предшествующее исследование алгоритма
-этих образов описано в `docs/re/m74k_m73.md`.
+Each image contains exactly its own ID among the nine tested. Other known IDs may exist. JSON
+provides individual SHA values, stored and expected checksums, field and routine locations,
+per-image descriptor/caller/helper addresses and candidate axis/data references. No new CPU
+execution took place. Checksums use the current Python implementation of the routine derived
+from code. See `docs/re/m74k_m73.md` for previous analysis of this algorithm.
 
-## Что действительно совпадает с I303CE05
+## Matches with I303CE05
 
-Референс SHA сверяется с тремя прежними native reports:
+Check the reference SHA against three earlier native reports,
 `data/re/m73_consumers/I303CE05.json`, `data/re/m73_permission/I303CE05.json`,
-`data/re/st10_aux_sets/I303CE05.json`. Сохранённые байты listing сверяются
-с референсным образом. Сравниваются 17 непрерывных listing runs длиной не
-менее 16 байт, целиком, без маскирования операндов и branch displacement.
-Отсутствие точного совпадения не доказывает другую семантику: код и абсолютные
-адреса могли измениться. Совпадение короткого участка не доказывает полный
-потребитель или достижимость его входов.
+`data/re/st10_aux_sets/I303CE05.json`. Verify archived listing bytes against the reference.
+Compare 17 complete contiguous listing runs of at least 16 bytes without masking operands or
+branch displacements. A mismatch can reflect changed code or absolute addresses with equivalent
+semantics. A short match cannot establish a complete consumer or input reachability.
 
-У всех девяти точно найден 46-байтовый listing run map helper I303CE05
-`0x32BFE`; он имеет по два совпадения, поэтому выбирать одно по первому
-вхождению нельзя. У всех найден 30-байтовый downstream run I303CE05
-`0x4A26E`. У RC07/RD08 дополнительно совпадают 26-байтовый downstream run
-`0x49242` и 56-байтовый misfire window run `0x2E01E`.
+All nine images contain two exact matches for the 46-byte I303CE05 map helper run `0x32BFE`, so
+choosing the first is unsafe. All contain the 30-byte I303CE05 downstream run `0x4A26E`. RC07/RD08 also
+match the 26-byte downstream run `0x49242` and 56-byte misfire window run `0x2E01E`.
 
-Пример I327RA01:
+### I327RA01 example
 
-- I303 helper `0x4C314` соответствует 128-байтовому окну `0x55150`.
-- map helper `0x32BFE` имеет соответствия `0x30ED8` и `0x4E2DC`.
-- I303 helpers `0x321E0/0x323DE/0x3246C/0x324FC` соответствуют окнам
+- I303 helper `0x4C314` matches the 128-byte window at `0x55150`.
+- Map helper `0x32BFE` matches `0x30ED8` and `0x4E2DC`.
+- I303 helpers `0x321E0/0x323DE/0x3246C/0x324FC` match windows
   `0x2FBF0/0x2FDEE/0x2FE7C/0x2FF0C`.
 
-Собственные callsites/descriptor operands получены из каждого I/A327,
-не скопированы из I303. Структурный parser `audit_st10_sets.tables` использует
-ранее исследованные helper prefixes и ограничения размеров/указателей.
-Его результат — **candidates**, не проверенный editable catalog: полный helper,
-все границы осей и семантика callsite этим parser не доказываются.
-Дополнительно сравниваются ровно 128 байт каждого helper с I303, с SHA окна;
-это не объявлено размером всей функции. У RA01/RA02/RB06/RC07 все восемь
-используемых окон находят точное соответствие; у обоих RD08 совпадают 6/8.
-Например, у I327RD08 окна `0x2FF60` и `0x4B1C8` не совпали ни с одним
-helper-окном референса. Поэтому переносить даже общий engine на все версии
-по одному prefix без дополнительного binding нельзя.
+Call sites and descriptor operands come directly from each I/A327. The structural parser
+`audit_st10_sets.tables` uses previously studied helper prefixes and size/pointer constraints.
+It returns **candidates** for further verification. An editable catalog would require full
+helper checks, all axis bounds and call site semantics. A separate comparison uses exactly 128
+bytes per helper against I303 with each window's SHA. This length says nothing about full
+function size. RA01/RA02/RB06/RC07 match all eight windows. Both RD08 variants match 6/8. For
+example, I327RD08 windows `0x2FF60` and `0x4B1C8` matched no reference helper window. Even a
+shared engine requires more binding evidence than a single prefix across all versions.
 
-Точные границы полного тела helper и побайтовое совпадение всего тела между
-I303 и I/A327 **не установлены** в этом аудите. Имеющиеся native probes
-исполняли helper до RETS, но использованные JSON/listing не содержат явного
-полного body-layout контракта для переноса на девять 327. Выбирать первое
-вхождение RETS в байтах как границу без декодирования всех путей нельзя.
-128-байтовые окна и 46-байтовый listing run остаются лишь явно ограниченными
-сравнениями; они не объявлены full-body evidence.
+This audit **does not establish** complete helper boundaries or full byte equality between I303
+and I/A327. Existing native probes ran helpers through RETS but their JSON/listings lack an
+explicit full-body layout for all nine 327 images. Treating the first RETS byte sequence as the
+end would require decoding every path first. The 128-byte windows and 46-byte listing run
+remain bounded comparisons.
 
-## Конкретный остаток
+## Open questions
 
-1. Нет исходного адресного и stock/off контракта DK1/DK2/misfire/adsorber
-   и Ind_FuelOff/Ind_Vent для девяти ПО. Нельзя честно объявить сверенным
-   несуществующий recipe или вывести off-значения из похожего кода.
-2. Следующий содержательный шаг — один I327RC07: точный misfire-window run
-   уже найден (`0x2C41C`), но нужно связать его реальные ROM operands с
-   калибровками, определить нижнюю/верхнюю ветви и альтернативные потребители.
-   Точное совпадение только этого run не доказывает master gate, весь набор
-   или необходимую правку. Затем можно построить обоснованный stock/off контракт
-   и отдельный native stock/control contrast. Он здесь ещё не выполнен.
-3. Для карт потребуется полное связывание helper body, caller, descriptor,
-   axis/data bounds и собственных guards; совпадений 128-байтовых окон мало
-   для checked catalog. Для RD08 отдельно разобрать отличающиеся helpers.
-4. Скаляры и DK1/DK2 нельзя переносить ни по фиксированным адресам, ни по
-   совпадению downstream run. Начальные условия/физические масштабы неизвестны.
+1. All nine versions lack original addresses and stock/off specifications for
+   DK1/DK2/misfire/adsorber and Ind_FuelOff/Ind_Vent. Similar code cannot supply off values or
+   verify a nonexistent recipe.
+2. Start with I327RC07. Its exact misfire window run (`0x2C41C`) requires binding actual ROM
+   operands to calibrations, identifying lower and upper branches and tracing other consumers.
+   This match alone cannot establish a master gate, a complete set or required changes. A
+   justified stock/off specification and separate native stock/control comparison would follow.
+   This audit did not perform them.
+3. Maps require full helper body, caller, descriptor, axis/data bounds and per-image guards.
+   Matching 128-byte windows cannot establish a checked catalog. Analyze the differing RD08
+   helpers separately.
+4. Fixed addresses or matching downstream runs cannot transfer scalars or DK1/DK2. Initial
+   conditions and physical scales remain unknown.
 
-Никаких product trust, source, DB, shared core, образов или установок Ghidra
-этот аудит не меняет. Аппаратное поведение и эффект отключения не заявлены.
+The audit leaves product trust, source, database, shared core, images and Ghidra installations
+unchanged. It makes no hardware or disable-effect claims.
 
-## Воспроизведение
+## Reproduction
 
 ```sh
 uv run python tools/audit_m73_327.py
 ```
 
-Выход: `data/re/m73_327/audit.json`. Используются только локальные образы
-и существующие native evidence, без загрузок, Ghidra и новых CPU-матриц.
+Output goes to `data/re/m73_327/audit.json`. Only local images and existing native evidence are
+used, without downloads, Ghidra or new CPU test matrices.
 
-## Исполненное уточнение I327RC07
+## I327RC07 follow-up
 
-Следующий шаг выполнен отдельно: [точные ROM operands, альтернативные
-потребители и условная window→joint композиция](MISFIRE_I327RC07.md).
-220 native stock/control cases и 42 CPU controls прошли; product recipe
-не предлагается. [Непрерывный путь и переходы состояния](../m73_327_composed/REPORT.md)
-исполнены отдельно для RC07/RD08; происхождение внешних разрешений и
-расписание вызовов остаются неустановленными. Общая инвентаризация выше
-остаётся структурным аудитом.
+Separate work covered [exact ROM operands, alternative consumers and conditional
+window-to-joint composition](MISFIRE_I327RC07.md). All 220 native stock/control cases and 42
+CPU controls passed. No product recipe is proposed. The [continuous path and state
+transitions](../m73_327_composed/REPORT.md) ran separately for RC07/RD08. External enable
+sources and scheduling remain unknown. The inventory above remains a structural audit.

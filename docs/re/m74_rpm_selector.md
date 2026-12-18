@@ -1,30 +1,32 @@
-# М74 · выбор второй пары порогов оборотов
+# M74 · Selecting a second pair of engine speed thresholds
 
-У 29 из 120 заводских файлов программа выбирает пороги отсечки впрыска и регулятора оборотов из двух пар. Вторая пара выбирается, когда при проверке установлен флаг `FD76.4` и калибровочный байт отличен от нуля. Оба порога используют один сохранённый результат. При остальных сочетаниях участок загружает основную пару.
+English · [Русский](m74_rpm_selector.ru.md)
 
-| Заводской байт | Файлы | Что можно установить из файла |
+In 29 of 120 stock files the program selects injection cutoff and engine speed governor thresholds from two pairs. Selection of the second pair requires both a set `FD76.4` at the time of the check and a nonzero calibration byte. Both thresholds use the same saved decision. All other combinations load the primary pair.
+
+| Stock byte | Files | What the file establishes |
 |---|---:|---|
-| 0 | 16 | В этом участке всегда выбирается основная пара |
-| 1 | 13 | При сброшенном флаге выбирается основная пара, при установленном — дополнительная |
+| 0 | 16 | This fragment always selects the primary pair |
+| 1 | 13 | A clear flag selects the primary pair and a set flag selects the additional pair |
 
-В 28 файлах байт расположен по файловому адресу `0x81322`, в `I465XX01` — по `0x81324` (значение 0). Единица встречается в семи `I474*` и шести `I475M*`. Физическое значение флага и его состояние в конкретный момент работы двигателя по этому материалу не установлены.
+The byte is at file address `0x81322` in 28 files and `0x81324` in `I465XX01` (value 0). A value of one occurs in seven `I474*` and six `I475M*` files. The physical meaning of the flag and its state at a particular instant of engine operation remain unknown.
 
-## Как читает код
+## How the code reads the thresholds
 
-В `I474DD05` по CPU-адресу `C36304` инструкция `JNB FD76.4` переводит управление к сбросу промежуточного бита. При установленном флаге `MOVB RL6,0x5322` читает байт калибровки, а `JMPR cc_EQ` переходит к тому же сбросу при нуле. При ненулевом байте выполняется `BSET FF10.6`. По `C36314` инструкция `BMOV R8.15,FF10.6` сохраняет результат и устанавливает флаг N по исходному биту.
+In `I474DD05` at CPU address `C36304` instruction `JNB FD76.4` branches to a clear of the intermediate bit. With the flag set, `MOVB RL6,0x5322` reads the calibration byte and `JMPR cc_EQ` branches to the same clear if the byte is zero. A nonzero byte executes `BSET FF10.6`. At `C36314` instruction `BMOV R8.15,FF10.6` saves the result and sets the N flag from the source bit.
 
-- При N=1 следующая загрузка берёт уставку регулятора из `0x8236E`. При N=0 переход `JMPR cc_NN` выбирает `0x804CC`.
-- По `C363CA` инструкция `JNB R8.15` выбирает между порогом отсечки `0x82370` при 1 и `0x804CA` при 0. Между этими решениями программа изменяет биты 13 и 14 регистра R8, сохраняя бит 15. Проверены промежуточные инструкции и относительные ветви во всех 29 файлах.
-- В `I465XX01` все четыре адреса данных сдвинуты на два байта. Скрипт разрешает операнды по DPP каждого образа и сверяет их с независимым выводом порогов из потребителей.
+- When N=1 the next load takes the governor setpoint from `0x8236E`. When N=0 the `JMPR cc_NN` branch selects `0x804CC`.
+- At `C363CA` instruction `JNB R8.15` selects cutoff threshold `0x82370` for 1 and `0x804CA` for 0. Between these decisions the code changes bits 13 and 14 of R8 while preserving bit 15. Intervening instructions and relative branches were checked in all 29 files.
+- In `I465XX01` all four data addresses shift by two bytes. The script resolves operands using each image's DPP values and checks them against thresholds independently derived from their consumers.
 
-## Откуда берётся флаг
+## Source of the flag
 
-Во всех 29 образах обнаружены две последовательности с прямым `BSET FD76.4`. Обе сравнивают байт RAM с числами 9 и 10. На ветви равенства 9 флаг устанавливается, на ветви равенства 10 сбрасывается. Это локальные переходы записи, поэтому другие значения на входе участка нельзя трактовать как «флаг сброшен». Есть и отдельные пути сброса. Например, в `I474DD05` прямой сброс расположен также по `C497E4`.
+All 29 images contain two sequences with direct `BSET FD76.4` instructions. Both compare a RAM byte with 9 and 10. Equality with 9 sets the flag and equality with 10 clears it. These local write branches do not imply that other input values clear the flag. Separate clear paths also exist. For example, `I474DD05` has another direct clear at `C497E4`.
 
-В `I474DD05` первая последовательность читает `E020D5` и устанавливает флаг по `C49806`, вторая читает `E014DE` и устанавливает его по `C5F5A0`. Адреса RAM варьируются, скрипт печатает их для каждой версии. Наличие двух пишущих фрагментов не устанавливает порядок их вызовов, активную ветвь приложения, источник каждого байта или их физический смысл. Выбор порогов также сам по себе не устанавливает фактические обороты срабатывания всех ограничителей двигателя.
+In `I474DD05` the first sequence reads `E020D5` and sets the flag at `C49806`. The second reads `E014DE` and sets it at `C5F5A0`. RAM addresses vary and the script prints them for each version. Finding two writers leaves their call order, the active application branch, the source of each byte and their physical meaning unknown. Threshold selection alone also cannot establish actual activation speeds for all engine limiters.
 
-## Повторение
+## Reproduction
 
-Из корня проекта выполнить `python3 tools/audit_m74_rpm_selector.py`. Можно передать каталог с заводским `inventory.csv` первым аргументом. Проверка сверяет 120 полных SHA-256, выводит четыре адреса инструкций на каждый двухпарный профиль (две загрузки и две установки флага), проверяет обе развилки, сохранение условия между ними, обе таблицы адресов и заводское значение байта. Три отрицательных контроля меняют в памяти полярность первого перехода, бит второго перехода и константу в писателе. Каждый изменённый вариант должен быть отвергнут.
+Run `python3 tools/audit_m74_rpm_selector.py` from the project root. Optionally pass the directory containing the stock `inventory.csv` as the first argument. The check verifies 120 full SHA-256 digests and prints four instruction addresses per dual-pair profile (two loads and two flag sets). It checks both branches, preservation of the decision between them, both address tables and the stock byte value. Three negative controls change the polarity of the first jump, the bit in the second jump and the constant in a flag writer in memory. Each modified variant must be rejected.
 
-Листинг примера независимо проверен с Ghidra 12.1.4 и процессором `C166:LE:16:default`. После импорта `I474DD05.bin` с базой `0xC00000` аргументы штатного `tools/ghidra/ListAt.java` для воспроизведения: `0xc36304 16 0xc363ca 5 0xc497e8 14`.
+The example listing was independently checked using Ghidra 12.1.4 and processor `C166:LE:16:default`. After importing `I474DD05.bin` at base `0xC00000`, reproduce it with `tools/ghidra/ListAt.java` and arguments `0xc36304 16 0xc363ca 5 0xc497e8 14`.

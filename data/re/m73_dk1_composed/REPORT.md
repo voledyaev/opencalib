@@ -1,133 +1,122 @@
-# M73 ДК1: непрерывная проверка полного набора ROM-правок
+# M73 oxygen sensor 1 (DK1) — continuous verification of the complete ROM edit set
 
-Все шесть I/A303CD04/CE05/CF06 прошли по **618** сценариев: 576 native
-и 42 MOV/PSW. Всего 3708. На каждом образе stock положителен в 18
-профилях, исходный recipe — в 0, исследовательский причинный контроль —
-в 2. Это числа синтетических профилей, не частоты событий ЭБУ.
+English · [Русский](REPORT.ru.md)
 
-**В этой функции при фиксированном снимке RAM-входов полный набор
-подавляет итог FD04.1/FD1A.2.** Остаточная точка 2560 не доказывает
-сохранение разрешения при остальных ROM-правках. Прежние отдельные
-permission-пробы проверяли условный путь с инъецированными промежуточными
-флагами; теперь эти флаги вычисляются непрерывным native-кодом.
-Это локальный offline-результат, не подтверждение всего физического ДК1.
+All six I/A303CD04/CE05/CF06 images passed **618** scenarios each, consisting of 576 native and
+42 MOV/PSW cases, for 3708 total. Per image, stock was positive in 18 profiles, the original
+recipe in 0 and the experimental causal control in 2. These counts describe synthetic profiles
+without implying ECU event rates.
 
-Повторение:
+**In this function, with a fixed snapshot of RAM inputs, the full set suppresses the final
+FD04.1/FD1A.2 result.** The residual point at 2560 alone cannot show that permission survives
+the other ROM edits. Previous isolated permission probes checked a conditional path with
+injected intermediate flags. Continuous native code now computes these flags. This local
+offline result leaves the complete physical DK1 system unverified.
+
+## Reproduction
 
 ```sh
 uv run python tools/verify_m73_dk1_composed.py
 ```
 
-Доступны --software и --headless. Нужны те же стоковые образы,
-C166-патчи и исходные m73_consumers JSON для проверки SHA-256.
-Импорт каждого образа временный/read-only. Все 60 ROM-правок ДК1
-проверяются по исходным байтам и загружаются в память эмулятора.
+Options include --software and --headless. The same stock images, C166 patches and original
+m73_consumers JSON files are required for SHA-256 checks. Each image uses a temporary read-only
+import. All 60 DK1 ROM edits are checked against source bytes and loaded into emulator memory.
 
-| Версия I/A | Пролог | Граница перед RETS |
+| I/A version | Prologue | Boundary before RETS |
 |---|---|---|
 | CD04 | 45A90 | 45E74 |
 | CE05 | 45B1E | 45F02 |
 | CF06 | 46712 | 46AF6 |
 
-Исполнены весь корпус этой функции, её пролог/эпилог и пять настоящих
-интерполяторов: две u8→u16 кривые, u8→u8, ещё u8→u16 и u16→u16.
-CALLS/RETS между caller и helper заменены явными переносами PC с проверкой
-адреса каждого вызова и явным стеком адресов возврата. Аппаратный стек
-CALLS не эмулируется; native MOV сохранения/восстановления локальных
-регистров через r0 выполняются. Никаких инъекций в середине функции нет.
+Execution covered the entire function body, prologue, epilogue and five actual interpolators,
+comprising two u8→u16 curves, u8→u8, another u8→u16 and u16→u16. Explicit PC transfers replace
+CALLS/RETS between caller and helper, checking each call address and using an explicit return
+address stack. The model excludes the hardware CALLS stack. Native MOV instructions save and
+restore local registers via r0. There are no mid-function injections.
 
-## Почему ранее разрешающий residual-профиль здесь не проходит
+## Why the previously permissive residual profile fails here
 
-1. Три ROM-поля 600E6/600E7/600E8 становятся 255. Код вычисляет верхнюю
-   границу каждого latch как насыщенное u8-сложение с 600E5. При base=255
-   верхняя граница тоже 255. Каждый latch ставится только при F402A=255,
-   а при F402A<255 снимается независимо от прежнего состояния.
-2. Timer network из прежней permission-пробы использует именно эти три
-   вычисленных latch. Когда все три равны 0, ни выбор FD00.7, ни сохранённый
-   дополнительный флаг C не позволяют получить timer permission=1.
-3. Поэтому при ненулевом timer permission нужно F402A=255. Первая кривая
-   65978 в этой точке за пределом оси возвращает последнюю точку **0**,
-   а не residual 2560 в точке оси 125. Для итогового разрешения нужно
-   F4068 <= 0, то есть F4068=0 в unsigned u16.
-4. Другой реально исполняемый интерполятор читает кривую 659A8,
-   полностью обнулённую набором. Его потребитель разрешает следующий
-   latch только при **F4068 > 0**. При равенстве он снимает флаг и
-   сбрасывает счётчик, независимо от прежнего флага.
+1. Three ROM fields 600E6/600E7/600E8 become 255. Code computes each latch's upper bound by
+   saturated u8 addition with 600E5. With base=255 the upper bound is also 255. Each latch sets
+   only at F402A=255 and clears at F402A<255 regardless of prior state.
+2. The timer network from the earlier permission probe uses these three computed latches. When
+   all three are 0, neither FD00.7 selection nor the retained extra flag C can yield timer
+   permission=1.
+3. Nonzero timer permission therefore requires F402A=255. Beyond the axis at this point, the
+   first curve 65978 returns its final point **0**. The residual 2560 occurs at axis point 125.
+   Final permission requires F4068 <= 0, which means F4068=0 for unsigned u16.
+4. Another executed interpolator reads curve 659A8, fully zeroed by the set. Its consumer
+   allows the next latch only when **F4068 > 0**. At equality it clears the flag and resets the
+   counter regardless of the previous flag.
 
-Условия F4068=0 и F4068>0 несовместимы. Условия дополнительных gates
-могут ещё запрещать выход, но не обходят эту связку в исполненном корпусе.
-Дополнительная ранняя ветвь FD00.7 с обнулённым ROM600E0 также может
-принудительно поставить запрет первой кривой; она не снимает запрет
-и не ослабляет описанное противоречие.
+F4068=0 and F4068>0 are incompatible. Additional gates can further inhibit output but cannot
+bypass this combination in the executed body. An extra early FD00.7 branch with zeroed ROM600E0
+can also force inhibition on the first curve. It cannot clear the inhibition or weaken the
+contradiction above.
 
-Это аргумент по типам u8/u16 и конкретным native-сравнениям, подкреплённый
-непрерывным исполнением границ. Он предполагает стабильные RAM-входы
-на время функции. Прерывания и одновременная смена F402A между отдельными
-чтениями здесь не моделируются.
+This argument rests on u8/u16 types and specific native comparisons, supported by continuous
+execution at the boundaries. It assumes stable RAM inputs throughout the function. The model
+excludes interrupts and concurrent changes to F402A between reads.
 
-## Наблюдаемые контрольные профили
+## Observed control profiles
 
-Все прочие входные gates локально разрешающие, счётчики насыщены,
-FD00.7=0. Строки воспроизводятся на каждом из шести образов.
+All other input gates are locally permissive, counters saturated and FD00.7=0. Each row
+reproduces on all six images.
 
-| Вариант | F402A | F4068 | Первый запрет | Timer permission | Последний high-latch | FD04.1 |
+| Variant | F402A | F4068 | First inhibition | Timer permission | Final high latch | FD04.1 |
 |---|---|---|---|---|---|---|
 | stock | 125 | 2560 | 0 | 1 | 1 | 1 |
 | recipe | 125 | 2560 | 0 | 0 | 1 | 0 |
 | recipe | 255 | 0 | 0 | 1 | 0 | 0 |
 | recipe | 255 | 1 | 1 | 1 | 1 | 0 |
 
-В третьем варианте опыта загружены те же 60 правок, затем **только три
-600E6/600E7/600E8 возвращены к стоку**. При F402A=125, F4068=1 либо2560
-он даёт итоговое разрешение 1 в локально разрешающем профиле. Это
-причинный контроль роли ранних температурных latch. Он не является
-предлагаемым рецептом и не записывается в образ/исходную разметку.
+The third experimental variant loads the same 60 edits and then **restores only
+600E6/600E7/600E8 to stock**. At F402A=125 with F4068=1 or 2560 it yields final permission 1 in
+the locally permissive profile. This causal control isolates the role of early temperature
+latches. It is excluded from proposed recipes and leaves the image and source annotations
+unchanged.
 
-384 прежних native-профиля были расширены этим контролем до 576:
-три варианта × F402A 0/125/254/255 × F4068
-0/1/2560/2561/2700/65535 × четыре внешних профиля × два исходных состояния.
-Внешние профили: обычное разрешение; FD00.7=1 и sticky C=1;
-FD06.15=0; FD46.10=1. Два состояния задают прежние latch/выход 0/1,
-u16-счётчики 0/65535 и u8-счётчики 0/255. F4062=1200, F403B/F402B=0;
-прочие необходимые входы задаются до пролога и сохраняются на время опыта.
+The control expanded 384 previous native profiles to 576, covering three variants × F402A
+0/125/254/255 × F4068 0/1/2560/2561/2700/65535 × four external profiles × two initial states.
+External profiles are normal enable, FD00.7=1 with sticky C=1, FD06.15=0 and FD46.10=1. The two
+states specify prior latches/output 0/1, u16 counters 0/65535 and u8 counters 0/255. F4062=1200
+and F403B/F402B=0. Other necessary inputs are set before the prologue and held throughout the
+experiment.
 
-Независимая модель проверяет интерполяцию пяти кривых, три температурных
-latch, первое сравнение, timer flag, high flag, первый counter gate,
-FD0C.6/FD0C.3 и оба итоговых флага. Проверяются изменения пяти счётчиков,
-всё RAM-окно F0000..F7FFF с единственным ожидаемым изменением F40CE,
-восстановление r0/r8 и границы локальных стековых записей.
+An independent model checks interpolation of five curves, three temperature latches, the first
+comparison, timer flag, high flag, first counter gate, FD0C.6/FD0C.3 and both final flags.
+Checks cover changes to five counters, the entire RAM window F0000..F7FFF with only F40CE
+expected to change, restoration of r0/r8 and local stack write bounds.
 
-## Ограничения эмуляции и отличия CF06
+## Emulation limits and CF06 differences
 
-CF06 имеет другой u8→u8 helper с сохранением r6 и общим эпилогом.
-Старый audit_st10_sets не распознаёт его пролог; новый runner принимает
-только измеренный конкретный префикс и descriptor 5 точек по 6595A/6595F.
-Исходный общий аудит не менялся. Native helper исполнен и сопоставлен
-с независимой моделью, включая его выходы и счётчики caller.
+CF06 has a different u8→u8 helper that preserves r6 and uses a shared epilogue. The old
+audit_st10_sets misses its prologue. The new runner accepts only the exact measured prefix and
+five-point descriptor at 6595A/6595F. The original shared audit remained unchanged. The native
+helper ran and was compared with an independent model including its outputs and caller
+counters.
 
-В u16→u16 helper установленная C166-модель использует специальный userop
-c166_switch_load для MOV r2,[r2]. Проба реализует ровно эту ROM-загрузку
-только по проверенному адресу helper+5E, с проверкой opcode и следующей
-последовательности EXTP/MOV/MOV/SUB. До SUB флаги MOV не читаются;
-результат и дальнейшие сравнения проверяются независимо. Это локальный
-callback для конкретной инструкции, а не утверждение о полной эмуляции
-C166. Установка Ghidra и её язык не изменялись.
+In the u16→u16 helper the installed C166 model uses special userop c166_switch_load for MOV
+r2,[r2]. The probe implements this exact ROM load only at the verified address helper+5E,
+checking the opcode and following EXTP/MOV/MOV/SUB sequence. MOV flags are unused until SUB.
+The result and subsequent comparisons are independently checked. This local callback models one
+specific instruction. Full C166 emulation remains unverified. The Ghidra installation and
+language were unchanged.
 
-## Продуктовый вывод
+## Product implications
 
-Примечание «набор меняет разрешение неравномерно» по отдельным injected
-участкам не должно выглядеть выводом о полном наборе. Корректнее:
+The note that “the set changes permission unevenly” comes from isolated injected sections. To
+avoid presenting it as a conclusion about the full set, use the following wording.
 
-> Полный набор подавляет проверенную функцию разрешения в непрерывном
-> исполнении со стабильными RAM-входами. Полный эффект отключения ДК1
-> на ЭБУ не подтверждён; остаточная точка карты сама по себе не доказывает
-> сохранение разрешения.
+> The full set suppresses the tested permission function during continuous execution with
+stable RAM inputs. The complete effect of disabling DK1 on the ECU remains unverified. The
+residual map point alone cannot establish that permission persists.
 
-Не повышать этим исследованием все функции до semantic verified.
-Локальное противоречие закрывает конкретный пробел ранних gates, но ещё
-не весь контур ДК1. Остались другие потребители правок (включая кривую
-66914), реальные источники/обновление входов и внешние записи/потребители
-результатов. Аппаратная работа, прерывания, частота вызова и физические
-единицы не проверены. Общие файлы, исходник разметки, DB и образы не менялись.
-Текущий pytest: 132 passed, без пропусков; runner компилируется,
-whitespace-проверка пройдена.
+This work does not justify marking all functions as semantically verified. The local
+contradiction addresses a specific gap involving early gates. The wider DK1 loop still requires
+analysis of other consumers of the edits (including curve 66914), actual input sources and
+updates, and external writes and consumers of the results. Hardware behavior, interrupts, call
+frequency and physical units remain unverified. Shared files, source annotations, DB and images
+were unchanged. Current pytest results were 132 passed and no skips. The runner compiles and
+the whitespace check passed.

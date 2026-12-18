@@ -1,27 +1,29 @@
-# I414DA01 · две матрицы с оборотами по строкам
+# I414DA01 · Two matrices with RPM on the row axis
 
-| Ячейки, дескриптор, вызов | Подтверждённая роль | Заводские значения |
+English · [Русский](i414_vertical.ru.md)
+
+| Cells, descriptor, call | Confirmed role | Factory values |
 |---|---|---|
-| 0x86265, 0x82F4E, C315D8 | Взвешенная поправка к слову BD54, из которого рассчитывается ограничитель цели E00BEC | 107…128, нейтральное значение 128 |
-| 0x86325, 0x82F44, C31286 | Множитель знаковой кривой в расчёте слова BD52 | 0…255 |
+| 0x86265, 0x82F4E, C315D8 | Weighted correction to the word BD54, from which the E00BEC target limit is calculated | 107…128, neutral value of 128 |
+| 0x86325, 0x82F44, C31286 | Multiplier of the signed curve in the calculation of the word BD52 | 0…255 |
 
-Обе матрицы 16×12 с ячейками u8 используют C474C8. R3 получает слово BBDC и выбирает строку по оси 0x873D2 (2240…6000 об/мин). R4 получает BC02 и выбирает столбец по оси 0x873F2 (180…2400 в кодах). Физическая величина BC02 не установлена. [Источник оборотов](i414_rpm.md)
+Both 16×12 matrices with u8 cells use C474C8. R3 receives the word BBDC and selects a row on the 0x873D2 axis (2240…6000 rpm). R4 receives BC02 and selects a column on the 0x873F2 axis (180…2400 in codes). The physical meaning of BC02 has not been established. [RPM source](i414_rpm.md)
 
-## 0x86265 и верхняя граница цели
+## 0x86265 and the upper limit of the target
 
-После вызова C315D8 программа вычитает 128 из выходного байта и расширяет разность со знаком. C315E2…C31600 умножает её на беззнаковое слово R9, сдвигает произведение вправо на 7 и добавляет 0x8000 с сохранением младшего слова. C31604…C3163E прибавляет второй член: младшее знаковое слово от произведения знакового R10 на тот же R9 после сдвига вправо на 15. Суммы выше 65535 ограничиваются сверху; в BD54 записывается младшее слово результата. C31642…C3164C выставляет FDB0.12 при BD54 < 0x8000. На ветви FD74.1 перед вызовом карта обходится и результатом становится 0x8000.
+After the call at C315D8, the code subtracts 128 from the output byte and sign-extends the difference. C315E2…C31600 multiplies it by unsigned word R9, shifts the product right by 7 and adds 0x8000, retaining the low word. C31604…C3163E adds the signed low word of the product of signed R10 and the same R9 after a right shift by 15. Sums above 65535 saturate. BD54 receives the low word of the result. C31642…C3164C sets FDB0.12 when BD54 < 0x8000. An earlier FD74.1 branch bypasses the map and yields 0x8000.
 
-Например, при R9=16384 и R10=0 ячейка 107 даёт BD54=30080, ячейка 128 даёт 32768. C44B26…C44B4E преобразует эти слова в байты 107 и 128 соответственно: при значении ниже 16384 возвращает ноль, иначе вычитает 16384, делит на 128 с округлением вниз и ограничивает сверху значением 255. C44BF6…C44C24 берёт минимум этого байта и предварительной цели и строит второй вариант с дополнительными ограничителями E00CFD и E00D56. При предварительной цели 128 и обоих ограничителях 255 испытанные слова 16384, 24576, 32768 и 65535 дали обеим ветвям соответственно 0, 64, 128 и 128. Последующие ветви могут заменить цель. [Выбор и обработка цели E00BEC](i414_gains.md)
+For example, with R9=16384 and R10=0, cell 107 gives BD54=30080 and cell 128 gives 32768. C44B26…C44B4E converts these words to byte values 107 and 128, respectively: at a value below 16384 returns zero, otherwise subtracts 16384, divides by 128 with rounding down and caps the result at 255. C44BF6…C44C24 takes the minimum of this byte and the preliminary target and builds a second variant with additional E00CFD and E00D56 limiters. With a preliminary target of 128 and both 255 limiters, the tested words 16384, 24576, 32768 and 65535 gave both branches 0, 64, 128 and 128, respectively. Subsequent branches can replace the target. [Selection and processing of the E00BEC target](i414_gains.md)
 
-## 0x86325 и знаковый член BD52
+## 0x86325 and a signed term of BD52
 
-C3123A…C31272 складывает четыре беззнаковых байта BA92…BA95, ограничивает сумму сверху значением 255 и делит её на четыре с округлением вниз. Полученный байт в RL7 поступает в одномерную кривую C4F9B2 по дескриптору 0x83780. Её ось в 0x87D7E содержит восемь узлов от 6 до 20, значения в 0x87DBE равны 0, −3, −5, −6, −7, −8, −9, −10.
+C3123A…C31272 adds four unsigned bytes of BA92…BA95, limits the sum on top to the value of 255, and divides it by four rounded down. The resulting byte in RL7 enters the one-dimensional curve C4F9B2 on the descriptor 0x83780. Its axis in 0x87D7E contains eight nodes from 6 to 20, the values in 0x87DBE are 0, −3, −5, −6, −7, −8, −9, −10.
 
-C3128A сохраняет беззнаковый результат матрицы в R8. C31296…C312B2 расширяет выход кривой со знаком, умножает на R8 и удваивает результат. Для заводских значений BD52 содержит знаковое число от −5100 до 0 по арифметическим границам входов. При положительном произведении выше 16383 код подставляет 32767; эта ветвь проверена только заменой одного узла в памяти эмулятора. Дальнейший потребитель BD52, смысл четырёх байтов и физические единицы результата здесь не установлены.
+C3128A retains the unsigned matrix result in R8. C31296…C312B2 sign-extends the curve output, multiplies by R8 and doubles the result. For factory values, BD52 contains the signed number from −5100 to 0 within the arithmetic bounds of the inputs. If the positive product exceeds 16383, the code substitutes 32767; This branch is verified only by replacing one node in the emulator memory. The downstream consumer of BD52, the meaning of the four bytes and the physical units remain unknown.
 
-## Воспроизведение
+## Reproduction
 
-Проверен заводской SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Из корня проекта с Ghidra 12.1.4 и модулем C166:
+Checked by factory SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -31,4 +33,4 @@ work=$(mktemp -d)
   -postScript VerifyI414Vertical.java
 ```
 
-Ожидаемая строка: `I414_VERTICAL_OK products=193 offsets=207 compact=7 aggregates=7 caps=4`. Для каждой матрицы исполнены все 192 узла с заводскими осями, штатными вызовами и последующей арифметикой. Отдельные пробы различают нулевой и ненулевой вес, положительный и отрицательный второй член, насыщение кривой и пороговые значения ограничителя. Управляемые регистры и RAM проверяют отдельные участки кода. Достижимость всех комбинаций на автомобиле не проверялась.
+Expected output is `I414_VERTICAL_OK products=193 offsets=207 compact=7 aggregates=7 caps=4`. For each matrix, all 192 nodes with factory axes, standard calls and subsequent arithmetic are executed. Individual samples distinguish between zero and non-zero weight, positive and negative second term, curve saturation and limiter threshold values. Tests with controlled registers and RAM cover individual sections of code. The tests do not establish which combinations occur on the vehicle.

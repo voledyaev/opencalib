@@ -7,6 +7,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/re/round1_m74k'
 
+REASONS = json.loads(Path(__file__).with_name('report_text.json').read_text(encoding='utf-8'))['diagnostics']
+
 
 def main():
     listing = ROOT / 'data/re/m74k_permission/I428RF09_connections.txt'
@@ -54,7 +56,8 @@ def main():
         assert old['sha256'] == sha
         functions = {}
         for key, function in database[software]['functions'].items():
-            functions[key] = {'current_error': function.get('error'),
+            reason = function.get('error')
+            functions[key] = {'current_error': REASONS.get(reason, reason),
                               'prior_byte_pipeline': old['functions'][key]['status'],
                               'ecu_functional_effect_verified': False}
         results[software] = {

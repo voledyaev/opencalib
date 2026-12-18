@@ -1,73 +1,75 @@
-# B120EQ16: вычисление суммы и источник таблицы
+# B120EQ16 word sum and table selection
 
-Нативный код `0x958F0–0x95948` статически задаёт 32-битную сумму
-little-endian 16-битных слов. Независимый расчёт по заводскому файлу совпал
-с **48 из 48** значений таблицы по `0xB7800`, все 48 инверсий также совпали.
-Это подтверждение алгоритма для данного файла; эмуляция нативной процедуры,
-полный контур ЭБУ и аппаратная корректность не проверялись. Продуктовая
-поддержка сохранения 797 и `UnsupportedECU` не изменялись.
+English · [Русский](REPORT.ru.md)
 
-## Повторение
+Static analysis of `0x958F0–0x95948` shows a 32-bit sum of little-endian
+16-bit words. An independent calculation matched **48 of 48** stored
+values at `0xB7800` and all 48 complements. This establishes the arithmetic
+for the factory file. The native routine, complete ECU workflow and
+hardware behavior remained untested in this round. Editor support for
+797 saves and `UnsupportedECU` stayed unchanged.
+
+## Reproduction
 
 ```sh
 .venv/bin/python tools/round2_797_checksum.py
 ```
 
-Скрипт проверяет размер и SHA-256 исходного B120EQ16, запускает установленный
-Ghidra C166 read-only, сверяет 196 строк декодировки с исходными байтами,
-затем независимо суммирует слова файла через Python. Данные всех записей
-и листинг сохранены в `checksum_listing.json`. Общие файлы и образ не меняются.
-Путь к установленному Ghidra указан в скрипте.
+The script checks the size and SHA-256 of B120EQ16, opens the installed
+Ghidra C166 environment read-only, matches 196 disassembly lines to
+source bytes and independently sums the words in Python. All entries
+and the listing are in `checksum_listing.json`. The image and shared
+files stay unchanged. The Ghidra path is set in the script.
 
-## Вычисление
+## Calculation
 
-`87BC/87BE` загружаются в `r1/r2`; `87C2/87C4` — 32-битный текущий адрес;
-`87CA` — число групп по четыре байта. По `0x95908–0x95918` адрес преобразуется
-в DPP0-страницу и смещение; прежний DPP0 сохраняется. В теле
-`0x9591E–0x95924` два раза выполняются `ADD r1,[r3+]` и `ADDC r2,#0`.
-`CMPD1` по `0x95926` управляет числом итераций. DPP0 восстанавливается,
-результат сохраняется обратно в `87BC/87BE`. Это сложение слов с переносом
-в старшую половину, а не CRC или сумма отдельных байтов.
+The code loads `87BC/87BE` into `r1/r2`. `87C2/87C4` holds the 32-bit
+current address and `87CA` counts four-byte groups. At `0x95908–0x95918`
+the address becomes a DPP0 page and offset, preserving the original DPP0.
+The body at `0x9591E–0x95924` performs `ADD r1,[r3+]` and `ADDC r2,#0`
+twice. `CMPD1` at `0x95926` controls iteration count. The routine restores
+DPP0 and writes the result to `87BC/87BE`. Carry propagates into the high
+word. This rules out CRC and single-byte addition for this loop.
 
-Для статической stock-сверки начальный аккумулятор принят равным нулю,
-что соответствует видимым записям `0x954D8/0x954DC` и `0x9558A/0x9558E`
-(предыдущий раунд содержит вторую пару). Слово по `FF1C` трактуется как
-нулевой регистр согласно C166. Его аппаратное поведение здесь не исполнялось.
-Независимая модель не использует продуктовый модуль КС.
+The independent Python model starts from zero, consistent with stores
+at `0x954D8/0x954DC` and `0x9558A/0x9558E`. Round 1 includes the second
+pair. The model treats `FF1C` as the C166 zero register. No hardware
+execution checked that assumption. The model uses no editor checksum code.
 
-## Таблица
+## Table
 
-`0x9594A` при сброшенном флаге `FF12.10` либо индексе не меньше двух сразу
-выбирает `r4=3800,r5=2D`. Иначе проверяет альтернативную таблицу `0x1E0`:
-первые два диапазона должны быть `0..3FFF`, `4000..7FFF`, а суммы с инверсиями
-должны давать `FFFFFFFF`. На заводском файле уже первая проверка отвергает
-эту ветку: u32 по `0x1E0` равен `01E000FA`, а не нулю. Поэтому для любых
-этих входных веток выбирается `0x2D * 0x4000 + 0x3800 = 0xB7800`.
-Динамическое выполнение этих веток не проводилось.
+With flag `FF12.10` clear or index at least two, `0x9594A` immediately picks
+`r4=3800,r5=2D`. Otherwise it checks the alternative table at `0x1E0`.
+The first two ranges must be `0..3FFF` and `4000..7FFF`. Each sum plus
+its complement must give `FFFFFFFF`. The factory file fails the first
+test because u32 at `0x1E0` is `01E000FA` instead of zero. All these paths
+therefore select `0x2D * 0x4000 + 0x3800 = 0xB7800` in static analysis.
+The branches were not executed.
 
-Запись — 16 байт: `u32 начало, u32 конец включительно, u32 сумма,
-u32 инверсия`. 48 записей занимают `B7800..B7AFF`. Вызвавший код использует
-`(конец + 1 - начало) >> 2` групп по четыре байта. Все реальные диапазоны
-здесь выровнены и целиком входят в файл, но это не основание автоматически
-принимать произвольные другие таблицы.
+Each 16-byte entry holds four u32 fields, start, inclusive end, sum and
+complement. The 48 entries occupy `B7800..B7AFF`. The caller uses
+`(end + 1 - start) >> 2` groups of four bytes. All observed ranges are
+aligned and contained in the file. Other tables still need validation.
 
-Особые границы: запись 3 покрывает `1C000..1FDFF`, запись 41 —
-`B4000..B7F03`. Между `7FFF` и `18000` есть исключённый диапазон;
-`1FE00..1FFFF` и `B7F04..B7FFF` также не покрыты. Перечень всех границ — в JSON.
+Entry 3 covers `1C000..1FDFF` and entry 41 covers `B4000..B7F03`.
+The gap between `7FFF` and `18000` is excluded, as are
+`1FE00..1FFFF` and `B7F04..B7FFF`. The JSON lists the full boundaries.
 
-Таблица сама входит в запись 41. Пара `u32 сумма` и её полная инверсия даёт
-постоянный вклад в сумму 16-битных слов: `0x1FFFE` на запись. Поэтому
-согласованное изменение суммы и инверсии сохраняет этот вклад. Здесь это
-арифметическое свойство формата, а не проверка обновлённой прошивки на ЭБУ.
+Entry 41 includes the table itself. A u32 sum together with its full
+complement contributes a constant `0x1FFFE` per entry to the 16-bit word
+sum. Updating both consistently preserves that contribution. This is
+an arithmetic property of the format. It says nothing about how an ECU
+would handle an updated image.
 
-## Ограничения и следующий шаг
+## Limits and proposed follow-up
 
-Не исполнены `0x958F0`, `0x9594A`, путь отказа `0x956F0`, запуск проверки на
-настоящем ЭБУ и аппаратные особенности отображения ROM. Нет основания переносить
-результат на B103 или прочие версии 797. Срез стартует в части вызывающего
-кода `0x95400`; полная достижимость caller не доказана.
+This round did not execute `0x958F0`, `0x9594A`, failure path `0x956F0`
+or startup on an ECU. Physical ROM mapping remains unverified. The
+result cannot be generalized to B103 or other 797 versions. The excerpt
+starts partway through caller `0x95400`, leaving its reachability open.
 
-Следующий узкий шаг: исполнить именно `0x958F0` на стоковых блоках и нескольких
-контролях переноса/границ с охраной DPP0, RAM и адреса, сравнить с независимой
-моделью; затем проверить согласованное исправление поля и инверсии на копии
-в памяти. Этот раунд завершён без расширения исследования.
+The proposed next experiment was to run `0x958F0` on stock blocks and
+carry and boundary controls, guard DPP0, RAM and addresses, compare
+with the independent model and then check consistent correction of
+the field and complement on an in-memory copy. This round stopped
+before that experiment.

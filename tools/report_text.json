@@ -1,0 +1,28 @@
+{
+  "scalar": {
+    "режим 0": "mode 0",
+    "режим 1": "mode 1",
+    "снятие флага 1": "clear flag 1",
+    "установка флага 1": "set flag 1",
+    "снятие флага 2": "clear flag 2",
+    "установка флага 2": "set flag 2",
+    "Выбираемые пороги": "Selectable thresholds",
+    "Два гистерезиса": "Two hysteresis pairs",
+    "ед. кода": "raw units",
+    "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены.": "A mode bit selects between two thresholds. Fuel cutoff and resumption have not been established. Physical purpose and scale remain unknown.",
+    "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены.": "Two hysteresis pairs share an input. Each flag is set strictly above its upper threshold and cleared strictly below its lower threshold. Physical purpose and scale remain unknown.",
+    "Словные пороги из разметки": "Word thresholds from definitions",
+    "Байтовые пороги из разметки": "Byte thresholds from definitions",
+    "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин.": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM.",
+    "Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.": "The caller DPP context at runtime remains unverified. Inputs and outputs were checked with the specified DPP values."
+  },
+  "diagnostics": {
+    "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора": "Axis 0x7196F loses strict ordering when the edit at 0x71971 changes 9,25,41 to 9,25,0. Review the edit set.",
+    "797+: профиль КС этой версии не поддержан; точное семейство требует сверки по образу": "Unsupported 797+ checksum profile. Verify the exact family against the image.",
+    "самостоятельный ID не подтверждён; образ опознаётся как B122HR01": "Independent ID unconfirmed. The image identifies as B122HR01.",
+    "самостоятельный ID не подтверждён; образ опознаётся как B120ER17": "Independent ID unconfirmed. The image identifies as B120ER17."
+  },
+  "trust": {
+    "заводской образ": "factory image"
+  }
+}

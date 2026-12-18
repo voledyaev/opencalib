@@ -1,17 +1,41 @@
-# 797. Какие границы проверяются заново после чтения
+# 797 — which bounds are checked again after a read
 
-На всех 42 заводских образах прослежены обычные продолжения для [126 площадок](INDEX_PRESERVATION.md). Началом каждого обхода служит инструкция после вызова, следующего за чтением двух слов. Входные значения счётчиков после такого возврата считаются неизвестными.
+English · [Русский](COUNTER_RELOAD.ru.md)
 
-* **84 площадки в коротких процедурах.** При обычном возврате из любой из двух процедур код вызывающего сходится к одному обновлению столбца. В B120EQ16 оно находится по 0x40B22. До этого места на пути возврата в вызывающем нет чтения старого регистра с индексом.
-* **42 площадки во внешнем цикле.** Продолжение чтения ведёт к обновлению столбца в самой процедуре. В B120EQ16 это 0x406FE. Из него достижима следующая итерация внутреннего цикла или проверка внешнего.
+Normal continuations were traced for [126 sites](INDEX_PRESERVATION.md) across all 42 factory
+images. Each traversal starts at the instruction after the call following the two-word read.
+Counter values on return are treated as unknown.
 
-В обоих вариантах процессор **увеличивает текущее слово столбца в RAM по модулю 65536, заново загружает результат и сравнивает его без знака с 4**. При взятом обратном переходе проверено значение 0…3. На этой ветви отсутствует новая проверка строки. Поэтому одной этой проверки недостаточно для вывода, что следующая пара адресуется внутри таблицы 5×4.
+- **84 sites in short routines.** On normal return from either routine the caller converges on
+  a single column update at 0x40B22 in B120EQ16. The return path in the caller never reads the
+  old index register before that point.
+- **42 sites in the outer loop.** Execution after the read leads to the column update within
+  the routine itself at 0x406FE in B120EQ16. The next inner loop iteration or the outer loop
+  check is reachable from there.
 
-Если проверка столбца не проходит, код непосредственно переходит к такому же обновлению **слова строки** с беззнаковой границей 5. В B120EQ16 это 0x40B2E и 0x4070C соответственно. При взятой ветви проверено новое значение строки 0…4. На ранее подтверждённом пути к первому чтению новой строки столбец записывается нулём. Для двух коротких процедур продолжают действовать условия сохранения слов на этом пути, включая раздельное размещение стека. Если проверка строки тоже не проходит, ни одна из этих двух ветвей не ведёт к очередному чтению.
+In both cases the processor **increments the current column word in RAM modulo 65536, reloads
+the result and compares it unsigned with 4**. Taking the backward branch confirms a value in
+0…3. The branch leaves the row unchecked. This check alone cannot guarantee that the next pair
+lies within the 5×4 table.
 
-Возможность переполнения существенна: предыдущее 0xFFFF после увеличения даёт 0 и проходит любую из двух проверок. Предыдущее 3 даёт 4 и не проходит проверку столбца, предыдущее 4 даёт 5 и не проходит проверку строки. Перебор всех 65 536 старых слов производился только для арифметики инструкций и условий перехода. Фактические значения RAM и количество итераций при работе ЭБУ неизвестны.
+If the column check fails, code proceeds directly to the same update for the **row word**, with
+unsigned bound 5. In B120EQ16 the respective sites are 0x40B2E and 0x4070C. Taking the branch
+confirms a new row value in 0…4. The previously confirmed path to the first read in the new row
+writes zero to the column. The two short routines still require word preservation along this
+path, including separate stack placement. If the row check also fails, neither branch leads to
+another read.
 
-В статическом графе проверены два режима. Первый останавливается на каждом последующем вызове. Второй также рассматривает его штатное продолжение при условии возврата, без переноса регистровых значений или содержимого RAM через вызов. Цели вызовов не обходятся. Каждая из двух коротких процедур имеет в этом графе один достижимый возврат, внешняя — один достижимый узел обновления столбца. В обоих режимах соответствующий узел достигается хотя бы по одному пути. Новых ROM-слотов эта проверка не устанавливает. [Адреса, границы и результаты обхода по SHA](counter_reload.json)
+Overflow matters. Incrementing 0xFFFF yields 0 and passes either check. A previous 3 becomes 4
+and fails the column check. A previous 4 becomes 5 and fails the row check. Enumeration of all
+65 536 prior words covered only instruction arithmetic and branch conditions. Actual RAM values
+and iteration counts on a running ECU remain unknown.
+
+The static graph was checked in two modes. The first stops at every subsequent call. The second
+also considers normal continuation assuming return, without carrying register values or RAM
+contents across the call. Neither traverses call targets. Each short routine has one reachable
+return in this graph. The outer routine has one reachable column update node. Both modes reach
+the corresponding node by at least one path. The check identifies no new ROM slots. [Addresses,
+bounds and traversal results by SHA](counter_reload.json)
 
 ```sh
 uv run python tools/audit_797_counter_reload.py --headless PATH/TO/analyzeHeadless --jobs 3

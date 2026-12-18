@@ -1,126 +1,130 @@
-# ST10: небитовые потребители misfire и adsorber
+# ST10 misfire and canister purge consumers beyond individual bits
 
-Все шесть I/A303CD04/CE05/CF06 прошли по 544 сценария; I428RF09 и
-I429RF02 — по 546. Всего **4356**: 4020 native-сценариев и 336 CPU-проверок.
-SHA-256, адреса, листинги и результаты — в JSON каждого образа.
+English · [Русский](REPORT.ru.md)
 
-Повторение: `uv run python tools/verify_st10_aux_sets.py --software
+All six I/A303CD04/CE05/CF06 images passed 544 cases each. I428RF09
+and I429RF02 passed 546 each. The **4356** total includes 4020 native
+cases and 336 CPU controls. Each image's JSON contains its SHA-256,
+addresses, listings and results.
+
+Run `uv run python tools/verify_st10_aux_sets.py --software
 I303CD04 I303CE05 I303CF06 A303CD04 A303CE05 A303CF06 I428RF09 I429RF02`.
-По умолчанию запускаются только I303CE05/I428RF09. Путь Ghidra передаётся
-через --headless. Импорты временные/read-only; требуются текущие C166-патчи.
+The default covers I303CE05/I428RF09 only. Supply the Ghidra path through
+`--headless`. Imports are temporary and read-only. Current C166 patches
+are required.
 
-## Пропуски: границы и найденные альтернативные потребители
+## Misfire boundaries and alternative consumers
 
-Рецепт меняет два u16: нижний 600→65535, верхний 4800→0 у M73 либо
-5500→0 у M74K. Настоящий код читает F4062 и вычисляет r8.14 = input < upper,
-r8.15 = input > lower (сравнения unsigned). Оба результата становятся
-ложными для любого входа u16 при новых границах.
+The set changes two u16 values. The lower bound goes from 600 to 65535,
+the upper from 4800 to 0 on M73 or 5500 to 0 on M74K. Native code reads
+F4062 and computes `r8.14 = input < upper` and `r8.15 = input > lower`
+using unsigned comparisons. Both tests then fail for every u16 input.
 
-Исполнена следующая сеть условий до FD1C.12 и байта причин в RAM.
-При локально разрешающих прочих условиях сток внутри окна сохраняет
-счётчик и снимает найденный inhibit-флаг; рецепт ставит inhibit, обнуляет
-счётчик и отражает провал обоих сравнений в двух битах причин. У M73 CE05
-это FD96.1, A15C и F48EA, у M74K RF09 — FD90.13, A128 и F48E4.
-Адреса/битовые позиции извлекаются из каждого образа, а не переносятся
-между семействами.
+The probe executed the subsequent conditions through FD1C.12 and the
+RAM reason byte. When all other local conditions permit operation, a
+stock input inside the window preserves the counter and clears the
+identified inhibit flag. The set asserts the flag, resets the counter
+and records both failed comparisons in separate reason bits. The flag,
+counter and reason byte are FD96.1, A15C and F48EA on M73 CE05 and
+FD90.13, A128 and F48E4 on M74K RF09. Each image supplies its own
+addresses and bit positions.
 
-Два других найденных потребителя тех же ROM-полей также исполнены:
-второе сравнение с upper всегда ложно на рецепте; арифметический путь
-сохраняет r13 только при input > lower, input < дополнительного порога
-и FD10.4=0. При lower=65535 он устанавливает r13=0. Это нулевая добавка
-к последующему сложению, а не доказательство нуля всего результата.
+Two more consumers of these ROM fields were executed. A second upper
+comparison always fails after the edits. An arithmetic path retains r13
+only for `input > lower`, input below an additional threshold and
+FD10.4=0. With lower=65535 it sets r13=0. This zeroes one term in
+a subsequent sum and leaves the total undetermined.
 
-Проверены границы обоих стоковых порогов +/-1, 0/65535, stock/recipe,
-FD10.4=0/1 и локально разрешающий downstream-профиль. Эти 80 сценариев
-на образ проверяют содержательные ветви. Классы мониторов P030x уже
-сверены прежним аудитом; их полный диагностический автомат здесь не
-повторяется. Найденные пути подавлены, но отсутствие всех возможных
-вычисляемых/альтернативных путей этим не доказано.
+The 80 cases per image cover both stock limits and their ±1 neighbors,
+0/65535, stock and edited data, FD10.4=0/1 and locally permissive
+downstream conditions. An earlier audit checked the P030x monitor
+classes. This one did not repeat the full diagnostic state machine.
+The observed paths are suppressed. Computed or alternative paths may
+remain.
 
-## Адсорбер: карта и неразрешённая аномалия M73
+## Canister map and unresolved M73 anomaly
 
-Найден настоящий descriptor 8×8 с двумя осями u16 и выходами u8. У M73
-значения находятся в 65FA4..65FE3, у M74K — 71FA4..71FE3. Реальный
-интерполятор вызывается из функции, где следующий native-потребитель
-умножает результат на 128 для промежуточной цели.
+An 8×8 descriptor has two u16 axes and u8 outputs. Values occupy
+65FA4..65FE3 on M73 and 71FA4..71FE3 on M74K. The caller's next native
+consumer multiplies the interpolated result by 128 for an intermediate
+target.
 
-На каждом образе проверены все 64 узла stock/recipe и три внутренних
-точки на stock/recipe. Для внутренних точек независимая модель выполняет
-две целочисленные интерполяции вдоль второй оси и затем вдоль первой.
-Стековое окно, восстановление r0/r6/r7/r8/r9 и окно флагов проверяются
-для узлов. Между helper и потребителем PC переносится явно.
+Every image was tested on all 64 nodes and three interior points, each
+with stock and edited data. The independent interior model runs two
+integer interpolations along the second axis and then one along the
+first. Node tests check the stack window, restoration of r0/r6/r7/r8/r9
+and the flag window. PC transfer between helper and consumer is explicit.
 
-**У всех шести M73 рецепт оставляет 65FBC=21 и вместо этой ячейки
-изменяет 85FBC:FF→00.** Для узла [3,0] при входах 960/1250 native-helper
-возвращает 21, потребитель получает цель 2688. В соседних внутренних
-точках остаток также участвует в интерполяции. Это доказанный пропуск
-обнуления ячейки и запись за пределами найденной карты; назначение
-правки 85FBC не установлено. Автоматически заменять адрес нельзя.
+**On all six M73 images the recipe leaves 65FBC=21 and changes
+85FBC from FF to 00 instead.** At node [3,0] with inputs 960/1250,
+the native helper returns 21 and the consumer receives target 2688.
+The remaining value also contributes at neighboring interior points.
+One cell demonstrably escapes zeroing and one write lies outside the
+map. The role of 85FBC is unknown. Do not substitute addresses automatically.
 
-У двух M74K все 64 узла и проверенные внутренние точки после рецепта
-дают ноль. Из этого не делается вывод об аппаратном клапане.
+On both M74K images all 64 nodes and the tested interior points return
+zero after editing. The result leaves physical valve behavior open.
 
-## Основной выключатель и обходная ветвь
+## Main switch and alternative branch
 
-Другой реальный участок читает ROM604B7 у M73 / ROM774B7 у M74K.
-Рецепт меняет 1→0. Исполнен участок от чтения до слияния ветвей:
-при нуле он снимает FD5E.8 и обнуляет два счётчика, в том числе когда
-их прежние значения 1234/5678 hex. При единице локально разрешающий
-профиль увеличивает первый счётчик и ставит FD5E.8. Альтернатива
-FD0E.5=1 при FD04.1=0 также разрешает стоковую ветвь, но не обходит
-обнулённый ROM-выключатель.
+Another native section reads ROM604B7 on M73 or ROM774B7 on M74K.
+The set changes 1→0. The probe ran from the read to the branch join.
+Zero clears FD5E.8 and resets two counters even with previous values
+1234/5678 hex. With one and permissive local inputs, the first counter
+increments and FD5E.8 is set. FD0E.5=1 with FD04.1=0 also enables the
+stock branch but cannot bypass the zero ROM switch.
 
-32 сценария на образ покрывают stock/recipe, прежний выход 0/1 и восемь
-профилей: обычный, альтернатива FD0E.5, FD26.1, совместные FD6E.11/.12,
-вход ниже температурного порога, FD14.11, FD14.4, отсутствие FD04.1 и
-FD0E.5. Флаги вне ожидаемого изменения сохраняются.
+The 32 cases per image cover stock and edited data, previous output 0/1
+and eight profiles. These are ordinary conditions, the FD0E.5 alternative,
+FD26.1, combined FD6E.11/.12, an input below the temperature threshold,
+FD14.11, FD14.4 and absence of both FD04.1 and FD0E.5. Unrelated flags
+remain unchanged.
 
-У M74K дополнительно исполнен вход по ROM7759B: 1→0 переводит код сразу
-к общей границе вместо входа в найденную дополнительную ветвь. Тело этой
-ветви здесь не объявляется проверенным.
+M74K also underwent an entry test at ROM7759B. Changing 1→0 sends code
+directly to the common boundary instead of the additional branch.
+The branch body remains unverified.
 
-Итак, остаток карты M73 не опровергает действие общего выключателя:
-карта не полностью обнулена, но найденный выключатель подавляет
-проверенный выход и его найденную FD0E.5-альтернативу. Карта читается
-по прежнему FD5E.8 в другом участке, поэтому нельзя автоматически
-приравнять ноль выключателя к отсутствию любой промежуточной активности.
-Полный порядок вызовов и переходное поведение не исполнены.
+The M73 residual cell is compatible with the main switch result. The
+switch suppresses the tested output including its FD0E.5 alternative,
+while the map remains partly populated. Another section reads the map
+using the earlier FD5E.8 state. A zero switch cannot rule out all
+intermediate activity. The complete call sequence and transient behavior
+were outside the test.
 
-## Прочие пороги рецепта: сохраняющийся альтернативный источник
+## Other thresholds and a remaining alternative source
 
-Рецепт адсорбера также меняет 600EA/600EB у M73 или 770EB у M74K на 255.
-Найденный код сравнивает F403B и F402B с этими байтовыми порогами и
-выбирает один из двух уже существующих флагов. Затем AND со вторым
-флагом даёт r8.13/FD06.6 в сети, использованной при исследовании ДК1.
+The purge set also changes 600EA/600EB on M73 or 770EB on M74K to 255.
+The identified code compares F403B and F402B against these byte thresholds
+and selects one of two existing flags. AND with another flag then produces
+r8.13/FD06.6 in the condition network examined for DK1.
 
-255 делает условие input > порога недостижимым для u8; код выбирает
-FD06.15. **FD06.6 всё ещё может быть 1**, если FD06.15 и флаг AND равны 1.
-Таким образом, это переключение источника условия, а не безусловный
-ноль. 256 сценариев на образ покрывают значения на границах обоих
-стоковых порогов, 0/255 и восемь комбинаций трёх флагов stock/recipe.
-Биты разных версий извлекаются из native-инструкций (у CD04 они отличаются).
-Достижимость сочетаний и последствия для всего контроллера не установлены.
+No u8 input can exceed 255, so the code selects FD06.15.
+**FD06.6 can still be 1** when both FD06.15 and the AND input equal 1.
+This changes the condition source without forcing zero. The 256 cases
+per image cover both stock threshold boundaries, 0/255 and eight
+combinations of three flags with stock and edited data. Each version's
+native instructions supply the bits, which differ on CD04. Neither
+reachability nor controller-wide effects are established.
 
-## Практические выводы и пределы
+## Practical implications and limits
 
-- Для M73 добавить предупреждение: карта обнулена не полностью, назначение
-  отдельной правки 85FBC не установлено. Полный набор ошибочным не объявлять;
-  адрес автоматически не исправлять. Существующий уровень байтового доверия
-  не превращать в semantic verified.
-- Для обоих семейств можно документировать исполненные последствия границ
-  misfire, общего выключателя адсорбера и обнаруженной альтернативы FD0E.5.
-  Не заявлять отсутствие всех альтернатив только по найденным ссылкам.
-- Для остаточных порогов показать установленное переключение источника
-  в FD06.6; не описывать их как отдельный гарантированный выключатель.
-- Следующий точный блокер полного вывода: непрерывные вызывающие функции,
-  порядок формирования/чтения FD5E.8 и переходные состояния, фактические
-  источники входов и связь RAM-флагов с аппаратными выходами. Диагностические
-  классы не доказывают функциональное отключение.
+- Warn that the M73 map remains partly populated and the separate
+  85FBC edit has unknown purpose. Avoid declaring the whole set wrong,
+  replacing that address automatically or promoting byte trust to
+  independently verified meaning.
+- For both families, document the executed effects of the misfire
+  bounds, main purge switch and FD0E.5 alternative. The references found
+  cannot rule out every alternative.
+- Describe the remaining thresholds as a change of source for FD06.6.
+  They provide no guaranteed separate switch.
+- A full conclusion requires continuous callers, ordering of FD5E.8
+  updates and reads, transient states, actual input sources and a link
+  between RAM flags and hardware outputs. Diagnostic classes alone
+  cannot establish functional deactivation.
 
-В emulator загружаются все ROM-правки соответствующего набора, но
-исполняются перечисленные участки с явно заданными входами/флагами.
-Наборы misfire и adsorber проверяются отдельно. CALLS/RETS между helper
-и caller не исполняются; PC переносится явно, helper исполняется до RETS.
-Для helper native-операции сохранения/восстановления регистров через r0
-исполнены, что не является полной моделью аппаратного стека вызовов.
-Образы, общие файлы, source/DB и Ghidra installation не изменялись.
+Each experiment loaded all ROM edits of its set but executed only the
+listed sections with explicit inputs and flags. Misfire and purge sets
+were tested separately. The helper ran up to RETS, with explicit PC
+transfer in place of CALLS/RETS between helper and caller. Native saves
+and restores via r0 executed without a complete hardware call stack model.
+Images, shared files, source definitions, database and Ghidra stayed unchanged.

@@ -1,194 +1,190 @@
-# B120EQ16: структура и native-потребители двух заявленных параметров
+# B120EQ16 structure and native consumers of two parameters
 
-## Вывод для продукта
+English · [Русский](REPORT.ru.md)
 
-`Ind_FuelOff` содержит два **u16 LE режима выбора уставки**, а не доказанную
-пару «жёсткая отсечка/мягкий регулятор» или «включение/возобновление» M74.
-`Ind_Vent` содержит четыре **u8**, образующих два строгих гистерезиса одного
-входного байта. На этом образе **не доказаны** ни об/мин для первого параметра,
-ни °C/формула minus40 для второго, ни физическая принадлежность второй пары
-гистерезисов именно вентилятору. Не вводить масштаб RPM/4 или известную
-формулу Bosch без отдельного доказательства.
+## Product implications
 
-Полезный корректный интерфейс сейчас — редактор raw-единиц кода с точными
-ролями слотов и явной неизвестностью физического назначения/масштаба.
-24960/24960 — значения u16 в образе, не измеренные об/мин.
-189/195/223/224 — значения u8, не измеренные °C. Значения 149/155/183/184 °C
-получаются только из неподтверждённой унаследованной формулы и не должны
-представляться установленными температурами.
+`Ind_FuelOff` contains two **u16 LE mode-dependent setpoints**. The M74
+interpretations of hard cutoff and soft regulator, or cutoff and resumption,
+lack evidence here. `Ind_Vent` contains four **u8** values forming two
+strict hysteresis pairs driven by one input byte. This image establishes
+**neither RPM** for the first parameter nor °C, the minus40 formula or
+a physical fan assignment for the second pair. An RPM/4 scale or a
+familiar Bosch formula would need independent evidence.
 
-## Точный порядок слотов для API/GUI
+Use raw units with precise slot roles and explicit uncertainty about
+physical purpose and scale. The u16 values 24960/24960 and u8 values
+189/195/223/224 are stored codes. The apparent temperatures
+149/155/183/184 °C come solely from an unverified inherited formula.
+Do not display them as established temperatures.
+
+## Exact API and GUI slot order
 
 ### `Ind_FuelOff`
 
-Исходный список байтов: `[BAD87,BAD86,BAD89,BAD88]`. При построении u16 LE
-по возрастанию адреса получаются два слота:
+The source byte list is `[BAD87,BAD86,BAD89,BAD88]`. Assembling each
+u16 LE pair by increasing address gives these slots.
 
-| Индекс слота | Начало u16 LE | Сток raw | Подтверждённая роль |
+| Slot | u16 LE start | Stock raw | Verified role |
 |---:|---|---:|---|
-| 0 | BAD86 | 24960 | Уставка при логическом бите `[8A84].0=0` |
-| 1 | BAD88 | 24960 | Уставка при `[8A84].0=1`; отдельный порог для счётчика |
+| 0 | BAD86 | 24960 | Setpoint when logical bit `[8A84].0=0` |
+| 1 | BAD88 | 24960 | Setpoint when `[8A84].0=1` and separate counter threshold |
 
-При DPP0=2E эти логические чтения 2D86/2D88 обращаются именно к BAD86/BAD88.
-При DPP2=3C слово выбранной уставки записывается в F0A80, бит выбора берётся
-из F0A84. Физический смысл режимов не установлен.
+With DPP0=2E, logical reads 2D86/2D88 reach BAD86/BAD88. With DPP2=3C
+the chosen word goes to F0A80 and F0A84 supplies the selection bit.
+The physical meaning of the modes remains unknown.
 
-Техническая разрядность каждого слота — 0…65535. Межслотовое отношение
-`slot1 < slot0` из кода **не следует**; заводские значения равны. Не переносить
-рекомендации M74 о двух разных регуляторах или M74K о паре отсечки/возврата.
-Оставить два независимых raw-слота с подписями режимов, а не выдумывать их
-физические названия. Рекомендации SAFE_RANGE в об/мин к ним неприменимы.
+Both slots accept 0…65535. The code **does not require** `slot1 < slot0`.
+Factory values are equal. Neither the M74 two-regulator recommendation
+nor the M74K cutoff/return interpretation applies. Keep independent raw
+slots labeled by mode. RPM-based SAFE_RANGE recommendations do not apply.
 
 ### `Ind_Vent`
 
-**Сохранять исходный порядок четырёх u8**, не сортировать и не объединять
-их в u16:
+**Preserve the four u8 values in source order.** Sorting or combining
+them as u16 words would lose the slot structure.
 
-| Индекс слота | Адрес | Сток raw | Подпись по измеренному коду |
+| Slot | Address | Stock raw | Role established by code |
 |---:|---|---:|---|
-| 0 | B1D3B | 189 | Канал 1: сброс ниже порога |
-| 1 | B1D39 | 195 | Канал 1: установка выше порога |
-| 2 | B1D3C | 223 | Канал 2: сброс ниже порога |
-| 3 | B1D3A | 224 | Канал 2: установка выше порога |
+| 0 | B1D3B | 189 | Channel 1 clears below threshold |
+| 1 | B1D39 | 195 | Channel 1 sets above threshold |
+| 2 | B1D3C | 223 | Channel 2 clears below threshold |
+| 3 | B1D3A | 224 | Channel 2 sets above threshold |
 
-В исследованных участках вход обоих каналов — байт логического 831D,
-выходы — биты логических 82D8.7 и 82D9.0. При DPP2=3C это F031D,
-F02D8.7 и F02D9.0 соответственно. Подпись «канал» означает именно этот
-результат, а не установленный физический вывод/ступень вентилятора.
+Both sections read the byte at logical 831D. Their outputs are logical
+bits 82D8.7 and 82D9.0. With DPP2=3C these map to F031D, F02D8.7 and
+F02D9.0 respectively. A channel here denotes a bit result. Physical
+outputs and fan stages remain unidentified.
 
-Техническая разрядность — 0…255 без вычитания 40. Для существующего API,
-где `raw` означает u16, простая замена `minus40` на `raw` **не подходит**:
-нужен явный raw-u8 формат/слот, иначе четыре адреса превратятся в два слова.
-Снять физическую шкалу SAFE_RANGE в °C и показать единицу «код u8».
+Use 0…255 without subtracting 40. In the existing API `raw` means u16,
+so replacing `minus40` with `raw` would turn four addresses into two
+words. Use an explicit raw-u8 format, remove the °C SAFE_RANGE and
+display a u8 code unit.
 
-Для обычного редактора гистерезиса проверять `slot0 <= slot1` и
-`slot2 <= slot3`. Равные пороги допустимы: равенство сохраняет прошлый бит.
-При инверсии native-код не падает, но перекрывающиеся условия получают
-приоритет первой ветки установки; это уже не обычный упорядоченный
-гистерезис. Если инверсия нужна исследовательскому raw-доступу, она должна
-быть осознанным действием, а не результатом перестановки подписей.
+For ordinary hysteresis editing require `slot0 <= slot1` and
+`slot2 <= slot3`. Equal thresholds are valid because equality retains
+the previous bit. Native code handles inverted limits by giving the
+first set branch priority when conditions overlap. This departs from
+ordinary ordered hysteresis. Any research use of inverted limits should
+be deliberate and never result from swapped labels.
 
-Читать/применять четыре значения атомарно со штатной проверкой ожидаемых
-байтов и обязательной КС. Эти требования сохраняют существующий контракт
-редактора; проверка native-потребителей не заменяет проверку save-пути.
+Read and apply the four values atomically with the usual expected-byte
+checks and mandatory checksum. Native consumer tests cannot replace
+validation of the save path.
 
-## Что исполнено
+## Execution
 
 ```sh
 python3 -I tools/verify_b120_scalars.py
 ```
 
-Локальный образ B120EQ16: SHA-256
+The local B120EQ16 image has SHA-256
 `ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`.
-Временный read-only импорт с базой 0, C166, без автоанализа. Проверяются хеш
-памяти Ghidra и байты всех сохранённых инструкций. На образ прошли:
+The temporary C166 import uses base 0, read-only mode and no autoanalysis.
+Checks cover the Ghidra memory hash and every saved instruction's bytes.
 
-| Группа | Native случаи |
+| Group | Native cases passed |
 |---|---:|
-| Два u8-гистерезиса, заводские и контрольные пороги | 360 |
-| Сравнение BAD88 и счётчик | 48 |
-| Выбор BAD86/BAD88 → сумма → FD14.11 | 64 |
-| Отрицательные контроли адресации DPP0 | 4 |
-| Всего | 476 |
+| Two u8 hysteresis pairs, factory and control thresholds | 360 |
+| BAD88 comparison and counter | 48 |
+| BAD86/BAD88 selection → sum → FD14.11 | 64 |
+| Negative DPP0 addressing controls | 4 |
+| Total | 476 |
 
-Дополнительно прошли 42 MOV/PSW и 8 BMOV/BMOVN-контролей. Аппаратных
-испытаний нет. Калибровки меняются только в EmulatorHelper; исходный образ,
-продукт и установка Ghidra не менялись.
+Another 42 MOV/PSW and 8 BMOV/BMOVN controls passed. There were no
+hardware tests. Calibration changes stayed in EmulatorHelper. The original
+image, product and Ghidra installation remained unchanged.
 
-### Гистерезисы: ширина, порядок и равенство
+### Hysteresis width, order and equality
 
-Канал 1: 3C884…3C8B1; канал 2: 3C9D0…3C9FB.
-Машинные `MOVB/CMPB` подтверждают unsigned u8. Формула обоих участков:
+Channel 1 spans 3C884…3C8B1 and channel 2 spans 3C9D0…3C9FB. Native
+`MOVB/CMPB` operations establish unsigned u8 behavior. Both follow
 
 ```text
 if input > ON: bit = 1
 else if input < OFF: bit = 0
-else: сохранить прежний bit
+else: retain previous bit
 ```
 
-Проверены 0,255 и границы/соседи каждого порога, оба прежних состояния,
-стоковые пары 195/189 и 224/223, а также различимая контрольная пара 100/90.
-Тесты подтверждают именно строгое `>` и `<`: равенство обоим порогам
-и значения между ними сохраняют состояние. Они не подтверждают температуру
-или физическую идентичность канала.
+Tests used 0, 255, each threshold and its neighbors, both previous bit
+states, stock pairs 195/189 and 224/223 and distinct control pair 100/90.
+The strict `>` and `<` conditions preserve the previous state at either
+threshold and between them. Neither temperature nor the physical channel
+identity follows from these checks.
 
-### BAD88: дополнительный порог со счётчиком
+### BAD88 also drives a counter threshold
 
-Участок 9D282…9D2B1 читает слово сегмента 0 F8A2 и сравнивает его с BAD88
-(при DPP0=2E). При входе строго больше порога счётчик логического 8A82
-увеличивается, пока он меньше калибровки BAD8C; иначе ставится бит 2
-логического 8A84. Во время увеличения прежний бит сохраняется, то есть он
-может быть уже установлен. При входе **не больше**, включая равенство,
-счётчик и бит 2 сбрасываются.
+Code at 9D282…9D2B1 reads segment 0 word F8A2 and compares it with BAD88
+under DPP0=2E. Above threshold, the counter at logical 8A82 increments
+while below BAD8C. Once at the limit, bit 2 of logical 8A84 is set.
+Increments preserve the bit even if it was already set. Inputs **at or
+below** threshold clear both the counter and bit 2.
 
-Сток: BAD88=24960, BAD8C=300; контроль: 1000 и 2. Проверены threshold−1,
-threshold, threshold+1, счётчик T−1/T и оба прежних состояния бита.
-Период вызова и единицы счётчика/входа не установлены.
+Stock uses BAD88=24960 and BAD8C=300. Controls use 1000 and 2. Tests cover
+threshold−1, threshold, threshold+1, counter T−1/T and both prior bit
+states. Input units, counter units and call period remain unknown.
 
-### Оба u16: выбранная уставка до реального выходного флага
+### Both u16 values from selection to the output flag
 
-Непрерывный участок 9D2F2…9D32B либо до перехода 9D464:
+Continuous execution covers 9D2F2…9D32B or the branch to 9D464.
 
-1. Бит 0 логического 8A84 выбирает BAD86 при нуле, BAD88 при единице.
-2. Выбранное u16 записывается в логическое 8A80.
-3. Реальный helper 20FDC выполняет насыщающее сложение с BAD84 (сток 400).
-4. При `F8A2 > min(65535, selected+BAD84)` ставятся FD14.11 и FD14.10,
-   обнуляется логическое 8A7C и выбирается переход 9D464.
-5. Иначе снимается FD14.11; выполнение останавливается перед дальнейшей
-   веткой 9D32C, которая здесь не исследуется.
+1. Bit 0 of logical 8A84 selects BAD86 when clear and BAD88 when set.
+2. The selected u16 goes to logical 8A80.
+3. Native helper 20FDC adds BAD84 (stock 400) with saturation.
+4. When `F8A2 > min(65535, selected+BAD84)`, code sets FD14.11 and
+   FD14.10, zeroes logical 8A7C and branches to 9D464.
+5. Otherwise it clears FD14.11. Execution stops before the unexamined
+   branch at 9D32C.
 
-CALLS/RETS helper соединены проверяемыми переносами PC; арифметические
-инструкции выполняются нативно, аппаратный стек не моделируется. Проверены
-заводская равная пара 24960/24960, различимая пара 1000/2000 и насыщаемая
-65500/65535, оба режима, соседние/равные значения суммы, оба прежних
-состояния FD14.11. Это подтверждает выбор режимов и request-флаг; физическое
-подавление топлива/зажигания данным тестом не подтверждается.
+Checked PC transfers model the helper CALLS/RETS. Arithmetic executes
+natively without a hardware stack model. Tests include factory pair
+24960/24960, distinguishable pair 1000/2000, saturating pair 65500/65535,
+both modes, values at and near the sum and both previous FD14.11 states.
+They establish mode selection and the request flag, leaving physical
+fuel or ignition suppression open.
 
-Дополнительный статический потребитель BAD86 по 45AA0…45AC1 использует его
-в знаменателе нормирования через helper 21530 (`MULU; DIVLU`) с последующим
-ограничением до FF и записью байта. Это отношение величин, а не независимое
-доказательство единицы об/мин; этот дополнительный путь не включён в native
-матрицу и не используется для повышения статуса физических единиц.
+A further static BAD86 consumer at 45AA0…45AC1 uses it as a normalization
+denominator through helper 21530 (`MULU; DIVLU`), clamps to FF and writes
+a byte. This shows a ratio only. The path was outside the native matrix
+and contributes no independent evidence for RPM.
 
-## Адресация и write scope
+## Addressing and write scope
 
-Callback читает **фактические SFR DPP0…DPP3** в памяти EmulatorHelper при
-каждом обычном доступе, а не возвращает заранее назначенную alias-ячейку.
-EXTP 2C действует только на следующее указанное число инструкций.
+On every ordinary access the callback reads **actual DPP0…DPP3 SFRs**
+in EmulatorHelper memory. EXTP 2C applies only to the specified number of
+following instructions.
 
-- Для гистерезисов DPP0 перебран как 0,2E,3FF: калибровки всё равно читаются
-  из B1Dxx через явный EXTP 2C. DPP2=3C/3D проверяет разные реальные RAM
-  aliases входа и выходных битов: F03xx/F02xx и F43xx/F42xx.
-- Для u16-консьюмеров DPP0=2E, DPP3=3; DPP2=3C/3D. Это проверяемые
-  инжектированные условия входа, а не доказанный runtime-DPP каждого caller.
-- Четыре отдельные пробы ставят DPP0=2C/2F и различимые значения именно по
-  альтернативным физическим адресам. Нативный выбор использует их, а не
-  BAD86/BAD88. Значит, потребление заявленных u16-адресов зависит от контекста
-  DPP0=2E; эту оговорку нельзя выкинуть из RE-вывода.
+- Hysteresis tests varied DPP0 across 0, 2E and 3FF. Explicit EXTP 2C
+  kept calibration reads in B1Dxx. DPP2=3C/3D exercised distinct RAM
+  aliases for the input and bits, F03xx/F02xx and F43xx/F42xx.
+- For u16 consumers the probe supplied DPP0=2E, DPP3=3 and DPP2=3C/3D.
+  The actual caller's runtime DPP state remains unproven.
+- Four separate probes set DPP0=2C/2F with distinct values at the
+  corresponding alternative physical addresses. Native selection used
+  those values instead of BAD86/BAD88. **The stated u16 addresses
+  depend on DPP0=2E.**
 
-В каждой пробе сравниваются все 32 КБ XRAM F0000…F7FFF с независимым
-ожидаемым буфером, проверяются сохранность четырёх DPP SFR и входного слова
-F8A2. Разрешены только конкретные выходные биты/слова соответствующего
-участка. В составном u16-пути отдельно проверяется всё слово FD14.
-Другие SFR и все GPR неизменными не заявляются. Планировщик, прерывания,
-реальная достижимость состояний и аппаратная периферия не моделируются.
+Each run compares all 32 KiB of XRAM F0000…F7FFF with an independent
+expected buffer and checks preservation of all four DPP SFRs and F8A2.
+Only the designated output bits and words may change. The combined u16
+path also checks the full FD14 word. Other SFRs and GPRs may change.
+Scheduler, interrupts, actual state reachability and hardware peripherals
+are outside the model.
 
-## Почему физические единицы и название пока заблокированы
+## Evidence still needed for physical units and names
 
-У исходного байта логического 831D видны по крайней мере три конкретных
-пути записи (листинги включены):
+The listings show at least three writers of logical byte 831D.
 
-- 435C6/435C8: сдвиг результата r4 на 8 и запись его младшего байта;
-- 43642…4364A: чтение F40F5 через EXTP 3D и запись в логическое 831D;
-- A8D8E…A8D96: чтение F40F3 через EXTP 3D и запись туда же.
+- 435C6/435C8 shifts r4 by 8 and stores its low byte.
+- 43642…4364A reads F40F5 through EXTP 3D and writes logical 831D.
+- A8D8E…A8D96 reads F40F3 through EXTP 3D and writes the same location.
 
-Эти записи не исполнены в данной матрице и не доказывают физическую
-величину. Не восстановлены вычисления/подмена источников, масштаб до
-байта и последующие аппаратные потребители битов 82D8.7/82D9.0.
-Аналогично, для F8A2 не выведены аппаратный период/частота и преобразование
-к об/мин. Это конкретные недостающие звенья вместо догадки о стандартной
-формуле известного производителя.
+These writers were outside the execution matrix. Their physical quantity,
+source calculation and substitution, scaling into a byte and downstream
+hardware consumers of 82D8.7/82D9.0 remain unknown. For F8A2 the hardware
+period or frequency and conversion to RPM remain unresolved. A familiar
+vendor formula cannot fill those gaps.
 
-Пока они не установлены, поддерживать только формат/измеренные роли в
-raw-единицах. Не повышать их до статуса физически проверенных температур,
-оборотов или подтверждённого управления вентилятором.
+Until that evidence exists, expose only formats and measured roles in
+raw units. Avoid claims of verified temperatures, rotational speed or
+physical fan control.

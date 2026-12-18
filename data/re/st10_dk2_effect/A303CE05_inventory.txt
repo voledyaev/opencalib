@@ -16,7 +16,7 @@ SWITCH entry=2e6f0 disabled_target=2ec98 monitor_only_keeps_enabled PASS
 SWITCH entry=4abc4 disabled_target=4b0ca monitor_only_keeps_enabled PASS
 SIGNAL entry=2b4be recipe_zero_F428A monitor_only_preserves_input PASS
 RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
-=== 02b198  функция: -
+=== 02b198  function: -
 02b198  d7401800   extp 0x18, #0x1
 02b19c  f3fe2c02   movb RL7,0x22c
 02b1a0  4af7f80f   bmov r8.0xf,r7.0x0
@@ -39,7 +39,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 02b1e0  d7403d00   extp 0x3d, #0x1
 02b1e4  f3fef403   movb RL7,0x3f4
 02b1e8  d7401800   extp 0x18, #0x1
-=== 02b4be  функция: -
+=== 02b4be  function: -
 02b4be  d7401800   extp 0x18, #0x1
 02b4c2  f3fe2c02   movb RL7,0x22c
 02b4c6  4af7fc0f   bmov r12.0xf,r7.0x0
@@ -62,7 +62,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 02b4fa  db00       rets
 02b4fc  0000       add r0,r0
 02b4fe  0000       add r0,r0
-=== 02b5f4  функция: -
+=== 02b5f4  function: -
 02b5f4  d7401800   extp 0x18, #0x1
 02b5f8  f3fc2c02   movb RL6,0x22c
 02b5fc  4af6fc0f   bmov r12.0xf,r6.0x0
@@ -85,7 +85,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 02b630  f6f6b200   mov 0xb2,r6
 02b634  9afc09e0   jnb r12.0xe,0x02b64a
 02b638  9afc05f0   jnb r12.0xf,0x02b646
-=== 02b8e2  функция: -
+=== 02b8e2  function: -
 02b8e2  d7401800   extp 0x18, #0x1
 02b8e6  f3fe2c02   movb RL7,0x22c
 02b8ea  9af70200   jnb r7.0x0,0x02b8f2
@@ -108,7 +108,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 02b91c  f2f78002   mov r7,0x280
 02b920  f6f74aa1   mov 0xa14a,r7
 02b924  d7403d00   extp 0x3d, #0x1
-=== 02e6f0  функция: -
+=== 02e6f0  function: -
 02e6f0  d7401800   extp 0x18, #0x1
 02e6f4  f3f21003   movb RL1,0x310
 02e6f8  4af1f80a   bmov r8.0xa,r1.0x0
@@ -131,7 +131,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 02e732  4a88fc6e   bmov r12.0xe,0xff10.0x6
 02e736  d7403d00   extp 0x3d, #0x1
 02e73a  f2f98a02   mov r9,0x28a
-=== 03b87e  функция: -
+=== 03b87e  function: -
 03b87e  d7401800   extp 0x18, #0x1
 03b882  f3f2b902   movb RL1,0x2b9
 03b886  4920       cmpb RL1,#0x0
@@ -154,7 +154,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 03b8bc  248f50a2   sub 0xa250,0xff1e
 03b8c0  fe50       bclr 0xfda0.0xf
 03b8c2  0d03       jmpr cc_UC,0x03b8ca
-=== 03d2ae  функция: -
+=== 03d2ae  function: -
 03d2ae  d7401800   extp 0x18, #0x1
 03d2b2  42fc3602   cmp r12,0x236
 03d2b6  8d06       jmpr cc_C,0x03d2c4
@@ -177,7 +177,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 03d2ee  8a0d4220   jb 0xfd1a.0x2,0x03d376
 03d2f2  3e6b       bclr 0xfdd6.0x3
 03d2f4  ea006cd3   jmpa cc_UC,0x03d36c
-=== 03d3b8  функция: -
+=== 03d3b8  function: -
 03d3b8  d7401800   extp 0x18, #0x1
 03d3bc  42fc3e02   cmp r12,0x23e
 03d3c0  ed30       jmpr cc_UGT,0x03d422
@@ -200,7 +200,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 03d3fe  f2fe6200   mov r14,0x62
 03d402  da03de23   calls 0x0323de
 03d406  d7403d00   extp 0x3d, #0x1
-=== 03d3ca  функция: -
+=== 03d3ca  function: -
 03d3ca  d7401800   extp 0x18, #0x1
 03d3ce  42fc3802   cmp r12,0x238
 03d3d2  8d27       jmpr cc_C,0x03d422
@@ -223,7 +223,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 03d410  8a110700   jb 0xfd22.0x0,0x03d422
 03d414  8a520530   jb 0xfda4.0x3,0x03d422
 03d418  9a520190   jnb 0xfda4.0x9,0x03d41e
-=== 04abc4  функция: -
+=== 04abc4  function: -
 04abc4  d7401800   extp 0x18, #0x1
 04abc8  f3f21003   movb RL1,0x310
 04abcc  4af1f80d   bmov r8.0xd,r1.0x0
@@ -246,7 +246,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 04ac02  f68eea02   mov 0x2ea,0xff1c
 04ac06  0d0f       jmpr cc_UC,0x04ac26
 04ac08  e009       mov r9,#0x0
-=== 03d2a6  функция: -
+=== 03d2a6  function: -
 03d2a6  d7403d00   extp 0x3d, #0x1
 03d2aa  f2fcb400   mov r12,0xb4
 03d2ae  d7401800   extp 0x18, #0x1
@@ -259,7 +259,7 @@ RESULT cases=228 groups=[96, 28, 64, 16, 24] PASS
 03d2c4  6e88       bclr 0xff10.0x6
 03d2c6  4a88f86f   bmov r8.0xf,0xff10.0x6
 03d2ca  4af811f6   bmov 0xfd22.0x6,r8.0xf
-=== 03d3b0  функция: -
+=== 03d3b0  function: -
 03d3b0  d7403d00   extp 0x3d, #0x1
 03d3b4  f2fc6200   mov r12,0x62
 03d3b8  d7401800   extp 0x18, #0x1

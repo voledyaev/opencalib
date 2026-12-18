@@ -1,65 +1,51 @@
-# I414DA01 · ограничение шага к цели E00782
+# I414DA01 · Limiting the step toward target E00782
 
-Две знаковые матрицы задают, насколько может измениться E0097A за одно
-обновление. Ниже проверена программа заводского I414DA01 в эмуляторе C166.
-Физическая единица шага, длительность цикла и эффект на машине не установлены.
+English · [Русский](i414_dual.ru.md)
 
-## Как читать карты
+The two signed matrices set how much E0097A can change in a single update. Tests ran the stock I414DA01 code in a C166 emulator. The physical unit of step, cycle duration and effect on the vehicle have not been established.
 
-Участок C2DCA2…C2DCD8 записывает цель из R10 в E00782. Оба пути вызывают
-C47A34 с одного адреса C2DCD4. Ветвление выбирает дескриптор в R2 до вызова.
-Адреса с префиксом 0x указаны от начала файла.
+## How to read maps
 
-| Условие | Данные | Дескриптор | Ось X | Ось Y | Пример из первого узла |
+The C2DCA2…C2DCD8 section records the target from R10 to E00782. Both paths call C47A34 from the same C2DCD4 address. The branch selects the descriptor in R2 before the call. Addresses with the prefix 0x are listed from the beginning of the file.
+
+| Conditions | Cell data | Descriptor | Axis X | Axis Y | An example from the first node |
 |---|---|---|---|---|---|
-| Цель не ниже C320 | 0x89272 | 0x82C1A | 0x8AF80 | 0x8AE20 | При X = 1500 и 600 об/мин шаг +628 |
-| Цель ниже C320 | 0x893F2 | 0x82C24 | 0x8AE60 | 0x8AEF0 | При X = 2500 и 1000 об/мин шаг −500 |
+| Target no lower than C320 | 0x89272 | 0x82C1A | 0x8AF80 | 0x8AE20 | At X = 1500 and 600 rpm step +628 |
+| Target below C320 | 0x893F2 | 0x82C24 | 0x8AE60 | 0x8AEF0 | At X = 2500 and 1000 rpm step −500 |
 
-Обе матрицы 8×8, быстрее меняется столбец. R3 получает E00812,
-R4 получает [обороты BBDC](i414_rpm.md). Оси беззнаковые, а результат
-в R2 обрабатывается со знаком. Например, по запросу
-`opencalib maps файл.bin --at @0x893F3` виден второй байт первого
-слова со значением −500. С шестой строки в этой матрице шаг −2500.
+Both matrices are 8×8, the column changes faster. R3 gets E00812, R4 gets [RPM BBDC](i414_rpm.md). The axes are unsigned, and the result in R2 is processed as signed. For example, on `opencalib maps file.bin --at @0x893F3`, a second byte of the first word with a value of −500 is visible. From row six onward the step is −2500.
 
-## Что происходит после чтения
+## What happens after reading
 
-1. В C2DCD8…C2DD1C сравниваются модуль шага и расстояние от C320 до цели.
-   Если шаг меньше, к C320 прибавляется знаковый результат с ограничением
-   до 0…65535. Иначе сразу берётся цель.
-2. При `C320 ≤ цель < C322` устанавливается FDA4.6 и сохраняется C320.
-   Например, если достигнуто 10000, прошлая цель 13000, а новая 12000,
-   значение остаётся равным 10000. Если прошлая цель 12000, в первом
-   узле матрицы роста получается 10628.
-3. C2DD48 записывает результат в E0097A. К нему прибавляется R8
-   с ограничением до 65535. Дальше применяются [условная нижняя
-   граница 0x89372 и потолок E00B04](i414_speed.md) для E009F8.
-   На C2DF1A…C2DF22 программа сохраняет цель в C322 и достигнутое
-   значение без добавки в C320 для следующего вызова.
+1. C2DCD8…C2DD1C compares the step magnitude with the distance from C320 to the target.
+   If the step is smaller, the code adds the signed result to C320 and clamps it
+   to 0…65535. Otherwise it takes the target directly.
+2. When `C320 ≤ target < C322`, the code sets FDA4.6 and retains C320.
+   For example, with an attained value of 10000, previous target 13000 and
+   new target 12000, the value stays at 10000. If the previous target was
+   12000, the first node of the rising matrix gives 10628.
+3. C2DD48 stores the result in E0097A. The code adds R8, saturating
+   at 65535. It then applies the [conditional lower bound 0x89372 and ceiling E00B04](i414_speed.md)
+   to E009F8.
+   C2DF1A…C2DF22 saves the target in C322 and the attained value before
+   the addition in C320 for the next call.
 
-## Откуда берётся X
+## Where does X come from?
 
-При заводском байте 1 по 0x80274 C34496 и C344BA читают АЦП 10 и 11
-в E00738 и E00736. Диспетчер C374FA передаёт управление в C376E2 и
-C37718, десять бит извлекаются из E040 и E148 соответственно.
-[Диагностическая ветвь](i414_adc_faults.md) связывает эту пару с
-датчиками дросселя. Привязка к процентам PID 11 для E00812 не установлена.
+With stock byte 1 at 0x80274, C34496 and C344BA read ADC 10 and 11 in E00738 and E00736. Controller C374FA transfers control to C376E2 and C37718, ten bits are extracted from E040 and E148, respectively. [Diagnostic branch](i414_adc_faults.md) connects this pair to throttle sensors. A PID 11 percentage reference for E00812 has not been established.
 
-C2AA76…C2AB44 рассчитывает две оценки. При сброшенном FDDA.9 используются
-разности E00830 − E00736 и E00738 − E00832, при установленном вместо
-E00830 и E00832 берутся E00824 и E00822. Отрицательные разности заменяются
-нулём. После умножения на E00828 берутся биты 8…23 и результат ограничивается
-сверху числом 50000. Первая оценка U попадает в E00744, вторая V в E00742.
+C2AA76…C2AB44 calculates two estimates. When FDDA.9 is clear, the differences E00830 − E00736 and E00738 − E00832 are used, when set, E00824 and E00822 are used instead of E00830 and E00832. Negative differences are replaced by zero. Once multiplied by E00828, bits 8…23 are taken and the result is limited to 50000 at the top. The first estimate U goes to E00744, the second V in E00742.
 
-| FDDE.2 | FDDE.0 | Что попадает в E00812 на C2AB80 |
+| FDDE.2 | FDDE.0 | Value stored in E00812 at C2AB80 |
 |---|---|---|
-| 0 | 0 | Полусумма с отбрасыванием дробной части. Первое слагаемое U или V при FDDC.15, второе V или U при FDDE.1 |
+| 0 | 0 | A half-sum with the discarding of a fractional part. The first term U or V for FDDC.15, the second term V or U for FDDE.1 |
 | 0 | 1 | V |
 | 1 | 0 | U |
-| 1 | 1 | Ранее вычисленное R3. В пробе подставлено 1234 |
+| 1 | 1 | Previously calculated R3. The probe supplied 1234 |
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта в Ghidra 12.1.4 с модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -69,16 +55,6 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414Dual.java
 ```
 
-[VerifyI414Dual](../../tools/ghidra/VerifyI414Dual.java) сверяет SHA-256.
-Выбор входов и обработка карт проверены отдельными фрагментами.
-Слова результата АЦП подставлены без ожидания периферии. Для примеров
-в первом узле обеих матриц в памяти сохранён результат вычисления X
-из показаний АЦП. При заданных опорах 900 и 100 значения 125 и 875
-с коэффициентом 15360 дают код 1500, а 150 и 850 с коэффициентом
-12800 дают 2500. Для остальных узлов X подставлен отдельно.
-Проверены все 128 узлов, включая
-расстояния на единицу ниже шага, равные ему и на единицу выше, удержание
-и запись состояния. Для различения одинаковых строк и проверки насыщения
-после заводских данных использованы метки только в памяти эмулятора.
+[VerifyI414Dual](../../tools/ghidra/VerifyI414Dual.java) checks SHA-256. The selection of inputs and processing of maps are checked by individual fragments. The words of the ADC result are substituted without waiting for the peripherals. For example, in the first node of both matrices, the result of calculating X from ADC readings is stored in memory. With the reference values 900 and 100, the values of 125 and 875 with the coefficient 15360 give the code 1500, and 150 and 850 with the coefficient 12800 give 2500. For other nodes, X is set separately. All 128 nodes were checked, including distances one unit below the step, equal to and one unit above it, retention and state recording. To distinguish the identical rows and check saturation after factory data, labels are used only in the emulator memory.
 
-Контрольная строка `I414_DUAL inputs=311 steps=842`.
+Expected output is `I414_DUAL inputs=311 steps=842`.

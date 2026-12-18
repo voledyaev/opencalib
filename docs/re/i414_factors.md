@@ -1,32 +1,34 @@
-# Предсерийный I414DA01 · два множителя вокруг порога четырёхканального детектора
+# Pre-production I414DA01 · Two factors in the four-channel detector threshold
 
-Обе роли прослежены по собственным вызовам I414DA01. Первая матрица участвует в создании порога, вторая использует уже сохранённый порог для обновления отдельной величины.
+English · [Русский](i414_factors.ru.md)
 
-| Ячейки | Подпись для просмотра | Заводские значения | Дескриптор и вызов |
+Both roles are traced back to I414DA01's own calls. The first matrix is involved in the creation of the threshold, the second uses the already saved threshold to update the individual value.
+
+| Cells | Display label | Factory values | Descriptor and call |
 |---|---|---|---|
-| 0x84B4C | Множитель порога четырёхканального детектора | 51 в каждом из 256 узлов | 0x82ECC, C2868A |
-| 0x85C4C | Коэффициент производной величины от порога детектора | 128…255 | 0x82C88, C304DA |
+| 0x84B4C | Multiplier of the threshold of a four-channel detector | 51 in each of the 256 nodes | 0x82ECC, C2868A |
+| 0x85C4C | Factor applied to the detector threshold | 128…255 | 0x82C88, C304DA |
 
-Дескрипторы обеих матриц указывают на оси 0x87232 и 0x87392. В R3 и R4 подаются слова со страницы 2, смещения 0x3C02 и 0x3BDC. Интерполятор C474C8 возвращает u8 в RL2. Геометрия и порядок индексов проверены в [разборе интерполятора](m74_prototype_grids.md). Уровень доказательства назначения заканчивается цепочкой от вычисленного порога до маски четырёх каналов. По ней одной нельзя установить физическую причину конкретного события.
+The descriptors of both matrices point to the axes 0x87232 and 0x87392. R3 and R4 receive words from page 2 at offsets 0x3C02 and 0x3BDC. C474C8 returns u8 to RL2. The geometry and order of the indexes are checked in [the prototype study](m74_prototype_grids.md). The evidence traces the path from the calculated threshold to the four-channel mask. It is impossible to determine the physical cause of a particular event.
 
-## 0x84B4C · получение порога
+## 0x84B4C · Computing the threshold
 
-C28650 сохраняет рабочее слово на странице 2 по смещению 0x3D2A. При установленном FDBC.10 программа берёт байт калибровки 0x802BA (230). Иначе она сравнивает старший байт рабочего слова с байтом со страницы 2 по смещению 0x3D29. Если первый меньше, вызывается 0x84B4C; при большем или равном значении используется 255.
+C28650 saves the working word on page 2 at offset 0x3D2A. With FDBC.10 set, the program takes a byte of 0x802BA (230) calibration. Otherwise, it compares the high byte of the working word with the byte from page 2 at offset 0x3D29. If the first one is smaller, 0x84B4C is called. 255 is used at a greater or equal value.
 
-По C2868E результат RL2 переходит в RH7. По C28694 его копия сохраняется в E00CC4. До C28944 других обращений к R7 или его половинам на этом участке нет; проверены и полные тела трёх функций, вызываемых на девяти промежуточных площадках. По C28944 код расширяет RH7 без знака и умножает на рабочее слово R12. В 2:3D1E сохраняется `floor(R12 × RH7 / 256)`, а после сдвига на один разряд в 2:3E78 — `floor(R12 × RH7 / 512)`. Например, при R12=4096 ветвь заводской карты даёт 816 и 408 соответственно. 2:3E78 — физический адрес 0xBE78 при EXTP 2.
+In C2868E, the result RL2 goes to RH7. In C28694, a copy of it is saved in E00CC4. Prior to C28944, there are no other references to R7 or its halves in this section. The complete bodies of the three functions called at the nine intermediate sites have also been checked. By C28944, the code extends RH7 as unsigned and multiplies by the working word R12. 2:3D1E retains `floor(R12 × RH7 / 256)`, and after a one-bit shift in 2:3E78, `floor(R12 × RH7 / 512)`. For example, with R12=4096, the branch of the factory map gives 816 and 408, respectively. 2:3E78 is the physical address of 0xBE78 at EXTP 2.
 
-По C0E086…C0E09E знаковое рабочее слово из локального слота +0xA сравнивается с этим беззнаковым порогом после расширения. Меньшее значение даёт 0, равное или большее — 1. Далее значение E00CE2 выбирает канал 0…3. В E00CC3 устанавливается или сбрасывается соответствующий бит, а также бит 4 текущего общего решения. Номер канала и именованный физический цилиндр этой проверкой не сопоставлены.
+According to C0E086…C0E09E, the signed working word from the local +0xA slot is compared to this unsigned threshold after expansion. A smaller value yields 0. Equality or a larger value yields 1. The value of E00CE2 then selects the channel 0…3. In E00CC3, the corresponding bit is set or reset, as well as bit 4 for the current overall decision. The channel number and the named physical cylinder are not matched by this test.
 
-## 0x85C4C · производная величина
+## 0x85C4C · Derived value
 
-При сброшенном FDC0.14 C304DA получает коэффициент из карты, при установленном — используется 255. C304DE…C304FC вычисляет `S = floor(слово 2:3E78 × коэффициент / 256)`. Если прежнее E00798 меньше или равно S, в E00798 записывается S. Иначе записывается `max(0, прежнее E00798 − 26)`; шаг взят из заводского слова 0x8008E. В этом участке порог 2:3E78 только читается. Например, при пороге 1000, коэффициенте 128 и старом состоянии 600 обновление даёт 574. Дальнейшее физическое использование E00798 не установлено.
+When FDC0.14 is clear, C304DA receives a coefficient from the map, when set, 255 is used. C304DE…C304FC computes `S = floor(word 2:3E78 × factor / 256)`. If the previous E00798 is less than or equal to S, E00798 is written S. Otherwise, `max(0, previous E00798 − 26)` is written; The step is taken from the factory word 0x8008E. In this section, the 2:3E78 threshold is only read. For example, at 1000, 128, and the old state of 600, the update yields 574. No further physical use of E00798 has been established.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166:
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 uv run python tools/audit_i414_factors.py --headless "$GHIDRA_HOME/support/analyzeHeadless"
 ```
 
-Проверяется полный SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Без headless проверяются дескрипторы, обе привязки, константы, совпадение адресов порога, отпечатки семи участков и 17 отрицательных контролей. Подмены проверяются без предварительного отсева по SHA. Нативная часть декодирует весь участок сохранения RH7 и промежуточные функции, затем исполняет выбранные участки с контрольными значениями регистров и RAM: 20 проверок формирования порога, 27 обновлений производной величины, четыре сравнения с порогом и восемь вариантов обновления маски. Успешный результат — `I414_FACTORS_OK 59`. Контроли устанавливают арифметику и ветвление при заданных входах, частоту появления этих входов на машине они не измеряют.
+The probe checks the full SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Without headless, descriptors, both bindings, constants, matching threshold addresses, fingerprints of seven regions, and 17 negative controls are checked. Substitutions are checked without pre-screening for SHA. The native part decodes the entire RH7 save region and intermediate functions, then executes selected regions with register and RAM checkpoints: 20 threshold formation checks, 27 derived value updates, four threshold comparisons, and eight mask update options. Successful result: `I414_FACTORS_OK 59`. Controls establish arithmetic and branching at specified inputs, they do not measure the frequency of occurrence of these inputs on the vehicle.

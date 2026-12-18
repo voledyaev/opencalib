@@ -1,122 +1,113 @@
-# М73 Bosch: проверка предполагаемой отдельной boot checksum
+# M73 Bosch — checking for a possible separate boot checksum
 
-## Вывод
+English · [Русский](REPORT.ru.md)
 
-**Отдельное обязательное persistent-поле boot checksum для правок
-калибровок/приложения этим исследованием не установлено.** Два найденных
-«ещё CRC» имеют конкретное другое назначение:
+## Conclusion
 
-1. I373DB04, 8A6F0: вычисление **того же application CRC** с переключением
-   части источника в RAM и записью результата в RAM-копию того же поля.
-2. A308DA01, C20…D2B: bootloader-команда расчёта CRC32 **заданного извне
-   диапазона** с выдачей результата через SFR обмена. Она не сравнивает
-   результат с отдельным заводским полем и не является доказанной
-   обязательной startup selfcheck.
+**This investigation did not establish a separate mandatory persistent boot checksum field for
+calibration or application edits.** The two additional CRC paths have identifiable purposes.
 
-Код исследованных CRC-путей находится в образах; препятствие «не хватает
-ROM с алгоритмом» для них отсутствует. RAM выше 100000 в первом пути —
-вычисляемый источник/приёмник данных, а не доказанная недостающая boot ROM.
-Нельзя ни объявлять эти функции отдельной boot checksum, ни превращать их
-неизученность в установленный второй обязательный checksum-ремонт.
+1. I373DB04, 8A6F0 calculates **the same application CRC**, switching part of the source to RAM
+   and writing the result to a RAM copy of the same field.
+2. A308DA01, C20…D2B is a bootloader command that computes CRC32 over **an externally specified
+   range** and returns the result through a communications SFR. It makes no comparison against
+   a separate factory field. There is no evidence that it is a mandatory startup self-check.
 
-Это **не доказательство отсутствия любых других проверок** во всём ПО,
-во всех режимах и во всех 30 профилях. `full_boot_checksum_verified` не
-повышается. Реальная оставшаяся задача production repair — явный scope
-допустимых данных/immutable-code guards, а не подстановка неизвестного
-алгоритма boot checksum.
+The images contain the code for both CRC paths. Neither requires missing algorithm ROM. RAM
+above 100000 in the first path is a computed data source and destination. There is no evidence
+of missing boot ROM there. Neither these functions nor gaps in our understanding of them
+justify claiming a separate boot checksum or requiring a second checksum repair.
 
-## Повторение и объём
+**Other checks may still exist** elsewhere in the software, in other modes or across the 30
+profiles. The status of `full_boot_checksum_verified` stays unchanged. The outstanding
+production repair task is to define permitted data and guards for immutable code. There is no
+basis for inserting an unknown boot checksum algorithm.
+
+## Reproduction and scope
 
 ```sh
 python3 -I tools/verify_m73_bosch_boot.py
 ```
 
-Runner проверяет SHA по предыдущим профильным результатам, импортирует
-I373DB04 и A308DA01 read-only/noanalysis с базой 0, сверяет каждую строку
-машинного листинга с файлом. Новая Java-проба находится рядом с отчётом.
-Продукт, candidate, исходная разметка, образы и установка Ghidra не менялись.
+The runner checks SHA against previous profile results, imports I373DB04 and A308DA01 in
+read-only/noanalysis mode at base 0 and compares each machine listing line against the file.
+The new Java probe accompanies this report. The product, candidate, original annotations,
+images and Ghidra installation remained unchanged.
 
-- I373DB04: 4 native initialization, 4 source-selection и 4 RAM-field tail
-  случая; **0** повторных вызовов application byte updater.
-- A308DA01: 6 native bootloader range-query сценариев, в том числе сегмент 8,
-  переход через границу сегмента и известный payload `123456789`.
-- По 42 MOV/PSW-контроля на образ.
-- 1401 и 844 строк листинга соответственно побайтово сверены; сюда входят
-  повторяющиеся строки CFG и дополнительных линейных листингов, это не
-  число уникальных выполненных инструкций.
+- I373DB04 covered 4 native initialization, 4 source-selection and 4 RAM-field tail cases with
+  **0** reruns of the application byte updater.
+- A308DA01 covered 6 native bootloader range-query scenarios including segment 8, a segment
+  boundary crossing and the known payload `123456789`.
+- Each image had 42 MOV/PSW controls.
+- Byte comparisons covered 1401 and 844 listing lines respectively, including repeated CFG
+  lines and additional linear listings. Counts of unique executed instructions would differ.
 
-Все состояния CPU/RAM и peripheral RX/ready в native-пробах инжектированы.
-Финальные аппаратные CALL/RETS, прерывания, реальные flash/serial устройства,
-время выполнения и поведение двигателя не проверялись.
+All CPU/RAM states and peripheral RX/ready inputs in the native probes were injected. Final
+hardware CALL/RETS, interrupts, actual flash/serial devices, timing and engine behavior
+remained untested.
 
-## I373DB04: нормальный reset и источник CRC-путей
+## I373DB04 — normal reset and origins of the CRC paths
 
-Reset-target извлекается из первых четырёх байтов JMPS, не задаётся по
-названию семейства. У I373DB04 это **202**; у раннего A308DA01 — **250**.
-Навязывание 202 раннему образу декодирует ASCII-header как инструкции.
+The reset target comes from the first four JMPS bytes, independently of family name. It is
+**202** in I373DB04 and **250** in the early A308DA01. Imposing 202 on the early image decodes
+the ASCII header as instructions.
 
-У I373DB04 прослежены непосредственные переходы reset→4000→4250→8D40E.
-Начало 8D40E проверяет арифметику GPR и делает тесты записи/чтения RAM
-парами FFFF/0000. Это не digest ROM и не неизвестная CRC: в листинге видны
-сами записи, чтения и сравнения тестовых шаблонов.
+Direct transfers in I373DB04 follow reset→4000→4250→8D40E. The start of 8D40E checks GPR
+arithmetic and performs paired FFFF/0000 RAM write/read tests. The listing shows the writes,
+reads and test pattern comparisons themselves. It offers no evidence of a ROM digest or unknown
+CRC.
 
-Далее переход идёт к 6FF5E→6FDE2, списку инициализации. В нём есть
-прямой CALL 6FE62→**8A5C8**, уже исследованному application CRC initializer.
-Близлежащий 8A866, также вызванный из списка, проверен: это инициализация
-SFR/flags/RAM, а не ещё один CRC-алгоритм.
+Execution then follows 6FF5E→6FDE2 to the initialization list, which includes a direct CALL
+6FE62→**8A5C8** to the previously studied application CRC initializer. The nearby 8A866, also
+called from the list, was checked and found to initialize SFRs, flags and RAM without another
+CRC algorithm.
 
-В startup вызывается **18024**, который заканчивается собственным RETS
-18034. Он не должен смешиваться с другим entry **1803E** только из-за
-близости адресов. Единственный найденный прямой CALL в RAM-CRC writer
-8A6F0 — **18068**, принадлежащий пути от 1803E. Вокруг него есть сервисные
-вызовы 2FFB6 и 19EA8, выключение PSW.11 и работа с SFR. Внешние условия
-вызова 1803E и дальнейшая работа сервиса не выполнены. Отсутствие иных
-прямых CALL не исключает косвенных вызовов.
+Startup calls **18024**, which ends at its own RETS 18034. Keep the nearby entry **1803E**
+distinct. The only direct CALL found to RAM CRC writer 8A6F0 is **18068**, on the path from
+1803E. Surrounding operations include service calls 2FFB6 and 19EA8, clearing PSW.11 and SFR
+accesses. The run excluded external call conditions for 1803E and subsequent service
+operations. Indirect calls remain possible.
 
-Статический CFG ограничен диапазоном boot 0…7FFF и выбранным startup
-6F000…6FFFF. Он достиг 576 уникальных адресов I373 и 574 A308; дополнительных
-ручных линейных срезов больше. `OUTSIDE_AUDIT` означает **за пределами этого
-обхода**, а не отсутствие кода в dump. Например, 8D40E, 8A5C8 и другие
-помеченные таким образом ROM-цели отдельно присутствуют и разобраны.
-Исключённые/косвенные пути не объявляются несуществующими.
+The static CFG traversal covered boot 0…7FFF and selected startup code 6F000…6FFFF. It reached
+576 unique addresses in I373 and 574 in A308, supplemented by manual linear slices.
+`OUTSIDE_AUDIT` means **outside this traversal**. The dump contains separately analyzed ROM
+targets tagged this way, including 8D40E and 8A5C8. Excluded and indirect paths may still
+exist.
 
-## I373DB04, 8A6F0: источник в ROM/RAM, поле в RAM
+## I373DB04, 8A6F0 — ROM/RAM source and RAM field
 
-Это дополнительный caller прежнего normal CRC32 updater **8A554** и
-тех же helpers поля/длины **8A5B2 / 8A58C**. Нового полинома, таблицы
-или persistent-адреса поля у него нет.
+This is another caller of the same normal CRC32 updater **8A554** and field/length helpers
+**8A5B2 / 8A58C**. It introduces no new polynomial, table or persistent field address.
 
-### Что измерено нативно
+### Native measurements
 
-Начало после PUSH-пролога, **8A6F6→8A710**:
+Execution starts after the PUSH prologue at **8A6F6→8A710**.
 
 ```text
 source r14/r15 = 0
 CRC r12/r13 = FFFFFFFF
-remaining r2/r3 = 8E26C       # адрес application-поля, до его четырёх байтов
+remaining r2/r3 = 8E26C       # application field address, excluding its four bytes
 ```
 
-Helper получения field+4 реально исполнен через проверенный return-PC
-bridge. Проверены четыре различимых исходных состояния GPR. Аппаратный
-PUSH/POP-пролог и стек не моделируются.
+The field+4 helper ran through a verified return-PC bridge. Checks covered four distinguishable
+initial GPR states. The model excludes hardware PUSH/POP handling and stack behavior.
 
-При source **715CA** участок 8A710…8A77D пересчитывает remaining и меняет
-source на **1015CA**. Нативные контроли с различимыми байтами ROM/RAM:
+At source **715CA**, the code at 8A710…8A77D recalculates remaining and changes source to
+**1015CA**. Native controls used distinguishable ROM/RAM bytes.
 
-| Source на входе | Фактически прочитанный source | Результат byte load |
+| Input source | Actual source read | Byte load result |
 |---|---|---|
-| 715C9 | 715C9 | ROM-контроль 12 |
-| 715CA | 1015CA | RAM-контроль E7, sign-extended FFE7 |
-| 1015CB | 1015CB | RAM-контроль 12 |
-| 8000 | 8000 | Контроль 12, **не** нулевой substitute |
+| 715C9 | 715C9 | ROM control 12 |
+| 715CA | 1015CA | RAM control E7, sign-extended FFE7 |
+| 1015CB | 1015CB | RAM control 12 |
+| 8000 | 8000 | Control 12, **no** zero substitute |
 
-Последняя строка принципиальна: этот RAM-writer **не использует** нулевую
-маску 8000…17FFF, подтверждённую у штатной application CRC-фазы. Поэтому
-его полный результат при произвольном live RAM-контексте нельзя объявлять
-эквивалентом offline application repair по одному совпавшему updater.
-Реальная подготовка источника/окна сервисным caller ещё не установлена.
+The last row matters. This RAM writer **does not use** the 8000…17FFF zero mask verified in the
+standard application CRC phase. Sharing an updater alone cannot establish equivalence between
+its full result under arbitrary live RAM conditions and offline application repair. How the
+service caller actually prepares the source window remains unknown.
 
-Tail **8A79C→8A7F6**, после вычисления CRC:
+The **8A79C→8A7F6** tail follows CRC calculation.
 
 ```text
 ~CRC, big-endian bytes
@@ -124,93 +115,87 @@ Tail **8A79C→8A7F6**, после вычисления CRC:
 11E26C = 100000 + (application field 8E26C - getlen base 70000)
 ```
 
-Четыре seed CRC, включая 0/FFFFFFFF/12345678/80000000, проверяют инверсию,
-byte order, адрес и сохранность **всех 128 КБ RAM 100000…11FFFF** кроме
-этих четырёх байтов. Действительный length helper исполняется через
-проверенный CALLS/RETS PC bridge. Записи в файл 8E26C тут нет: пишет
-RAM-копия поля, перед дальнейшими сервисными действиями.
+Four CRC seeds, 0/FFFFFFFF/12345678/80000000, check inversion, byte order, address and
+preservation of **all 128 KB of RAM at 100000…11FFFF** except those four bytes. The actual
+length helper runs through a verified CALLS/RETS PC bridge. Before subsequent service actions,
+the write updates the RAM field copy and leaves file offset 8E26C untouched.
 
-715CA — измеренная точка переключения источника **этого caller**, а не
-универсальная граница разрешённых калибровочных правок всех версий.
-Содержимое RAM-буфера и его происхождение в конкретном сеансе не задано
-заводским dump; это runtime-данные, не недостающий код алгоритма.
+The measured source switch at 715CA applies to **this caller**. It cannot define a universal
+boundary for permitted calibration edits across versions. The RAM buffer contents and origin in
+a specific session are runtime data absent from the factory dump. They do not indicate missing
+algorithm code.
 
-### Соседний 8A7FE
+### Neighboring function 8A7FE
 
-Функция 8A7FE…8A864 снова получает length `field+4`, начинает по адресу 0,
-подставляет нули для 8000…17FFF и вызывает тот же byte updater. Она возвращает
-CRC без собственного нового stored-field comparison. Это ещё один
-синхронный путь расчёта прежнего application CRC, а не установление
-отдельного boot checksum-поля. Прямые CALL в неё не найдены; косвенные
-ссылки и достижимость этим не исключаются. Byte updater/30-stock-image
-application CRC этой работой не переисполнялись.
+Function 8A7FE…8A864 again gets length `field+4`, starts at address 0, substitutes zeros for
+8000…17FFF and calls the same byte updater. It returns the CRC without its own additional
+stored-field comparison. This is another synchronous path for computing the existing
+application CRC. It establishes no separate boot checksum field. No direct CALLs were found,
+leaving indirect references and reachability open. This work did not rerun the byte updater or
+application CRC across the 30 stock images.
 
-## A308DA01: bootloader CRC-запрос, а не обязательное поле
+## A308DA01 — bootloader CRC query and field requirements
 
-В раннем образе есть отдельная таблица **D2C**: все 256 LE-u32 значений
-побайтово совпадают с независимо сгенерированным reflected polynomial
-**EDB88320**. Это другой вариант CRC32, чем application normal CRC32
-04C11DB7. Форматы и назначение нельзя смешивать.
+The early image contains a separate table at **D2C**. All 256 LE-u32 values match byte for byte
+the table independently generated from reflected polynomial **EDB88320**. This CRC32 variant
+differs from the application's normal CRC32 04C11DB7. Keep the formats and purposes distinct.
 
-Источник входов прослежен конкретно:
+The input trace identifies each source.
 
-- Dispatcher 388…3CE получает AE из FEB2, затем command **3B**; JMPA по
-  этому command ведёт к **C20**.
-- C20 выдаёт ACK **5A** в FEB0.
-- C44/C52/C60 получают low/high/start-segment из **FEB2**;
-  C6E/C7C/C8A — low/high/end-segment. Верхние байты segment обнуляются.
-- C94…CC6 рассчитывает CRC по запрошенному **[start,end)** с init FFFFFFFF
-  и финальной инверсией. Пустой/некорректный диапазон здесь не одобряется:
-  native-контроли используют только непустые допустимые запросы.
-- CC8/CE0/CF8/D10 выдают четыре байта через **FEB0 в little-endian**,
-  ожидая readiness FF6C.7/FF6E.7, и D26 возвращает управление к 368.
+- Dispatcher 388…3CE receives AE from FEB2 followed by command **3B**. JMPA for this command
+  leads to **C20**.
+- C20 sends ACK **5A** to FEB0.
+- C44/C52/C60 receive low/high/start-segment from **FEB2**. C6E/C7C/C8A receive
+  low/high/end-segment. The high segment bytes are cleared.
+- C94…CC6 calculates the CRC over the requested **[start,end)** with initial value FFFFFFFF and
+  final inversion. The native controls use only valid nonempty queries. No conclusion extends
+  to empty or invalid ranges.
+- CC8/CE0/CF8/D10 output four bytes through **FEB0 in little-endian order**, waiting for
+  readiness at FF6C.7/FF6E.7. D26 returns control to 368.
 
-В этом полностью доступном пути **нет сравнения с заводским checksum-полем**.
-Start/end поступают через периферию, а не являются фиксированной границей
-boot selfcheck. Он способен считать и boot-prefix, и данные сегмента 8;
-само присутствие CRC в boot-коде не делает её обязательным persistent repair.
+This fully available path makes **no comparison against a factory checksum field**. The
+peripheral supplies start/end, so these are variable query inputs. They do not define fixed
+boot self-check bounds. The command can cover both the boot prefix and segment 8 data. A CRC in
+boot code alone does not establish a mandatory persistent repair.
 
-### Native-проверка команды
+### Native command verification
 
-Исполнен весь command C20→368 с шестью инжектированными RX-байтами и
-readiness. Проверены запросы 0…20,250…290,7FF0…8000,80000…80020,
-1FFFE…20007 и 20000…20009 (hex). Последние два используют синтетический
-`123456789`, включая переход сегмента, и дают **CBF43926**. Во всех случаях
-совпали ACK, все четыре CRC-байта, конечный source-pointer и таблица;
-источник и код после исполнения сохранены.
+The full C20→368 command ran with six injected RX bytes and readiness. Tested ranges were 0…20,
+250…290, 7FF0…8000, 80000…80020, 1FFFE…20007 and 20000…20009 (hex). The last two use synthetic
+`123456789`, including a segment crossing, and yield **CBF43926**. In every case the ACK, all
+four CRC bytes, final source pointer and table matched. Execution preserved the source and
+code.
 
-**Ограничение установленного C166-модуля обнаружено и явно обойдёно в probe.**
-Его конструктор `RwmIndB` для r0 экспортирует прямое stack-address чтение
-и игнорирует EXTS. Поэтому без коррекции запрос 80000 ошибочно читал байты
-адреса 0; это не свойство ЭБУ. Только для точного A920 по адресу **CA2**
-при активном EXTS probe временно зеркалирует один байт фактического
-segment-source в логический r0, исполняет исходный MOVB с его flags и сразу
-восстанавливает байт. Поддержаны только aliases конкретной матрицы; другой
-alias прерывает пробу. Всего было 50 таких load mirrors. Все ROM-байты
-кроме явно моделируемого SFR-окна FE00…FFFF сравниваются до/после и совпадают.
-Установка Ghidra не менялась; это не валидация всех операций r0/EXTS.
+**The probe explicitly compensates for a limitation found in the installed C166 module.** Its
+`RwmIndB` constructor for r0 exports a direct stack-address read and ignores EXTS. Without
+correction, a query for 80000 incorrectly read bytes at address 0 in the model. This behavior
+cannot be attributed to the ECU. Only for exact A920 at **CA2** with EXTS active, the probe
+temporarily mirrors one byte from the actual segment source to logical r0, executes the
+original MOVB with its flags and immediately restores the byte. It supports only aliases in
+this specific matrix. Other aliases abort the probe. There were 50 mirrored loads in total. All
+ROM bytes outside the explicitly modeled SFR window FE00…FFFF matched before and after
+execution. The Ghidra installation remained unchanged. Wider r0/EXTS behavior remains
+unvalidated.
 
-258 SRVWDT в сумме моделируются как no-op по точной сигнатуре; реальные
-watchdog/serial timings, обработчики прерываний и физический транспорт не
-исполняются. Native arithmetic, table reads, loop branches, RX stores и
-TX-byte instructions выполняются; вход/ready устройства инжектированы.
+A total of 258 SRVWDT instructions are modeled as no-ops by exact signature. Actual
+watchdog/serial timings, interrupt handlers and physical transport are outside execution.
+Native arithmetic, table reads, loop branches, RX stores and TX-byte instructions run with
+injected device input and readiness.
 
-## Рекомендация по production scope
+## Recommended production scope
 
-Доказанный repair в предыдущем candidate — **application CRC** в собственном
-BE-поле профиля. Этот результат остаётся в силе; не надо добавлять второй
-алгоритм/поле на основании найденных RAM helper или host range-query.
-Не вводить `boot_verified=true`: доказательства всех проверок всех режимов нет.
+The previously verified candidate repair covers **application CRC** in the profile's own BE
+field. This result stands. The RAM helper and host range query supply no basis for adding a
+second algorithm or field. Do not introduce `boot_verified=true` without evidence covering all
+checks in all modes.
 
-Для ограниченного production repair требуется отдельно задать допустимые
-**данные** и сохранять неизменность boot/code/descriptor guards. Особенно
-важно: прежнее правило candidate «не менять 0…6FFFF» само по себе не даёт
-semantic edit window — выше 70000 находятся также 8A6F0…8A864 и startup
-8D40E с исполняемым кодом. Автоматическое разрешение любых изменений
-70000…field было бы расширением scope без доказательства.
+Limited production repair requires separately defining permitted **data** and preserving the
+boot/code/descriptor guards. The previous candidate rule to leave 0…6FFFF unchanged cannot by
+itself identify a semantically valid edit window. Addresses above 70000 also contain executable
+code at 8A6F0…8A864 and startup 8D40E. Automatically allowing arbitrary changes in 70000…field
+would expand scope without evidence.
 
-Следующий конкретный шаг — review whitelist реальных параметров/карт и
-расширение immutable-code anchors для production-профиля. Отдельная
-обязательная boot checksum как установленный блокирующий факт сейчас не
-подтверждена. Это не означает разрешение произвольных правок boot или кода;
-их checksum/семантика и аппаратное поведение остаются вне измеренного scope.
+The next step is to review the allowlist of actual parameters and maps and extend immutable
+code anchors for the production profile. A separate mandatory boot checksum remains unconfirmed
+as a blocker. This grants no permission for arbitrary boot or code changes. Their checksum,
+semantics and hardware behavior remain outside the measured scope.

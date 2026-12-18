@@ -1,30 +1,32 @@
-# I414DA01 · добавка к порогу четырёх сравнений
+# I414DA01 · Additive term threshold term for four comparisons
 
-Для заводской матрицы **0x84C4C** подтверждена подпись **«Добавка к порогу четырёх сравнений»**. На ветви карты её результат входит в сумму с насыщением. Итоговый порог сохраняется на странице 2 по физическому адресу **0xBD26**. В другом участке программы одно чтение этого слова обслуживает четыре сравнения. В ячейках заводского образа 22…97; физическая единица и соответствие четырёх сравнений номерам цилиндров остаются неизвестными.
+English · [Русский](i414_four.ru.md)
 
-## Расчёт порога
+For the factory matrix **0x84C4C**, the label **Addition to the Threshold of Four Comparisons** is confirmed. On the branches of the map, its result is included in the sum with saturation. The final threshold is stored on page 2 at the physical address **0xBD26**. In another section of the program, one reading of the word serves four comparisons. Stock cells range from 22…97. The physical unit and the correspondence of the four comparisons to the cylinder numbers remain unknown.
 
-Дескриптор 0x82EB8 указывает на общие оси 0x87232 и 0x87392 и 256 беззнаковых байт с 0x84C4C. Перед вызовом C283CC загружаются дескриптор в R2, рабочее слово 0xBC02 в R3 и слово 0xBBDC в R4. C283D0 расширяет байт результата RL2 нулём в R9. [Проверка интерполятора I414DA01 на заводских узлах](m74_prototype_grids.md)
+## Calculation of the threshold
 
-Достижимы два существенно разных продолжения. В C287F2 исходный R9 прибавляется к R11; результат ограничивается сверху значением 255. В другой ветви C287C8 заменяет R9 результатом отдельной кривой. При выборе этой ветви последующее сложение C287DC использует новое значение. Промежуточные вызовы интерполяторов проверены по собственным телам прототипа. В частности, C474C8 сохраняет и восстанавливает R9.
+The 0x82EB8 descriptor indicates the common axes of 0x87232 and 0x87392 and 256 unsigned bytes at 0x84C4C. Before calling C283CC, the descriptor is loaded into R2, the working word 0xBC02 into R3, and the word 0xBBDC into R4. C283D0 zero-extends RL2 into R9. [Testing of the I414DA01 interpolator at factory nodes](m74_prototype_grids.md)
 
-C2880E сохраняет байт промежуточной суммы в E00C63. К нему прибавляется следующий байт с насыщением до 255, затем результат сдвигается влево на восемь. Целевое слово поступает в E00790. Если прежнее слово по 0xBD24 не превышает цель, C28850 записывает туда цель. Иначе из прежнего значения вычитается заводской шаг с нижней границей ноль. По C28858…C2886A половина полученного слова прибавляется к знаковому слову R8. Отрицательная сумма заменяется нулём; результат записывается в 0xBD26.
+Two distinct paths are reachable. In C287F2, the original R9 is added to R11. The result is capped at the value of 255. In another branch, C287C8 replaces R9 with a separate curve. When selecting this branch, the subsequent addition of C287DC uses a new value. Intermediate calls of interpolators are tested on the prototype's own bodies. In particular, C474C8 preserves and restores R9.
 
-## Четыре потребителя
+C2880E saves the byte of the intermediate sum in E00C63. The next byte is added with saturation to 255, then the result is shifted to the left by eight. The target word comes in E00790. If the previous word in 0xBD24 does not exceed the target, C28850 writes the target there. Otherwise, from the previous value, the factory step with the lower boundary zero is subtracted. In C28858…C2886A, half of the resulting word is added to the signed word R8. A negative sum is replaced by zero. The result is recorded in 0xBD26.
 
-C0E242…C0E24A загружает 0xBD26 в R0. Предшествующие знаковые слова расширяются арифметическим сдвигом; старшее слово порога равно нулю. Каждая пара CMP/SUBC сравнивает эти значения, затем переход по знаковому условию оставляет признак нулём или выставляет единицу. На равенстве выставляется единица.
+## Four consumers
 
-| Адрес CMP | Младшее слово сравниваемой величины | Признак сразу после сравнения |
+C0E242…C0E24A loads 0xBD26 into R0. Arithmetic shifts sign-extend the preceding signed words. The threshold has a zero high word. Each CMP/SUBC pair compares these values. A signed conditional branch leaves the flag clear or sets it to one. Equality sets the flag.
+
+| CMP address | Low word of the compared value | Flag immediately after comparison |
 |---|---|---|
 | C0E258 | R11 | RH6 |
 | C0E30C | R11 | RH5 |
 | C0E3D0 | R12 | RH5 |
 | C0E492 | R2 | RH5 |
 
-Обход переходов проверяет сохранность R0 вплоть до четвёртого сравнения и тело промежуточного арифметического вызова C54472. Эмулятор независимо исполнил четыре последовательности CMP/SUBC/переход для восьми знаковых значений и семи порогов — 224 результата. В том числе проверены отрицательный вход, равенство 0, 1, 127, 128 и 32767, а также пороги 32768 и 65535. Во всех случаях признак совпал с условием «знаковый вход ≥ беззнаковый порог».
+Control-flow analysis checked that R0 survives through the fourth comparison, including the intervening arithmetic routine C54472. The emulator independently ran four CMP/SUBC/branch sequences for eight signed inputs and seven thresholds, giving 224 results. Cases included a negative input, equality at 0, 1, 127, 128 and 32767, and thresholds 32768 and 65535. In every case the flag matched “signed input ≥ unsigned threshold”.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта выполнить `python3 tools/audit_i414_four.py`. Скрипт сверяет точный SHA-256, привязку ячеек, входы, код производителя и потребителей. Семнадцать отрицательных контролей изменяют в памяти дескриптор, код интерполяции и сохранения регистра, ветвь насыщения, адреса RAM, операнды сравнений и другие звенья пути.
+From the project root, run `python3 tools/audit_i414_four.py`. The script compares the exact SHA-256, cell binding, inputs, producer and consumer code. Seventeen negative controls modify the descriptor, interpolation code and register save instructions in emulator memory, saturation branch, RAM addresses, comparison operands, and other path links.
 
-Для проверки в Ghidra 12.1.4 с проектным модулем C166 выполнить `python3 tools/audit_i414_four.py --headless "$GHIDRA_HOME/support/analyzeHeadless"`. Контрольная строка — `I414_FOUR_OK producer=308 consumer=228 cases=224`. Первые два счётчика обозначают уникальные позиции обхода, включая его конечные точки. Результат относится к штатному коду и не задаёт допустимых рабочих диапазонов двигателя.
+To test in Ghidra 12.1.4 with the project's C166 module, execute `python3 tools/audit_i414_four.py --headless "$GHIDRA_HOME/support/analyzeHeadless"`. Expected output is `I414_FOUR_OK producer=308 consumer=228 cases=224`. The first two counters denote distinct positions visited during traversal, including its endpoints. The result refers to the standard code and does not specify the permissible operating ranges of the engine.

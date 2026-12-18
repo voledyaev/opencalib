@@ -5183,7 +5183,7 @@
       "IMAGE 589824 4812807b7076465608eea2c0cbeee8f2744a3987a25edc95afc9651a471f51c6 PASS",
       "RESULT 42/42 move/PSW cases passed",
       "RESULT 768/768 curve cases passed",
-      "=== 04679a  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+      "=== 04679a  function: -",
       "04679a  e6fcea26   mov r12,#0x26ea",
       "04679e  e6fd1100   mov r13,#0x11",
       "0467a2  d7403d00   extp 0x3d, #0x1",

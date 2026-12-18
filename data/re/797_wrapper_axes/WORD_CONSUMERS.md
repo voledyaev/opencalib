@@ -1,39 +1,71 @@
-# 797. Два табличных результата задают границы знакового интервала
+# 797 — two table results bound a signed interval
 
-В 44 заводских образах найдена одна и та же последовательность вычислений с [88 таблицами s16/u8](RELATIVES.md). Для каждой пары код читает одни и те же две координаты из RAM. Первый вызов вычисляет нижнюю границу, второй — верхнюю. Оба результата записываются в RAM полным словом без промежуточного умножения, сдвига или обрезания. В другом участке кода сравнения читают оба слова как знаковые 16-битные числа.
+English · [Русский](WORD_CONSUMERS.ru.md)
 
-Для проверенного входа в участок сравнения его действие выражается так:
+The same computation sequence with [88 s16/u8 tables](RELATIVES.md) occurs in 44 factory
+images. For each pair the code reads the same two coordinates from RAM. The first call computes
+the lower bound and the second the upper. Both results are written to RAM as full words without
+intermediate multiplication, shift or truncation. Elsewhere the code reads both words as signed
+16-bit numbers for comparison.
+
+For the tested entry to the comparison section the behavior is as follows.
 
 ```text
-если нижняя_граница <= signed16(R7) <= верхняя_граница:
-    результат = 0
-иначе:
-    результат = R7
+if lower_bound <= signed16(R7) <= upper_bound:
+    result = 0
+else:
+    result = R7
 ```
 
-Первое сравнение проверяет превышение верхней границы (cc_SGT), второе — достижение нижней границы (cc_SGE). Снаружи сохраняются все биты исходного слова, включая знак. Оба варианта записывают результат в один и тот же адрес RAM. Возможны другие входы в соседний код. Связь двух участков установлена через конкретные адреса RAM, очередность исполнения через планировщик или обновление таблиц в каждом цикле не проверялись.
+The first comparison checks whether R7 exceeds the upper bound (cc_SGT), the second whether it
+reaches the lower bound (cc_SGE). Outside the interval all bits of the original word are
+preserved, including the sign. Both paths write the result to the same RAM address. Other
+entries to nearby code remain possible. Specific RAM addresses link the two sections. Scheduler
+order and table updates on every cycle were outside the checks.
 
-## Адреса и форматы
+## Addresses and formats
 
-Все адреса в таблице ниже физические. Для каждой версии исполнена собственная установка DPP. Первая координата загружается словом, вторая расширяется из байта нулями. В этих загрузках нет изменения масштаба. Формат и физические единицы величин до записи в исходную RAM остаются неизвестными.
+All addresses below are physical. Each version ran its own DPP setup. The first coordinate
+loads as a word. The second is zero-extended from a byte. Neither load rescales the value.
+Format and physical units before storage in source RAM remain unknown.
 
-| ROM | Строка, слово | Столбец, байт | Нижняя граница | Верхняя граница | Сравнения с R7 | Результат |
+| ROM | Row, word | Column, byte | Lower bound | Upper bound | Comparisons with R7 | Result |
 | --- | --- | --- | --- | --- | --- | --- |
 | B120EQ16 | 0xF09F0 | 0xF0140 | 0xF0A32 | 0xF0A30 | 0x27E44 | 0xF09EA |
 | B103EQ09 | 0x380F2E | 0x380904 | 0x380F70 | 0x380F6E | 0x83C35A | 0x380F28 |
 | B1C02Q05 | 0x380FE2 | 0x380966 | 0x381024 | 0x381022 | 0x83DA0C | 0x380FDC |
 
-У B120EQ16 первый вызов по 0x27CD6 получает указатель на дескриптор через пару регистров. Сразу после возврата по 0x27CDA слово R4 сохраняется как нижняя граница. Следующий вызов по 0x27CEE записывает верхнюю границу по инструкции 0x27CF2. В двух образах с базой 0x800000 в подготовку входят две загрузки из RAM, укладка координат и указателей в стек и загрузки размеров. После возврата код прибавляет 12 к указателю стека и сохраняет R4. Нативная проверка для этих двух ROM исполняет всю подготовку аргументов от первой загрузки координаты до второй записи результата. [Адреса всех 44 версий](word_consumers.json)
+In B120EQ16 the first call at 0x27CD6 receives a descriptor pointer via a register pair.
+Immediately after return, 0x27CDA stores word R4 as the lower bound. The next call at 0x27CEE
+stores the upper bound via instruction 0x27CF2. In the two images based at 0x800000,
+preparation includes two RAM loads, placing coordinates and pointers on the stack and loading
+dimensions. On return the code adds 12 to the stack pointer and stores R4. Native verification
+for these two ROMs executes all argument preparation from the first coordinate load through the
+second result write. [Addresses for all 44 versions](word_consumers.json)
 
-## Контроль на собственных образах
+## Controls on the respective images
 
-У 39 пар совпадают все восемь узлов строк. У B13KSS02, B11KSS01, B174DT05, B174DT06 и B174DT07 нижняя и верхняя таблицы имеют разные оси строк при общем входе. Для каждой пары использовано объединение узлов обеих осей и все шесть заводских столбцов. Это даёт 48 сочетаний для каждой из 39 пар и 72 для каждой из остальных пяти, всего **2232**. После исполнения обоих вызовов по штатным инструкциям прочитаны оба сохранённых результата. Каждый результат, для которого координата совпала с собственным узлом таблицы, сверялся с заводской ячейкой. Для остальных значений второй таблицы измерялось значение интерполяции. В этих измерениях нижняя граница отрицательна, верхняя положительна.
+All eight row nodes match in 39 pairs. In B13KSS02, B11KSS01, B174DT05, B174DT06 and B174DT07
+the lower and upper tables have different row axes despite a shared input. Each pair was tested
+with the union of nodes from both axes and all six factory columns. This gives 48 combinations
+for each of 39 pairs and 72 for each of the other five, totaling **2232**. Both stored results
+were read after both calls ran using stock instructions. Each result whose coordinate matched a
+node in its own table was checked against the factory cell. For the other values in the second
+table the interpolation result was measured. In these measurements the lower bound is negative
+and the upper positive.
 
-На каждую полученную пару границ отдельно выполнено девять проходов через штатную пару сравнений. В них входят обе границы, ближайшие значения по обе стороны, ноль и крайние значения signed16. Соседнее значение берётся в 16-битном представлении, поэтому при границе 32767 оно переходит в −32768. В таком случае отдельные проверки повторяют представимые значения. Всего **20 088** проверок результата. При заданных координатах и R7 потребитель отработал по приведённому выражению. Единицы измерения, назначение R7 на двигателе и масштаб до входных RAM-слов из этого опыта не следуют. [Нативный отчёт и отпечатки декодера и проб](word_consumers_native.json)
+Each measured pair of bounds was tested separately in nine passes through the native
+comparisons. Inputs include both bounds, nearest values on either side, zero and the signed16
+extremes. Neighbors use 16-bit representation, so incrementing bound 32767 wraps to −32768.
+Some checks then repeat representable values. Across **20 088** result checks, the consumer
+followed the expression above for the supplied coordinates and R7. Units, the role of R7 in
+engine operation and scaling before the input RAM words remain unknown. [Native report and
+decoder and probe fingerprints](word_consumers_native.json)
 
 ```sh
 uv run python tools/audit_797_word_consumers.py
 uv run python tools/audit_797_word_consumers.py --headless PATH/TO/analyzeHeadless --jobs 3
 ```
 
-Ключ `--software B120EQ16` ограничивает сравнение одним образом. Для записи отчёта требуется полный корпус.
+Option `--software B120EQ16` limits comparison to one image. Writing the report requires the
+complete corpus.

@@ -404,7 +404,7 @@
     "BACKLOG afterRelease raw0=0 snapshot0=39 state35=1240",
     "MODE history=1,1,1,0 snapshot1=3 raw1=0",
     "RESULT 121 event-to-capture-to-monitor visits passed; raw counters never seeded with event counts",
-    "=== 051ffa  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 051ffa  function: -",
     "051ffa  8890       mov [-r0],r9",
     "051ffc  8880       mov [-r0],r8",
     "051ffe  8870       mov [-r0],r7",

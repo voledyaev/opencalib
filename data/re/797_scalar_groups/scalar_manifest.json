@@ -5,8 +5,8 @@
       "source_sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
       "source_markup": {
         "fuel": {
-          "title": "Выбираемые пороги",
-          "unit": "ед. кода",
+          "title": "Selectable thresholds",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -16,15 +16,15 @@
           ],
           "trust": "experimental",
           "raw_units": true,
-          "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены.",
+          "note": "A mode bit selects between two thresholds. Fuel cutoff and resumption have not been established. Physical purpose and scale remain unknown.",
           "slot_labels": [
-            "режим 0",
-            "режим 1"
+            "mode 0",
+            "mode 1"
           ]
         },
         "vent": {
-          "title": "Два гистерезиса",
-          "unit": "ед. кода",
+          "title": "Two hysteresis pairs",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -34,7 +34,7 @@
           ],
           "trust": "experimental",
           "raw_units": true,
-          "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены.",
+          "note": "Two hysteresis pairs share an input. Each flag is set strictly above its upper threshold and cleared strictly below its lower threshold. Physical purpose and scale remain unknown.",
           "ordered_pairs": [
             [
               0,
@@ -46,10 +46,10 @@
             ]
           ],
           "slot_labels": [
-            "снятие флага 1",
-            "установка флага 1",
-            "снятие флага 2",
-            "установка флага 2"
+            "clear flag 1",
+            "set flag 1",
+            "clear flag 2",
+            "set flag 2"
           ]
         }
       },
@@ -204,8 +204,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -213,10 +213,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -242,8 +242,8 @@
       "source_sha256": "24bfc8c1d9f8a1b59100501574a7f3222b96d2258cc874ac2fffffc4b3eec581",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -253,11 +253,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -267,7 +267,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -421,8 +421,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -430,10 +430,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -459,8 +459,8 @@
       "source_sha256": "0d9539aec327d8e048f4c17beee7bbf5047fd0e3edb2760cb7007c77f29d6d2f",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -470,11 +470,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -484,7 +484,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -638,8 +638,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -647,10 +647,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -676,8 +676,8 @@
       "source_sha256": "b5d16ca26078d9198afa26c6f19747649fbe1af111ab357ec5dc33172014553f",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -687,11 +687,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -701,7 +701,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -855,8 +855,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -864,10 +864,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -893,8 +893,8 @@
       "source_sha256": "5d8306d1b9f0a1b42689c1bed101e827f2674f2edcdac630bcd506eefdcecd8c",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -904,11 +904,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -918,7 +918,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -1072,8 +1072,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -1081,10 +1081,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -1110,8 +1110,8 @@
       "source_sha256": "bcdbad206916ee6fef993f2763e3c6a77d77e7aed6bf0c4f1464ae9895c9a06c",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -1121,11 +1121,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -1135,7 +1135,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -1289,8 +1289,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -1298,10 +1298,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -1327,8 +1327,8 @@
       "source_sha256": "7bf67dd6045524f941b19ebe7a99fcbf25431d0cfcb77f33c68f88c5c03cb8b0",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -1338,11 +1338,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -1352,7 +1352,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -1506,8 +1506,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -1515,10 +1515,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -1544,8 +1544,8 @@
       "source_sha256": "907ecaa3a25df15c22fc71d0cc11ce520f4ffdf504dea6232aa1e29e782ad55c",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -1555,11 +1555,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -1569,7 +1569,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -1723,8 +1723,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -1732,10 +1732,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -1761,8 +1761,8 @@
       "source_sha256": "f0c9f7c9cdca3a44cf38858aa9cc1eba9918bca0bac704acc733475b3a2739cb",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -1772,11 +1772,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -1786,7 +1786,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -1940,8 +1940,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -1949,10 +1949,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -1978,8 +1978,8 @@
       "source_sha256": "4f3dec0b5704ed8b0deb7adf3c85e619218de1462c8813d277b64c78a465a8b1",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -1989,11 +1989,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -2003,7 +2003,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -2157,8 +2157,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -2166,10 +2166,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -2195,8 +2195,8 @@
       "source_sha256": "2faa3bb7a0c4bbaf195a84240d1d427702fdd670bacdfa5e3f2fde4f52e3ca6e",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -2206,11 +2206,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -2220,7 +2220,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -2374,8 +2374,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -2383,10 +2383,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -2412,8 +2412,8 @@
       "source_sha256": "1a57a69ba71703f3da42eccf65e3ee5fec5b8f14ddf414638ba90b8549c7f6d1",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -2423,11 +2423,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -2437,7 +2437,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -2591,8 +2591,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -2600,10 +2600,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -2629,8 +2629,8 @@
       "source_sha256": "ae2e36f8a1b834b2f19dce4d6f3f7bd43b77c9166d1adf65ce91679db0b4e0c9",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -2640,11 +2640,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -2654,7 +2654,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -2808,8 +2808,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -2817,10 +2817,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -2846,8 +2846,8 @@
       "source_sha256": "ebf30befc57b58a2bdfcaee791e473de03afcd8a6b918ff44e82c36a10aecbd8",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -2857,11 +2857,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -2871,7 +2871,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -3025,8 +3025,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -3034,10 +3034,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -3063,8 +3063,8 @@
       "source_sha256": "f4cd6e3edbb44fb833e7563b5b392e38e4075c79964c8c04c9f7bafd02232c36",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -3074,11 +3074,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -3088,7 +3088,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -3242,8 +3242,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -3251,10 +3251,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -3280,8 +3280,8 @@
       "source_sha256": "75bcbdc0b9263e79842a6a033e5aee060d90705d9ad06b90a9c5e9059b5c2a6d",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -3291,11 +3291,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -3305,7 +3305,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -3459,8 +3459,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -3468,10 +3468,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -3497,8 +3497,8 @@
       "source_sha256": "b935d64821d9668104fb6ca8d747da379a6c3a08a4dffdf83601b9479529a60d",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -3508,11 +3508,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -3522,7 +3522,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -3676,8 +3676,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -3685,10 +3685,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -3714,8 +3714,8 @@
       "source_sha256": "44f638dd3a4342a147e11478b551e2539da711f3ad85866fd49522114be0a7e4",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -3725,11 +3725,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -3739,7 +3739,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -3893,8 +3893,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -3902,10 +3902,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -3931,8 +3931,8 @@
       "source_sha256": "d00e77162170c7b9039336cac195adcf77aa5714279c6091df5c755517da22cb",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -3942,11 +3942,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -3956,7 +3956,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -4110,8 +4110,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -4119,10 +4119,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -4148,8 +4148,8 @@
       "source_sha256": "075a1d2695a66877af32029f315aa23a6ca504094a8da747fadc1b3104ee1644",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -4159,11 +4159,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -4173,7 +4173,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -4327,8 +4327,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -4336,10 +4336,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -4365,8 +4365,8 @@
       "source_sha256": "43ba0cb583c6ce5422f23a3e6448ffb847096641389da0a45c06fb182717dd96",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -4376,11 +4376,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -4390,7 +4390,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -4544,8 +4544,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -4553,10 +4553,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -4582,8 +4582,8 @@
       "source_sha256": "be170dca90008dbf6518c8ff817ffa14626b785c38758f59fbeaa549e38a7c56",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -4593,11 +4593,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -4607,7 +4607,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -4761,8 +4761,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -4770,10 +4770,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -4799,8 +4799,8 @@
       "source_sha256": "395a349924daf460410d733822c1f14e1f83b40130d190c4891adc9bbf23b180",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -4810,11 +4810,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -4824,7 +4824,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -4978,8 +4978,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -4987,10 +4987,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -5016,8 +5016,8 @@
       "source_sha256": "e5c34af0be6ceacb1a2656569f373bdc7aaf7de52fcfb1be00f65158fd5c41bc",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765325,
@@ -5027,11 +5027,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -5041,7 +5041,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -5195,8 +5195,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -5204,10 +5204,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -5233,8 +5233,8 @@
       "source_sha256": "218580fdb018574cf4b87fe98631281c810c25d4e2b727b7f048adaa5bc563cb",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             764985,
@@ -5244,11 +5244,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             727160,
@@ -5258,7 +5258,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -5412,8 +5412,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -5421,10 +5421,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -5450,8 +5450,8 @@
       "source_sha256": "880ebacacc9509b214ffeee8735a7e770654cd4e3e6ca7e1e3a9722a75f77888",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -5461,11 +5461,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -5475,7 +5475,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -5629,8 +5629,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -5638,10 +5638,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -5667,8 +5667,8 @@
       "source_sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -5678,11 +5678,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -5692,7 +5692,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -5846,8 +5846,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -5855,10 +5855,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -5884,8 +5884,8 @@
       "source_sha256": "00c47d3f8a369a768dd7f2397732554475c063cee5250f894b4038d09c6e6a8b",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -5895,11 +5895,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -5909,7 +5909,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -6063,8 +6063,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -6072,10 +6072,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -6101,8 +6101,8 @@
       "source_sha256": "01957499c2f8189f68ef2fdfebddbf647ed54e21d46ad780bedc3f7597486b8d",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -6112,11 +6112,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -6126,7 +6126,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -6280,8 +6280,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -6289,10 +6289,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -6318,8 +6318,8 @@
       "source_sha256": "4e9eb11dd146209eafa7cf9360e421b51a41fe0f9bdb336803eaea13e8019e34",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -6329,11 +6329,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -6343,7 +6343,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -6497,8 +6497,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -6506,10 +6506,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -6535,8 +6535,8 @@
       "source_sha256": "2c206af1b5e9baa4b97dde6082311b5d78fc0974aaafec22ca5afb9edace4753",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -6546,11 +6546,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -6560,7 +6560,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -6714,8 +6714,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -6723,10 +6723,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -6752,8 +6752,8 @@
       "source_sha256": "a1ca3d954924cc2e2a5d77f03a806e8145c6809e52852d1b5a16730ee770da3f",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -6763,11 +6763,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -6777,7 +6777,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -6931,8 +6931,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -6940,10 +6940,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -6969,8 +6969,8 @@
       "source_sha256": "ac978a95e030ed0cb80a7b81ee33d8350a0af76faa99adbf6d13e301eb06865e",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -6980,11 +6980,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -6994,7 +6994,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -7148,8 +7148,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -7157,10 +7157,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -7186,8 +7186,8 @@
       "source_sha256": "2fc5f4561c45d3392ba6e835945aaef41795f84b29ab621103a9f12d7b823ee3",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -7197,11 +7197,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -7211,7 +7211,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -7365,8 +7365,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -7374,10 +7374,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -7403,8 +7403,8 @@
       "source_sha256": "0cfbff13f8927d5fa7600754edc386cdc5593bf7df1645305646cea55f9f7e00",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765319,
@@ -7414,11 +7414,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -7428,7 +7428,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -7582,8 +7582,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -7591,10 +7591,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -7620,8 +7620,8 @@
       "source_sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765315,
@@ -7631,11 +7631,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728516,
@@ -7645,7 +7645,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -7799,8 +7799,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -7808,10 +7808,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -7837,8 +7837,8 @@
       "source_sha256": "6865b8d246ed8debba6d413a87cac0049bf6b729e0d88a0d6a453e055a80af9e",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765171,
@@ -7848,11 +7848,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728517,
@@ -7862,7 +7862,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -8016,8 +8016,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -8025,10 +8025,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -8054,8 +8054,8 @@
       "source_sha256": "b26b6b2f08382bafa0e13bff70d709df165407b86a91ec4e19c58559db6c0b81",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             764997,
@@ -8065,11 +8065,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             727160,
@@ -8079,7 +8079,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -8233,8 +8233,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -8242,10 +8242,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -8271,8 +8271,8 @@
       "source_sha256": "c00f0d7da71591817c0efe65b23fd0595f3c871133667ea83c03a808ef0e281a",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -8282,11 +8282,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -8296,7 +8296,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -8450,8 +8450,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -8459,10 +8459,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -8488,8 +8488,8 @@
       "source_sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765127,
@@ -8499,11 +8499,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728516,
@@ -8513,7 +8513,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -8667,8 +8667,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -8676,10 +8676,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -8705,8 +8705,8 @@
       "source_sha256": "95580b0242c75ac967144118fc506918873f9f8f615b7581c9039ad13e43e9ea",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -8716,11 +8716,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -8730,7 +8730,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -8884,8 +8884,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -8893,10 +8893,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [
@@ -8922,8 +8922,8 @@
       "source_sha256": "0486dac80f4d1f1ef66cdc55134b109c8013b2d2b7f878c7f16c331ab2aba076",
       "source_markup": {
         "fuel": {
-          "title": "Словные пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Word thresholds from definitions",
+          "unit": "raw units",
           "formula": "raw",
           "addr": [
             765321,
@@ -8933,11 +8933,11 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         },
         "vent": {
-          "title": "Байтовые пороги из разметки",
-          "unit": "ед. кода",
+          "title": "Byte thresholds from definitions",
+          "unit": "raw units",
           "formula": "u8",
           "addr": [
             728379,
@@ -8947,7 +8947,7 @@
           ],
           "trust": "unverified",
           "raw_units": true,
-          "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
+          "note": "Physical purpose and scale remain unknown. Raw values are shown without conversion to °C or RPM."
         }
       },
       "fuel_words": [
@@ -9101,8 +9101,8 @@
       "recommended_fuel": {
         "format": "raw_u16le",
         "slot_labels": [
-          "режим 0",
-          "режим 1"
+          "mode 0",
+          "mode 1"
         ],
         "ordered_pairs": [],
         "physical_units_verified": false
@@ -9110,10 +9110,10 @@
       "recommended_vent": {
         "format": "raw_u8",
         "slot_labels": [
-          "снятие флага 1",
-          "установка флага 1",
-          "снятие флага 2",
-          "установка флага 2"
+          "clear flag 1",
+          "set flag 1",
+          "clear flag 2",
+          "set flag 2"
         ],
         "ordered_pairs": [
           [

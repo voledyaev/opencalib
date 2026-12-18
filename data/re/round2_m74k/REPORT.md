@@ -1,81 +1,84 @@
-# M74K: write-set четырёх вызовов между чтениями F4068
+# M74K writes by the four calls between F4068 reads
 
-## Результат
+English · [Русский](REPORT.ru.md)
 
-Тела четырёх прямых CALLS между сравнениями 444F8 и 44742 **не записывают
-F4068** на обоих исследуемых образах. Это результат ограниченного статического
-обхода машинного кода и его pcode, а не исполнения ЭБУ или новой эмуляции.
-Следовательно, неопределённость первого раунда в отношении самих этих
-вызываемых тел закрыта. Отсутствие вмешательства прерываний не установлено.
+## Result
 
-| Место CALLS | Цель I428RF09 | Цель I429RF02 | Записи тела помимо регистров/флагов CPU |
+On both images, the four direct CALLS between comparisons 444F8 and 44742
+**do not write F4068**. A bounded static traversal of machine code and
+p-code settled the round 1 question about the callees themselves. It
+involved no ECU execution or new emulation. Interrupt interference
+remains open.
+
+| CALLS site | I428RF09 target | I429RF02 target | Writes beyond CPU registers and flags |
 |---|---|---|---|
 | 4454E | 4B2BE | 4B26A | SFR FE0C, FE0E, FF0E |
 | 44582 | 3C296 | 3C242 | SFR FE0C, FE0E, FF0E |
-| 446D8 | 4B2BE | 4B26A | То же тело, что при 4454E |
+| 446D8 | 4B2BE | 4B26A | Same body as 4454E |
 | 4473A | 30924 | 30924 | SFR FE0C, FE0E, FF0E |
 
-Все три уникальные цели — листовые интерполяторы: вложенных вызовов и
-вычисляемых переходов в достигнутом CFG нет. Разные адреса данных и осей
-влияют на чтение, но не образуют произвольных адресов записи.
+All three distinct targets are leaf interpolators. The traversed control
+flow graph contains no nested calls or computed branches. Data and axis
+addresses affect reads without creating arbitrary write addresses.
 
-## Что проверено
+## Coverage
 
-Один ограниченный воспроизводимый аудит, с повторным запуском при уточнении
-машинно проверяемого разрешения адресов STORE:
+This reproducible audit was rerun while refining automatic STORE address
+resolution.
 
 ```sh
 python3 -I tools/round2_m74k_writes.py
 ```
 
-Нужны существующий read-only проект `ghidra_work/M74K_followup/audit` и
-Ghidra 12.1.4 по пути, указанному в скрипте. `Round2M74kWrites.java` обходит
-все прямые ветви и fallthrough от трёх корней до RETS, не выбирая ветви по
-инжектированным данным. Жёсткий предел — 1500 инструкций на образ. Проверяется
-SHA-256 импортированного образа; байты каждой выданной инструкции независимо
-сверяются Python-скриптом с соответствующим файлом образа.
+It requires the existing read-only project `ghidra_work/M74K_followup/audit`
+and Ghidra 12.1.4 at the path set by the script. `Round2M74kWrites.java`
+follows every direct branch and fallthrough from three roots to RETS,
+without selecting paths based on injected values. The hard limit is
+1500 instructions per image. The import SHA-256 is checked. Python
+independently verifies each reported instruction against the image file.
 
-| Образ | Достигнутых уникальных инструкций | Явных pcode STORE | Вложенных CALL | Вычисляемых переходов |
+| Image | Distinct instructions reached | Explicit p-code STORE | Nested CALL | Computed branches |
 |---|---:|---:|---:|---:|
 | I428RF09 | 201 | 4 | 0 | 0 |
 | I429RF02 | 193 | 4 | 0 | 0 |
 
-Явные STORE pcode имеют временное выражение адреса, поэтому одного поиска
-константы F4068 в pcode недостаточно. Они разрешены по проверенным машинным
-инструкциям:
+Explicit STORE operations use temporary address expressions. A search
+for the literal F4068 in p-code would miss indirect addresses. The
+verified machine instructions resolve them.
 
-| Образ | Запись FE0C | Запись FE0E |
+| Image | FE0C write | FE0E write |
 |---|---|---|
-| I428RF09, первая цель | 4B354: `mov FE0C,r15` | 4B358: `mov FE0E,r14` |
-| I428RF09, третья цель | 309B2: `mov FE0C,r15` | 309B6: `mov FE0E,r14` |
-| I429RF02, первая цель | 4B2F4: `addc FE0C,r13` | 4B2F0: `add FE0E,r14` |
-| I429RF02, третья цель | 309A6: `addc FE0C,r10` | 309A2: `add FE0E,r13` |
+| I428RF09, first target | 4B354: `mov FE0C,r15` | 4B358: `mov FE0E,r14` |
+| I428RF09, third target | 309B2: `mov FE0C,r15` | 309B6: `mov FE0E,r14` |
+| I429RF02, first target | 4B2F4: `addc FE0C,r13` | 4B2F0: `add FE0E,r14` |
+| I429RF02, third target | 309A6: `addc FE0C,r10` | 309A2: `add FE0E,r13` |
 
-Во второй уникальной цели явных STORE нет. MUL/DIV всех трёх целей имеют
-также прямые pcode memory outputs в FE0C, FE0E и FF0E. Скрипт отклоняет любой
-другой такой адрес и любую иную операцию в STORE. FF0E — регистр управления
-MD; этим адресам SFR нельзя приписывать смысл записи адаптаций в XRAM.
+The second distinct target has no explicit STORE. MUL/DIV operations in
+all three targets also produce direct p-code memory outputs at FE0C,
+FE0E and FF0E. The script rejects any other such address or STORE
+operation. FF0E controls MD. These SFR writes provide no evidence of
+adaptation writes in XRAM.
 
-Выходы общего назначения, арифметические флаги и состояние EXTP здесь не
-заявляются неизменными. Аппаратный стек CALLS/RETS, прерывания, периферия,
-контекст планировщика и полное исполнение вызывающей процедуры не проверялись.
-Обход CFG — консервативный по прямым ветвям: он включает ветки независимо
-от достижимости их условий на работающем двигателе.
+General-purpose outputs, arithmetic flags and EXTP state can change.
+The audit did not cover the CALLS/RETS hardware stack, interrupts,
+peripherals, scheduler context or complete caller execution. Conservative
+traversal included all direct branches regardless of whether their
+conditions are reachable on a running engine.
 
-## Что осталось неизвестным
+## Remaining questions
 
-Два сравнения всё ещё читают F4068 раздельно. Теперь установлено, что четыре
-промежуточных вызываемых тела не являются источниками изменения этой ячейки.
-Из этого не следует неизменность между чтениями при прерываниях. Нельзя
-записывать безусловный вывод `all-zero кривые запрещают контур`.
+Each comparison still reads F4068 separately. Excluding the four callees
+as sources of changes cannot establish stability across interrupts.
+A claim that all-zero curves unconditionally inhibit the loop remains
+unsupported.
 
-Следующий отдельный шаг — определить, какие обработчики прерываний могут
-выполняться между 444F8 и 44742 и есть ли у них запись F4068, включая вызовы
-и указатели. Это не выполненная часть данного раунда. Даже если вмешательство
-будет исключено, полная семантика F40C6, адаптаций и остальные изменения
-исходного набора ДК1 остаются отдельными вопросами.
+A separate step must identify interrupt handlers eligible between 444F8
+and 44742 and check their calls and pointers for writes to F4068. This
+round did not do that. Even if interference is excluded, the full meaning
+of F40C6, adaptations and the remaining original DK1 edits still needs work.
 
-Блокировка ДК1, обязательная КС и продуктовый код сохранены. Новый рецепт не
-создавался. Образы и установка Ghidra не изменялись; анализ выполняется с
-`-readOnly -noanalysis`. Полные листинги и pcode-записи: `I428RF09.txt`,
-`I429RF02.txt`; хеши, счётчики и write-set: одноимённые JSON.
+DK1 remained blocked, checksums mandatory and product code unchanged.
+No new recipe was created. The analysis used `-readOnly -noanalysis` and
+left images and Ghidra unchanged. `I428RF09.txt` and `I429RF02.txt`
+contain complete listings and p-code writes. Their companion JSON files
+contain hashes, counts and write sets.

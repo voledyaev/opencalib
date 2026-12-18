@@ -1,74 +1,28 @@
-# 797. Оси 400 массивов, выбираемых по байтовому селектору
+# 797 axes for 400 arrays selected by a byte
 
-В 40 заводских образах у каждой из 200 индексных площадок установлены
-обе оси и границы обоих вариантов матрицы. Получено **400 разных пар
-(SHA-256, адрес начала значений)**. У 162 из 200 пар двух вариантов
-байты значений совпадают, хотя фактические указатели различны. Нативные
-проверки [указателей на входе lookup](REPORT.md) различают эти случаи.
-В каждом образе десять массивов занимают непересекающиеся диапазоны.
-Их адреса отличаются от каталогизированных таблиц, а также от
-[1248 прямых матриц](../797_grid_axes/REPORT.md) и
-[333 матриц обёрток](../797_wrapper_axes/REPORT.md).
+English · [Русский](GRIDS.ru.md)
 
-| Строки × столбцы | Места вызова | Массивы |
+Across 40 stock images, both axes and bounds are known for both matrix variants at each of 200 indexed sites. There are **400 distinct (SHA-256, value start address) pairs**. At 162 of 200 sites both variants contain identical values despite distinct pointers. Native [lookup entry pointer checks](REPORT.md) distinguish them. Each image contains ten non-overlapping arrays. Their addresses differ from cataloged tables, [1248 direct matrices](../797_grid_axes/REPORT.md) and [333 wrapper matrices](../797_wrapper_axes/REPORT.md).
+
+| Rows × columns | Call sites | Arrays |
 |---|---:|---:|
 | 12×12 | 80 | 160 |
 | 9×7 | 80 | 160 |
 | 8×6 | 40 | 80 |
 
-Каждая ось и каждое значение представлены беззнаковым байтом. Заголовок
-оси содержит её число точек. Сначала из команды загрузки и парной
-команды укладки в стек извлекается адрес каждой Q8-координаты.
-В коде того же образа отыскиваются писатели в эти RAM-слова: каждый
-вызывает конкретный осевой helper с конкретной константной осью и
-сохраняет возврат r4. Для каждого слова все распознанные писатели задают
-один адрес, тип и размер оси. По полным байтам и структуре кода
-сопоставляются все привязки. У всех площадок заголовок оси столбца
-совпадает с указателем на шаг в штатном lookup. Отдельно проверены
-рост точек, границы страницы 16 КиБ и калибровочного окна для каждого
-из двух массивов. [Адреса, формы, писатели, SHA-256 осей и массивов](grids.json).
+Axis points and values are unsigned bytes. Each axis header holds its point count. The load and corresponding stack instruction identify each Q8 coordinate address. Writers to these RAM words in the same image call a specific helper with a constant axis and save the r4 result. All recognized writers for each word agree on axis address, type and size. Complete bytes and code structure are checked for each binding. The column header matches the lookup stride pointer at every site. Both arrays pass increasing point, 16 KiB page and calibration window checks. See [addresses, shapes, writers and axis/array SHA-256 digests](grids.json).
 
-Например, в B120EQ16 вызов 38530 получает строку из F41DE (ось с заголовком
-B0083, 12 точек), столбец из F09D4 (заголовок B84B9, 12 точек). Писатели
-строки вызывают helper 221F6 в 275CC и 276B4. Писатель столбца вызывает
-22022 в 275B0. Селектор 0 выбирает значения B1213..B12A2, селектор 1 —
-B12A3..B1332. Для вызова 3858A ось строк по B84D3 имеет восемь точек,
-ось столбцов и шаг по B84B2 — шесть. Здесь значения начинаются
-по B136D и B139D. Все адреса шестнадцатеричные.
+In B120EQ16 call 38530 reads the row from F41DE (header B0083, 12 points) and column from F09D4 (header B84B9, 12 points). Row writers call 221F6 at 275CC and 276B4. The column writer calls 22022 at 275B0. Selector 0 chooses B1213..B12A2 and selector 1 chooses B12A3..B1332. For call 3858A, the row axis at B84D3 has eight points. The column axis and stride at B84B2 specify six. Values start at B136D and B139D. Addresses are hexadecimal.
 
-## Эмуляция
+## Emulation
 
-На каждом собственном образе и для каждого значения селектора сначала
-исполняется полный писатель селектора с входным байтом 0 или 80h. В
-каждом измерении для обеих осей подготавливаются регистры с собственным
-ROM-адресом, числовым входом и начальным кэшем 0 для ABI с кэшем.
-Исполняется реальный CALLS писателя, осевой helper и штатная команда
-сохранения в RAM. При нескольких эквивалентных писателях для одной оси
-в этом опыте используется первый из сохранённых. Затем выполняются
-штатные загрузки RAM-координат и укладка в стек, индексирование ROM по
-байтовому селектору, загрузка шага и вызов полного двумерного lookup.
-Проверены оба Q8-слова в RAM и стеке, а также результат r4 относительно
-независимого целочисленного расчёта со знаковыми разностями и округлением
-вниз. CALLS и RETS соединены явным программным стеком эмулятора.
+Each image runs the complete selector writer with input byte 0 or 80h for each selector value. Registers for each axis receive the local ROM address, numeric input and initial cache 0 for cached ABIs. The actual writer CALLS, axis helper and RAM store execute. Where equivalent writers exist the first recorded one is used. The runner then executes stock RAM coordinate loads, stack pushes, ROM indexing by selector byte, stride loading and the full two-dimensional lookup. Both Q8 words in RAM and on the stack and the r4 result are checked against independent integer calculations with signed differences and floor rounding. An explicit emulator software stack links CALLS and RETS.
 
-Проверены 36 960 заводских узлов, 29 840 середин ячеек с представимыми
-внутренними значениями обеих осей и 1600 пар крайних входов 0/255.
-Итого **68 400 композиций** и отдельно 1680 контролей процессора move/PSW.
-Числовые входы задаёт проба; чтение реальных датчиков, расписание
-и физическое назначение таблиц не проверялись.
+Tests covered 36 960 factory nodes, 29 840 cell midpoints with representable interior values on both axes and 1600 pairs of extreme inputs 0/255. The **68 400 combined runs** were accompanied by 1680 separate move/PSW processor checks. The probe supplies numeric inputs. Sensor reads, timing and physical table purposes remain unverified.
 
-## Другие записи координат
+## Other coordinate stores
 
-Есть 360 подтверждённых прямых операций записи Q8 по собственным RAM-адресам.
-Консервативный поиск дополнительных выровненных кодировок, описанный
-[в аудите прямых матриц](../797_grid_axes/REPORT.md), оставляет 204 окна,
-относящихся к 20 из 200 площадок. Каждое окно приходится на операнд
-предыдущей четырёхбайтовой инструкции в линейной разметке. В принятом
-кодовом диапазоне не обнаружены выровненные прямые переходы на эти окна
-или подходящий линейный префикс смены страницы. У прочих 180 площадок
-дополнительных кодировок прямой записи этим методом не найдено.
-Последний реальный писатель перед конкретным вызовом, непрямые записи
-и другие runtime-DPP по статическому поиску не устанавливаются.
+There are 360 confirmed direct Q8 writes to local RAM addresses. The conservative search for additional aligned encodings in the [direct matrix audit](../797_grid_axes/REPORT.md) leaves 204 windows affecting 20 of 200 sites. Each falls on an operand of the preceding four-byte instruction in linear decoding. No aligned direct jump to these windows or suitable linear page prefix appeared in the chosen code range. The other 180 sites had no additional direct store encodings under this method. Static searches cannot establish the final writer before a particular call, indirect writes or other runtime DPP values.
 
 ```sh
 uv run python tools/verify_797_selected_grids.py

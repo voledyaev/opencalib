@@ -131,6 +131,59 @@ def inspect_helper(data,loop,kind,reference):
     return result
 
 
+def matrix(reports, *, russian=False):
+    if russian:
+        lines = [
+            "# 797 · матрица покрытия",
+            "",
+            "[English](matrix.md) · Русский · [Отчёт](REPORT.ru.md)",
+            "",
+            "Этапы из `manifest.json` обозначают первые шесть файлов (`previous6`) "
+            "и остальные сорок (`remaining40`).",
+            "",
+            "| Заявленный ID | Этап | Архив | ID в образе | Байты БД | Контрольные суммы "
+            "| Известные фрагменты кода | Группа |",
+        ]
+    else:
+        lines = [
+            "# 797 · coverage matrix",
+            "",
+            "English · [Русский](matrix.ru.md) · [Report](REPORT.md)",
+            "",
+            "The phases in `manifest.json` identify the first six files (`previous6`) "
+            "and the remaining forty (`remaining40`).",
+            "",
+            "| Declared ID | Phase | Package | ID in image | DB bytes | Checksums "
+            "| Known anchors | Group |",
+        ]
+    lines.append("|---|---|---|---|---:|---|---|---|")
+    for row in reports:
+        primary = row["primary"]
+        checksum = "неизвестно" if russian else "unknown"
+        if primary:
+            checksum = f"{primary['stored_matches']}/{primary['record_count']}"
+            missing = primary["missing"]
+            if missing:
+                checksum += f" (нет данных для {missing})" if russian else f" ({missing} missing)"
+        slot = row["observed_software_slot"]
+        if row["declared_identifier_found"]:
+            identity = "да" if russian else "yes"
+            if slot and slot != row["software"]:
+                identity += f" (основной ID {slot})" if russian else f" (primary ID {slot})"
+        elif row["software"] == "33XCO305":
+            identity = "непроверенный псевдоним B120ER17" if russian else "unverified alias B120ER17"
+        else:
+            identity = "не подтверждён" if russian else "unverified"
+        package = "CRC и SHA совпали" if russian else "CRC and SHA match"
+        anchors = ",".join(row["matching_known_code_anchors"]) or "—"
+        group = primary["anchor_group_key"][:12] if primary else "—"
+        lines.append(
+            f"| {row['software']} | {row['phase']} | {package} | {identity} "
+            f"| {row['markup_matched']}/{row['markup_total']} | {checksum} | {anchors} | {group} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main():
     manifest=json.loads((OUT/'manifest.json').read_text());db=json.loads((ROOT/'data/markup.json').read_text())
     declared={sw for sw,entry in db.items()if sw!='_meta'and entry.get('type')=='797+'}
@@ -231,12 +284,8 @@ def main():
                                prior_native_images=[name for name in names if next(row for row in manifest['entries']if row['software']==name)['phase']=='previous6'],
                                new_native_executed=False))
     (OUT/'groups.json').write_text(json.dumps(group_rows,indent=2)+'\n')
-    lines=['| ID | Phase | Package | ID | DB bytes | Checksum | Known anchors | Group |','|---|---|---|---|---:|---|---|---|']
-    for row in reports:
-        primary=row['primary'];cs='unknown'if not primary else f"{primary['stored_matches']}/{primary['record_count']}"+(f"; {primary['missing']} missing"if primary['missing']else'')
-        identity=('yes; duplicate slot '+row['observed_software_slot']if row['declared_identifier_found']and row['observed_software_slot']and row['observed_software_slot']!=row['software']else'yes')if row['declared_identifier_found']else('unverified alias B120ER17'if row['software']=='33XCO305'else'unverified')
-        lines.append(f"| {row['software']} | {row['phase']} | CRC+SHA ok | {identity} | {row['markup_matched']}/{row['markup_total']} | {cs} | {','.join(row['matching_known_code_anchors'])or'—'} | {primary['anchor_group_key'][:12]if primary else'—'} |")
-    (OUT/'matrix.md').write_text('\n'.join(lines)+'\n')
+    (OUT/'matrix.md').write_text(matrix(reports), encoding='utf-8')
+    (OUT/'matrix.ru.md').write_text(matrix(reports, russian=True), encoding='utf-8')
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':

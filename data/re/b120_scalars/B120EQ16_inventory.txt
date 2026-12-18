@@ -17,7 +17,7 @@ COUNTER threshold_BAD88 source_IRAM_F8A2 strictly_greater_sets_after_counter_lim
 SELECTED mode0_BAD86 mode1_BAD88 u16_to_XRAM_0A80 request_FD14_11_requires_IRAM_F8A2_above_saturating_sum_selected_plus_BAD84 PASS
 ALIAS alternate_DPP0_reads_alternate_physical_ROM_not_BAD86_BAD88 PASS
 RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
-=== 03c884  функция: -
+=== 03c884  function: -
 03c884  f3f81d83   movb RL4,0x831d
 03c888  d7402c00   extp 0x2c, #0x1
 03c88c  43f8391d   cmpb RL4,0x1d39
@@ -53,7 +53,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 03c8f2  0d20       jmpr cc_UC,0x03c934
 03c8f4  e7f8f700   movb RL4,#0xf7
 03c8f8  65f8d882   andb 0x82d8,RL4
-=== 03c9d0  функция: -
+=== 03c9d0  function: -
 03c9d0  f3f81d83   movb RL4,0x831d
 03c9d4  d7402c00   extp 0x2c, #0x1
 03c9d8  43f83a1d   cmpb RL4,0x1d3a
@@ -87,7 +87,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 03ca30  3d06       jmpr cc_NE,0x03ca3e
 03ca32  f2f478b0   mov r4,0xb078
 03ca36  8af40200   jb r4.0x0,0x03ca3e
-=== 09d27e  функция: -
+=== 09d27e  function: -
 09d27e  ea000cd3   jmpa cc_UC,0x09d30c
 09d282  f2f4a2f8   mov r4,0xf8a2
 09d286  42f4882d   cmp r4,0x2d88
@@ -136,7 +136,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 09d310  f2fd842d   mov r13,0x2d84
 09d314  da02dc0f   calls 0x020fdc
 09d318  42f4a2f8   cmp r4,0xf8a2
-=== 045aa0  функция: -
+=== 045aa0  function: -
 045aa0  f0c4       mov r12,r4
 045aa2  f2fda2f8   mov r13,0xf8a2
 045aa6  f2fe862d   mov r14,0x2d86
@@ -157,7 +157,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 045ad8  7c24       shr r4,#0x2
 045ada  f7f83283   movb 0x8332,RL4
 045ade  d7403d00   extp 0x3d, #0x1
-=== 021530  функция: -
+=== 021530  function: -
 021530  1bcd       mulu r12,r13
 021532  7bee       divlu r14
 021534  4d03       jmpr cc_V,0x02153c
@@ -166,7 +166,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 02153c  e6f4ffff   mov r4,#0xffff
 021540  db00       rets
 021542  f05d       mov r5,r13
-=== 020fdc  функция: -
+=== 020fdc  function: -
 020fdc  f04c       mov r4,r12
 020fde  004d       add r4,r13
 020fe0  8d01       jmpr cc_C,0x020fe4
@@ -183,7 +183,7 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 020ffa  f04d       mov r4,r13
 020ffc  6d06       jmpr cc_N,0x02100a
 020ffe  004c       add r4,r12
-=== 09d30c  функция: -
+=== 09d30c  function: -
 09d30c  f2fc808a   mov r12,0x8a80
 09d310  f2fd842d   mov r13,0x2d84
 09d314  da02dc0f   calls 0x020fdc
@@ -214,18 +214,18 @@ RESULT cases=476 fan=360 counter=48 selected=64 aliases=4 PASS
 09d364  da024011   calls 0x021140
 09d368  f6f4788a   mov 0x8a78,r4
 09d36c  4840       cmp r4,#0x0
-=== 0435c6  функция: -
+=== 0435c6  function: -
 0435c6  7c84       shr r4,#0x8
 0435c8  f7f81d83   movb 0x831d,RL4
 0435cc  f2f41692   mov r4,0x9216
 0435d0  66f40001   and r4,#0x100
-=== 043642  функция: -
+=== 043642  function: -
 043642  d7403d00   extp 0x3d, #0x1
 043646  f3f8f500   movb RL4,0xf5
 04364a  f7f81d83   movb 0x831d,RL4
 04364e  8a2f1100   jb 0xfd5e.0x0,0x043674
 043652  9a320700   jnb 0xfd64.0x0,0x043664
-=== 0a8d8e  функция: -
+=== 0a8d8e  function: -
 0a8d8e  d7403d00   extp 0x3d, #0x1
 0a8d92  f3f8f300   movb RL4,0xf3
 0a8d96  f7f81d83   movb 0x831d,RL4

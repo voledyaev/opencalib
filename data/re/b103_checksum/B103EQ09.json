@@ -373,7 +373,7 @@
   "emulation_executed": false,
   "hardware_executed": false,
   "observations": [
-    "=== 87020a  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 87020a  function: -",
     "87020a  f2f11a9c   mov r1,0x9c1a",
     "87020e  f2f21c9c   mov r2,0x9c1c",
     "870212  f2f3209c   mov r3,0x9c20",
@@ -488,7 +488,7 @@
     "87033e  f6f4269c   mov 0x9c26,r4",
     "870342  f6f5289c   mov 0x9c28,r5",
     "870346  db00       rets",
-    "=== 87000a  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 87000a  function: -",
     "87000a  8890       mov [-r0],r9",
     "87000c  8860       mov [-r0],r6",
     "87000e  2802       sub r0,#0x2",
@@ -632,7 +632,7 @@
     "8701be  b840       mov [r0],r4",
     "8701c0  a850       mov r5,[r0]",
     "8701c2  1af52020   bfldh r5,#0x20,#0x20",
-    "=== 82e56e  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 82e56e  function: -",
     "82e56e  c6000402   scxt 0xfe00,#0x204",
     "82e572  c602e000   scxt 0xfe04,#0xe0",
     "82e576  ec07       push 0xfe0e"

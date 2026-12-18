@@ -1,10 +1,26 @@
-# Выбор одного из 16 байтов по старшей части Q8
+# Selecting one of 16 bytes by the high byte of Q8
 
-Все 26 структурных совпадений в 17 заводских образах класса high_byte_index из [реестра вызовов](CANDIDATE_CALLS.md) в проверенном штатном потоке используются как одномерные массивы из 16 достижимых байтов. Первые два байта, похожие на размеры матрицы, возвращаются как значения элементов с индексами 0 и 1. Узлы оси лежат отдельно.
+English · [Русский](HIGH_BYTE_INDEX.ru.md)
 
-В B105DQ09 обе подготовки, 0x277B6 и 0x99AFA, читают байт по логическому адресу 0xF8A0. Процедура 0x21EFA использует ось из 16 узлов по 0xB00B2 (10, 20, …, 160). По адресам 0x277C6 и 0x99B0A начинаются инструкции EXTP перед записью результата в рабочее слово 0xF41E2. Вызов 0xA3A74 передаёт этот Q8 и начало массива 0xB1009 в 0x23848. При входах 0…10 возвращается первый байт 3, при 20 — второй байт 4. Входы от 160 до 255 выбирают последний байт по 0xB1018. Внутри интервала координата содержит дробную часть, а при чтении значения используется целая часть.
+All 26 structural matches in the high_byte_index class from the [call
+inventory](CANDIDATE_CALLS.md), across 17 factory images, serve as one-dimensional arrays of 16
+reachable bytes in the verified stock flow. The first two bytes resemble matrix dimensions but
+are returned as values at indices 0 and 1. Axis nodes are stored separately.
 
-Для каждого из 26 массивов в Ghidra 12.1.4 исполнены обе реальные последовательности записи Q8 и последовательность чтения, по всем 256 значениям их исходного байта. Сверяются полное слово Q8 с расчётом по узлам своего образа, фактический единственный адрес и ширина чтения в калибровочной ROM и возвращённый байт. Всего 13 312 сочетаний. Различия осей между SHA учитываются. Доказательство относится к двум найденным производителям Q8 и указанному потребителю. Соседние байты и возможные внешние записи в ту же RAM не определяют длину для этого потока. Адреса, узлы и SHA средств воспроизведения сохранены в [отчёте по образам](high_byte_index.json).
+In B105DQ09 both preparation sites 0x277B6 and 0x99AFA read a byte at logical address 0xF8A0.
+Routine 0x21EFA uses a 16-node axis at 0xB00B2 (10, 20, …, 160). EXTP instructions starting at
+0x277C6 and 0x99B0A precede the result write to working word 0xF41E2. Call 0xA3A74 passes this
+Q8 and array start 0xB1009 to 0x23848. Inputs 0…10 return the first byte 3 and input 20 returns
+the second byte 4. Inputs from 160 to 255 select the last byte at 0xB1018. Inside an interval
+the coordinate includes a fraction. The value read uses the integer part.
+
+For each of the 26 arrays, Ghidra 12.1.4 executed both actual Q8 write sequences and the read
+sequence for all 256 source byte values. Checks cover the full Q8 word against a calculation
+from that image's nodes, the single actual read address and width in calibration ROM, and the
+returned byte. The 13 312 combinations account for axis differences across SHAs. Evidence
+applies to the two identified Q8 producers and the specified consumer. Adjacent bytes and
+possible external writes to the same RAM do not determine the length for this flow. The
+[per-image report](high_byte_index.json) records addresses, nodes and reproduction tool SHAs.
 
 ```sh
 uv run python tools/verify_797_high_byte_index.py --headless "$GHIDRA_HOME/support/analyzeHeadless"

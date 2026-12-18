@@ -1,53 +1,54 @@
-# M74K I428RF09 / I429RF02: один раунд аудита паритета
+# M74K I428RF09 and I429RF02 feature parity audit, round 1
 
-## Граница результата
+English · [Русский](REPORT.ru.md)
 
-Это ограниченный доказательный аудит текущих исходников, локальных образов
-и сохранённых результатов. Новых исполнений прошивки, стенда или двигателя
-в этом раунде нет. Образы, разметка, src и установка Ghidra не менялись.
-Паритет ниже сравнивается с исследованным M74 I444GI04; свойства одного
-исследованного M74 нельзя автоматически распространять на все M74.
+## Scope
 
-| Возможность редактора | M74 I444GI04 | Оба M74K | Уровень подтверждения M74K |
+This bounded review used the source, local images and saved results
+available at the time. It involved no new firmware execution, bench or
+engine tests. Images, definitions, src and Ghidra stayed unchanged.
+The comparison uses the studied M74 I444GI04 only. Its behavior cannot
+be generalized to all M74 software.
+
+| Editor feature at the time | M74 I444GI04 | Both M74K versions | M74K evidence |
 |---|---|---|---|
-| Опознание и статус доверия | Есть | Есть; обе записи checked | Побайтовая сверка и КС; checked не означает стенд |
-| Проверка/пересчёт КС и save | Есть | Есть | Алгоритм извлечён из кода, значения сверены с образами/таблицей; аппаратной проверки этого раунда нет |
-| Набор ДК2 | Доступен | Доступен, 13 правок | Предыдущий byte pipeline passed; отдельные битовые потребители разобраны, полного функционального доказательства нет |
-| Набор ДК1 | Доступен | Заблокирован | Текущий план отклоняется; исправленного пользовательского рецепта нет |
-| Набор пропусков | Доступен | Доступен, 9 правок | Предыдущий byte pipeline passed; полного эффекта на ЭБУ не доказано |
-| Набор адсорбера | Доступен | Доступен, 61 правка | Предыдущий byte pipeline passed; найден альтернативный выход по FD3C.6, полное отключение не доказано |
-| Пороги отсечки | Два разных механизма | Два порога одного FD6E.1: 6188/6178 | Роли подтверждены кодом; независимое доказательство об/мин отсутствует |
-| Пороги вентилятора | Есть | 101/98 по формуле разметки | Гистерезис FDA6.11 подтверждён кодом; °C+40 независимо не выведен |
-| Мониторы DTC: список/правка | Есть | Есть | Кодовая раскладка ST10 поддержана; отключение монитора не доказывает отключение функции |
-| Произвольные байтовые правки | Есть | Есть | Общий движок со сверкой и атомарностью; семантика определяется отдельно |
-| Каталог карт | 212 у I444GI04 | Пользовательского каталога нет | Несколько RE-дескрипторов и интерполяторов не равны готовому каталогу |
-| Паспорт/VIN | Реализован с проверкой layout | Не поддержан данным layout | Модуль требует EEPROM-область до D0000, локальные M74K имеют 90000 байт; перенос формата не установлен |
+| Identification and trust | Available | Both checked | Bytes and checksum matched. No bench confirmation implied |
+| Checksum verification, correction and save | Available | Available | Algorithm derived from code, values checked against images and table. No hardware test this round |
+| DK2 set | Available | Available, 13 edits | Earlier byte checks passed. Some bit consumers analyzed, full effect unproven |
+| DK1 set | Available | Blocked | Planner rejects the set. No corrected user recipe |
+| Misfire set | Available | Available, 9 edits | Earlier byte checks passed. Full ECU effect unproven |
+| Canister purge set | Available | Available, 61 edits | Earlier byte checks passed. An alternative FD3C.6 output leaves complete deactivation unproven |
+| Cutoff thresholds | Two different mechanisms | Two thresholds for FD6E.1, 6188/6178 | Roles confirmed by code, RPM scale lacks independent proof |
+| Fan thresholds | Available | 101/98 by definition formula | Code confirms FDA6.11 hysteresis. The °C+40 scale lacks independent derivation |
+| DTC monitor listing and editing | Available | Available | ST10 code layout supported. Disabling a monitor cannot establish that a function is off |
+| Arbitrary byte edits | Available | Available | Shared atomic engine with expected-byte checks. Each effect needs separate analysis |
+| Map catalog | 212 for I444GI04 | No user catalog in this round | Several recovered descriptors and interpolators alone do not constitute a catalog |
+| ECU identity records and VIN | Layout checked | Layout unsupported | Module requires EEPROM up to D0000. Local M74K images contain 90000 bytes. Format compatibility unknown |
 
-Предыдущий `data/re/existing_sets/audit.json` проверяет применение, сохранение
-с КС, повторное открытие и атомарный отказ для трёх доступных наборов каждого
-M74K. Это целостность байтового пути, а не доказательство функционального
-паритета с M74. Он не запускался заново в этом раунде.
+The earlier `data/re/existing_sets/audit.json` covers application, saving
+with checksum correction, reopening and atomic refusal for the three
+available sets on each M74K. It establishes byte handling only. This round
+did not rerun it or establish functional parity with M74.
 
-## Выбранный вопрос ДК1: одно ли значение F4068 видят оба сравнения?
+## Do both DK1 comparisons see the same F4068 value?
 
-`python3 -I tools/round1_m74k_audit.py` успешно сверил оба текущих образа
-по SHA-256 с сохранёнными пробами. На каждом сверены 241 последовательная
-инструкция диапазона 444F4…447F3 без разрывов существующего листинга.
-Для I429RF02 отдельно проверены четыре смещения дескрипторов на -54h и
-фактические цели CALLS; остальные машинные байты совпадают с листингом
-I428RF09. Это статическая сверка, не повторное исполнение этих инструкций.
+`python3 -I tools/round1_m74k_audit.py` matched the SHA-256 of both images
+to the saved probes. It checked 241 consecutive instructions per image
+across 444F4…447F3 without gaps in the existing listing. On I429RF02
+it separately verified four descriptor offsets relocated by -54h and
+the actual CALLS targets. The other machine bytes match the I428RF09
+listing. These instructions were compared statically.
 
-Ключевое ограничение композиции подтверждается точными адресами: первое
-сравнение читает F4068 в 444F8, второе повторно читает его в 44742.
-Обозначив прочитанные значения L1 и L2, необходимые условия от двух кривых:
+The first comparison at 444F8 reads F4068. The second at 44742 reads it
+again. Calling these values L1 and L2, the two curves require
 
 ```text
 L1 <= first_curve
 L2 > second_curve
 ```
 
-Только при L1=L2 получается известное окно
-`second_curve < F4068 <= first_curve`. Между чтениями четыре прямых вызова:
+Only L1=L2 yields the familiar window `second_curve < F4068 <= first_curve`.
+Four direct calls intervene.
 
 | CALLS | I428RF09 | I429RF02 |
 |---|---|---|
@@ -56,35 +57,34 @@ L2 > second_curve
 | 446D8 | 4B2BE | 4B26A |
 | 4473A | 30924 | 30924 |
 
-Сохранённая проба `ProbeAdaptation.java` переносит PC между участками,
-инжектирует выходы кривых и сохраняет F4068 неизменным. Поэтому ни она,
-ни этот аудит не доказывают отсутствие записи из вложенных вызовов или
-прерывания между чтениями. Это не утверждение, что такая запись происходит.
+The archived `ProbeAdaptation.java` moves the PC between sections, injects
+curve outputs and holds F4068 constant. Neither the probe nor this audit
+excludes writes by nested calls or interrupts between reads. Neither
+demonstrates that such writes actually occur.
 
-При полностью нулевых кривых L1=0,L2=1 удовлетворяют только этим двум
-неравенствам: это логический контроль границы вывода, не достижимое состояние
-ЭБУ и не новая эмуляция прошивки. Даже исключив этот разрыв, остаются остальные
-условия FD04.1 и отдельные потребители F40C6/адаптаций.
+With both curves all zero, L1=0,L2=1 satisfies these two inequalities
+alone. This logical example limits the conclusion. It establishes no
+reachable ECU state and involved no new emulation. Even with interference
+excluded, the other FD04.1 conditions and the separate F40C6 and
+adaptation consumers remain open.
 
-Для существующего рецепта сохранённая исполненная кривая даёт 2560 при
-входе 125; при второй кривой 0 и неизменном F4068=1 оба условия проходят.
-Это повторно сверено с JSON прошлой пробы, а не новый аппаратный результат.
-Повторять доказательство повреждения оси для этого вывода не требуется.
+For the existing recipe, the saved curve execution returns 2560 at input
+125. A second curve of 0 and constant F4068=1 pass both conditions.
+This was rechecked against the earlier probe JSON. It required neither
+a new hardware result nor another demonstration of axis damage.
 
-## Точный следующий шаг и интеграция
+## Follow-up and integration
 
-Следующая отдельная работа: закрыть write-set четырёх перечисленных CALLS,
-включая их вложенные вызовы и адресацию указателей, относительно F4068;
-после этого отдельно установить возможность записи из обработчиков прерываний
-между 444F8 и 44742. До проверки обоих источников вмешательства заключение
-о несовместимости нулевых порогов сохраняет явное условие L1=L2.
+Determine whether the four CALLS, including nested calls and pointer
+accesses, can write F4068. Separately check interrupt handlers that could
+run between 444F8 and 44742. Until both sources of interference are
+excluded, the claim that zero thresholds are incompatible requires L1=L2.
 
-В продукте сохранить блокировку ДК1 и обязательную КС. Не добавлять all-zero
-контроль как пользовательский рецепт. Три доступных набора показывать как
-побайтово проверенные, без обозначения полного функционального паритета.
-Сохранить специальные подписи двух порогов отсечки M74K; не переносить на них
-семантику мягкого регулятора M74. Каталог карт и паспорт учитывать отдельными
-незакрытыми функциями, несмотря на успех низкоуровневых RE-проб.
+Keep DK1 blocked and checksum correction mandatory. Keep the all-zero
+control out of user recipes. Describe the three available sets as checked
+against bytes only. Retain the specific M74K cutoff labels without assuming
+M74 soft regulator semantics. The map catalog and ECU identification
+records were separate outstanding features despite successful low-level probes.
 
-Артефакт `audit.json` содержит хеши, адреса вызовов, различия дескрипторов,
-статусы наборов и явные флаги отсутствия аппаратного исполнения.
+`audit.json` records hashes, call addresses, descriptor differences, set
+status and explicit flags for the absence of hardware execution.

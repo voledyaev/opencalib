@@ -1,172 +1,99 @@
-# М74к: исполнение кривой ДК1 и битовых переключателей
+# M74K · Execution of the DK1 curve and bit switches
 
-Продолжение трассировки: [разрешение регулятора и коэффициент F40C4](m74k_permission.md).
+English · [Русский](m74k_dk1_followup.ru.md)
 
-Проверено 2026-10-21 на `I428RF09` и `I429RF02`. Результаты находятся в
-`data/re/m74k_dk1_followup/`, запуск — `tools/verify_m74k_followup.py`.
-Перед исполнением SHA-256 всей памяти импортированного образа сверяется с
-локальным `.bin`; также проверяется язык `C166:LE:16:default`.
+Continue with [controller enable conditions and coefficient F40C4](m74k_permission.md).
 
-На каждом образе прошли 1048 сценариев: 8 проверок BMOV/BMOVN, 8 проверок
-реальных диагностических веток, 8 проверок выхода сигнального переключателя,
-1024 прогона интерполятора. Это изолированное исполнение машинных инструкций
-через pcode Ghidra. Двигатель, АЦП, планировщик и периферия не моделируются;
-правильность всего набора на реальном ЭБУ этим не доказана.
+Tests ran on 2026-10-21 with `I428RF09` and `I429RF02`. Results are in `data/re/m74k_dk1_followup/`. Run `tools/verify_m74k_followup.py` to reproduce them. Before execution the runner verifies SHA-256, compares all imported image memory with the local `.bin` and checks the `C166:LE:16:default` language.
 
-## Ошибка модели BMOV/BMOVN
+Each image had 1048 cases covering 8 BMOV/BMOVN tests, 8 diagnostic branch tests, 8 signal switch outputs and 1024 interpolator runs. The tests execute isolated machine instructions via Ghidra p-code. They omit the engine, ADC, scheduler and peripherals. The full set remains unverified on a physical ECU.
 
-В установленном модуле C166 флаги N/Z рассчитывались по прежнему биту
-назначения. По руководству Siemens они зависят от исходного бита, в том
-числе у BMOVN до инверсии. Источник:
-[C166 Instruction Set Manual v1.2, страницы 45–46](https://docs.rs-online.com/da93/0900766b8002e07f.pdf#page=45).
+## BMOV/BMOVN model error
 
-Проверены обе инструкции на всех четырёх сочетаниях исходного и прежнего
-битов. Проверяется также результат переноса и сохранность остальных битов.
-До патча — 4/8, после — 8/8; исходный провальный результат сохранён как
-`module_before_patch.txt`. Исправление — `tools/ghidra/c166-bitmove.patch`.
-Оно применено к установленному модулю, SLEIGH перекомпилирован; повторные
-проверки выполнены в новых процессах Ghidra.
+In the installed module C166, the N/Z flags were calculated from the previous destination bit. According to the Siemens manual, they depend on the source bit, including that of BMOVN before the inversion. Source: [C166 Instruction Set Manual v1.2, pages 45–46](https://docs.rs-online.com/da93/0900766b8002e07f.pdf#page=45).
 
-Без исправления нельзя доверять pcode-ветвлению сразу после BMOV/BMOVN.
-Текст инструкции и сами байты прошивки от этого патча не меняются.
+Both instructions are tested on all four combinations of the source bit and previous destination bit. The result of the transfer and preservation of all other bits are also checked. The patch raised the pass count from 4/8 to 8/8. The initial failure is saved as `module_before_patch.txt`. Correction is `tools/ghidra/c166-bitmove.patch`. It is applied to the installed module, SLEIGH is recompiled. The retests are performed in the new Ghidra processes.
 
-## Три кривые набора ДК1
+Without a fix, you cannot trust the p-code branch immediately after BMOV/BMOVN. The text of the instructions and the bytes of the firmware themselves do not change from this patch.
 
-| Данные | Формат | Сток | После исходного набора |
+## Three curves of the DK1 set
+
+| Cell data | Format | Stock | After applying the original set |
 |---|---|---|---|
-| `0x71978` | 8×u16, ось u8 `0x7196F` | восемь значений 2700 | `0,0,0,0,0,0,2560,0` |
-| `0x719A8` | 8×u16, ось u16 | восемь значений 420 | все нули |
-| `0x72914` | 10×u8, ось u16 | `129,129,153,153,153,153,153,115,97,97` | все нули |
+| `0x71978` | 8×u16, axis u8 `0x7196F` | eight values of 2700 | `0,0,0,0,0,0,2560,0` |
+| `0x719A8` | 8×u16, axis u16 | eight values of 420 | zeros |
+| `0x72914` | 10×u8, axis u16 | `129,129,153,153,153,153,153,115,97,97` | zeros |
 
-Форматы выведены из загрузки дескрипторов и кода соответствующих
-интерполяторов. `tools/audit_st10_sets.py` теперь различает все три формата
-и показывает не только правки осей, но и итоговые значения кривых.
+The formats are derived from the loading of the descriptors and the code of the respective interpolators. `tools/audit_st10_sets.py` now distinguishes between all three formats and shows not only the axes, but also the final values of the curves.
 
-У первой кривой обнуляются **15 из 16 байтов**. Старший байт седьмой точки
-`0x71985 = 0x0A` не меняется, младший `0x71984` становится нулём, поэтому
-остается `0x0A00 = 2560`. Одновременно набор изменяет `0x71971`, узел оси,
-с 41 на 0. Это две разные особенности разметки.
+The original set clears **15 of the 16 bytes** in the first curve. The high byte of the seventh point `0x71985 = 0x0A` does not change, the low `0x71984` becomes zero, so `0x0A00 = 2560` remains. Simultaneously, the set changes `0x71971`, the axis node, from 41 to 0. These are two separate effects of the definition.
 
-## Исполнение первой кривой на всём диапазоне u8
+## Execution of the first curve across the entire u8 range
 
-Запущен сам интерполятор `0x4B2BE` / `0x4B26A`, дескриптор
-`0x3FFB8` / `0x3FF64`. Для каждого из 256 входов проверены четыре варианта:
+The probe ran the actual `0x4B2BE`/`0x4B26A` interpolator with descriptor `0x3FFB8`/`0x3FF64`. It tested four variants for each of the 256 inputs.
 
-| Вариант | Ось | Данные | Результат |
+| Variant | Axis | Data | Result |
 |---|---|---|---|
-| Сток | штатная | штатные | 2700 для всех входов |
-| Исходный набор | узел 41→0 | 15 байтов обнулены | максимум 2560 при входе 125 |
-| Исправить только ось | штатная | те же 15 байтов обнулены | результат совпадает с исходным набором на всех 256 входах |
-| Обнулить все данные кривой | штатная | все 16 байтов обнулены | 0 для всех входов |
+| Stock | stock | stock | 2700 for every input |
+| Original set | node 41→0 | 15 bytes cleared | maximum 2560 at input 125 |
+| Restore axis only | stock | same 15 bytes cleared | same as the original set for all 256 inputs |
+| Clear all curve data | stock | all 16 bytes cleared | 0 for every input |
 
-Для варианта с исправленной осью все результаты также сверены с независимой
-целочисленной линейной интерполяцией. Например, при входе 139 получается
-170, а при 125 — 2560. Исправление только оси не убирает оставшийся пик.
+For the corrected axis variant, all results are also checked against an independent integer linear interpolation. For example, 139 yields 170 and 125 yields 2560. Correcting the axis alone does not remove the remaining peak.
 
-**Уточнение нарушения оси:** порядок узлов исходным набором действительно
-нарушается, но в этой конкретной кривой это не изменило результат относительно
-варианта с восстановленной осью на проверенном полном диапазоне u8. Поэтому
-нельзя приписывать изменению оси измеренные последствия для двигателя.
-Пик обусловлен оставшимся байтом данных.
+**Axis order.** The original set breaks the ordering of the nodes. Restoring the axis gave identical results across the entire u8 range for this curve. These tests provide no basis for attributing measured engine effects to the axis change. The remaining data byte causes the peak.
 
-Вариант с полным обнулением — исследовательский контроль, а не новый
-пользовательский набор. Его влияние на основной лямбда-контур и остальные
-правки ДК1 ещё не доказаны. Запрет применения исходного набора сохранён;
-исходник разметки и рецепты в приложении не заменялись новым вариантом.
+The all-zero variant is an experimental control only. Its effect on the main lambda loop and the other DK1 changes remains unverified. The original set remains blocked. The experiment left the source definition and application recipes unchanged.
 
-В эмуляторе адреса под EXTP разрешаются по фактически исполненным
-инструкциям; обращения к MDH/MDL разрешены как прямые SFR при отображении
-DPP3=3. Другие обращения без установленного EXTP отвергаются, а не
-подменяются нулями. Неизвестная инструкция, ошибка модели или превышение
-лимита шагов прерывают проверку.
+The emulator resolves EXTP addresses from the instructions actually executed. It allows direct SFR access to MDH/MDL when DPP3=3 and rejects other unqualified accesses without substituting zero. An unknown instruction, model error or step limit stops the check.
 
-## `0x77304`: диагностические ветки, а не доказательство отключения регулятора
+## Diagnostic branches at `0x77304`
 
-В коде каждого образа найдены две последовательности загрузки этого байта,
-BMOV и JMPA NN. При нулевом исходном бите переход обходит большой участок
-проверок. Хвост каждого участка обновляет слово состояния `0xF0440`.
-База массива состояний `0xF0400` извлечена из диспетчера; это индекс 32,
-его таблицы дают **P0130, P0131, P0132, P0134**.
+Each image contains two sequences that load the byte and execute BMOV and JMPA NN. A zero source bit skips a large block of checks. The end of each block updates state word `0xF0440`. The dispatcher supplies state array base `0xF0400`. This places the word at index 32, mapped to **P0130, P0131, P0132, P0134**.
 
-| ПО | Переключатели | Цели обхода |
+| Software | Switches | Bypass targets |
 |---|---|---|
 | I428RF09 | `0x48A8E`, `0x4B3AE` | `0x4931C`, `0x4BC94` |
 | I429RF02 | `0x48A3A`, `0x4B34A` | `0x492C8`, `0x4BC30` |
 
-На каждой ветке исполнены реальные BMOV/JMPA для исходного бита 0/1 и
-обоих прежних состояний назначения. Вход инжектируется в r1 после загрузки
-байта, чтобы изолировать проверяемую пару инструкций. Исходный бит определяет
-переход независимо от прежнего состояния r8.
+Each branch executes real BMOV/JMPA for the original 0/1 bit and both previous destination states. The input is injected into r1 after the byte is loaded to isolate the testable pair of instructions. The initial bit determines the transition regardless of the previous state of r8.
 
-Таким образом, на этих двух участках установлено управление диагностическими
-проверками. Это не подтверждение, что запись 0 по `0x77304` сама по себе
-отключает основной лямбда-регулятор или всё обучение адаптаций. Другие пути
-влияния этого байта в данной работе не исключались.
+These sites control diagnostic checks. The tests do not establish whether writing 0 to `0x77304` alone disables the main lambda controller or all adaptive learning. Other effects of this byte remain possible.
 
-## `0x7722C`: общий эффект значений 0 и 2 на найденный выход
+## Values 0 and 2 at `0x7722C` produce the same observed output
 
-Исполнен участок `0x2A45C–0x2A473` / `0x2A418–0x2A42F`.
-Бит 0 выбирает между записью r13 и записью нуля в RAM `0xF428A`.
-Источник инжектирован в r7 после чтения байта; r13=0x1234 — контрольное
-значение, а не измерение датчика.
+Executed section `0x2A45C–0x2A473` / `0x2A418–0x2A42F`. Bit 0 chooses between writing r13 and writing zero in RAM `0xF428A`. The source is injected into r7 after reading the byte. r13=0x1234 is a reference value, not a sensor measurement.
 
-| Байт | Выход `F428A` |
+| byte | Output `F428A` |
 |---:|---:|
-| FF (сток) | 1234 |
-| 02 (набор ДК2) | 0000 |
-| 00 (набор ДК1) | 0000 |
-| 01 (контроль) | 1234 |
+| FF (stock) | 1234 |
+| 02 (set DK2) | 0000 |
+| 00 (set DK1) | 0000 |
+| 01 (Control) | 1234 |
 
-Проверены оба прежних состояния бита назначения BMOV. Различия битов 1…7
-не влияют на этот конкретный выбор. Вывод относится к найденному участку:
-полное назначение битов и независимость остальных потребителей ещё не
-установлены. Не следует переносить на М74к смысл маски из другой прошивки.
+Both previous states of the BMOV destination bit have been checked. Differences in bits 1…7 do not affect this particular choice. The conclusion relates to the found site: the full purpose of bits and the independence of other consumers have not yet been established. You should not transfer to M74k the meaning of the mask from another firmware.
 
-## Адсорбер: полный участок и альтернативный источник выхода
+## Complete canister purge listing and alternative output source
 
-В отдельный проект `ghidra_work/M74K_followup/audit` заново импортированы
-оба неизменённых образа без автоанализа. В свежем импорте участок с
-`0x4BFFE`, который не декодировался в прежнем проекте I428RF09, разбирается.
-Точная причина различий сохранённого контекста старого проекта не установлена.
-Это не отсутствующий код и не доказательство неправильных байтов прошивки.
+Both unchanged images were re-imported without autoanalysis into `ghidra_work/M74K_followup/audit`. Fresh imports disassembled the section starting at `0x4BFFE` that the earlier I428RF09 project could not decode. The cause of the difference in the earlier project's saved context remains unknown. This discrepancy alone indicates neither missing code nor faulty firmware bytes.
 
-Сохранены по 209 последовательных инструкций от `0x4BE78` / `0x4BE14`
-до RETS, с проверкой всех машинных байтов: `*_purge.txt`. В этой процедуре
-результат попадает в RAM `0xF4122`; рядом сохраняется `0xF4898`.
+Each `*_purge.txt` listing contains 209 consecutive instructions from `0x4BE78`/`0x4BE14` through RETS. All machine bytes matched the images. This routine writes its result to RAM `0xF4122` and also stores `0xF4898` nearby.
 
-**Установлен дополнительный путь:** по `0x4BFAC` / `0x4BF48` проверяется
-`FD3C.6`. При нуле управление переходит к записи обычного r6 в `F4122`.
-При единице код читает байт `0xF0F19`, сдвигает на 8, умножает на `0x28F`
-и пишет значение из `0xFE0C` в **то же** `F4122`, обходя обычную запись r6.
-Затем обе ветки сходятся. Для этого пути не требуется читать содержимое
-карты продувки в самой ветке.
+At `0x4BFAC`/`0x4BF48` the code checks `FD3C.6`. A clear bit selects the usual r6 store to `F4122`. A set bit selects an alternative path that reads byte `0xF0F19`, shifts by 8, multiplies by `0x28F` and writes the value from `0xFE0C` to **the same** `F4122`, bypassing the usual r6 store. Both paths then converge. The alternative branch itself needs no read from the purge map.
 
-Это подтверждает возможность переопределения результата на уровне кода,
-но не доказывает, что ветка достижима в обычной работе: источник `FD3C.6`
-и смысл `F0F19` не установлены. Гипотеза о режиме управления исполнительным
-механизмом требует отдельной проверки. Физический выход и гарантированный
-способ отключения при всех режимах пока не подтверждены.
+The code allows an override. Whether normal operation can reach that path remains unknown, as do the source of `FD3C.6` and the meaning of `F0F19`. The actuator test mode hypothesis needs separate verification. Neither the physical output nor a guaranteed way to disable it in all modes has been established.
 
-Аргументы повторного листинга — `fresh_purge_runs.json`. Для повторения
-нужен свежий импорт с базой 0 и указанным языком; процедура импорта описана
-в `docs/REVERSE.md`. Новый проект не заменяет старую базу анализа.
+The listing run arguments are in `fresh_purge_runs.json`. To repeat, you need fresh imports with a 0 base and the specified language. The import procedure is described in `docs/REVERSE.md`. The new project does not replace the old base of analysis.
 
-## Воспроизведение проверок ДК1
+## Reproduction of DK1 checks
 
-Установить оба патча модуля по `docs/REVERSE.md`, затем:
+Apply both module patches as described in [the reproduction guide](../REVERSE.md), then run the following command.
 
 ```sh
 python3 -I tools/verify_m74k_followup.py \
   --headless "$GH/support/analyzeHeadless"
 ```
 
-Нужен проект `ghidra_work/C166FAM/c166fam` с двумя импортированными образами.
-Другие пути задаются через `--project`, `--project-name`, `--images`, `--out`.
-Аргументы отдельных Ghidra-скриптов, хеши, наблюдения и все 256 результатов
-каждого варианта сохраняются в JSON. Образы не сохраняются; изменения
-кривой существуют только в памяти EmulatorHelper, Ghidra работает read-only.
+The runner expects a `ghidra_work/C166FAM/c166fam` project with two imported images. Other paths are given through `--project`, `--project-name`, `--images`, and `--out`. The arguments of the individual Ghidra scripts, hashes, observations, and all 256 results of each variant are stored in JSON. Ghidra runs read-only. Curve changes exist only in EmulatorHelper memory, and no image is saved.
 
-Остаётся проследить окончательное разрешение основного λ-контура и адаптаций,
-прочие флаги набора ДК1, влияние порога `0x7716E`, условия альтернативной
-ветки продувки и её физический выход.
-До этого обоснованного полного набора ДК1 для М74к нет.
+It remains to trace the final enable conditions for the main lambda loop and adaptations, the other flags of the DK1 set, the effect of the `0x7716E` threshold, the conditions of the alternative purge branch and its physical output. No complete DK1 set has been validated for M74K.

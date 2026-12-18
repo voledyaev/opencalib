@@ -10,6 +10,14 @@ from verify_markup import PAIRS, val, verify_one
 from build_db import build_ecu
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCES = json.loads(Path(__file__).with_name('report_text.json').read_text(encoding='utf-8'))['trust']
+
+
+def report_trust(entry):
+    trust = entry['trust'].copy()
+    if 'source' in trust:
+        trust['source'] = SOURCES.get(trust['source'], trust['source'])
+    return trust
 
 
 def main():
@@ -41,8 +49,8 @@ def main():
             built = build_ecu('ECU'+sw, dict(entry, verified=proposal))
             results.append({'software':sw,'audit':r,'coverage':coverage,
                             'source_verified':entry.get('verified'),
-                            'current_trust':build_ecu('ECU'+sw,entry)['trust'],
-                            'proposed_verified':proposal,'proposed_trust':built['trust'],
+                            'current_trust':report_trust(build_ecu('ECU'+sw,entry)),
+                            'proposed_verified':proposal,'proposed_trust':report_trust(built),
                             'proposed_function_trust':{k:v.get('trust') for k,v in built['functions'].items()}})
             assert full and r['csum']=='ok' and r['identity']['matched'], sw
             assert built['trust']['partial'] and not built['trust']['checked'], sw

@@ -1,69 +1,67 @@
-# М73 Bosch. Заводской каталог индексированных таблиц
+# M73 Bosch — factory catalog of indexed tables
 
-В 30 образах с 26 ID подтверждены 5299 таблиц по 7411 прямым местам вызова.
-В одном образе открываются 173–184 таблицы. Ключ таблицы составляют полный
-SHA-256 и адрес значений. Четыре пары вариантов с одинаковым ID сохраняют
-собственные таблицы. У 1284 таблиц несколько мест вызова. В прежней выборке
-было 60 таблиц; для них проверены все 196 мест вызова, включая 136 дополнительных.
-Ещё 5239 таблиц подтверждены на 7215 местах. Конфликтов геометрии, осей или
-заблокированных площадок в этом наборе нет.
+English · [Русский](REPORT.ru.md)
 
-| Что измерялось | Результат |
+Across 30 images with 26 IDs, 7411 direct call sites confirmed 5299 tables. Each image exposes
+173–184 tables. The full SHA-256 and value address form the table key, keeping tables separate
+in four pairs of variants sharing an ID. There are 1284 tables with multiple call sites. All
+196 sites for the previous sample of 60 tables were checked, including 136 additional sites.
+Another 5239 tables were confirmed at 7215 sites. The set has no geometry or axis conflicts and
+no blocked sites.
+
+| Measurement | Result |
 |---|---:|
-| Одномерные таблицы | 3310 |
-| Двумерные, в том числе 292 прямоугольные | 1989 |
-| Различные геометрии | 27 |
-| Таблицы с одинаковым значением во всех ячейках | 1309 |
-| Заводские узлы | 518966 |
-| Внутренние точки интервалов и ячеек | 437261 |
-| Точки за границами осей | 20402 |
-| Проверки индекса по различимым словам в памяти эмулятора | 14822 |
-| Всего проверок таблиц | 991451 |
+| One-dimensional tables | 3310 |
+| Two-dimensional tables, including 292 rectangular ones | 1989 |
+| Distinct geometries | 27 |
+| Constant tables | 1309 |
+| Factory nodes | 518966 |
+| Interior points of intervals and cells | 437261 |
+| Points outside axis bounds | 20402 |
+| Index checks with distinguishable words in emulator memory | 14822 |
+| Total table checks | 991451 |
 
-## Критерии и выполнение
+## Criteria and execution
 
-Исходные адреса семи реализаций взяты из [разбора базы и подпрограмм](../m73_bosch_map_groups/REPORT.md).
-Поиск ограничен прямыми вызовами известного диспетчера в коде ниже 0x70000
-с непосредственной загрузкой индекса в r8. Слот текущей базы указывает
-на дескриптор типа 2 в режиме 1D или 2D. Для каждой оси должны совпадать
-ссылка дескриптора, указатель кэша и площадка вычисления, размер, возрастающие
-signed16 узлы в дескрипторе и их внешняя ROM-копия. Проверяются положительный
-шаг LUT, пределы данных, включая чтение за последним узлом подпрограммой,
-и расположение относительно поля CRC. Предельный размер каждой оси — 256
-узлов по восьмибитному индексу. Фактически встречаются, среди прочего,
-1D на 125, 165 и 256 точек, 2D размером 47×6, 31×20, 16×27, 8×16 и 16×8.
+Addresses for seven implementations came from the [base and subroutine
+analysis](../m73_bosch_map_groups/REPORT.md). The search covered direct calls to the known
+dispatcher in code below 0x70000 with an immediate index load into r8. The current base slot
+points to a type 2 descriptor in 1D or 2D mode. For each axis the descriptor reference, cache
+pointer, computation site, size, ascending signed16 nodes in the descriptor and their external
+ROM copy must agree. Checks cover a positive LUT step, data bounds including the routine's read
+past the last node, and location relative to the CRC field. An eight-bit index limits each axis
+to 256 nodes. Observed sizes include 1D tables of 125, 165 and 256 points and 2D tables of
+47×6, 31×20, 16×27, 8×16 and 16×8.
 
-На каждом месте исполняются инициализатор, загрузка индекса, обработчики
-осей с записью в кэш, диспетчер и интерполятор. При возврате в вызывающий
-код проверяется регистр результата r4. Проверены каждый исходный узел, середина каждого интервала
-с представимой внутренней точкой (в 2D — по двум осям), внешние границы
-в диапазоне signed16. Два опыта на площадку используют различимые слова
-в памяти эмулятора, чтобы проверить индексацию также у постоянных таблиц.
-Слова таблицы отображаются как raw u16. Знак 16-битной разности при
-интерполяции и порядок ячеек проверены [отдельным опытом на 732 таблицах](../m73_bosch_word_order/REPORT.md).
-В native-порядке слово с индексом Y × nX + X лежит в строке Y, столбце X.
-Существующие имена осей интерфейса следуют порядку размерностей массива:
-для 2D поле x задаёт строки (native Y), поле y — столбцы (native X).
+Each site runs the initializer, index load, axis handlers with cache writes, dispatcher and
+interpolator. The result register r4 is checked on return to the caller. Checks cover every
+original node, the midpoint of every interval with a representable interior point (both axes
+for 2D), and points outside the bounds within signed16 range. Two trials per site use
+distinguishable words in emulator memory to check indexing even for constant tables. Table
+words are displayed as raw u16. A [separate experiment on 732
+tables](../m73_bosch_word_order/REPORT.md) checked the sign of the 16-bit interpolation
+difference and cell order. In native order, index Y × nX + X specifies row Y and column X.
+Existing UI axis names follow array dimension order. For 2D, field x specifies rows (native Y)
+and field y specifies columns (native X).
 
-В каждом headless-прогоне сверены длина, SHA-256 импортированного образа и
-42 контрольных случая move/PSW. Всего в двух сериях пройдено ещё 2520 таких
-контролей. Java-проба задаёт входы в RAM и моделирует межсегментные вызовы,
-возвраты и адресацию C166. Достижимость из штатного расписания, единицы,
-физическое назначение, аппаратные реакции и другие форматы дескрипторов
-остаются за пределами этих измерений.
+Each headless run checked imported image length and SHA-256 along with 42 move/PSW controls.
+The two series passed another 2520 such controls. The Java probe supplies RAM inputs and models
+intersegment calls, returns and C166 addressing. Reachability under normal scheduling, units,
+physical purpose, hardware responses and other descriptor formats remain outside these
+measurements.
 
-## Воспроизведение
+## Reproduction
 
-Использовались Ghidra 12.1.4 и C166 v1.2.0 с четырьмя патчами проекта.
-[Сборка и отпечатки декодера](../st10_factory_maps/REPORT.md).
-Полные SHA-256 исполнявшихся компонентов:
+The runs used Ghidra 12.1.4 and C166 v1.2.0 with four project patches. See [decoder build and
+fingerprints](../st10_factory_maps/REPORT.md). The table gives full SHA-256 hashes of the
+components executed.
 
-| Компонент | SHA-256 |
+| Component | SHA-256 |
 |---|---|
 | c166.sla | `5315e7cdb409c02eeb8128bb707baf0dd7bed6d314e60dd9a9fafbccc73cf366` |
 | VerifyImage.java | `eadda79ef9798501688f2a5838597ede3614a966fe11b51c855dad741a797537` |
 | ProbeMoveFlags.java | `c97da93c58f6e1c5a848f1470df9c04765de37a4aac650756e802820303f399b` |
-| ProbeM73BoschMapGroups.java (базовая модель) | `5c3e7a713cb62f4b9727bcee3c2cfb6ac99d627503f307a58b889c983c5e7cce` |
+| ProbeM73BoschMapGroups.java (base model) | `5c3e7a713cb62f4b9727bcee3c2cfb6ac99d627503f307a58b889c983c5e7cce` |
 | ProbeM73BoschCatalog.java | `a1ade469c89573390924c7d97367736194a514860bf0247a4fd26bd6a4daf048` |
 
 ```sh
@@ -73,9 +71,8 @@ uv run python tools/build_m73_bosch_maps.py
 uv run pytest -q tests/test_m73_bosch_maps.py tests/test_map_variants.py
 ```
 
-Для каждого файла рядом сохранены исполненные четверки (место вызова,
-дескриптор, адрес массива, число проверок). Подкаталог `previous/` содержит
-все привязки прежних 60 таблиц. Выборочный режим `--only14` сохраняет
-результаты в отдельном подкаталоге. При сборке принадлежность каждой
-четвёрки проверяется повторно по исходному образу. Если хоть одна площадка
-общего массива отклонена, весь массив исключается.
+For each file, the report directory stores executed tuples of call site, descriptor, array
+address and check count. The `previous/` subdirectory contains all bindings for the previous 60
+tables. Selective mode `--only14` saves results in a separate subdirectory. The build rechecks
+each tuple against the source image. Rejection of even one site for a shared array excludes the
+entire array.

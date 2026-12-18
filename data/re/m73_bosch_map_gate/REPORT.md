@@ -1,27 +1,28 @@
-# I373DB04: источники active gate и граница positive path
+# I373DB04 — active gate sources and limits of the positive path
 
-## Итог
+English · [Русский](REPORT.ru.md)
 
-Установлены собственные producer цепочки F2478/F247C/F0CF8 и локальные
-условия пути к selected 2D descriptor 684F2. Часть предикатов проверена
-исполнением stock-инструкций без host-записи в gate, cache, счётчики или
-делители. **Полный positive scheduler→обе оси→selected 2D consumer/store
-не установлен.** Числовое продолжение DIVLU с нулевым divisor и hardware
-completion FF62.7 не подменялись. A308 не переносился; product/source/
-каталоги/образы/Ghidra не изменены.
+## Summary
 
-Два свежих read-only Ghidra projects дали одинаковые записи controls и
-исполнения. Проверено **45 176 listing/trace rows** против заводского BIN.
-`result.json` содержит 13 новых full CFG roots и пять побайтово проверенных
-full CFG из предыдущего flow-аудита. Это критические bodies, не весь
-транзитивный граф ЭБУ.
+The native producer chains for F2478/F247C/F0CF8 and local conditions leading to selected 2D
+descriptor 684F2 were identified. Stock instructions checked some predicates without host
+writes to the gate, cache, counters or divisors. **The full positive scheduler→both
+axes→selected 2D consumer/store path remains unverified.** No substitutes were supplied for
+numerical continuation after DIVLU with a zero divisor or hardware completion FF62.7. The
+result was not extended to A308. Product, source, catalogs, images and Ghidra remained
+unchanged.
 
-## Точное значение gate в нужной точке
+Two fresh read-only Ghidra projects produced identical control and execution records. **45 176
+listing/trace rows** were checked against the factory BIN. `result.json` contains 13 new full
+CFG roots and five byte-checked full CFGs from the previous flow audit. Coverage is limited to
+critical bodies within the ECU's broader transitive graph.
 
-Адреса ниже физические; для operands 8000..BFFF actual DPP2=3C.
-Обозначение `s16` — signed raw word, не физическая единица.
+## Exact gate value at the relevant point
 
-В точке **28720** F2478 получает предикат:
+Addresses below are physical. For operands 8000..BFFF actual DPP2=3C. The notation `s16`
+denotes a signed raw word without physical units.
+
+At **28720**, F2478 receives the following predicate.
 
 ```
 P = (F0CAC != 0 OR s16(F05FC) > 1000)
@@ -30,99 +31,88 @@ P = (F0CAC != 0 OR s16(F05FC) > 1000)
     AND s16(F0268) > s16(ROM[72870 + 2*F0F18])
 ```
 
-F0F18 производится как boolean на 26C4A; его штатные значения 0/1 выбирают
-raw thresholds **2560/3584**. Последнее сравнение строгое. Происхождение
-F0268: producer 40030, writer 4425E; init writer 859A6.
+F0F18 is produced as a Boolean at 26C4A. Its normal values 0/1 select raw thresholds
+**2560/3584**. The final comparison is strict. F0268 has producer 40030, writer 4425E and
+initialization writer 859A6.
 
-В **287DA** F247C получает `R AND P AND NOT S`, где:
+At **287DA**, F247C receives `R AND P AND NOT S` with the following terms.
 
-- R — результат собственного блока 2864A..286A8: семь boolean prerequisites
-  F246E/F246D/F2468/F2466/F2465/F24D8/F24D9 ненулевые,
-  bit2 F08820 очищен и F08EA2=0;
-- S — inhibitor 28758..28786:
-  `F08FA4 != 0 AND byte(F082A2) < 3 AND F08A76 == 0`.
+- R is the result of native block 2864A..286A8. Seven Boolean prerequisites
+  F246E/F246D/F2468/F2466/F2465/F24D8/F24D9 must be nonzero, bit2 of F08820 clear and F08EA2=0.
+- S is the inhibitor at 28758..28786, `F08FA4 != 0 AND byte(F082A2) < 3 AND F08A76 == 0`.
 
-В **28800/28806** действует history selector:
+**28800/28806** select based on history.
 
 ```
-если F0CF8 != 0: F0CF6 = F247C; F0CF4 сохраняется
-иначе:          F0CF4 = F247C
+if F0CF8 != 0: F0CF6 = F247C; F0CF4 is preserved
+else:          F0CF4 = F247C
 ```
 
-Reader **2880A**, branch **2880E** проверяют F0CF4. Это именно F0CF4,
-не F08CF4. При нуле поток 28810..28842 → 28B1E пропускает selected caller.
+Reader **2880A** and branch **2880E** test F0CF4. The correct address is F0CF4. Using F08CF4 would be incorrect. At
+zero the path 28810..28842 → 28B1E skips the selected caller.
 
-**F2478 и F247C — переиспользуемые working cells.** Позже та же функция
-записывает в F2478 другое условие на 28BDA, в F247C — другое на 28C18.
-Их RAM-значение в конце task нельзя читать как постоянный active flag.
+**F2478 and F247C are reusable working cells.** Later the same function writes a different
+condition to F2478 at 28BDA and another to F247C at 28C18. Their end-of-task RAM values cannot
+be interpreted as persistent active flags.
 
-Для исследованного enclosing path вызов 21442 → 20002 → index 641 также
-требует F0D08=2, F0D04∈{0,1}, F0AE2=0. В 21442 first/second loop counts
-F2489/F2438 взаимно выбираются по изменению F0AE2 относительно F0624;
-при F0AE2=0 ровно один из этих двух counts ненулевой. Ветви 21524/2153A
-тогда вызывают 20002. Следующий consumer r4 в 20022 добавляет F22CE,
-20026/2002A сохраняют F2312/F0F38. Эти локальные условия выведены из
-собственных CFG; достижение такого активного состояния на аппаратуре
-этим не доказано. F0D08=2 производится штатным transition на 2894C,
-а не предоставляется как свободный внешний input.
+On the enclosing path studied, the call 21442 → 20002 → index 641 also requires F0D08=2,
+F0D04∈{0,1} and F0AE2=0. At 21442 the change in F0AE2 relative to F0624 selects between first
+and second loop counts F2489/F2438. With F0AE2=0 exactly one count is nonzero. Branches
+21524/2153A then call 20002. The next r4 consumer at 20022 adds F22CE. Stores at 20026/2002A
+update F2312/F0F38. These local conditions follow from native CFGs. Whether hardware reaches
+such an active state remains unverified. The normal transition at 2894C produces F0D08=2
+internally, so it is unavailable as a free external input.
 
-## Откуда приходят множители P
+## Sources of the factors in P
 
 ### F0CAC: filtered-state predicate
 
-Собственный caller **1D40A**, writer **1DA46**:
-`s16(F0C36) <= signed ROM7298C (150)`.
-Init 82686/8268A читает ROM7298E и задаёт **F0C36=3750**.
-1D7A0..1D7BC фильтрует F0C36 к target F0C30 с coefficient ROM728CC,
-fixed-width multiply/divide и scale 8192. Producer target F0C30/F0C32
-находится в той же функции. Физический источник этого filtered state
-не установлен; это штатный RAM-результат, не допустимый arbitrary seed.
+Native caller **1D40A** and writer **1DA46** implement `s16(F0C36) <= signed ROM7298C (150)`.
+Initialization 82686/8268A reads ROM7298E and sets **F0C36=3750**. The code at 1D7A0..1D7BC
+filters F0C36 toward target F0C30 with coefficient ROM728CC, fixed-width
+multiplication/division and scale 8192. The target producer for F0C30/F0C32 is in the same
+function. The physical source of this filtered state remains unknown. This native RAM result
+cannot be seeded arbitrarily.
 
-На реальном init snapshot исполнен native leaf **1DA36..1DA4A**:
-3750 против 150 даёт F0CAC=0. Сравнение inclusive `<=` подтверждается
-собственными CMP/branch bytes; положительное аппаратное состояние не
-заявлено.
+Native leaf **1DA36..1DA4A** ran on the actual initialization snapshot. Comparing 3750 with 150
+gives F0CAC=0. Native CMP/branch bytes confirm the inclusive `<=` comparison. A positive
+hardware state remains unverified.
 
 ### F05FC: hysteresis/counter
 
-Producer **28408..28478** использует F04E2 и persistent byte F0486.
-При `s16(F04E2)<=41` или `>=123` устанавливает F0486=1;
-внутри открытого интервала (41,123) сохраняет prior F0486.
-При F0486=0 counter очищается, иначе прибавляется E0EA с clamp 10000.
-First factor использует **строго F05FC>1000**.
+Producer **28408..28478** uses F04E2 and persistent byte F0486. It sets F0486=1 when
+`s16(F04E2)<=41` or `>=123` and preserves prior F0486 inside the open interval (41,123). With
+F0486=0 it clears the counter. Otherwise it adds E0EA, clamping at 10000. The first factor
+requires **strictly F05FC>1000**.
 
-Actual init **82592/82596** задаёт F04E2=93; prior F0486=0. Реальный
-initializer **8D20C** задаёт E0EA=2. Три bounded native producer executions
-после настоящей init task 3 дают F05FC=0 и first factor=0. Counter или
-signal не поднимались host-кодом для удобного positive результата.
+Actual initialization **82592/82596** sets F04E2=93 with prior F0486=0. The actual initializer
+**8D20C** sets E0EA=2. Three bounded native producer runs after actual initialization task 3
+give F05FC=0 and first factor=0. The host left the counter and signal untouched throughout.
 
-F04E2 имеет реальные writers 4DD92/4E298 в 4C854 (task 15): native signal
-F04E8 и IIR state F141E, последующая division-by-4. Доступ к этим RAM
-результатам не объявлен внешним hardware input. Кроме того, enclosing X
-сбрасывает F05FC на **262AA**, init — на 825EE. Локальный counter producer
-не доказывает монотонного накопления по полным циклам caller.
+F04E2 has actual writers 4DD92/4E298 in 4C854 (task 15), using native signal F04E8 and IIR
+state F141E followed by division by 4. Access to these RAM results does not qualify as external
+hardware input. Enclosing X also resets F05FC at **262AA**, as does initialization at 825EE.
+The local counter producer alone cannot establish monotonic accumulation across complete caller
+cycles.
 
 ### F062A: sticky enable
 
-Writer **28590** устанавливает F062A=1, если
-`s16(F0404) <= ROM726BE (4800)`; при другом результате prior byte
-сохраняется. F0404 производится **40030 → 422EA**, init writer 86016.
-Это raw code values; ни обороты, ни температура не выводятся из названий.
-Числовой upstream результат для исследованного scheduler state остаётся
-не установлен из-за DIVLU boundary ниже.
+Writer **28590** sets F062A=1 if `s16(F0404) <= ROM726BE (4800)`. Otherwise it preserves the
+previous byte. **40030 → 422EA** produces F0404, with initialization writer 86016. These are
+raw code values. Names alone imply neither speed nor temperature. The numerical upstream result
+for the scheduler state under study remains unknown because of the DIVLU boundary below.
 
 ### F0E80: invocation counter prefix
 
-Producer **22FAE** начинается с native increment F053C, saturating result
-в F2374 (0..32750), сохранения updated persistent counter на 23014.
-В **2302A..2303E** stock lookup index **675** сравнивается с F2374.
-Own slot 5AA0C → descriptor 68944; восемь raw16 values 7BC02 равны
-**150**. При штатном valid cached index интерполятор возвращает 150,
-и producer ставит F0E80 при **F2374>=150**.
+Producer **22FAE** begins with a native increment of F053C, a saturated result in F2374
+(0..32750) and storage of the updated persistent counter at 23014. At **2302A..2303E** the
+stock lookup for index **675** is compared with F2374. Native slot 5AA0C → descriptor 68944 has
+eight raw16 values at 7BC02, all **150**. With a valid cached index the interpolator returns
+150, and the producer sets F0E80 at **F2374>=150**.
 
-После настоящей init task 3 выполнены **150 native prefix invocations**
-22FB4..23042 с реальными вложенными lookup/axis helpers. Persistent
-counter и enable flag не задавались host-кодом:
+Actual initialization task 3 was followed by **150 native prefix invocations** at 22FB4..23042
+with actual nested lookup/axis helpers. The host supplied neither the persistent counter nor
+the enable flag.
 
 | Prefix invocation | F2374 | F0E80 |
 |---:|---:|---:|
@@ -130,101 +120,91 @@ counter и enable flag не задавались host-кодом:
 | 149 | 149 | 0 |
 | 150 | 150 | 1 |
 
-SP/ABI guards прошли; F2478/F247C/F0CF8/F0CF4 не изменились от этих units.
-**Это не 150 полных controller cycles.** Полный 22FAE содержит 2591
-инструкцию и 79 CALLS, из них 77 после unit end 23042. Его tail
-23860/23870/2387A переиспользует F2374 для других расчётов. Persistent
-F053C сбрасывается на **27110** в enclosing X до вызовов 22FAE, а также
-на 81CD8 в init. Нет доказательства, что 150 реальных cycles подряд
-минуют reset и сохраняют нужные остальные условия. Tail не исполнялся
-150 раз, no-reset physical/cyclic conclusion не делается.
+SP/ABI guards passed. These units left F2478/F247C/F0CF8/F0CF4 unchanged. **The runs do not
+represent 150 complete controller cycles.** Full 22FAE contains 2591 instructions and 79 CALLS,
+including 77 after unit end 23042. The tail at 23860/23870/2387A reuses F2374 for other
+calculations. Enclosing X resets persistent F053C at **27110** before calls to 22FAE.
+Initialization also resets it at 81CD8. There is no evidence that 150 consecutive real cycles
+avoid reset and preserve the remaining conditions. The tail did not run 150 times. No physical
+or cyclic conclusion about reset avoidance follows.
 
-## F0CF8 и периодический producer
+## F0CF8 and the periodic producer
 
-Для F0CF8 найден только direct reader 287FA и direct clear **29A34**
-в reset body 29A2A, исполняемый при low byte r8!=0. Direct nonzero writer
-не установлен. Полный reset CFG охраняется. Поиск literal references не
-исключает computed pointers/copy aliases или interrupt writes, поэтому
-F0CF8 не объявлен глобально постоянным нулём и не используется как
-разрешённый input control.
+Only direct reader 287FA and direct clear **29A34** were found for F0CF8. The clear runs in
+reset body 29A2A when the low byte of r8 is nonzero. No direct nonzero writer was identified.
+The full reset CFG is guarded. Literal reference searches leave computed pointers, copy aliases
+and interrupt writes open. F0CF8 therefore cannot be assumed globally zero or used as a
+permitted control input.
 
-Real periodic producer **8D274** вызывает request helper 58D8;
-реальная init 8D20C задаёт default periods. Native unit из 100 вызовов
-8D274 сформировал requests: task 15 каждый вызов, task 16 каждые 2,
-task 17 каждые 10, task 20 каждые 100. На вызове 100 pending words
-E002=0001, E004=C800. Это проверенные **handler invocation counts**, не
-миллисекунды и не 100 выполненных scheduler cycles. E0EA может отдельно
-обновляться 4E2B4 из selector 418; default 2 не объявлен универсальным.
-Аппаратный timer/IRQ contract этих invocations не установлен.
+Actual periodic producer **8D274** calls request helper 58D8. Actual initialization 8D20C sets
+default periods. A native unit of 100 calls to 8D274 requested task 15 on every call, task 16
+every 2 calls, task 17 every 10 and task 20 every 100. On call 100 pending words were E002=0001
+and E004=C800. These are verified **handler invocation counts**. They do not represent
+milliseconds or 100 executed scheduler cycles. E0EA may also be updated at 4E2B4 from selector
+418, so default 2 need not apply universally. The hardware timer/IRQ contract for these
+invocations remains unknown.
 
-## Реальный upstream и первый numeric unknown
+## Actual upstream path and first numerical unknown
 
-С реальной инициализацией и собственной очередью исполнен scheduler path
-**3 → 9 → 15 → 16 → 17**. Ни gate, ни denominator не подменялись.
-Путь прошёл прежний DIVLU 41426, но до writer F0404 встретил:
+With actual initialization and the native queue, the scheduler ran **3 → 9 → 15 → 16 → 17**. No
+substitutions were made for gates or denominators. The path passed the previous DIVLU at 41426
+and reached the following sequence before the F0404 writer.
 
 ```
 414EC  mov r4,F04FE
 414F8  DIVLU r4                ; native divisor = 0
-414FA  mov F061E,MDL           ; немедленное чтение invalid quotient
+414FA  mov F061E,MDL           ; immediate read of invalid quotient
 ```
 
-Между DIVLU и чтением **нет V/overflow branch и нет MDL overwrite**.
-Позднейшие math instructions не отменяют уже сохранённый unknown F061E.
-F04FE имеет штатный clear на 27480 под factory feature byte ROM728E8=0.
-Значение 0 не заменялось на ненулевое, arbitrary quotient не выбирался.
+Between DIVLU and the read there is **no V/overflow branch and no MDL overwrite**. Later
+arithmetic cannot undo the unknown already stored in F061E. F04FE has a native clear at 27480
+under factory feature byte ROM728E8=0. The probe preserved the zero and supplied no arbitrary
+quotient.
 
-[Infineon C166 manual](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf),
-printed p74 / PDF p78, и
-[ST10 programming manual](https://www.keil.com/dd/docs/datashts/st/st10_pm.pdf),
-p72, задают V для нулевого divisor; numeric MDH/MDL не valid.
-Поэтому **numeric F0404 после этого пути unknown**. Это граница
-числового доказательства, не утверждение дефекта прошивки или аппаратной
-невозможности продолжения. Native artifact останавливается **до** этого
-DIVLU и не продолжает исполнение с выдуманными числами.
+The [Infineon C166 manual](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf), printed
+p74 / PDF p78, and the [ST10 programming
+manual](https://www.keil.com/dd/docs/datashts/st/st10_pm.pdf), p72, specify V for a zero
+divisor. Numerical MDH/MDL values are invalid. Therefore **the numerical value of F0404 after
+this path remains unknown**. This limits the numerical evidence. It implies neither a firmware
+defect nor an inability to continue on hardware. The native artifact stops **before** this
+DIVLU to avoid inventing numbers.
 
-Отдельный исходный scheduler baseline (3 → 9 → 16 → естественно queued 19)
-сохранил selected gate=0 и тот же конкретный I/O stop **8D166**:
-FF62.7=0 после BCLR FF62.7, write FE42 и BSET FF42.6. Completion не
-инъецировался. Task 19 enqueue происходит в **init task 3** через 8DD46;
-его исполнение следует за 9/16 по приоритету, это не доказательство,
-что именно task 16 создал запрос. Interrupt preemption этого wait и
-дальнейшие аппаратные события не моделировались.
+A separate original scheduler baseline (3 → 9 → 16 → naturally queued 19) retained selected
+gate=0 and the same I/O stop **8D166**. FF62.7=0 after BCLR FF62.7, a write to FE42 and BSET
+FF42.6. No completion was injected. **Initialization task 3** queues task 19 via 8DD46.
+Priority places its execution after 9/16, which alone cannot establish task 16 as the request
+source. Interrupt preemption of this wait and subsequent hardware events were outside the
+model.
 
-## Controls, guards и границы
+## Controls, guards and boundaries
 
-На каждый свежий project: 42 MOV/PSW controls; PRIOR 18 distinct native
-cases проходят, 17 из 18 alias native cases расходятся с manual;
-36 manual-bridge checks и register/RAM guards проходят. Negative control
-сохранён отдельно. Exact PRIOR bridge только **596E / 2B22** с SHA
-stock scheduler body; installed Ghidra не менялась.
+Each fresh project runs 42 MOV/PSW controls. For PRIOR, 18 distinct native cases pass and 17 of
+18 alias native cases disagree with the manual. All 36 manual bridge checks and register/RAM
+guards pass. The negative control is stored separately. The exact PRIOR bridge applies only to
+**596E / 2B22** with the SHA of the stock scheduler body. The installed Ghidra remained
+unchanged.
 
-Сохранены physical-SP ABI bridges и bounded собственные CALLI tables.
-ATOMIC в модели без injected interrupts имеет exact PC/opcode guard,
-включая request-helper 58FE. SRVWDT 3FB8C имеет явный
-watchdog-unmodelled bridge: flags preserved, reload/time/reset effects
-не моделируются. Отсутствие timer/watchdog/MMIO влияния на аппаратную
-достижимость не утверждается.
+Physical-SP ABI bridges and bounded native CALLI tables are retained. ATOMIC uses an exact
+PC/opcode guard in the model without injected interrupts, including request helper 58FE. SRVWDT
+3FB8C has an explicit watchdog-unmodelled bridge preserving flags while excluding reload,
+timing and reset effects. Timers, watchdogs and MMIO may still affect hardware reachability.
 
-Контроли: RAM baseline, R0/SP, первоначальная request queue,
-entry/invocation count ограниченных units. Штатные RAM результаты:
-сами счётчики, flags, enables, indexed outputs и gates. **Квалифицированных
-external sensor input controls в этой партии не установлено.** Не
-используются arbitrary writes в F0CF4/F247C/F2478/F0CF8, counters или
-divisors. Unit PC windows явно отделены от continuous scheduler paths.
+Controls cover RAM baseline, R0/SP, initial request queue and entry/invocation count of bounded
+units. Native RAM results comprise the counters themselves, flags, enables, indexed outputs and
+gates. **This batch identified no qualified external sensor input controls.** There are no
+arbitrary writes to F0CF4/F247C/F2478/F0CF8, counters or divisors. Unit PC windows are
+explicitly separated from continuous scheduler paths.
 
-`uv run python tools/verify_m73_bosch_map_gate.py` воспроизводит два свежих
-read-only projects; isolated temporary scriptPath исключает влияние
-незавершённых Java edits других RE задач. `--reuse` проверяет SHA,
-factory bytes, summaries, source/control guards и повторяемость.
+`uv run python tools/verify_m73_bosch_map_gate.py` reproduces two fresh read-only projects. An
+isolated temporary scriptPath prevents interference from unfinished Java edits in other RE
+tasks. `--reuse` checks SHA, factory bytes, summaries, source/control guards and
+reproducibility.
 
-Точные scopes: 100 periodic unit invocations; три cold counter units;
-один CAC leaf; 150 enable-prefix units; три отдельных scheduler scenarios
-на project. Ни одно число не объявлено количеством аппаратных испытаний.
-Финальные файлы: один native/CFG artifact, result manifest, negative
-PRIOR controls и этот отчёт. Промежуточные попытки не поставляются.
+Each project covers 100 periodic unit invocations, three cold counter units, one CAC leaf, 150
+enable-prefix units and three separate scheduler scenarios. None of these counts represents
+hardware trials. Final files comprise one native/CFG artifact, a result manifest, negative
+PRIOR controls and this report. Intermediate attempts are excluded.
 
-Следующий содержательный шаг при продолжении — валидный upstream/IRQ и
-peripheral completion contract, сохраняя explicit DIVLU-unknown boundary.
-Пока positive full selected-consumer path, physical purpose/units и
-edit/save scope остаются не установлены.
+Further work needs a valid upstream/IRQ and peripheral completion contract while retaining the
+explicit DIVLU unknown boundary. The full positive path to the selected consumer, physical
+purpose and units, and edit/save scope remain unverified.

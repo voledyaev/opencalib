@@ -1,101 +1,94 @@
-# B103EQ09: таблица КС и недостающие физические байты
+# B103EQ09 checksum table and missing physical bytes
 
-Из собственного кода B103EQ09 установлены алгоритм суммы слов и таблица
-34 диапазонов. **32 внешних диапазона совпали с независимым расчётом**.
-Два оставшихся диапазона требуют физические адреса `000000..007FFF`,
-которых нет в данном файле. Полная КС B103 этим образом не проверяется;
-ни отсутствие этих байтов, ни неподдержанный редактором формат не являются
-доказательством неправильной прошивки.
+English · [Русский](REPORT.ru.md)
 
-## Повторение
+The B103EQ09 code establishes a word sum and a table of 34 ranges.
+**All 32 external ranges matched the independent calculation.** Two ranges
+require physical bytes `000000..007FFF`, absent from this file. The full
+B103 checksum remains unverified. Neither missing bytes nor an unsupported
+editor format establishes a faulty image.
+
+## Reproduction
 
 ```sh
 .venv/bin/python tools/verify_b103_checksum.py
 ```
 
-Runner проверяет размер `80000` и SHA-256
+The runner checks size `80000` and SHA-256
 `15cd409aab872cda11d923cb267cebf3a7d8de18bee3eaf198684ebd4fcfa623`,
-импортирует отдельный read-only проект Ghidra `C166:LE:16:default` с базой
-`800000`, сверяет 260 строк декодировки с байтами и независимо считает
-32 доступных диапазона. Подробности в `B103EQ09.json`. Эмуляция и
-аппаратная проверка не выполнялись. Исходный файл и продукт не изменены.
+imports the image at `800000` into a separate read-only Ghidra project
+using `C166:LE:16:default`, checks 260 disassembly lines against the bytes
+and independently sums 32 available ranges. See `B103EQ09.json`.
+No emulation or hardware checks ran. The input and product stayed unchanged.
 
-## Свидетельства
+## Evidence
 
-- Собственный помощник `87020A..870258` читает аккумулятор `9C1A/9C1C`,
-  адрес `9C20/9C22`, количество четырёхбайтовых групп `9C1E`. Цикл
-  `870230..87023C` использует `EXTP r4,#4`, два чтения 16-битных слов,
-  `ADD` и `ADDC`. Алгоритм — unsigned сумма LE16 по модулю `2^32`.
-  В отличие от B120, DPP0 для чтения данных здесь не меняется.
-- Caller `870068` сравнивает индекс с `22` hex, то есть 34 записями.
-  `8700B8` вызывает этот помощник, а `8700F8..870100` сравнивает результат
-  с полем записи `+8/+10`. В данном caller работа разбивается на порции
-  не более `80` hex четырёхбайтовых групп.
-- Selector `87025A..870346` выбирает страницу `207`, смещение `3C00`:
-  физический адрес `81FC00`, файловый `1FC00`. Альтернатива `1E0`
-  требует отдельного низкого адресного пространства, не представленного
-  файлом. При сброшенном `FF12.10` либо индексе >=2 основной адрес
-  выбирается без чтения альтернативы.
-- Основная таблица — 34 записи по 16 байт:
-  `u32 начало, u32 конец включительно, u32 сумма, u32 инверсия`.
-  Все 34 пары суммы/инверсии согласованы.
-- Записи 2..33 задают физические адреса внутри `800000..87FFFF`.
-  Вычитание базы `800000` даёт файловые диапазоны, по которым все
-  **32 из 32** сумм совпадают. Это независимое от одного вектора
-  подтверждение отображения внешнего файла; точный тип MCU и аппаратная
-  карта памяти целиком не установлены.
-- Записи 0 и 1 задают `0..3FFF`, `4000..7FFF`, суммы `0FA0F5CF`,
-  `0F4716B3`. Они физически не попадают в импортированный внешний файл.
-  Начало самого файла — содержимое `800000`, а не замена внутреннего ROM.
-  В таблице имеется отдельная запись для `800000..803FFF` с другой суммой.
+- The local helper at `87020A..870258` reads accumulator `9C1A/9C1C`,
+  address `9C20/9C22` and four-byte group count `9C1E`. Its loop at
+  `870230..87023C` uses `EXTP r4,#4`, two 16-bit reads, `ADD` and `ADDC`.
+  It sums unsigned LE16 words modulo `2^32`. DPP0 remains unchanged
+  during data reads, unlike B120.
+- Caller `870068` compares the index with hex `22` (34 entries).
+  `8700B8` calls the helper and `8700F8..870100` compares the result with
+  entry fields `+8/+10`. Each batch has at most hex `80` four-byte groups.
+- Selector `87025A..870346` picks page `207`, offset `3C00`, giving physical
+  address `81FC00` and file offset `1FC00`. Alternative `1E0` requires a
+  separate low address space missing from the file. With `FF12.10` clear
+  or index >=2, it selects the primary address without reading the alternative.
+- The primary table has 34 entries of 16 bytes each. Each holds a u32 start,
+  u32 inclusive end, u32 sum and u32 complement. All 34 pairs agree.
+- Entries 2..33 cover physical addresses in `800000..87FFFF`. Subtracting
+  base `800000` yields file ranges for which **32 of 32** sums match.
+  This supports the external mapping independently of a single vector.
+  The precise MCU and complete hardware map remain unknown.
+- Entries 0 and 1 specify `0..3FFF`, `4000..7FFF` and sums `0FA0F5CF`,
+  `0F4716B3`. Neither range exists in this external image. File offset
+  zero corresponds to `800000`. A separate entry covers `800000..803FFF`
+  with a different sum.
 
-Два первых диапазона нельзя заполнять FF/00, брать из B120 или вычислять
-по первым 32 КБ внешнего файла. Внешняя таблица сама входит в диапазон
-`81C000..81FFFF`; согласованные пары дают постоянный вклад, но это
-не восстанавливает отсутствующие внутренние байты.
+Do not fill the first two ranges with FF/00, borrow B120 data or substitute
+the first 32 KiB of this file. The table itself falls inside `81C000..81FFFF`.
+Matching sum/complement pairs make its contribution constant but cannot
+reconstruct internal bytes.
 
-Файл первые 64 КБ содержит 62 байта, отличных от FF; утверждение
-«весь первый сектор пуст» неверно. Полная внешняя опись границ и
-исключений сохранена в JSON.
+The first 64 KiB include 62 bytes other than FF. The first sector is
+therefore not empty. The JSON records all external boundaries and gaps.
 
-## Блокер и следующий шаг
+## Remaining evidence
 
-Для полного proof нужны соответствующие **этому B103EQ09** физические
-байты `000000..007FFF` и обоснование режима выбора альтернативной таблицы.
-Проверенные суммы внешнего файла их не определяют. Допустимый следующий
-источник — существующий полный дамп/достоверный ROM этого конкретного MCU;
-его здесь нет. Сложная эмуляция внешнего помощника не устранит этот пробел,
-поэтому она не запускалась. В production не включать общий B103 save и
-не выдавать частичную внешнюю сверку за полную проверку образа.
+Full verification requires physical bytes `000000..007FFF` from **this
+B103EQ09** and evidence for alternative table selection. The external sums
+cannot supply them. A complete dump or reliable ROM from this exact MCU
+would qualify. Neither was available. Emulating the external helper would
+leave the gap open, so no emulation was run. Keep generic B103 saving
+disabled and describe this result as partial external verification.
 
-## Сопоставление внешних диапазонов с B1C02Q05
+## Comparison with B1C02Q05
 
-Офлайн-проверка читает из каждого файла собственные 34 дескриптора. У B103EQ09
-и B1C02Q05 совпали границы всех диапазонов. Внешние записи 2..33 покрывают
-514264 байта из 524288. Для двух внутренних диапазонов совпадают значения
-сохранённых сумм, сами байты отсутствуют в обоих файлах.
+The offline check reads 34 descriptors from each image. All boundaries
+match between B103EQ09 and B1C02Q05. External entries 2..33 cover 514264
+of 524288 bytes. The two internal sums agree, but both files lack the bytes.
 
-В каталоге `images/` найдены три файла BIN/HEX размером 512 КиБ с двумя
-различными SHA-256. У B1C02Q05
+Three 512 KiB BIN/HEX files under `images/` have two distinct SHA-256
+digests. In B1C02Q05
 (`7e5fadec726df8cc1164600cc3dcaa545dd2f383ec4a3f1b84efcbeb2268c831`)
-четыре сохранённые суммы расходятся с расчётом. По каждому из этих диапазонов
-проверены байты с теми же смещениями во всех найденных файлах.
+four stored sums differ from the calculation. The same offsets were
+checked across every file found.
 
-| Индекс | Сохранено | По словам LE16 | Файлов с совпавшей суммой (по SHA-256) |
+| Index | Stored | LE16 sum | Files matching the stored sum by unique SHA-256 |
 | ---: | ---: | ---: | ---: |
 | 6 | 148A2A04 | 147D75FC | 0 |
 | 7 | 0DDA5302 | 0DFAC0BB | 0 |
 | 8 | 066FF852 | 0694BA24 | 0 |
 | 9 | 15856435 | 157FABC4 | 0 |
 
-В записи 33 (`87C000..87FFFF`) обе сохранённые суммы совпадают с расчётом,
-при этом восемь байтов между файлами различаются. Это наблюдаемый пример
-того, почему совпадение сумм записей 0/1 не подтверждает идентичность
-отсутствующего внутреннего ROM. Причина расхождений в записях 6..9
-по этим двум образам остаётся открытой.
+For entry 33 (`87C000..87FFFF`), both stored sums match the calculation
+despite eight differing bytes. This demonstrates why identical sums for
+entries 0/1 cannot establish identical internal ROM. These samples leave
+the cause of the differences in entries 6..9 open.
 
-Проверку можно повторить без Ghidra. Команда читает файлы и выводит сводку
-в терминал.
+The following command repeats the comparison without Ghidra. It reads
+the files and prints a summary.
 
 ```sh
 uv run python tools/verify_b103_checksum.py --compare-external images

@@ -1,33 +1,41 @@
-# M73: раздельное доверие
+# M73 per-field trust
 
-Новая сверка записывает verified.coverage по исходным полям адресов.
-Каждое поле содержит ok/bad/oob/complete и причину неполноты, если применимо.
-Отсутствующие значения, неполные пары, отрицательные адреса, выход за образ,
-несмежные адреса u16 и неполный float64 не получают complete=true.
-Совпадение КС обязательно для checked любого поля.
+English · [Русский](REPORT.ru.md)
 
-build_db использует покрытие отдельно для каждой функции и параметра.
-Общий checked требует проверки всех присутствующих функций и скаляров.
-Для частичной сверки выводятся scope=field_coverage, checked_fields и
-partial=true. Старые verified без coverage сохраняют прежнее поведение.
-Независимо подтверждённые адреса из существующего белого списка не меняются.
-Параметры не получают checked только из-за проверенных функций.
+Verification records `verified.coverage` by source address field.
+Each entry carries `ok/bad/oob/complete` and a reason for incomplete
+coverage where applicable. Missing values, incomplete pairs, negative
+or out-of-bounds addresses, noncontiguous u16 addresses and incomplete
+float64 values preclude `complete=true`. Every field also requires a
+matching checksum to qualify for `checked`.
 
-Read-only прогон на images/stock_public_c166/{I,A}303{CD04,CE05,CF06}.bin:
-все шесть образов дают 143 совпавших байта четырёх функций и совпавшую КС.
-Все 24 набора получают checked; все скаляры остаются unverified.
-Общий статус всех шести checked=false, partial=true. Результаты coverage.json.
-Raw-группы throttle с заглушками 0xFFFFFFFF остаются unknown; новая сверка
-явно отмечает их неполноту, вместо молчаливого пропуска.
-Это сверка байтов и КС текущим алгоритмом, не функциональная валидация
-набора и не независимая проверка алгоритма КС; аппаратных опытов нет.
+`build_db` evaluates each function and parameter separately. Overall
+`checked` requires evidence for every function and scalar present. Partial
+coverage yields `scope=field_coverage`, `checked_fields` and `partial=true`.
+Legacy `verified` entries without coverage retain their previous behavior,
+as do independently confirmed addresses on the existing allowlist.
+Checked functions alone cannot confer checked status on parameters.
 
-Проверки: uv run pytest -q -rs — 99 passed, пропусков нет.
-Новые девять регрессий — tests/test_markup_coverage.py.
-Исходная разметка, обе поставляемые базы, src и образы не изменялись.
+A read-only run on `images/stock_public_c166/{I,A}303{CD04,CE05,CF06}.bin`
+found 143 matching bytes across four functions and a matching checksum in
+each of six images. All 24 sets qualify for `checked`. Every scalar remains
+`unverified`. All six images have `checked=false` and `partial=true`.
+See `coverage.json`. Raw throttle groups with 0xFFFFFFFF placeholders
+retain `unknown` trust and now carry explicit incomplete coverage.
 
-После интеграции пояснений partial в CLI/GUI/describe координатор может
-применить сверку только шести M73:
+This verifies bytes and checksums with the current algorithm. It leaves
+the functional behavior of the sets and independent verification of the
+checksum algorithm open. No hardware tests ran.
+
+At the time of the audit `uv run pytest -q -rs` reported 99 passed with
+no skips. Nine regression tests were added in `tests/test_markup_coverage.py`.
+The source definitions, both shipped databases, `src` and the images
+remained unchanged.
+
+## Integration plan from this round
+
+After explaining `partial` in the CLI, GUI and `describe`, the proposed
+merge covered only the six M73 images.
 
 ```sh
 m73_dir=$(mktemp -d)
@@ -39,8 +47,8 @@ uv run python tools/build_db.py
 rm -r "$m73_dir"
 ```
 
-Не выполнять merge по всей коллекции: он обновляет verified у каждого
-распознанного файла. После merge ожидаются только шесть новых частичных
-статусов, checked прежних 53 записей не должен снизиться. Функции M73
-должны стать checked, параметры — остаться unverified. Полная разметка
-и complete_recipe/hardware этим не объявляются проверенными.
+Avoid merging the full collection because it updates `verified` for every
+recognized file. The intended result was six additional partial records
+without reducing the 53 previously checked records. M73 functions should
+be `checked` and parameters should remain `unverified`. The change grants
+no full-definition, `complete_recipe` or hardware verification.

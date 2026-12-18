@@ -1,89 +1,61 @@
-# I414DA01 · Выбор поправок и ограничения
+# I414DA01 · Correction selection and limits
 
-Проверки ниже относятся к точному [предсерийному образу](m74_prototype_grids.md).
-Адреса массивов с префиксом 0x отсчитываются от начала файла, адреса команд
-начинаются с C0…C5. Названия в каталоге отражают применение числа в программе.
-E00C45 соответствует [положению дросселя](i414_air_temperature.md).
-Для перевода кода D в проценты используется 100 × D / 255.
-Физические единицы BC02 и выходных поправок пока не установлены.
+English · [Русский](i414_selectors.ru.md)
 
-## Почему переход между тремя картами незаметен
+The checks below refer to the exact [pre-production image](m74_prototype_grids.md). Array addresses with the prefix 0x are counted from the beginning of the file, command addresses begin with C0…C5. The names in the directory reflect the application of a number in the program. E00C45 corresponds to [throttle](i414_air_temperature.md). To convert the D code into percentages, 100 × D / 255 is used. The physical units of BC02 and output corrections have not yet been established.
 
-В группе «переход поправки» есть три знаковые матрицы 16×16. У них совпадают
-обе оси и все 256 ячеек, хотя оси хранятся по разным адресам. При одинаковых
-координатах заводские значения дают один результат во всём переходе.
+## Why the transition between three maps is not noticeable
 
-| Массив | Вызов | Участие в расчёте |
+In the "transition correction" group, there are three signed matrices 16×16. They have the same axes and all 256 cells, although the axes are stored at different addresses. At the same coordinates, the factory values give one result in the entire transition.
+
+| Array | Call | Participation in the calculation |
 | --- | --- | --- |
-| 0x8574C | C40636 | Начальная поправка A по умолчанию |
-| 0x8594C | C40650 | Начальная поправка B при одновременной установке FD70.1 и FD6E.6 |
-| 0x8584C | C4066A | Конечная поправка C |
-| 0x87C1E | C40618 | Начало перехода S по оборотам |
-| 0x87C7E | C40606 | Ширина W равна 13 во всех 12 узлах |
+| 0x8574C | C40636 | Initial correction A by default |
+| 0x8594C | C40650 | Initial correction B with both FD70.1 and FD6E.6 set |
+| 0x8584C | C4066A | Final correction C |
+| 0x87C1E | C40618 | Beginning of the transition S in terms of RPM |
+| 0x87C7E | C40606 | The width of W is equal to 13 in all 12 nodes |
 
-При 6000 об/мин S равно 51 (20 %), верхняя граница 64 (около 25,1 %). Когда D из E00C45 меньше 51, берётся начальная
-поправка P. Выше 64 берётся C. Внутри интервала, включая границы, результат
-равен `C + trunc((P − C) × (S + W − D) / W)` с делением к нулю.
-В пробе FD86.9, FD8A.9 и FDA2.1 сброшены. На входе участка C406DC
-в R9 задано 3. После суммирования знаковый байт ограничен диапазоном −51…80.
+At 6000 rpm, S is equal to 51 (20%), the upper bound is 64 (about 25.1%). When D of E00C45 is less than 51, the initial correction of P is taken. Above 64 is C. Within the interval, including the boundaries, the result is `C + trunc((P − C) × (S + W − D) / W)` with division rounded toward zero. In the sample, FD86.9, FD8A.9 and FDA2.1 were clear. On entry to C406DC, R9 contained 3. After summation, the signed byte is limited to the −51…80 range.
 
-Чтобы различить ветви, после 28 заводских прогонов в памяти эмулятора
-последним ячейкам A, B и C присвоены −20, 35 и 6. Проверены четыре сочетания
-флагов и все 16 позиций от S−1 до S+W+1. В отдельном фрагменте C5281C
-при сброшенном FDA2.1 значение A попадает в E00BEA, при установленном
-сохраняется прежнее значение. В BC84 записывается это число, умноженное на 256.
+To distinguish branches, after 28 factory runs in the emulator memory, the last cells A, B and C are assigned −20, 35 and 6. Four flag combinations and all 16 positions from S−1 to S+W+1 were tested. In a separate fragment C5281C, when FDA2.1 is clear, E00BEA receives A. When the flag is set, E00BEA retains its previous value. In BC84, this number is multiplied by 256.
 
-У C19EAC при сброшенном FD86.9 проверено сравнение D ≥ S для FDF8.13.
-Эти же кривые используются в [расчёте цели E00BEC](i414_gains.md).
-Для трёх вызовов начала и двух вызовов ширины проверены все 60 узлов.
-Ещё 52 проверки приходятся на два вызова кривой 0x8A1A8 по 26 узлов.
-В C39FA6 вход поступает от [0x88402](i414_words.md), в C3C470 из E0091C.
+In C19EAC, when FD86.9 was clear, the comparison of D ≥ S for FDF8.13 was checked. The same curves are used in [calculation of the E00BEC target](i414_gains.md). For three start calls and two width calls, all 60 nodes have been checked. Another 52 checks fall on two calls of the 0x8A1A8 curve over the 26 nodes. In C39FA6, the input comes from [0x88402](i414_words.md), in C3C470 from E0091C.
 
-## Смешивание знаковых величин
+## Mixing signed quantities
 
-C2396E читает A из 0x863E5. C2399A получает C из 0x860E5 и сохраняет
-его в E00C60. При сброшенном FDFE.4 проверяется условие E00C4C ≤ C.
-При ненулевом весе w вызов C23A6E даёт B из 0x861A5. Обозначим
-ограничение до −128…127 через sat. Вычисляется
-`M = sat(A + ((sat(B − A) × w) >> 16))` с арифметическим сдвигом.
-При нулевом весе остаётся A. Вес задавался на входе потребителя в E806.
-Условия его формирования здесь не проверялись.
+C2396E reads A from 0x863E5. C2399A receives C from 0x860E5 and stores it in E00C60. When FDFE.4 is clear, the E00C4C ≤ C condition is checked. At non-zero weight w, the C23A6E call gives the B from 0x861A5. Here sat clamps to −128…127. `M = sat(A + ((sat(B − A) × w) >> 16))` is calculated with an arithmetic shift. At zero weight, A remains. The probe supplies the weight in E806 at entry to the consumer. The conditions of its formation were not checked here.
 
-В C23AE6 кривая 0x87E2D даёт добавку по температуре ОЖ из E00C1B.
-В узлах −31, −15 и −1 °C она равна 7, в узлах 20, 51 и 80 °C равна нулю.
-В E00C5F записывается sat от суммы M и добавки, в R5 получается
-`sat(E00C5F − C)`. Проверены 649 сочетаний, включая равенство, запрет,
-веса 0, 1, 32768 и 65535. Отдельная знаковая кривая 0x87DBE разобрана
-в [проверке произведения BD52](i414_vertical.md).
+In C23AE6, the 0x87E2D curve gives the coolant temperature addition from E00C1B. In nodes −31, −15 and −1 °C it is equal to 7, in nodes 20, 51 and 80 °C is equal to zero. E00C5F receives the saturated sum of M and the additive term. R5 receives `sat(E00C5F − C)`. 649 combinations were tested, including equality, inhibition and weights 0, 1, 32768 and 65535. A separate signed curve 0x87DBE is disassembled in [verification of BD52](i414_vertical.md).
 
-## Ограничения и коэффициенты
+## Limitations and coefficients
 
-- При FDF4.14 вызов C3F6BA задаёт цель по 0x86B84, умноженную на 128.
-  От прежнего C2A6 за вызов допускается рост на 20 или снижение на 263.
-  Проверены новое значение в R9, его деление на 128 для E007EA и отдельная
-  запись в C2A6 на участке C3F894. Всего 192 случая.
-- В C3F93A множитель из 0x86C84 даёт `min(255, вход × ячейка / 128)`.
-  Разность между 200 и этим результатом сохраняется в E00CF2 по модулю 256.
-  При FDC2.5 C3F96A читает предел из 0x8786E, где все ячейки равны 200.
-  В другой ветви используется константа 200. Для заданного на C3F9E2 значения
-  проверено `E00BF9 = max(E00C5E, min(200, значение))` в 1152 случаях.
-- C058C8 и C0A442 копируют слово из 0x847EC в BCB8. В C260DC и C33E64
-  проверено `BC92 = ячейка × RL6 / 200` при RL6 равном 0, 120 и 200.
-  C05B0E и C0A5B0 складывают 0x85E4C с двумя словами для BCBC по модулю
-  65536. Всего 110 случаев.
-- В C4659A младший байт R3 задаёт X из E00C24, старший задаёт Y из E00C1B.
-  Это [сохранённая и текущая температура ОЖ](i414_axis_state.md) в коде °C+40. Ячейка T из 0x865F1 и вес W из 0x86711
-  по C46580 дают `E00C3E = min(255, 128 + ((T × W + 128) >> 8))`.
-  При FD74.9 результат равен 128. В обоих случаях проверено
-  `BCA6 = (BCA4 × E00C3E) >> 8`. Всего 289 случаев.
-- При сброшенном R10.1 сохраняется BFD2. Иначе при FD50.2 берётся R13,
-  при сброшенном флаге BC7E. После C3366E в BFD2 остаются младшие 16 бит
-  произведения входа и ячейки 0x8A0D4 после деления на 128. Проверены
-  все 56 ячеек, три источника состояния и три входных значения, всего 504 случая.
+- In FDF4.14, the C3F6BA call sets a 0x86B84 target multiplied by 128.
+  From the previous C2A6 per call, an increase in 20 or a decrease in 263 is allowed.
+  Checked the new value in R9, its division by 128 for E007EA and a separate
+  recording in C2A6 at site C3F894. Total 192 cases.
+- In C3F93A, the multiplier of 0x86C84 gives `min(255, input × cell / 128)`.
+  The difference between 200 and this result is stored in E00CF2 modulo 256.
+  At FDC2.5, C3F96A reads the limit of 0x8786E, where all cells are equal to 200.
+  In another branch, the constant 200 is used. For the given value on C3F9E2
+  `E00BF9 = max(E00C5E, min(200, value))` is tested in 1152 cases.
+- C058C8 and C0A442 copy the word from 0x847EC to BCB8. In C260DC and C33E64
+  the test checked `BC92 = cell × RL6 / 200` at RL6 values 0, 120 and 200.
+  C05B0E and C0A5B0 add the 0x85E4C result to two words for BCBC modulo
+  65536. Total 110 cases.
+- In C4659A, the low byte R3 sets X from E00C24, the high byte sets Y from E00C1B.
+  These are [stored and current coolant temperature](i414_axis_state.md) encoded as °C+40. Cell T from 0x865F1 and weight W from 0x86711
+  at C46580 give `E00C3E = min(255, 128 + ((T × W + 128) >> 8))`.
+  With FD74.9 set the result is 128. Both paths were checked for
+  `BCA6 = (BCA4 × E00C3E) >> 8`. Total 289 cases.
+- With R10.1 clear, BFD2 retains its value. Otherwise FD50.2 selects R13 when set
+  and BC7E when clear. After C3366E, BFD2 contains the low 16 bits
+  of the product of the input and cell 0x8A0D4 divided by 128. Tests covered
+  all 56 cells, three state sources and three inputs for 504 cases.
 
-## Воспроизведение
+## Reproduction
 
-Используется модуль C166 проекта. Из корня репозитория выполнить
+Run from the repository root with the project's C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -93,11 +65,6 @@ work=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414Selectors.java
 ```
 
-Ожидается строка
-`I414_SELECT switches=92 blends=649 ramps=192 clamps=1152 curves=112 words=110 thermal=289 scale=504`.
+Line `I414_SELECT switches=92 blends=649 ramps=192 clamps=1152 curves=112 words=110 thermal=289 scale=504` is expected.
 
-[Проба](../../tools/ghidra/VerifyI414Selectors.java) исполняет фрагменты кода
-и соединяет вызовы с возвратами явно. Для обращения CMP через R0 в модели
-C166 оси 0x8740A…0x87439 продублированы в 0x340A…0x3439 памяти эмулятора.
-Состояния на входах заданы отдельно. Полный путь через планировщик,
-периферия и работа двигателя этими проверками не охвачены.
+The [probe](../../tools/ghidra/VerifyI414Selectors.java) executes snippets of code and connects calls to returns explicitly. To handle CMP via R0 in the C166 model, the 0x8740A…0x87439 axes are duplicated in the 0x340A…0x3439 of the emulator memory. The input states are set separately. The full path through the scheduler, peripheral devices and engine operation are not covered by these checks.

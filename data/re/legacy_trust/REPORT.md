@@ -1,101 +1,103 @@
-# Финальная сверка 53 legacy checked записей
+# Final review of 53 legacy checked records
 
-Когорта закреплена в `baseline.json`: исходные 53 legacy checked записи и
-их первоначальные `legacy_verified`, извлечённые из результата первого аудита
-до его перезаписи. Она не зависит от текущих флагов. Новые partial записи
-не входят в эту когорту. Скрипт требует 53 уникальных baseline ID и выводит
-рядом исходный `legacy_verified`, текущий `current_verified` и `current_trust`.
+English · [Русский](REPORT.ru.md)
 
-Через официальный `verify_markup.py --merge` обновлены только `verified`
-I464SG03/I484DH01. Текущая база сохраняет 51 legacy checked запись; две
-записи больше не checked из-за измеренного checksum mismatch (и неоднозначной
-identity у I464SG03). Отсутствие stock-контракта скаляров не было причиной
-этого изменения. Новые 40 partial записей — отдельная когорта.
-Этот аудит сам source, DB и флаги не меняет.
+`baseline.json` freezes the 53 legacy checked records and their original
+`legacy_verified` values extracted from the first audit before its output
+was replaced. Membership is independent of current flags and excludes
+new partial records. The script requires 53 distinct baseline IDs and
+shows `legacy_verified`, `current_verified` and `current_trust` side by side.
 
-## Результат
+The standard `verify_markup.py --merge` path updated only `verified` for
+I464SG03/I484DH01. Of the original records, 51 retain checked status.
+The two exceptions had measured checksum mismatches, and I464SG03 also
+had ambiguous identity. Missing scalar stock contracts did not cause the
+change. The 40 new partial records form a separate cohort. The audit
+itself changes no source definitions, database entries or flags.
 
-- Найдены все 53 точных имени ПО: по одному образу в разрешённых каталогах.
-  У всех 53 SHA256 совпадает с inventory/SHA256SUMS.
-- Все 212 доступных наборов функций: **9262/9262 ожидаемых байт совпали**.
-  Для исходных шести пар проверок: **13342/13342 проверенных значений совпали**,
-  несовпадений и выходов за образ среди проверенных значений нет. Это разные
-  счётчики: исходные пары включают словные throttle-значения и ADC.
-- Текущая КС, вычисленная по параметрам из кода образа: 51 `ok`, 2 `mismatch`.
-  Для каждого образа JSON сохраняет геометрию процедуры и поле КС.
-- Текущая проверка `expected_software`: 52 `matched`, 1 неоднозначный ID.
-- `markup_full=true` сейчас у 50/53: у одного мешает identity, у двух
-  отсутствует полноценный контракт throttle/ADC. Общий старый `checked`
-  не является точным выражением этих современных критериев.
+## Results
 
-## Противоречия старому checksum=ok
+- All 53 exact software names were found once each in the allowed
+  directories. All 53 SHA256 digests match the inventory or SHA256SUMS.
+- Across 212 available function sets, **9262/9262 expected bytes matched**.
+  The original six verification pairs gave **13342/13342 matching values**
+  without mismatches or out-of-bounds accesses among the values checked.
+  These counts differ because the original pairs include throttle words
+  and ADC values.
+- Checksums derived from the image code yielded 51 `ok` and 2 `mismatch`.
+  JSON includes each procedure's geometry and checksum field.
+- `expected_software` yielded 52 `matched` and one ambiguous ID.
+- 50/53 have `markup_full=true`. One fails identity and two lack full
+  throttle/ADC contracts. Legacy `checked` does not express these newer
+  criteria precisely.
 
-| ПО | SHA256 | Поле 0x8A28A | Текущий расчёт |
+## Conflicts with the old checksum=ok status
+
+| Software | SHA256 | Field 0x8A28A | Current calculation |
 | --- | --- | --- | --- |
 | I464SG03 | 33afe9cacdb0865e620575193ae3cd746085237e5f06189c7cdfd8959b9b0a49 | 89 64 76 9B | CE F5 31 0A |
 | I484DH01 | e0b37075fd2afe6274eae74ff92c57a5c4f086b6973f36296ab0f9dd14587db1 | 42 98 BD 67 | F0 D7 0F 28 |
 
-В обоих старых `verified` записано `checksum=ok`, SHA не зафиксирован.
-Старый `CRC_offset` содержит соответственно unsigned-константы
-`[4294967227,4294967151]` (-69,-145) и `[4294967122,4294967249]` (-174,-47).
-Наличие этих полей не доказывает, каким историческим кодом получен `ok`;
-этот аудит не воспроизводит старый неизвестный алгоритм с поправками.
-Текущее расхождение подтверждено на файлах, совпавших с inventory, поэтому
-объявлять файлы повреждёнными по этому факту нельзя.
+Both old `verified` entries recorded `checksum=ok` without a SHA. Their
+`CRC_offset` entries contained unsigned constants `[4294967227,4294967151]`
+(-69,-145) and `[4294967122,4294967249]` (-174,-47) respectively.
+These fields do not identify the historical code that produced `ok`.
+This audit does not reproduce an unknown legacy algorithm with corrections.
+Both files match their inventories, so the discrepancy alone cannot
+establish file damage.
 
-Оба текущих профиля: страницы 0x300..0x322, на странице 0x303 предел 0x2FFF,
-на остальных 0x3FFF. Параметры извлечены текущим `checksum.find_params` из
-образов; суммы здесь вычислены Python-реализацией. Нового исполнения CPU
-для этой сверки не проводилось. Предшествующие результаты нативного алгоритма
-и известные расхождения описаны в `docs/CHECKSUM.md`, раздел «Где поле образа
-не равно расчёту»: для I464SG03 там отмечен отключённый P0601; поведение
-I484DH01 при включённом мониторе остаётся не установленным.
+Both profiles cover pages 0x300..0x322, with limit 0x2FFF on 0x303 and
+0x3FFF elsewhere. `checksum.find_params` extracted parameters from the
+images and Python computed the sums. This check involved no new CPU
+execution. See the stored-field discrepancies in `docs/CHECKSUM.md` for
+earlier native results. P0601 is disabled in I464SG03. Behavior on
+I484DH01 with the monitor enabled remains unknown.
 
-I464SG03 содержит два известных текущей базе ID: `I464SG03`, `L646AF06`.
-По обновлённому контракту `verify_markup(expected_software=...)` это
-`ambiguous_known_ids`; все его доступные калибровочные stock bytes совпали.
-Чужой известный ASCII ID не доказывает чужую прошивку, но не позволяет
-утверждать однозначную идентификацию этим критерием.
+I464SG03 contains two IDs known to the database, `I464SG03` and `L646AF06`.
+The updated `verify_markup(expected_software=...)` contract reports
+`ambiguous_known_ids` despite matching all available calibration stock
+bytes. A second known ASCII ID alone cannot establish another firmware
+version or resolve identity under this criterion.
 
-## Пробелы покрытия, не опровержения
+## Coverage gaps
 
-У I428RF09 и I429RF02 `Index_DZ`/`Index_ADC_DZ` — sentinel 0xFFFFFFFF,
-исходные stock значения `[0]`. Современный verifier отмечает
-`incomplete_pairs` и `invalid_float64`. Эти поля не являются доступными
-наборами функций: в продукте четыре доступных набора каждого образа прошли
-побайтовую сверку; throttle/ADC представлены как raw-разметка с unknown trust.
-Поэтому это не ошибка доступного recipe, а неподтверждённое полное покрытие.
+On I428RF09 and I429RF02, `Index_DZ`/`Index_ADC_DZ` have sentinel
+0xFFFFFFFF and stock values `[0]`. The verifier reports `incomplete_pairs`
+and `invalid_float64`. These fields are raw throttle/ADC definitions
+with unknown trust. The four function sets checked for each image matched
+their expected stock bytes. Incomplete raw coverage alone reveals no
+error in an available recipe.
 
-Во всех 53 записях имеются Ind_FuelOff/Ind_Vent: 106 параметров без
-ожидаемых заводских stock-значений в контракте `verify_markup`. Legacy
-promotion сохраняет их прежнее доверие. Отсутствие такого контракта не
-доказывает ошибочность адреса, масштаба или назначения; это отдельный
-coverage gap. Побайтовое совпадение recipe не доказывает физический эффект,
-полноту отключения или семантику скаляров.
+All 53 entries contain Ind_FuelOff/Ind_Vent. These 106 parameters lack
+expected factory values in the `verify_markup` contract and retain legacy
+trust. Missing coverage cannot establish an incorrect address, scale
+or purpose. Recipe byte agreement establishes neither physical effect,
+complete deactivation nor scalar meaning.
 
-## Текущее разрешение противоречий и ограничения
+## Resolution and limits
 
-1. Исправленные `current_verified` I464SG03/I484DH01 сохраняют реальный
-   `checksum=mismatch`; baseline сохраняет прежний `checksum=ok` как
-   воспроизводимое доказательство обнаруженного противоречия. Factory не
-   исправлялся, CRC_offset под текущую сумму не подбирался.
-2. Для I464SG03 текущая identity остаётся неоднозначной. Совпавшие адреса
-   наборов не служат доказательством однозначной identity; для её разрешения
-   нужен независимый контракт, а не выбор первого известного ASCII ID.
-3. Остальные 51 legacy checked сохранены. Пробелы покрытия скаляров остаются
-   отдельно от фактических несовпадений; 106 параметров не объявлены неверными.
-4. Совпадение всех доступных function stock bytes не выявило оснований менять
-   их адреса/стоковые значения этим аудитом. Семантические ограничения уже
-   исследованных наборов остаются отдельными от этой проверки.
+1. Corrected `current_verified` entries for I464SG03/I484DH01 keep the
+   observed `checksum=mismatch`. The baseline retains the old `checksum=ok`
+   as reproducible evidence of the discrepancy. Factory bytes and
+   CRC_offset were left unchanged.
+2. Identity remains ambiguous for I464SG03. Resolving it requires
+   independent criteria beyond matched recipe addresses or selecting
+   the first known ASCII ID.
+3. The remaining 51 legacy checked entries retain their status. The 106
+   scalar parameters have coverage gaps rather than observed mismatches.
+4. Matching all available function stock bytes gave no reason to change
+   their addresses or values. Earlier limits on the interpretation of
+   those sets still apply.
 
-## Воспроизведение
+## Reproduction
 
 ```sh
 uv run python tools/audit_legacy_trust.py
 ```
 
-Результат: `data/re/legacy_trust/audit.json`. Скрипт использует текущий
-`verify_one(..., expected_software=SW, known_ids=...)`, дополнительно проверяет
-каждый stock byte доступных редактору функций. ASCII passport/ident,
-VIN и source URLs в JSON не записываются. Сам аудит не изменяет исходные образы, source, DB,
-тесты и shared tools. Baseline не пересоздаётся при повторном запуске.
+The script writes `data/re/legacy_trust/audit.json`. It uses
+`verify_one(..., expected_software=SW, known_ids=...)` and checks every
+stock byte of functions exposed by the editor. JSON excludes ASCII
+identity records, VIN and source URLs. The audit leaves the input images,
+source definitions, database, tests and shared tools unchanged.
+Rerunning it preserves the original baseline.

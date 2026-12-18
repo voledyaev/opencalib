@@ -1,21 +1,41 @@
-# Пользовательский стек на двух путях к чтению индекса
+# User stack on two paths to the index read
 
-В 42 проверенных ROM после загрузки четырёх DPP по 0x258…0x267 инструкция по 0x268 задаёт R0 = 0xE7FE. То же значение загружается по 0x318, 0x342 и 0x37A. Оно лежит в окне 0xE000…0xE7FF, которое при стартовом DPP3 адресуется физически теми же адресами. Два рабочих счётчика на каждом собственном SHA лежат в физической области 0xF0000…0xF3FFF. В B120EQ16 это 0xF1158 и 0xF115A.
+English · [Русский](LOCAL_FRAMES.ru.md)
 
-Для [84 площадок](INDEX_PRESERVATION.md) достаточно условия на **R0 в начале разобранного участка цикла**. Пусть его значение равно S перед вызовом первого помощника. Прямые ветви в вызывающей процедуре в интервале до двух выбранных вызовов сами R0 не меняют. До чтения индекса получаются такие смещения:
+In 42 checked ROMs, after loading four DPPs at 0x258…0x267, the instruction at 0x268 sets R0 =
+0xE7FE. The same value is loaded at 0x318, 0x342 and 0x37A. It lies in window 0xE000…0xE7FF,
+which maps to identical physical addresses under startup DPP3. On each SHA the two working
+counters reside in physical region 0xF0000…0xF3FFF. In B120EQ16 they are at 0xF1158 and
+0xF115A.
 
-| Участок, адрес B120EQ16 | Байты, куда сохраняются регистры | Минимум R0 относительно S |
+For [84 sites](INDEX_PRESERVATION.md) a condition on **R0 at entry to the analyzed loop
+section** is sufficient. Let S be its value before the first helper call. Direct branches in
+the caller leading to the two selected calls leave R0 unchanged. The following offsets apply up
+to the index read.
+
+| Section and B120EQ16 address | Register save locations | Minimum R0 relative to S |
 |---|---|---:|
-| Первый помощник, 0x40468 | S−2…S−1; перед каждым обычным возвратом R0 восстановлен | −2 |
-| Селектор, 0x40B5C, возвраты с результатами 1/2 | Сохранений через R0 на этих путях нет | 0 |
-| Ветвь к 0x4026A | S−2…S−1 | −4 |
-| Ветвь к 0x4032C | S−6…S−1 | −8 |
+| First helper, 0x40468 | S−2…S−1, R0 restored before each normal return | −2 |
+| Selector, 0x40B5C, returning 1/2 | No saves through R0 on these paths | 0 |
+| Branch to 0x4026A | S−2…S−1 | −4 |
+| Branch to 0x4032C | S−6…S−1 | −8 |
 
-Последние два байта в каждом из двух прологов резервируются уменьшением R0. До проверяемого чтения записи через этот резерв нет. При чётном S в 0xE008…0xE7FE все четыре участка целиком укладываются в указанное стековое окно и сохраняют оба счётчика. Это достаточный интервал; для разделения адресов достаточно, чтобы сами указанные сохранения при действующих DPP адресовали другие физические байты.
+Each of the two prologues reserves the final two bytes by decrementing R0. No write uses this
+space before the read under study. With even S in 0xE008…0xE7FE all four sections fit entirely
+in the specified stack window and preserve both counters. This interval is sufficient. Address
+separation only requires the listed saves to address different physical bytes under the active
+DPPs.
 
-У внешней процедуры (0x40726 в B120EQ16) пролог отдельно сохраняет четыре слова и резервирует два байта, всего 10. Если она получает начальное 0xE7FE, а к началу цикла её кадр сохранён, S равно 0xE7F4 и на глубочайшем из рассмотренных путей R0 достигает 0xE7EC. Прямых дальних, ближних и относительных переходов или вызовов в её начало на 42 образах не найдено. Значение R0 на каждом фактическом входе, глубина внешних кадров и изменение DPP за пределами проверенного участка остаются неизвестными. Стартовая установка сама по себе этот пробел не закрывает.
+The outer routine's prologue (0x40726 in B120EQ16) separately saves four words and reserves two
+bytes, totaling 10. If it receives initial 0xE7FE and its frame remains intact at loop entry, S
+is 0xE7F4 and R0 reaches 0xE7EC on the deepest path studied. No direct far, near or relative
+jumps or calls to its entry were found across the 42 images. R0 at each actual entry, depth of
+outer frames and DPP changes outside the verified section remain unknown. Startup setup alone
+cannot resolve this gap.
 
-Проверка читает исходные SHA, декодирует локальные пути двух вспомогательных процедур до обычного возврата в Ghidra 12.1.4 с C166, сверяет прологи и выводит адреса внешней процедуры и счётчиков отдельно для каждого образа. Косвенные назначения не обходятся.
+The check reads source SHAs, decodes local paths through two helpers to normal return in Ghidra
+12.1.4 with C166, verifies prologues and prints outer routine and counter addresses separately
+for each image. Indirect targets are excluded from traversal.
 
 ```sh
 uv run python tools/verify_797_local_frames.py --headless "$GHIDRA_HOME/support/analyzeHeadless"

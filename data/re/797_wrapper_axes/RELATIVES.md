@@ -1,29 +1,85 @@
-# 797. Поиск родственных интерполяторов со знаковой осью
+# 797 — searching for related interpolators with a signed axis
 
-В 213 заводских ROM нашлись 88 матриц 8×6 с подтверждённой знаковой **16-битной** осью. У всех 88 есть прямой вызывающий код с заводскими указателями. В 42 исходных ROM [таблица 5×4 со знаковой 8-битной осью](NEAR_SIGNED.md) вызывается через ближний указатель. Для обёрток с дальним указателем той же размерности координат вызывающий код по-прежнему неизвестен. Новые результаты относятся к офлайн-разбору формата.
+English · [Русский](RELATIVES.ru.md)
 
-## Границы поиска
+Across 213 factory ROMs, 88 matrices of shape 8×6 have a confirmed signed **16-bit** axis. All
+88 have direct callers using factory pointers. In the 42 original ROMs a [5×4 table with a
+signed 8-bit axis](NEAR_SIGNED.md) is called through a near pointer. Callers of wrappers using
+far pointers and the same coordinate widths remain unknown. The new results concern offline
+format analysis.
 
-Проверены три локальных заводских каталога. В `stock_public` 120 различных SHA-256, в `stock_public_c166` 48, в `stock_public_797` 45. Для каждого SHA отдельно посчитаны выровненные совпадения четырёх полных тел B120EQ16 (осевые s8/u8/u16 и двумерный байтовый lookup), трёх частей известной обёртки и более короткого мотива трёх упорядоченных сравнений со знаковыми условиями перехода. У 169 образов отсутствуют все четыре эталонных тела и короткий мотив. Другие компиляторы, ABI и реализации с иными сравнениями могут остаться за пределами поиска. В [реестре](relatives.json) приведены полный SHA, размер и результаты каждого поиска.
+## Search limits
 
-Отдельно сопоставлено полное 58-байтовое тело до RETS с разрешённой заменой только трёх абсолютных адресов CALLS. Оно встречается по три раза на каждом из 42 исходных SHA и ни разу в остальных 171 образах. Поэтому для определения знака проверены фактические цели вызова осевых процедур.
+Three local factory directories were checked, with 120 distinct SHA-256 hashes in
+`stock_public`, 48 in `stock_public_c166` and 45 in `stock_public_797`. For each SHA the search
+counted aligned matches for four complete B120EQ16 bodies (s8/u8/u16 axis helpers and a
+two-dimensional byte lookup), three parts of the known wrapper and a shorter pattern of three
+ordered comparisons with signed conditional branches. In 169 images all four reference bodies
+and the short pattern were absent. Other compilers, ABIs and implementations with different
+comparisons may evade this search. The [inventory](relatives.json) gives full SHA, size and
+each search result.
 
-У оставшихся 44 образов найден единственный экземпляр каждого полного тела. Сюда входят все 42 исходных ROM, а также B103EQ09 и B1C02Q05 размером 512 КиБ с базой 0x800000. Измерены прямые дальние, внутрисегментные, относительные и битовые переходы к s8 helper. На каждом исходном образе его вызывают одномерная и двумерная обёртки. На двух дополнительных образах s8 helper вызывается только из одномерной обёртки. Для всех 44 одномерных процедур отдельно проверены прямые входы извне в каждую выровненную позицию тела, включая штатный вход. Таких ссылок в измеренном диапазоне нет. Проверки [внутренних позиций двумерных обёрток](REPORT.md) и [косвенных совпадений](REFERENCES.md) описаны отдельно. Достижимость через неизвестную косвенную ссылку остаётся открытой.
+A separate comparison of the full 58-byte body up to RETS allowed changes only to the three
+absolute CALLS addresses. It occurs three times on each of 42 original SHAs and never in the
+remaining 171 images. Actual axis routine call targets were therefore checked to determine
+signedness.
 
-## Другая знаковая ось с прямыми вызывающими
+Each remaining image among the 44 has one copy of each full body. These include all 42 original
+ROMs and the 512 KiB B103EQ09 and B1C02Q05 images based at 0x800000. Direct far, intrasegment,
+relative and bit branches to the s8 helper were measured. In every original image both
+one-dimensional and two-dimensional wrappers call it. In the two additional images only the
+one-dimensional wrapper calls the s8 helper. For all 44 one-dimensional routines a separate
+search checked direct external transfers to every aligned body position including normal entry.
+No such references occur in the measured range. Checks of [internal positions in
+two-dimensional wrappers](REPORT.md) and [indirect matches](REFERENCES.md) are documented
+separately. Reachability via unknown indirect references remains open.
 
-В каждом из 44 образов отдельная процедура последовательно вызывает три независимо совпадающих полных тела: ось со знаковыми 16-битными точками, ось с беззнаковыми байтовыми точками и lookup словных ячеек. У каждой процедуры два прямых вызова с разными матрицами. Все 88 осей строк строго возрастают при чтении как s16 и пересекают ноль. При беззнаковом чтении порядок нарушается в точке смены знака. У всех 88 матриц восемь строк, шесть столбцов и 48 исходных 16-битных ячеек. Потребитель использует значения как нижнюю и верхнюю границы знакового интервала. Физические единицы неизвестны.
+## Another signed axis with direct callers
 
-* У 42 исходных версий вызывающий передаёт ссылку на единый дескриптор, 16-битную координату строки и байтовую координату столбца. За двумя байтами размеров следуют точки s16 строк и u8 столбцов, затем выровненное до слова начало значений. В B120EQ16 вызов 0x27CD6 ведёт к процедуре 0x232E4 с дескриптором 0xB3374 и значениями по 0xB338C. Строки идут от −18022 до 18022, столбцы от 0 до 5. Второй вызов по 0x27CEE использует дескриптор 0xB32FC.
-* В двух дополнительных ROM указатели строк, столбцов и значений, размеры и координаты передаются отдельно через регистры и стек. Операнды каждого вызывающего согласуются со структурой в его собственном образе. В B103EQ09 вызов 0x83C1B8 ведёт к процедуре 0x83157E и использует дескриптор 0x81A8F8. В B1C02Q05 соответствующий вызов 0x83D86A ведёт к 0x831038 с дескриптором 0x81AC40. В JSON статические адреса внешних ROM записаны как файловые смещения, поле `base` задаёт базу для перехода к физическому адресу.
+In each of 44 images a separate routine calls three independently matching full bodies in
+sequence, an axis with signed 16-bit points, an axis with unsigned byte points and a word cell
+lookup. Each routine has two direct calls using different matrices. All 88 row axes strictly
+increase as s16 and cross zero. Unsigned interpretation breaks ordering at the sign change. All
+88 matrices have eight rows, six columns and 48 original 16-bit cells. The consumer uses the
+values as lower and upper bounds of a signed interval. Physical units remain unknown.
 
-На каждом массиве проверяются все 48 узлов и обе стороны диапазона знаковой координаты (−32768 и 32767 для каждого из шести столбцов). Те же случаи повторяются на различимых маркерах в памяти эмулятора, чтобы проверить шаг 12 байт, ориентацию и старший байт результата. Всего 120 случаев на массив, 10 560 на 88 массивов. На исходных 42 ROM исполняется подготовка аргументов по штатным инструкциям и полный вызов. На внешних ROM аргументы подаются на границе непосредственно измеренного CALLS согласно ABI; указатели из заводского вызывающего проверяются отдельно статически. Обе пробы исполняют установку DPP конкретного образа, осевые процедуры и выборку ячейки. CALLS/RETS моделируются программным стеком возвратов. Эти проверки устанавливают типы координат и адресацию в узлах. Сопоставление 11 вариантов пар и отдельная проверка значений между узлами в 42 исходных ROM приведены в [разборе словных матриц](WORD_PAIRS.md). [Исходные 42 образа](signed_word_native.json), [два внешних образа](relatives_native.json)
+- In the 42 original versions the caller passes a single descriptor reference, 16-bit row
+  coordinate and byte column coordinate. The two dimension bytes are followed by s16 row and u8
+  column points, then word-aligned values. In B120EQ16 call 0x27CD6 reaches routine 0x232E4
+  with descriptor 0xB3374 and values at 0xB338C. Rows range from −18022 to 18022 and columns
+  from 0 to 5. The second call at 0x27CEE uses descriptor 0xB32FC.
+- In the two additional ROMs, row, column and value pointers, dimensions and coordinates pass
+  separately through registers and stack. Each caller's operands agree with the structure in
+  its own image. In B103EQ09 call 0x83C1B8 reaches routine 0x83157E with descriptor 0x81A8F8.
+  In B1C02Q05 the corresponding call 0x83D86A reaches 0x831038 with descriptor 0x81AC40. JSON
+  stores static addresses for external ROMs as file offsets. The `base` field supplies the base
+  for physical address conversion.
 
-У двух внешних ROM есть также четыре используемые двумерные процедуры со смешанными беззнаковыми осями u8/u16 либо u16/u8 и байтовыми ячейками. Пять вызовов передают литеральные данные. Ещё один подаёт значения из вектора указателей, проверенного для двух заданных индексов 0 и 1. Получается семь различных матриц: три 8×8 и четыре 5×3. Для них отдельно проверены 70 композиций на узлах, границах и промежуточной точке с заводскими и маркерными значениями. В B1C02Q05 отдельно подтверждено, что штатный производитель сводит исходный байт к индексам 0 и 1. Для всех семи матриц проверены подготовка координат и запись результата в RAM. [Выбор и использование матриц](MIXED_CONSUMERS.md)
+Each array is checked at all 48 nodes and both signed coordinate extremes (−32768 and 32767 for
+each of six columns). The same cases run again with distinguishable markers in emulator memory
+to verify the 12-byte stride, orientation and result high byte. This gives 120 cases per array
+and 10 560 across 88 arrays. On the original 42 ROMs stock instructions prepare arguments and
+the full call runs. On external ROMs arguments are supplied at the measured CALLS boundary
+according to the ABI. Separate static checks verify factory caller pointers. Both probes
+execute the respective DPP setup, axis routines and cell lookup. A software return stack models
+CALLS/RETS. These checks establish coordinate types and node addressing. See the [word matrix
+analysis](WORD_PAIRS.md) for a comparison of 11 pair variants and separate checks between nodes
+in the 42 original ROMs. [Original 42 images](signed_word_native.json), [two external
+images](relatives_native.json)
 
-## Воспроизведение
+The two external ROMs also have four used two-dimensional procedures with mixed unsigned u8/u16
+or u16/u8 axes and byte cells. Five calls pass literal data. One more supplies values from a
+pointer vector checked at two specified indices 0 and 1. This gives seven distinct matrices,
+three 8×8 and four 5×3. Separate tests covered 70 compositions at nodes, boundaries and an
+intermediate point with factory and marker values. In B1C02Q05 the stock producer was
+separately confirmed to reduce its source byte to indices 0 and 1. Coordinate preparation and
+the result write to RAM were checked for all seven matrices. [Matrix selection and
+use](MIXED_CONSUMERS.md)
 
-Из корня opencalib с доступными заводскими ROM и установленным для проекта процессорным модулем C166:
+## Reproduction
+
+Run from the opencalib root with factory ROMs available and the project's C166 processor module
+installed.
 
 ```sh
 uv run python tools/audit_797_wrapper_relatives.py
@@ -31,6 +87,8 @@ uv run python tools/verify_797_signed_word_relative.py --headless PATH/TO/analyz
 uv run python tools/verify_797_wrapper_relatives.py --headless PATH/TO/analyzeHeadless
 ```
 
-Все команды сравнивают результат с отчётом в этом каталоге. Для точечной проверки исходного образа вторая команда принимает `--software B120EQ16`.
+All commands compare results with the report in this directory. The second command accepts
+`--software B120EQ16` to check one original image.
 
-[Прослеживание RAM-входов и потребителя обеих таблиц](WORD_CONSUMERS.md) установило, как у всех 44 версий два результата используются в сравнениях с включительными знаковыми границами.
+[Tracing RAM inputs and the consumer of both tables](WORD_CONSUMERS.md) established how all 44
+versions use both results in inclusive signed comparisons.

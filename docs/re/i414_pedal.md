@@ -1,34 +1,36 @@
-# I414DA01 · две шкалы положения педали
+# I414DA01 · Two pedal position scales
 
-Для оси карт 0x890CA и 0x8AF60 подходит подпись **«Положение педали, предыдущий принятый код»** с исходными делениями оси. Эта координата E00DC9 образуется до вычитания нижней опоры. Процент хода из неё однозначно не восстанавливается. Каналы A и B идентифицированы отдельно по диагностике двух датчиков педали. [Разбор кодов ошибок](i414_adc_faults.md)
+English · [Русский](i414_pedal.ru.md)
 
-## Одинаковый код оси при разных показаниях
+Label the axes of 0x890CA and 0x8AF60 **Pedal position, last accepted code**, retaining the raw breakpoints. The code computes E00DC9 before subtracting the lower reference. It cannot uniquely determine pedal travel as a percentage. The diagnostic routines identify channels A and B independently. [Fault code analysis](i414_adc_faults.md)
 
-Проверка воспроизводит два последовательных вызова ветви приёма, затем отдельно выполняет заводские фрагменты фильтра, нормировки и записи для тех же установившихся входов. В ветви без ошибки программа принимает меньший из кодов A >> 2 и младшего байта B >> 1. На следующем вызове этот байт переходит в E00DC9. В рабочей ветви обработки канала A сохраняется больше значащих разрядов.
+## Same axis code for different readings
 
-| АЦП A | АЦП B | E00DC9 | Рабочее слово E00732 | Компактное представление E00C18 |
+The test runs two consecutive calls to the input path, then separately runs the stock filtering, normalization and store fragments with the same inputs. In the fault-free branch, the program takes the smaller of A >> 2 and the low byte of B >> 1. The next call copies this byte to E00DC9. The working calculation for channel A retains more bits.
+
+| ADC A | ADC B | E00DC9 | Working word E00732 | Compact representation of E00C18 |
 |---:|---:|---:|---:|---:|
 | 464 | 232 | 116 | 24792 | 126 |
 | 467 | 233 | 116 | 25103 | 128 |
 
-Рабочее слово вычислено с заводскими опорами и разрешённым выходом. Два результата для одного деления исключают точный перевод делений оси в E00732 и E00C18.
+The working word uses stock references with output enabled. Two results for the same axis code rule out an exact conversion from the axis to E00732 or E00C18.
 
-## Опоры и нормировка
+## Reference values and normalization
 
-* C1CCC0…C1CD34 сравнивает выбранный вход с предыдущим E00802. При заводских параметрах 2 и 4 изменения на 0…2 отсчёта удерживают предыдущую оценку, на 3…4 сдвигают её на два отсчёта по знаку разности, от пяти принимается новый вход. Обе стороны проверены при прежнем значении 466.
-* C1CDAA…C1CEB4 сохраняет оценку в E00802, ограничивает её верхней опорой H=707 и выбирает нижнюю опору L. Заводское значение L=225. В зависимости от состояния используется также E00A9E. Для H>L результат равен целой части `50000 × max(0, min(E00802, H) − L) / (H − L)`. При входе 466 и L=225 результат 25000, при выбранном L=210 получается 25754. Проверка второго случая подставляет уже имеющееся в RAM значение опоры.
-* C1D06A…C1D10E выбирает выход. Проверены обычная ветвь и блокировка FD66.0, которая при том же входе даёт ноль. При совместной записи слова и байта действует `E00C18 = min(255, floor(E00732 × 42799 / 8388608))`. В образе есть также записи байта по C2DDBA и C37C52, поэтому соответствие относится к проверенным ветвям записи.
-* Оба фрагмента инициализации C48CD4 и C49896 используют другой знаменатель. При заводских значениях результат равен `min(50000, floor(max(0, A − 225) × 50000 / 786))`. При A=466 здесь получаются 15330 и 78, в рабочей ветви с заводскими опорами — 25000 и 127.
+* C1CCC0…C1CD34 compares the selected input with the previous E00802. With stock parameters 2 and 4, changes of 0…2 counts retain the previous estimate. At 3…4 the estimate moves two counts in the direction of the change. At five or more the new input replaces it. Tests covered both directions around 466.
+* C1CDAA…C1CEB4 stores the estimate in E00802, limits it to the upper reference H=707, and selects the lower reference L. Factory value L=225. Depending on the condition, E00A9E is also used. For H>L, the result is equal to the integer part of `50000 × max(0, min(E00802, H) − L) / (H − L)`. At the input 466 and L=225, the result is 25000, with the selected L=210, 25754 is obtained. Verification of the second case substitutes the reference value already available in RAM.
+* C1D06A…C1D10E selects the output. Tests covered the normal branch and inhibit flag FD66.0, which at the same input gives zero. When writing a word and a byte together, `E00C18 = min(255, floor(E00732 × 42799 / 8388608))` acts. There are also C2DDBA and C37C52 byte writes in the image, so the matching refers to the tested write paths.
+* Both C48CD4 and C49896 initialization fragments use a different denominator. At factory values, the result is equal to `min(50000, floor(max(0, A − 225) × 50000 / 786))`. At A=466, 15330 and 78 are obtained here, in the working branch with factory references - 25000 and 127.
 
-Эта же шкала используется по X в [матрице 0x8900A](i414_bounds.md), где код 25000 соответствует 50 %. Для отдельной кривой 0x8B4CA, читающей E00732, узлы 0, 10000, 20000, 30000, 40000, 50000 делят программный диапазон на пять равных интервалов. Для этих узлов можно указывать долю диапазона 0…50000. Привязка к механическому углу или проценту полного хода педали потребовала бы независимых измерений.
+The same scale is used for X in [matrix 0x8900A](i414_bounds.md), where the code 25000 corresponds to 50 %. For a single 0x8B4CA curve reading E00732, nodes 0, 10000, 20000, 30000, 40000, 50000 divide the program range into five equal intervals. For these nodes, a portion of the 0…50000 range can be specified. Binding to a mechanical angle or percentage of full pedal stroke would require independent measurements.
 
-## Диагностическое представление
+## Diagnostic presentation
 
-C2F35C…C2F37C читает E00732 и записывает в E00AFE целую часть `E00732 × 20000 / 15259`. Для 0, 25000 и 50000 в RAM получаются соответственно 0, 32767 и 65535. В стандартном обработчике Mode 01 ответ на запрос 0x20 у C14EB4 объявляет маску 80 00 00 00, то есть только PID 0x21 в группе 0x21…0x40. Проверенные инструкции устанавливают преобразование для RAM. Для E00AFE не найдена доказанная связь с записью дескриптора выдачи или конкретным PID положения педали.
+C2F35C…C2F37C reads E00732 and writes the integer part of `E00732 × 20000 / 15259` to E00AFE. For 0, 25000, and 50000, RAM yields 0, 32767, and 65535, respectively. In the standard Mode 01 handler, the 0x20 response from C14EB4 declares the 80 00 00 00 mask, i.e. only the PID 0x21 in the 0x21…0x40 group. Verified instructions set the conversion for RAM. For E00AFE, no proven link has been found to the output descriptor record or to a specific pedal position PID.
 
-## Воспроизведение
+## Reproduction
 
-Нужны Ghidra 12.1.4, исправленный модуль C166 из проекта и заводской образ с SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Из корня репозитория:
+You need Ghidra 12.1.4, a corrected C166 module from the project and a stock image with a SHA-256 `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce`. Run from the repository root.
 
 ```sh
 project_dir=$(mktemp -d)
@@ -38,4 +40,4 @@ project_dir=$(mktemp -d)
   -scriptPath "$PWD/tools/ghidra" -postScript VerifyI414Pedal.java
 ```
 
-[VerifyI414Pedal.java](../../tools/ghidra/VerifyI414Pedal.java) исполняет локальные фрагменты на C166 p-code. Проверяются собственные заводские константы, согласованная пара каналов и передача принятого байта между вызовами, границы фильтра, выход с альтернативной опорой, запрет выдачи и независимое начальное преобразование.
+[VerifyI414Pedal.java](../../tools/ghidra/VerifyI414Pedal.java) executes local snippets on C166 p-code. It checks its own factory constants, a consistent pair of channels and the transmission of the received byte between calls, the filter boundaries, the output with an alternative reference, output inhibition and independent initial conversion.

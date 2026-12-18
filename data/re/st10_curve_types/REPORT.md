@@ -1,43 +1,45 @@
-# Знаковость одномерных кривых ST10
+# Signedness of ST10 one-dimensional curves
 
-Для восьми штатных образов изучены все интерполяторы, распознанные по четырём
-префиксам одномерных таблиц. На каждом адресе функции в каждом образе взят один
-её собственный дескриптор. Всего проверено 46 сочетаний «образ + функция».
-Каждый JSON содержит полный SHA-256 образа, декодера и обеих Java-программ,
-адрес функции и дескриптора, разрядность, измерения и адреса исполненных
-инструкций расширения байта. Проверка не сопоставляет карты между версиями
-по совпадению файловых адресов.
+English · [Русский](REPORT.ru.md)
 
-В каждом опыте в памяти эмулятора заменены только массивы текущих оси и
-значений, аргументы регистрами поданы непосредственно на вход интерполятора.
-Две соседние точки имеют значения на 4 ниже и выше знаковой границы, затем
-точки меняются местами. У байтовой таблицы кодам 124 и 132 соответствуют
-либо 124 и −124, либо 124 и 132. В середине интервала знаковая интерполяция
-даёт 0 в обоих направлениях, беззнаковая — 128. Для слов та же проверка
-различает 0 и 32768. Контроли на узлах проверяют младшие 8 или 16 бит
-результата. Оси проверены отдельно: все точки оси смещены выше знаковой
-границы, а в концы таблицы помещены разные значения. Нижний и верхний
-контроли вернули значения левого и правого края в беззнаковом порядке.
-Суммарно 368 вызовов интерполяторов и 336 отдельных процессорных контролей.
+Across eight stock images, the audit covered every interpolator recognized
+by four 1D table prefixes. For each function address in each image it
+selected one of that function's own descriptors. This gave 46 image and
+function combinations. Each JSON file records full SHA-256 digests for
+the image, decoder and both Java programs, function and descriptor addresses,
+width, measurements and addresses of executed byte-extension instructions.
+Matching file addresses alone play no role in associating maps across versions.
 
-Два типа байтовых функций используют знаковые ячейки: с байтовой и со
-словной осью. У I428RF09 это функции `0x309C2` и `0x30A52`. Среди
-1220 таблиц прежнего каталога в восьми образах измеренные функции
-обслуживают 120 таблиц со знаковыми байтами, 614 с беззнаковыми байтами и
-486 с беззнаковыми словами. Высокий бит установлен у 274 ячеек в 50 из
-120 знаковых таблиц. Так, ячейка 4 таблицы `0x70F4A` в I428RF09 содержит
-−3. Все исследованные оси беззнаковые.
+Each experiment replaces only the current axis and value arrays in emulator
+memory and supplies arguments in registers at the interpolator entry. Two
+adjacent nodes hold values 4 below and above the sign boundary. The test
+then swaps them. For byte tables, codes 124 and 132 represent either 124
+and −124 or 124 and 132. Signed interpolation gives 0 at the midpoint in
+both directions, unsigned interpolation gives 128. The word test distinguishes
+0 and 32768. Node controls check the low 8 or 16 result bits.
 
-В A303CF06 и I303CF06 интерполятор `0x3250C` вызывает арифметическую
-процедуру `0x4FEF8`. Исполнено её собственное тело с заменой перехода
-`CALLS` и возврата `RETS` на границе вложенного вызова. Для косвенных
-загрузок слова `c166_switch_load` модель разрешает чтение только из
-массивов проверяемой таблицы на странице текущей `EXTP`. Достижимость
-вызовов из исполняемой задачи, физические единицы и поведение ЭБУ
-этой проверкой не установлены.
+For a separate axis check, all nodes were shifted above the sign boundary
+and the table ends given distinct values. Lower and upper controls returned
+the left and right edge values in unsigned order. The audit ran 368
+interpolator calls and 336 independent CPU controls.
 
-Для повторения нужен headless Ghidra с совместимым модулем C166 и штатные
-образы, соответствующие SHA-256 из отчётов.
+Two byte functions use signed cells, one with a byte axis and one with a
+word axis. On I428RF09 these are `0x309C2` and `0x30A52`. Of 1220 tables
+in the earlier eight-image catalog, the tested functions serve 120 signed
+byte tables, 614 unsigned byte tables and 486 unsigned word tables. The
+high bit is set in 274 cells across 50 of the 120 signed tables. Cell 4
+of I428RF09 table `0x70F4A`, for instance, contains −3. Every axis examined
+is unsigned.
+
+On A303CF06 and I303CF06, interpolator `0x3250C` calls arithmetic routine
+`0x4FEF8`. The probe executed its own body, modeling the nested `CALLS`
+and `RETS` at the boundary. For indirect word loads, `c166_switch_load`
+permits reads only from the current table's arrays on the active `EXTP`
+page. Reachability from a running task, physical units and ECU behavior
+remain unverified.
+
+Reproduction requires headless Ghidra, a compatible C166 module and stock
+images matching the SHA-256 values in the reports.
 
 ```sh
 uv run python tools/verify_st10_curve_types.py --headless PATH/TO/analyzeHeadless

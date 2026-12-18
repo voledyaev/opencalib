@@ -2,7 +2,7 @@ Fresh binary import; Ghidra 12.1.4; C166:LE:16:default; base 0
 SHA256 0470b9f18a59a8da5b232eb2540fbc388654357931fee012b8b6f2f4c1823c00
 All bytes and instruction continuity checked.
 
-=== 04be14  функция: -
+=== 04be14  function: -
 04be14  8890       mov [-r0],r9
 04be16  8880       mov [-r0],r8
 04be18  8870       mov [-r0],r7

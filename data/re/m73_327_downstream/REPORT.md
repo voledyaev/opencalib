@@ -1,90 +1,83 @@
-# I327RC07 / I327RA01: связь inhibit с диагностическим учётом
+# I327RC07 / I327RA01 · how inhibit affects diagnostic state
 
-На двух собственных заводских образах исполнена цепочка
-**writer FD44.10 → producer inhibit/counter → захват счётчиков → биты состояний
-мониторов P030x/P130x**. Проверено также использование ранее готовой сводки
-при уже установленном inhibit. **107 native cases +42 CPU controls на образ,
-всего 298, прошли**. Off recipe, физическое назначение входов и аппаратный
-эффект не заявлены. Source/DB/product/shared core/docs не менялись.
+English · [Русский](REPORT.ru.md)
 
-## Образы, границы и собственные guards
+Both factory images executed **FD44.10 writer → inhibit/counter producer → counter capture →
+P030x/P130x monitor state bits**. Tests also exercised a previously prepared summary with
+inhibit already set. **107 native cases and 42 CPU controls per image passed, totaling 298**.
+The study establishes no off recipe, physical input meanings or hardware effect.
+Source/database/product/shared core/docs remained unchanged.
 
-| ПО | SHA256 |
+## Images, boundaries and individual guards
+
+| Software | SHA256 |
 | --- | --- |
 | I327RC07 | fa2960897468e6909f2f49ca68f15694a2f25d70d41323abdfe0e9de55bcf457 |
 | I327RA01 | f140d79c8a4c5733a35ca4cdd604c3ed5cbe00665d298f0aef58aa131bf73724 |
 
-SHA совпадают с inventory и предыдущими producer probes. Перед native
-запуском `VerifyImage` проверяет загруженные байты. `native_layouts.json`
-фиксирует SHA полных code bodies, собственных helpers и необходимых
-калибровок, маски и всех четырёх таблиц DTC. Предыдущие producer bindings
-дополнительно сверяются, а не считаются перенесёнными по prefix.
+SHA values match inventory and prior producer probes. Before native execution `VerifyImage`
+checks loaded bytes. `native_layouts.json` pins SHA values of complete code bodies, per-image
+helpers, required calibrations, mask and all four DTC tables. Prior producer bindings are
+rechecked independently of prefix matches.
 
-| Scope | I327RC07 | I327RA01 | Размер / инструкции / RETS |
+| Scope | I327RC07 | I327RA01 | Size / instructions / RETS |
 | --- | --- | --- | --- |
 | Diagnostic routine | 51AA0..51E96 | 51754..51B4A | 1014 B /288 /4 |
-| Producer от источника old-state до записи barrier | 2C3DC..2C678 | 2C502..2C660 | late668 B /197; early350 B /108; stop до RETS |
+| Producer from old-state source to barrier write | 2C3DC..2C678 | 2C502..2C660 | late668 B /197; early350 B /108; stop before RETS |
 | Producer source helper | 2FE1C..2FEAA | 2FDEE..2FE7C | 142 B /62 /3 |
 | Producer gap helper | 55D66..55DFC | 55150..551E6 | 150 B /66 /3 |
 | FD44.10 writer | 3D310..3D38C | 3D310..3D38C | 124 B /39 /3 |
 | Index→DTC translator | 2E3DA..2E42C | 2E3AC..2E3FE | 82 B /28 /1 |
-| Ограниченная byte-copy | 4E244..4E254 | 4DD90..4DDA0 | 16 B /4 |
+| Bounded byte-copy | 4E244..4E254 | 4DD90..4DDA0 | 16 B /4 |
 
-Адреса hex, окончания исключены. CFG включает все прямые branches до всех
-RETS, а не только линейный участок до первого возврата. Неожиданные CALLS и
-computed flow отклоняются. Diagnostic entry имеет собственный прямой CALLS:
-RC07 —520B6, RA01 —51D66; writer —1D4D2 и1D206 соответственно (последние
-получены побайтовым поиском целевого CALLS, caller/расписание не исполнялись).
-Все listing bytes сверяются обратно с собственным файлом.
+Hex ranges have exclusive ends. The CFG includes every direct branch through every RETS,
+including paths beyond the first return. Unexpected CALLS and computed flow cause rejection.
+Direct CALLS to diagnostic entry occur at RC07 520B6 and RA01 51D66. Byte searches found CALLS
+to the writer at 1D4D2 and 1D206 respectively. Caller and scheduling were outside execution.
+Each listing matches its image byte for byte.
 
-CALLS/RETS producer helpers используют явные проверенные bridges; аппаратный
-call stack не исполняется. Сохраняется прежний ограниченный callback
-`c166_switch_load`: собственный PC, EXTP, opcode A8 22 и следующий 8-byte
-sequence проверяются, MOV-load сохраняет flags, SUB исполняется. Установка
-Ghidra не меняется; полного доказательства корректности всех C166 операций нет.
+Producer helpers use verified explicit CALLS/RETS bridges without a hardware call stack. The
+existing limited `c166_switch_load` callback checks the image-specific PC, EXTP, opcode A8 22
+and following 8-byte sequence. MOV-load preserves flags and SUB executes. Installed Ghidra
+remains unchanged. Full C166 operation correctness remains unproven.
 
-## Что читает результаты producer
+## Consumers of producer outputs
 
-Собственные producer outputs:
+Per-image producer outputs
 
-| Поле | I327RC07 | I327RA01 |
+| Field | I327RC07 | I327RA01 |
 | --- | --- | --- |
-| Локальный inhibit | FD8E.5 | FD8E.2 |
-| Общая копия inhibit | FD1C.12 | FD1C.12 |
+| Local inhibit | FD8E.5 | FD8E.2 |
+| Shared copy of inhibit | FD1C.12 | FD1C.12 |
 | Producer counter | A14A | A150 |
 | Old-state barrier | FD8E.6 | FD8E.3 |
 
-По используемой форме прямых bit instructions у обоих найдены девять
-branch-readers FD1C.12. Среди них захват event snapshot, преобразование
-числового вклада/предиката и служебная копия битов. Полнота отсутствующих
-computed/word/indirect consumers не утверждается. В JSON сохранены все
-найденные bit/operand candidates с точными байтами, а не только выбранный reader.
+The direct bit instruction pattern found nine conditional readers of FD1C.12 in each image,
+including event snapshot capture, numeric contribution/predicate conversion and auxiliary bit
+copying. Computed, word and indirect consumers may remain. JSON preserves every matching
+bit/operand candidate with exact bytes, including readers beyond the one studied.
 
-Выбранный полный diagnostic routine читает FD1C.12 и непосредственно меняет
-состояния мониторов. Прямые word references A14A/A150 в проверенной форме
-найдены внутри producer; из этого не следует неиспользование адресов другими
-способами. Реальная downstream связь counter подтверждена композицией:
-при входе601 и начальном producer counter0 snapshot не захватывается,
-при том же входе и counter20 — захватывается и меняется monitor state.
+The complete diagnostic routine reads FD1C.12 and updates monitor states directly. The tested
+direct word reference form found A14A/A150 inside the producer. Other access methods remain
+possible. Composition confirms downstream counter effects. At input 601 and initial producer
+counter 0 capture fails. At the same input and counter 20 a snapshot is captured and monitor
+state changes.
 
-У late barrier **также есть writer**: `2C674 BMOV FD8E.6,r8.12`.
-У early —`2C65C BMOV FD8E.3,r8.14`. Late producer в этом пакете доведён
-через этот writer; отсутствие writer в сокращённом диапазоне до2C626
-нельзя трактовать как отсутствие обновления barrier в прошивке.
+The late barrier **also has a writer** at `2C674 BMOV FD8E.6,r8.12`. The early writer is `2C65C BMOV FD8E.3,r8.14`. This study extends the late producer through that write. The shorter span
+ending at 2C626 missed a barrier update present in firmware.
 
-## Собственная раскладка мониторов и native перевод кодов
+## Per-image monitor layout and native code translation
 
-Использован текущий `opencalib.dtc.find_layout/read`, с проверкой всей маски
-и всех четырёх таблиц/их собственных EXTP pages. Раскладка сопоставлена с
-отдельно выведенной базой массива состояний из dispatcher code.
+The study uses `opencalib.dtc.find_layout/read`, checking the entire mask and four tables with
+their respective EXTP pages. The state array base derived independently from dispatcher code
+cross-checks this layout.
 
-У обоих: state array F0400, mask694EF, count62, code tables
-6960A/69688/69706/69784. Все пять mask bytes сейчас равны3.
-**20 native переводов** исполнили собственный translator для индексов35..39
-и всех четырёх selector ветвей (selectors1/2/4/0), включая FFFF/no-code.
-Полученные native u16 совпали с каждой собственной таблицей.
+Both images use state array F0400, mask 694EF, count 62 and code tables
+6960A/69688/69706/69784. All five selected mask bytes equal 3. **20 native translations** ran
+each image's translator for indices 35..39 and all four selector branches (selectors 1/2/4/0),
+including FFFF/no-code. Native u16 results matched each corresponding table.
 
-| Индекс | State word | Кодовые варианты |
+| Index | State word | Code variants |
 | --- | --- | --- |
 | 35 | F0446 | P0300 /P0363 |
 | 36 | F0448 | P0301 /P1301 |
@@ -92,156 +85,137 @@ computed/word/indirect consumers не утверждается. В JSON сохр
 | 38 | F044C | P0304 /P1304 |
 | 39 | F044E | P0302 /P1302 |
 
-Порядок индексов взят из своих таблиц: он не равен порядку цилиндров1..4.
-Два кода одной строки — варианты перевода общего monitor index, не утверждение,
-что оба DTC записываются одновременно.
+Table order differs from cylinder order 1..4. Each row lists two possible translations of a
+shared monitor index. Simultaneous DTC storage remains unverified.
 
-## Захват новых counters и monitor state
+## New counter capture and monitor states
 
-На вход diagnostic routine подаются четыре RAM counters:
-F46D0,F46D2,F46CC,F46CE. Источники этих значений до entry не исполнены.
-Код суммирует их и при допустимом RAM mode F4593=0/2 проверяет FD1C.12.
-При inhibit=0 увеличивается window counter F458C; при достижении ROM60476=1000
-значения захватываются в F4586/F4588/F4582/F4584, сумма —F458A,
-raw counters и window counter сбрасываются, устанавливается FD44.6.
-При inhibit=1 эта capture-ветвь пропускается, raw counters и snapshot сохраняются.
+The diagnostic routine receives RAM counters F46D0,F46D2,F46CC,F46CE. Their sources before
+entry were outside execution. The code adds them and, in RAM mode F4593=0/2, checks FD1C.12.
+With inhibit=0 it increments window counter F458C. On reaching ROM 60476=1000 it captures the
+values into F4586/F4588/F4582/F4584 and their sum into F458A, resets raw counters and the
+window counter and sets FD44.6. With inhibit=1 capture is skipped and raw counters and snapshot
+persist.
 
-Остальная часть routine продолжает исполняться. При FD04.3=1, FD46.10=0,
-FD4E.2=0 и готовой сводке FD44.6=1 она рассматривает snapshot, использует
-ROM6047E=38, ROM6047C=5 и другие условия, затем **OR 0x0200** в state35 и
-соответствующие поканальные words. Выбранный контраст делает все эти другие
-условия разрешающими. Номер/роль бита фиксируются как реальный state write;
-он не назван подтверждённым сохранённым DTC, MIL, EEPROM или аппаратным решением.
+Execution continues. With FD04.3=1, FD46.10=0, FD4E.2=0 and a ready summary FD44.6=1, code
+examines the snapshot, uses ROM 6047E=38, ROM 6047C=5 and other conditions, then applies **OR
+0x0200** to state 35 and corresponding per-channel words. The contrast enables all other
+conditions. This establishes a state bit write only. Stored DTC, MIL, EEPROM and hardware
+decisions remain unverified.
 
-40 cases пересекают inhibit, prior ready-summary, window999/998 и пять
-структур входов: четыре one-hot по100 и четыре по100 одновременно.
-Старый snapshot намеренно принадлежит **другому** каналу, чтобы различить
-capture новых входов и потребление старой сводки. Независимо проверены все
-пять state words с сохранением их исходных битов, snapshots/сумма,
-обнуление либо сохранение raw counters и window counter.
+The 40 cases combine inhibit, prior summary readiness, window 999/998 and five patterns. Four
+activate a single channel at 100 and one sets all four to 100. The previous snapshot belongs to
+a **different** channel to distinguish fresh capture from prior summary consumption.
+Independent checks covered all five state words and retention of initial bits, snapshots, sum
+and resetting or retaining the raw and window counters.
 
-Пример: новый raw channel0=100, старый snapshot channel1=100:
+Example with new raw channel0=100 and previous snapshot channel1=100
 
-| Inhibit | Prior FD44.6 | Snapshot channel0 после | State35 | State36 | State37 |
+| Inhibit | Prior FD44.6 | Snapshot channel0 after | State35 | State36 | State37 |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 0/1 | 100 | 1240 | 1250 | 1060 |
 | 1 | 0 | 0 | 1040 | 1050 | 1060 |
 | 1 | 1 | 0 | 1240 | 1050 | 1260 |
 
-State words hex; исходные1040/1050/1060 сохраняются, добавляется0200.
-Так inhibit блокирует новый snapshot, но не является полным запретом
-использования ранее готовой сводки.
+State words are hexadecimal. The initial 1040/1050/1060 bits persist and 0200 is added. Inhibit
+blocks a new snapshot while allowing an earlier summary to be processed.
 
-### Остаток получен предыдущим исполнением, не инъекцией ready flag
+### Retained state from an earlier execution
 
-Два последовательных native вызова на каждом образе:
+Two consecutive native calls per image demonstrate this without injecting the ready flag.
 
-1. Inhibit=0, FD04.3=0: raw channel0=100 реально захватывается, FD44.6
-   становится1, но reporting gate закрыт; state35 остаётся1040.
-2. Меняются только внешние test inputs: inhibit=1, FD04.3=1 и новый raw
-   channel1=100. **Snapshot и summary не reinject.** Код ставит0200 в
-   state35/36 из старого channel0, state37 нового channel1 остаётся1060,
-   новые raw100 не захватываются. FD44.6 после обработки снимается.
+1. With inhibit=0 and FD04.3=0, capture of raw channel0=100 sets FD44.6 to 1. The reporting
+   gate stays closed and state35 remains 1040.
+2. Change only external inputs to inhibit=1, FD04.3=1 and new raw channel1=100. **The snapshot
+   and summary persist without injection.** The previous channel0 adds 0200 to state35/36. New
+   channel1 state37 remains 1060 and new raw 100 stays uncaptured. Processing clears FD44.6.
 
-Это измеренный отложенный путь с реальным предыдущим writer summary.
-Caller, период вызовов и физическая достижимость изменённых входов неизвестны.
+This measures a delayed path using the real previous summary writer. Caller, period and
+physical reachability of the input changes remain unknown.
 
-## Композиция producer → diagnostic routine
+## Producer to diagnostic routine composition
 
-20 дополнительных cases инициализируют все данные до producer, исполняют
-полный исследуемый producer CFG и его helpers, затем переводят PC на
-собственный diagnostic entry **без изменения RAM/flags между scopes**.
-Это явная композиция двух участков; их реальный caller/scheduler не исполнен.
+An additional 20 cases initialize data before the producer, run its full studied CFG and
+helpers, then move PC to the corresponding diagnostic entry **without changing RAM/flags
+between scopes**. This explicitly combines two spans. The actual caller/scheduler did not run.
 
-Для входов600/601 и начального producer counter0/20 при clear old permissions:
+Inputs 600/601 and initial producer counter 0/20 with prior permissions clear gave these
+results.
 
-| F4062 | Начальный producer counter | FD1C.12 после producer | Snapshot | State35 |
+| F4062 | Initial producer counter | FD1C.12 after producer | Snapshot | State35 |
 | --- | --- | --- | --- | --- |
 | 600 | 0/20 | 1 | 0 | 1040 |
 | 601 | 0 | 1 | 0 | 1040 |
 | 601 | 20 | 0 | 100 | 1240 |
 
-Пять raw input patterns проверили реальные state35..39, не только один word.
-Таким образом measured counter/inhibit участвуют в диагностическом учёте,
-а не просто являются неиспользуемой локальной переменной.
+Five raw patterns checked states 35..39 individually. The counter and inhibit therefore affect
+diagnostic accounting beyond the producer.
 
-## FD44.10: собственный writer и реальный альтернативный путь
+## FD44.10 writer and alternative path
 
-Полный writer3D310..3D38C у обоих читает byte input F402A, ROM605C4=40,
-ROM605C5=170, ROM605C0=1 и ROM605C2=700. Его собственный counter —
-**A280 у RC07, A28C у RA01**. При40<F402A<170, разрешающих FD10.4,
-FD44.9/.12, F402D, F0478.0 и FD04.0 counter до700 увеличивается,
-а при уже достигнутом700 ставится FD44.10. Blocked path снимает флаг
-и обнуляет counter. Физическое назначение/единицы входов и длительность
-700 отсчётов не установлены.
+Both complete writers at 3D310..3D38C read byte F402A, ROM 605C4=40, ROM 605C5=170, ROM 605C0=1
+and ROM 605C2=700. Their counters are **A280 on RC07 and A28C on RA01**. With 40<F402A<170 and
+enabling FD10.4, FD44.9/.12, F402D, F0478.0 and FD04.0, the counter increments up to 700. When
+already at 700 it sets FD44.10. A blocked path clears the flag and resets the counter. Physical
+input roles, units and the duration of 700 counts remain unknown.
 
-18 cases проверили40/41/169/170, counter699/700/701 и каждый из шести
-независимых blocking inputs: FD10.4=0,FD44.9=1,FD44.12=1,F402D=3,
-F0478.0=1,FD04.0=1. Начальный FD44.10 был1 там, где требуется доказать снятие.
+The 18 cases tested 40/41/169/170, counter 699/700/701 and six independent blocking inputs
+FD10.4=0,FD44.9=1,FD44.12=1,F402D=3,F0478.0=1,FD04.0=1. Clearing tests began with FD44.10=1.
 
-Ещё два контраста проходят **writer→producer→diagnostic** с одной исходной
-RAM, без инъекции FD44.10 или состояния между scopes. Заданы F4062=600
-(вне обычного окна), producer counter0 и разрешающие inputs writer:
+Two further contrasts ran **writer→producer→diagnostic** from one initial RAM state with no
+intermediate injection of FD44.10 or any other state. Inputs were F4062=600 (outside the
+ordinary window), producer counter 0 and enabling writer conditions.
 
-| Начальный writer counter | FD44.10 writer | FD1C.12 producer | State35 diagnostic |
+| Initial writer counter | FD44.10 writer | FD1C.12 producer | State35 diagnostic |
 | --- | --- | --- | --- |
 | 699 | 0 | 1 | 1040 |
 | 700 | 1 | 0 | 1240 |
 
-Это реальный stock-ROM источник альтернативного разрешения producer,
-вплоть до monitor-state write при закрытом обычном окне. Три scope вызываются
-исследователем в указанном порядке, не доказано, что scheduler ЭБУ вызывает
-их с этим порядком/этими состояниями. Это не готовое отключение или доказанный
-hardware bypass.
+Stock ROM provides an alternative producer enable path through the monitor state write while
+the ordinary window is closed. The test imposed the three-scope order. ECU scheduling in this
+order and with these states remains unverified. This supplies neither a disable recipe nor
+evidence of hardware bypass.
 
-## Reason byte: различие адресного назначения late/early
+## Reason byte roles in early and late versions
 
-У RC07 producer реально пишет F48E4; reader4E244..4E254 копирует его в F4941.
-Пять byte controls0/1/55/80/FF это подтвердили. В composed cases значение
-после producer также копируется после diagnostic без промежуточной инъекции.
-Происхождение/формат внешнего транспорта либо диагностического пакета не
-установлены: доказана RAM byte-copy, не wire protocol.
+On RC07 the producer writes F48E4 and reader 4E244..4E254 copies it to F4941. Five controls
+used 0/1/55/80/FF. In composed cases the producer result is also copied after diagnostics
+without intermediate injection. This verifies a RAM byte copy. External transport and
+diagnostic packet origin and format remain unknown.
 
-У RA01 по **тому же адресу F48E4** измерен другой поток: writer4DD90..4DDA0
-копирует туда byte **из F0F3F**. В native producer350B нет RC07 reason writes.
-Поэтому семантику late reason нельзя переносить на RA01 по совпадению адреса.
-Это не доказательство отсутствия иных consumers/producer fields; назначение
-RA byte-copy за пределами измеренного участка неизвестно.
+RA01 uses **the same address F48E4** differently. Writer 4DD90..4DDA0 copies a byte **from
+F0F3F** into it. The 350B native producer lacks RC07 reason writes. Address equality cannot
+transfer the late reason role to RA01. Additional consumers or producer fields may exist. The
+RA copy's role beyond the measured span remains unknown.
 
-## Границы доказательства и интеграционные выводы
+## Evidence limits and implications for integration
 
-Raw counters, modes, report gates и часть других RAM/flag inputs задаются
-до entry. Их аппаратные источники и полный caller/scheduling chain не исполнены.
-Проверенные state writes ещё не являются тестом dispatcher, записи DTC,
-долговременной памяти или поведения двигателя. Маски ROM не менялись.
-Не исследованы все indirect readers и не доказано отсутствие других ветвей.
+Raw counters, modes, report gates and some other RAM/flag inputs are set before entry. Their
+hardware sources and full caller/scheduling chain remain unexecuted. The state writes do not
+verify dispatch, DTC recording, persistent memory or engine behavior. ROM masks remain
+unchanged. Indirect readers and additional branches remain open.
 
-Для продукта полезно сохранить две отдельные оговорки при будущем добавлении
-I327 recipes: inhibit прекращает новый capture, но не гарантирует отсутствие
-старого diagnostic update; writer FD44.10 может разрешить producer через
-old-state path. Из600/5500 или одного counter нельзя выводить полный off
-recipe. Родственные поля и reason labels должны иметь собственный binding;
-RA01 F48E4 уже даёт конкретный контрпример переносу late роли по адресу.
+Future I327 recipes should distinguish two effects. Inhibit stops new capture but an old
+diagnostic update may still occur. Writer FD44.10 can enable the producer through the old-state
+path. Thresholds 600/5500 or a single counter cannot establish a full off recipe. Related
+fields and reason labels need per-image binding, as shown by RA01 F48E4.
 
-Собственные producers raw counters F46D0/F46D2/F46CC/F46CE и полная
-event function до RETS исполнены в [следующем контракте](../m73_327_events/REPORT.md).
-Tail добавляет собственные monitor bits и имеет условный reset raw;
-этот downstream report сохраняет своё ограничение до diagnostic checkpoint.
-Конкретный остаток: источники F4450/F4446/F4593, FD04.3/других gates,
-scheduler этих routines и путь от0200 state
-к записи/выдаче DTC. На остальные семь I/A327 этот downstream native proof
-не переносится без своих bodies/layouts.
+The [follow-up study](../m73_327_events/REPORT.md) executed the actual raw counter producers
+F46D0/F46D2/F46CC/F46CE and full event function to RETS. Its tail adds monitor bits and
+conditionally resets raw counters. This report stops at the diagnostic checkpoint. Remaining
+questions include sources of F4450/F4446/F4593, FD04.3 and other gates, routine scheduling and
+the path from state bit 0200 to DTC storage/reporting. The remaining seven I/A327 images
+require their own bodies and layouts for downstream verification.
 
-## Воспроизведение
+## Reproduction
 
 ```sh
 uv run python tools/verify_m73_327_downstream.py
 ```
 
-Результаты: два own JSON, `native_layouts.json`, данный report.
-Финальный набор **107** native случаев на образ состоит из40
-monitor contrasts,2 deferred visits,20 producer compositions,5 byte copies,
-20 native translations,18 writer controls и2 triple compositions; плюс42
-CPU controls. `--software I327RC07` ограничивает один образ. `--inspect`
-пишет отдельный `*.inspect.json`, не заменяет native proof и не считается
-исполнением. Исходные образы читаются, BIN не записываются и не публикуются.
+Outputs include two per-image JSON files, `native_layouts.json` and this report. The **107**
+native cases per image cover 40 monitor contrasts, 2 deferred visits, 20 producer compositions,
+5 byte copies, 20 native translations, 18 writer controls and 2 triple compositions, plus 42
+CPU controls. `--software I327RC07` selects one image. `--inspect` writes a separate
+`*.inspect.json`, preserving native evidence and providing no execution proof. The study only
+reads source images. No BIN files are written or published.

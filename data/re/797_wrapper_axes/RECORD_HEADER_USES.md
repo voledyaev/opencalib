@@ -1,16 +1,29 @@
-# Bosch 797. Выбор ветви по первому слову 18-байтовой записи
+# Bosch 797 — branch selection by the first word of an 18-byte record
 
-В обоих заводских блоках первые слова пяти строк равны 2, 2, 2, 2 и 3. На каждом из 42 исходных образов найдены три участка, которые вычисляют адрес `base + 18 × row`, загружают оттуда слово и сравнивают его с константами. Значение поля определяет выбор ветви. Прикладной смысл чисел 2 и 3 по этим сравнениям установить нельзя. [Разметка блоков](INDEXED_ROM_RECORDS.md)
+English · [Русский](RECORD_HEADER_USES.ru.md)
 
-| Начало участка в B120EQ16 | Проверяемое условие | Продолжение при 2 | Продолжение при 3 |
+In both factory blocks, the five rows start with words 2, 2, 2, 2 and 3. Each of 42 source
+images contains three sections that compute `base + 18 × row`, load a word there and compare it
+with constants. The field value determines the branch. These comparisons cannot establish the
+application meaning of 2 and 3. [Block layout](INDEXED_ROM_RECORDS.md)
+
+| Section start in B120EQ16 | Condition tested | Continuation for 2 | Continuation for 3 |
 | --- | --- | --- | --- |
-| 0x404D8 | Равенство 1 или 2, затем равенство 3 | 0x404FA | 0x40506 |
-| 0x409C8 | Отличие от 3 | 0x40A04 | 0x409E0 |
-| 0x40B8A | Равенство 2, затем равенство 3 | 0x40BA8 | 0x40BB2 |
+| 0x404D8 | Equal to 1 or 2, then equal to 3 | 0x404FA | 0x40506 |
+| 0x409C8 | Different from 3 | 0x40A04 | 0x409E0 |
+| 0x40B8A | Equal to 2, then equal to 3 | 0x40BA8 | 0x40BB2 |
 
-Для каждой пробы в эмуляторе сначала исполняется стартовая настройка DPP. В рабочие слова базы и строки подаются одна из двух найденных констант и индекс от 0 до 4. Затем исполняются заводские инструкции вычисления адреса, загрузки заголовка и сравнения. Отдельно сверяются адрес в R2, заголовок в R5 и следующая позиция кода. Исполнение останавливается до первой инструкции выбранной ветви. Контроль проверяет поведение на обеих базах и всех пяти записях. Частота их выбора в реальной работе этим способом не измеряется.
+Each emulator probe first executes startup DPP setup. The working base and row words receive
+one of the two identified constants and an index from 0 to 4. Factory instructions then
+calculate the address, load the header and compare. Separate checks cover the address in R2,
+header in R5 and next code position. Execution stops before the first instruction of the
+selected branch. The control verifies behavior on both bases and all five records. Actual
+selection frequency during operation remains unmeasured.
 
-На 126 участках проверены 1260 комбинаций участка, базы и строки. В JSON каждая строка observations содержит начало участка, логическую базу, номер строки, прочитанный заголовок и наблюдавшийся адрес продолжения. Для сравнения адресов между версиями используется собственный SHA-256. [Результаты по образам и отпечатки проб](indexed_header_uses.json)
+Across 126 sections, checks covered 1260 section, base and row combinations. Each observations
+row in JSON contains the section start, logical base, row number, header read and observed
+continuation address. Address comparisons across versions use each image's SHA-256. [Results by
+image and probe fingerprints](indexed_header_uses.json)
 
 ```sh
 uv run python tools/verify_797_record_headers.py --headless "$GHIDRA_HOME/support/analyzeHeadless" --jobs 3

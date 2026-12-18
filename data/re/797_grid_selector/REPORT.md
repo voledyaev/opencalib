@@ -1,78 +1,34 @@
-# 797. Источник селектора таблиц
+# 797 table selector source
 
-У всех 200 индексных вызовов в 40 заводских образах найден писатель
-селектора. Он читает байт из RAM, записывает 0 при нулевом входе и 1
-при любом из остальных 255 значений. Пять потребителей каждого образа
-используют полученный байт как индекс четырёхбайтовой записи указателя.
-Для этого пути обе ветви проверены на оригинальном коде каждого SHA-256.
-[Адреса, счётчики и отпечатки](controls.json).
+English · [Русский](REPORT.ru.md)
 
-| В корпусе | Что установлено |
+A selector writer was found for all 200 indexed calls in 40 stock images. It reads a RAM byte and writes 0 for zero input or 1 for any of the other 255 values. Five consumers per image use the resulting byte to index four-byte pointer records. Both branches ran on the original code for each SHA-256. See [addresses, counts and fingerprints](controls.json).
+
+| Corpus | Finding |
 |---|---|
-| 10 образов | Адрес селектора F86D |
-| 30 образов | Адрес селектора F7DB |
-| Все 40 образов | Источник читается по логическому A9F4. При DPP2 = 3C это физический адрес F29F4 |
-| 37, 2 и 1 образ соответственно | Промежуточный бит FD3A.4, FD3A.13 или FD3C.0 |
-| 5 вызовов на образ | Четыре регистра на входе lookup соответствуют заводским указателям массива и шага для полученного индекса |
+| 10 images | Address of selector F86D |
+| 30 images | Address of selector F7DB |
+| All 40 images | Logical source address A9F4 with DPP2 = 3C maps to physical F29F4 |
+| 37, 2 and 1 image respectively | Intermediate bit FD3A.4, FD3A.13 or FD3C.0 |
+| 5 calls per image | Four lookup entry registers match the stock array and stride pointers for the resulting index |
 
-Все адреса в тексте шестнадцатеричные. Позиции битов в таблице десятичные.
-Корпус входит в [исходный аудит вызовов](../797_indirect_map_sites/REPORT.md).
-У B126ES01 и B126ER02 такой индексной формы нет.
+Addresses are hexadecimal and bit positions decimal. These images belong to the [original call audit](../797_indirect_map_sites/REPORT.md). B126ES01 and B126ER02 lack this indexed form.
 
-## От байта к адресу таблицы
+## From byte to table address
 
-У B120EQ16 (SHA-256 `ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`)
-подпрограмма начинается по A317C. Инструкция A318A читает исходный байт
-в RL5. По признаку нуля управление выбирает загрузку 0 или 1 в RL4.
-Сравнение, перенос инверсии флага Z и битовая пересылка сохраняют
-результат в FD3A.4. После явного обнуления RL4 одна команда переносит
-этот бит в младший бит r4. Команда A31A6 записывает байт RL4 по F86D.
-Участок завершается RETS по A31AA. Три коротких переходника
-A31AC, A31B2 и A31B8 вызывают A317C и возвращаются. Для третьего
-переходника найден прямой CALLS по 92858. Та же топология прямых вызовов
-у всех 40 образов. Порядок их запуска штатным расписанием не проверялся.
+In B120EQ16 (SHA-256 `ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`), the routine begins at A317C. A318A reads the source byte into RL5. A zero test selects 0 or 1 for RL4. A comparison, transfer of the inverted Z flag and a bit move store the result in FD3A.4. After RL4 is explicitly cleared, one instruction transfers this bit to the low bit of r4. A31A6 stores RL4 at F86D. RETS at A31AA ends the segment. Three short adapters at A31AC, A31B2 and A31B8 call A317C and return. A direct CALLS at 92858 targets the third adapter. All 40 images share this direct call topology. Scheduler order remains untested.
 
-Из вызова 38530 берётся указатель на B1213 при исходном байте 0, на
-B12A3 — при значении от 1 до 255. Шаг 12 в обоих случаях читается
-из B84B9. Для вызова 391BA это B19BE или B19FD с шагом 7 из B0070.
-Строки и обе оси установлены по независимым RAM-связям и проверены
-[исполнением lookup на 400 заводских массивах](GRIDS.md).
+Call 38530 selects B1213 for source byte 0 or B12A3 for values 1 to 255. Both read stride 12 from B84B9. Call 391BA selects B19BE or B19FD with stride 7 from B0070. Independent RAM links identify rows and both axes, verified by [lookup execution on 400 stock arrays](GRIDS.md).
 
-В выровненном кодовом диапазоне [0,B0000) каждого образа при поиске
-литерала F86D/F7DB выделены одна прямая байтовая запись и 25 загрузок
-с расширением без знака. Пять из этих загрузок относятся к проверенным
-таблицам. Прямой MOV с записью слова по соседнему чётному адресу, который
-перекрыл бы байт селектора, не найден. Для литерала A9F4 есть одна
-подтверждённая загрузка источника. Четыре совпадения байтов относятся
-к коду индексной загрузки, ещё четыре в шести образах — к адресам
-безусловных переходов. Прямую запись источника по этому литералу поиск
-не выявил. При старте F29F4 входит в одну из двух ветвей диапазонной
-очистки. [Проверка инициализации, сохранения RAM и копирования](INITIALIZATION.md).
+In each image, scanning aligned code in `[0,B0000)` for literal F86D/F7DB found one direct byte store and 25 zero-extending loads. Five loads belong to the tested tables. No direct MOV storing a word at the adjacent even address overlapped the selector byte. Literal A9F4 yielded one confirmed source load. Four byte matches belong to indexed load code and another four in six images to unconditional jump addresses. This literal search found no direct source write. At startup one of two range-clearing branches includes F29F4. See [initialization, RAM retention and copying](INITIALIZATION.md).
 
-## Эмуляция
+## Emulation
 
-Перед каждым прогоном сверены собственные SHA файла и импортированной
-программы, целое тело lookup и исходные связи всех пяти мест вызова.
-Сначала выполняются четыре штатные записи DPP. Для каждого из 256 значений
-входного байта проба помещает его в память эмулятора, задаёт противоположный
-промежуточный бит и контрольные значения в регистре и байте назначения.
-Затем исполняет весь писатель от входа до RETS и проверяет источник,
-результат, промежуточный бит и соседний верхний байт. Без подмены
-полученного селектора исполняются штатные аргументные участки всех пяти
-потребителей по очереди. На границе каждого вызова сверяются r2, r12–r15
-и фактический байт шага. Вызовы самого lookup и расписание ЭБУ в эту
-композицию не входят.
+Before each run the probe checks file and imported Program SHAs, the entire lookup body and original bindings at all five sites. It executes four stock DPP writes. For each of 256 input bytes it sets emulator memory, the opposite intermediate bit and control values in the register and destination byte. It then runs the full writer to RETS and checks source, result, intermediate bit and adjacent high byte. All five consumers execute argument preparation in turn with the resulting selector unchanged. Checks at each call boundary cover r2, r12–r15 and the actual stride byte. This sequence excludes lookup execution itself and ECU scheduling.
 
-Всего проверено 10 240 записей селектора, 51 200 передач указателей и
-1680 контрольных случаев move/PSW. Всё выполнялось в Ghidra 12.1.4 с
-исправленной C166 v1.2.0. Отпечатки пробы, декодера и унаследованной
-модели сохранены в отчёте JSON. Диапазон 0–1 доказан для результата
-этого писателя и потребителя, читающего байт после такой записи.
-После инициализации с обнулением источник F29F4 равен 0 до последующих
-записей. В ветви с сохранением его предыдущее значение и выбор режима
-на реальном ЭБУ остаются открытыми.
+Tests covered 10 240 selector stores, 51 200 pointer transfers and 1680 move/PSW controls in Ghidra 12.1.4 with corrected C166 v1.2.0. JSON records fingerprints of the probe, decoder and inherited model. The 0–1 range holds for this writer and a consumer reading its result. After clearing, F29F4 stays 0 until a subsequent write. The previous value in retention mode and actual ECU mode selection remain unknown.
 
-Из корня opencalib:
+Run from the opencalib root.
 
 ```sh
 uv run python tools/verify_797_grid_selector.py
@@ -80,6 +36,4 @@ uv run python tools/verify_797_grid_selector.py --headless "$GHIDRA_HOME/support
 cmp /tmp/797-selector.json data/re/797_grid_selector/controls.json
 ```
 
-Первый запуск пересчитывает статические привязки по локальному корпусу.
-Второй повторяет нативные контроли. Для одного образа к нему можно
-добавить его ID и отдельный путь результата.
+The first command recalculates static bindings on the local corpus. The second repeats native checks. To test a single image, add its ID and a separate output path.

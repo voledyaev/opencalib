@@ -1,79 +1,45 @@
-# I414DA01 · обороты двигателя и ограничение по режиму
+# I414DA01 · Engine speed and mode-dependent limit
 
-У предсерийного М74 есть два разных предела. Слово 0x808D8 ограничивает
-уставку регулятора до 6000 об/мин. Слово 0x808DA задаёт верхний порог
-отсечки 6500 об/мин. Флаг отсечки выставляется при **превышении** порога.
-В двух ветвях порог зависит ещё и от кривой 0x8B4CA.
+English · [Русский](i414_rpm.ru.md)
 
-В редакторе доступны только просмотр и график для точного файла
-[из описи I414DA01](m74_prototype_grids.md). Адреса с префиксом 0x
-в описании калибровок даны от начала файла. Адреса команд и рабочих
-величин относятся к памяти C166.
+Pre-production M74 has two different limits. The word 0x808D8 limits the regulator's setting to 6000 rpm. The word 0x808DA defines the upper cutoff threshold 6500 rpm. The code sets the cutoff flag only **above** the threshold. In two branches, the threshold also depends on the 0x8B4CA curve.
 
-## От периода к обеим координатам матриц
+In the editor, only inspection and plots are available for the exact [I414DA01](m74_prototype_grids.md) file. Addresses with the prefix 0x in the calibration description are given from the beginning of the file. The addresses of instructions and working data refer to C166 memory.
 
-C19F66 читает пару слов BA6A и BA6C. Для ненулевого периода делимое
-получается из **байта** 40 по 0x8076A и константы 0xE4DE0. После
-целочисленного деления в C4ED6E результат равен 37 497 600 / период.
-При сброшенном FDFE.5 и значениях выше нижней границы C1A066 записывает
-результат в BBDC. Проверены периоды 62500, 31250, 12500, 6250, 5768 и
-5000 при нулевом старшем слове. Например, при 6250 получается 5999.
+## From period to both coordinates of matrices
 
-Перед каждым из 26 прямых вызовов C474C8 проверены регистры R2, R3 и R4.
-В двух местах есть выбор дескриптора. Получились 28 привязок к 25 матрицам.
-При подстановке 840, 3000 и 6501 в BBDC во всех случаях меняется одна
-координата. У вызовов C2383E, C31286 и C315D8 это R3, то есть строки X
-матриц 0x86D44, 0x86325 и 0x86265 соответственно. В остальных случаях
-меняется R4, то есть столбцы Y. Смысл второй координаты не установлен.
+C19F66 reads the word pair BA6A and BA6C. For a non-zero period, the dividend is obtained from **byte** 40 at 0x8076A and the constant 0xE4DE0. After an integer division in C4ED6E, the result is 37,497,600/period. With FDFE.5 clear and the result above the lower bound, C1A066 stores it in BBDC. Periods 62500, 31250, 12500, 6250, 5768, and 5000 with a zero high word were tested. For example, 6250 results in 5999.
 
-## Кривая 0x8B4CA
+Before each of 26 direct calls to C474C8, the R2, R3, and R4 registers are checked. There's a choice of descriptor in two places. We obtained 28 bindings to 25 matrices. When 840, 3000, and 6501 are substituted in BBDC, one coordinate changes in all cases. At C2383E, C31286 and C315D8, R3 changes, selecting X rows of the 0x86D44, 0x86325 and 0x86265 matrices, respectively. In other cases, R4 changes, i.e. columns Y. The meaning of the second coordinate is not established.
 
-В C4D8EC в R2 попадает указатель 0x74B6 на дескриптор 0x834B6.
-В R3 поступает слово E00732. Вызов C4D8F8 передаёт их интерполятору
-C4F93E, возвращающему слово в R2. Обе последовательности состоят из u16.
+## Curve 0x8B4CA
 
-| Вход по 0x8B2EA | 0 | 10000 | 20000 | 30000 | 40000 | 50000 |
+In C4D8EC, R2 gets the 0x74B6 pointer to the 0x834B6 descriptor. R3 receives word E00732. The C4D8F8 call transmits them to the C4F93E interpolator, which returns the word to R2. Both sequences are composed of u16.
+
+| Input at 0x8B2EA | 0 | 10000 | 20000 | 30000 | 40000 | 50000 |
 |---|---:|---:|---:|---:|---:|---:|
-| Результат в об/мин | 1216 | 2200 | 3200 | 3700 | 3700 | 3700 |
-| Связанный байт E00C18 | 0 | 51 | 102 | 153 | 204 | 255 |
+| Result: rpm | 1216 | 2200 | 3200 | 3700 | 3700 | 3700 |
+| Related byte E00C18 | 0 | 51 | 102 | 153 | 204 | 255 |
 
-В трёх фрагментах запись слова E00732 в C1D10A, C48D60 и C49922
-сопровождается расчётом байта E00C18. Для проверенных входов он равен
-`min(255, (слово × 42799) >> 23)`. В двух последних пробах сначала
-применяется предел 50000 по 0x802E2, пропущен промежуточный выбор R8.
-В первой пробе FDD6.5 сброшен. Для каждого фрагмента проверены 12 входов
-включая 49999, 50000, 50001 и 65535. В интерполятор поступает полное слово.
-Узлы X соответствуют 0, 20, 40, 60, 80 и 100 % внутренней шкалы
-[нормированного положения педали](i414_pedal.md). Связь с механическим
-ходом педали не измерена.
+In three fragments, the store of word E00732 in C1D10A, C48D60 and C49922 is accompanied by the calculation of the byte E00C18. For verified inputs, it is equal to `min(255, (word × 42799) >> 23)`. The last two probes apply the 50000 limit from 0x802E2 first and skip the intermediate R8 selection. The first probe runs with FDD6.5 clear. For each fragment, 12 inputs including 49999, 50000, 50001 and 65535 are checked. The interpolator gets the full word. The X nodes correspond to 0, 20, 40, 60, 80 and 100% of the internal [normalized pedal position](i414_pedal.md) scale. The connection with the mechanical movement of the pedal is not measured.
 
-## Как выбирается порог
+## How to choose a threshold
 
-В C4D8FC…C4D932 приоритет имеет FDA6.7. Слово 0x80508 равно 1700,
-поправка 0x80506 равна нулю. Для входа 10000 действуют следующие пределы.
+In C4D8FC…C4D932, priority is given to FDA6.7. The word 0x80508 is equal to 1700 and the 0x80506 correction is equal to zero. The following limits apply to an input of 10000.
 
-| FDA6.7 | FDC2.2 | Выбранное значение U | Уставка | Порог отсечки |
+| FDA6.7 | FDC2.2 | Selected value of U | Setpoint | Cut-off threshold |
 |---|---|---|---:|---:|
-| 1 | любой | минимум из результата и 1700 | 1700 | 1900 |
-| 0 | 1 | результат кривой | 2200 | 2400 |
+| 1 | either | minimum of result and 1700 | 1700 | 1900 |
+| 0 | 1 | curve | 2200 | 2400 |
 | 0 | 0 | 65535 | 6000 | 6500 |
 
-В E009E0 записывается минимум из U и 6000. В C409AA из этой уставки
-вычитается BBDC, разность поступает в E00AB0. В E009E4 записывается
-сумма U и 200 по 0x8034C с насыщением до 65535. FDCE.11 выставляется,
-если BBDC больше меньшего из E009E4 и 6500. Проверены все четыре
-комбинации флагов на шести узлах, трёх промежуточных входах и выше
-последнего узла. Для каждого случая проверены равенство порогу и
-превышение на единицу.
+In E009E0, the minimum of U and 6000 is recorded. In C409AA, BBDC is subtracted from this setting, the difference comes in E00AB0. In E009E4, the sum of U and 200 from 0x8034C is written with saturation up to 65535. FDCE.11 is set if BBDC is larger than the smaller of E009E4 and 6500. Checked all four flag combinations at six nodes, three intermediate inputs and above the last node. For each case, tests cover equality and a value one unit above the threshold.
 
-Отдельные 33 опыта с U равным 4200, 6200 и 65535 проверяют пределы,
-разность и переходы в четырёх обработчиках C3D3D4, C3D60C, C3DED6
-и C3E54E. При BC0C равном 20 и снятых прочих запретах проверен выбор
-между BCLR и BMOVN до исполнения выходной команды.
+Another 33 trials with U equal to 4200, 6200, and 65535 test the limits, difference, and jumps in the four C3D3D4, C3D60C, C3DED6, and C3E54E handlers. With BC0C equal to 20 and other inhibits removed, the choice between BCLR and BMOVN is checked before the output command is executed.
 
-## Воспроизведение
+## Reproduction
 
-В Ghidra с процессором C166 и поддержкой EXTP из корня проекта выполните
+Run from the project root using Ghidra with C166 and EXTP support.
 
 ```sh
 work=$(mktemp -d)
@@ -83,10 +49,4 @@ work=$(mktemp -d)
   -scriptPath tools/ghidra -postScript VerifyI414Rpm.java
 ```
 
-Ожидаемая строка `I414_RPM periods=6 limits=33 grid_inputs=84 curve=80 writers=36`.
-Скрипт [VerifyI414Rpm.java](../../tools/ghidra/VerifyI414Rpm.java) проверяет
-SHA-256 и исполняет фрагменты исходных команд с заданной памятью.
-Вызовы и возвраты между отдельными фрагментами соединены явно.
-Шкала оборотов установлена по расчёту из периода, регулятору, четырём
-каналам и сопоставлению с серийными осями. Частота таймера, условия
-включения режимов и срабатывание на двигателе на стенде не проверялись.
+Expected output is `I414_RPM periods=6 limits=33 grid_inputs=84 curve=80 writers=36`. The [VerifyI414Rpm.java](../../tools/ghidra/VerifyI414Rpm.java) script checks SHA-256 and executes fragments of the original instructions with specified memory contents. Calls and returns between the individual fragments are explicitly connected. The speed scale is set according to the calculation from the period, the regulator, four channels and comparison with the production axes. The frequency of the timer, the conditions for switching on modes and the operation on the engine on the bench were not checked.

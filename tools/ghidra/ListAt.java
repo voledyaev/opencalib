@@ -23,11 +23,11 @@ public class ListAt extends GhidraScript {
                 new DisassembleCommand(addr, null, true).applyTo(currentProgram, monitor);
             }
             Function f = getFunctionContaining(addr);
-            println("=== " + addr + "  функция: " + (f == null ? "-" : f.getName() + " " + f.getEntryPoint()));
+            println("=== " + addr + "  function: " + (f == null ? "-" : f.getName() + " " + f.getEntryPoint()));
             if (f != null) {
                 StringBuilder sb = new StringBuilder();
                 for (Reference r : getReferencesTo(f.getEntryPoint())) sb.append(' ').append(r.getFromAddress());
-                println("    вызовы функции из:" + sb);
+                println("    called from:" + sb);
             }
             Instruction ins = getInstructionAt(addr);
             if (ins == null) println("STOP: cannot decode start " + addr);

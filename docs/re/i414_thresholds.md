@@ -1,83 +1,53 @@
-# I414DA01 · пороги сглаживания, нижняя граница BBC2 и две группы множителей
+# I414DA01 · Smoothing thresholds, lower bound BBC2 and two groups of factors
 
-Вызовы C48192 используют две байтовые координаты в RL3 и RH3.
-Результат — слово R2. Для двух матриц 5×7 первая координата берётся из
-[сохранённой температуры ОЖ](i414_axis_state.md). Оси одинаковы по адресу,
-но программа подставляет разные вторые координаты.
+English · [Русский](i414_thresholds.ru.md)
 
-| Матрица | Дескриптор | Вызов | X | Y | Участие в расчёте |
+C48192 calls use two byte coordinates in RL3 and RH3. The result is the word R2. For two matrices 5×7, the first coordinate is taken from [preserved coolant temperature](i414_axis_state.md). The two matrices share axis addresses, but the program substitutes different second coordinates.
+
+| Matrix | Descriptor | Call | X | Y | Participation in the calculation |
 |---|---|---|---|---|---|
-| 0x869B8 | 0x82B02 | C18C34 | E00C24 | старший байт BE40 в R8 | Порог E0077C, проверка FD64.8 |
-| 0x86972 | 0x82B0C | C18E32 | E00C24 | старший байт BE42 в R9 | Порог для FD68.12 |
-| 0x86E38 | 0x82F26 | C1A870 | E00BFB | текущая ОЖ E00C1B | Нижняя граница BBC2 |
+| 0x869B8 | 0x82B02 | C18C34 | E00C24 | high byte BE40 in R8 | Threshold E0077C, FD64.8 check |
+| 0x86972 | 0x82B0C | C18E32 | E00C24 | high byte BE42 in R9 | Threshold for FD68.12 |
+| 0x86E38 | 0x82F26 | C1A870 | E00BFB | current coolant E00C1B | Lower boundary BBC2 |
 
-Для двух первых матриц узлы X по 0x87EAC соответствуют −31, 0, 20, 60
-и 80 °C. Узлы Y по 0x87DE2 равны 4, 7, 10, 15, 24, 60 и 130.
-[Как вычисляются BE40 и BE42](i414_timing.md)
+For the first two matrices, the nodes X over 0x87EAC correspond to −31, 0, 20, 60 and 80 °C. Nodes Y over 0x87DE2 are equal to 4, 7, 10, 15, 24, 60 and 130. [How to calculate BE40 and BE42](i414_timing.md)
 
-## От E00C20 до разрешения обновлять состояние
+## How E00C20 enables state updates
 
-C188D0…C1897E сохраняет [байт E00C20](i414_air.md) и обрабатывает
-32-битный накопитель BA8E/BA90. При FDA2.14 прибавляется
-`4 × BC36 × max(0, E00C20 − 34)` с насыщением. FD74.9 сбрасывает
-накопитель в ноль. Иначе результат ограничивается сверху до 0x74820000.
-Старшее слово доступно в BC8C и в кадре по +2. Оно сравнивается с порогами.
+C188D0…C1897E stores [byte E00C20](i414_air.md) and processes 32-bit accumulator BA8E/BA90. At FDA2.14, `4 × BC36 × max(0, E00C20 − 34)` is added with saturation. FD74.9 clears the accumulator to zero. Otherwise, the result is capped at 0x74820000. The high word is available in BC8C and at frame offset +2. It's compared to thresholds.
 
-- C18C14…C18C78. Для ячейки T первой матрицы берётся
-  `B = (T × K) div 256`. При FD9C.5 используется K = 78 по 0x80816,
-  иначе K = 255. Порог равен `(B × (256 + 26 × E00DFB)) div 256`.
-- C18E20…C18E60. Для второй матрицы порог равен
-  `(T × (256 + 32 × E00DFC)) div 256`. В обеих ветвях действует
-  предел 0x7482. На заводских узлах и проверенных счётчиках он не достигнут.
+- C18C14…C18C78. For cell T of the first matrix, the code computes
+  `B = (T × K) div 256`. With FD9C.5 set, K = 78 from 0x80816.
+  Otherwise K = 255. The threshold is `(B × (256 + 26 × E00DFB)) div 256`.
+- C18E20…C18E60. For the second matrix, the threshold is
+  `(T × (256 + 32 × E00DFC)) div 256`. Both branches impose a limit
+  of 0x7482. The stock nodes and tested counter values stay below it.
 
-При равенстве и превышении срабатывает сравнение. Пусть F — прежний флаг,
-а L — бит 0 локального байта по [R15]. При L = 1 флаг сбрасывается.
-При L = 0 он устанавливается, если сравнение сработало, иначе сохраняет F.
-Поэтому одного снижения ниже порога для выключения недостаточно.
-Первая ветвь меняет FD64.8, вторая FD68.12. По C18EA8…C18EBA для передачи
-разрешения в R0.0 нужен FD68.12 при сброшенном FD74.10.
-[Смешивание и последующая запись шести состояний](i414_air.md)
+The comparison is true at or above the threshold. Let F be the former flag and L be local byte 0 at [R15]. At L = 1, the flag is clear. When L = 0, it is set if the comparison is true, otherwise it retains F. Therefore, one drop below the threshold is not enough to turn off. The first branch changes FD64.8, the second FD68.12. According to C18EA8…C18EBA, FD68.12 is needed to transfer permission to R0.0 when FD74.10 is reset. [Mixing and subsequent recording of six states](i414_air.md)
 
-## Ограничение BBC2
+## BBC2 limits
 
-В 0x86E38 все 25 ячеек содержат 24576. C1A898 передаёт слово в R9.
-При сброшенном R8.1 участок C1AD04…C1AD36 записывает его в BC76
-и ограничивает кандидата R13 снизу этим значением, сверху словом
-40960 по 0x80806. Иначе выбирает 32768. FDCE.5 и FDCE.6 отмечают
-равенство итога нижней и верхней границе соответственно.
-[Изменение BBC2 и размер шага](i414_rect.md)
+In 0x86E38, all 25 cells contain 24576. C1A898 translates the word into R9. When R8.1 is clear, the C1AD04…C1AD36 section writes it to BC76 and limits the R13 candidate from the bottom to this value, from the top to word 40960 at 0x80806. The other branch selects 32768. FDCE.5 and FDCE.6 mark the equality with the lower and upper bounds, respectively. [Change in BBC2 and step size](i414_rect.md)
 
-## Добавка BC8A
+## Additive term BC8A
 
-| Данные | Дескриптор | Вызов | Вход | Результат |
+| Cell data | Descriptor | Call | Input | The result |
 |---|---|---|---|---|
 | 0x87E15 | 0x830BA | C18D8A | E00BEB | A |
-| 0x87E69 | 0x830C0 | C18D98 | локальная копия E00C1F | B |
+| 0x87E69 | 0x830C0 | C18D98 | local copy of E00C1F | B |
 | 0x87DCD | 0x830C6 | C18DAE | BC36 | C |
 
-C18D60 сохраняет исходное слово в BC6E. Если оно меньше 24576 или установлен
-FDFE.4, в BC8A идёт константа 8192. Иначе BC8A получает
-`2 × min(A, B) × C`. Для заводских узлов это положительная либо нулевая
-добавка. R8 получает сумму с BC6E, ограниченную сверху до 65535.
-При E00BEB = 115, E00C1F = 70 и BC36 = 400 получается
-`2 × min(114, 80) × 22 = 3520`.
+C18D60 retains the original word in BC6E. If it is less than 24576 or FDFE.4 is set, BC8A is the constant 8192. Otherwise, BC8A gets `2 × min(A, B) × C`. For factory nodes, this is a positive or zero additive term. R8 receives the sum with BC6E, capped at 65535. When E00BEB = 115, E00C1F = 70 and BC36 = 400, `2 × min(114, 80) × 22 = 3520` is obtained.
 
-## Два множителя для E00CF3 и координата BD5A
+## Two multipliers for E00CF3 and coordinate BD5A
 
-C3F8BA читает 0x87D76 по текущей температуре ОЖ через 0x8310E.
-C3F8CC читает 0x87ECA по E00DFD через 0x83114. C3F8FE записывает
-в E00CF3 минимум 255 и целой части произведения, делённого на 128.
-Обе заводские кривые постоянны и дают 128. Поэтому 0x86C84 в следующем
-умножении сохраняет своё значение.
+C3F8BA reads 0x87D76 from the current coolant temperature through 0x8310E. C3F8CC reads 0x87ECA using E00DFD and descriptor 0x83114. C3F8FE divides the product by 128, rounds down, caps it at 255 and stores it in E00CF3. Both factory curves are constant and yield 128. Therefore, 0x86C84 in the next multiplication retains its value.
 
-C3F8E8…C3F928 вычисляет `BD5A = min(65535, (BC02 × E00C4D) div 200)`.
-Ось X матрицы 0x86C84 и условно вызываемой 0x8786E получает BD5A.
-Здесь нельзя показывать процент PID 04 так, как для прямого входа BC02.
-[Применение множителя и ограничение E00BF9](i414_selectors.md)
+C3F8E8…C3F928 computes `BD5A = min(65535, (BC02 × E00C4D) div 200)`. The axis X of the matrix 0x86C84 and conditionally called 0x8786E receives BD5A. You can't show PID 04 percentage here as you would for BC02 direct entry. [Multiplier application and limitation of E00BF9](i414_selectors.md)
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -87,14 +57,7 @@ work=$(mktemp -d)
   -scriptPath tools/ghidra -postScript VerifyI414Thresholds.java
 ```
 
-[Проверка](../../tools/ghidra/VerifyI414Thresholds.java) сверяет точный SHA-256.
-Исполняются отдельные фрагменты с заданными входами. Для C18E6C…C18EBA
-вместо неподдержанных аппаратных PUSH/POP проверяются их байты и явно
-сохраняется R7. Для сравнения по 0x3B30 продублировано первое слово оси.
-Между записью R9 и ограничением BBC2 проверены явные записи регистра
-в p-code и 14 вызовов. У двух интерполяторов отдельно проверено восстановление
-R9. Полный цикл с аппаратными событиями не эмулировался. Для трёх постоянных
-таблиц дополнительно подставлены разные значения в частной памяти эмулятора.
+The [verification script](../../tools/ghidra/VerifyI414Thresholds.java) verifies the exact SHA-256. Separate fragments with specified inputs are executed. For C18E6C…C18EBA, instead of unsupported PUSH/POP hardware, their bytes are checked and the probe explicitly preserves R7. For comparison the test duplicates the first axis word at 0x3B30. Between the R9 record and the BBC2 constraint, explicit register writes in the p-code and 14 calls are checked. The two interpolators have been separately tested for R9 recovery. The full cycle with hardware events was not emulated. For the three constant tables, different values in the private memory of the emulator are additionally substituted.
 
 ```text
 I414_THRESHOLDS accumulator=60 thresholds=315 decisions=3780 floors=250 additions=252 factors=80

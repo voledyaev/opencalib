@@ -1,87 +1,78 @@
-# M73: правка 85FBC и переходный остаток адсорбера
+# M73 — the 85FBC edit and residual canister purge during transitions
 
-CE05 проверен первым; перенос на остальные пять образов обоснован прежней
-native-проверкой одинакового descriptor 8×8, обнаруженной одинаковой
-структурой функции и одинаковыми константами сглаживания 20/256.
-Адреса кода, RAM-state и битов извлекаются из каждого образа заново.
-Все шесть I/A303CD04/CE05/CF06 прошли по **234** сценария: 192 переходных
-шага и 42 MOV/PSW. Всего 1404. JSON содержат SHA-256, адреса, листинги,
-переходы и инвентаризацию спорного адреса.
+English · [Русский](REPORT.ru.md)
 
-Повторение CE05: `uv run python tools/verify_m73_adsorber_transition.py`.
-Для шести образов добавить `--software I303CD04 I303CE05 I303CF06
-A303CD04 A303CE05 A303CF06`. Импорты временные/read-only, используются
-существующие C166-патчи; путь меняется через --headless.
+CE05 was checked first. The extension to five more images rests on prior native verification of
+the same 8×8 descriptor, identical function structure and matching smoothing constants of
+20/256. Code, RAM state and bit addresses are extracted afresh from each image. All six
+I/A303CD04/CE05/CF06 images passed **234** scenarios each, comprising 192 transition steps and
+42 MOV/PSW cases, for 1404 total. The JSON files contain SHA-256 hashes, addresses, listings,
+transitions and an inventory of findings at the disputed address.
 
-## Что установлено об 85FBC
+Reproduce CE05 with `uv run python tools/verify_m73_adsorber_transition.py`. For all six images
+add `--software I303CD04 I303CE05 I303CF06 A303CD04 A303CE05 A303CF06`. Temporary read-only
+imports use the existing C166 patches. Override the path with `--headless`.
 
-85FBC — файловый адрес 548796, страница EXTP 21 hex, смещение 1FBC.
-В принятом ST10-импорте с базой ноль он отображается в тот же физический
-адрес. Отдельная проверка реальной аппаратной карты памяти не выполнялась.
+## Findings at 85FBC
 
-Во всех шести стоковых образах этот байт FF лежит в непрерывном заполнении
-FF от 6EFF8 до 8FFFB включительно; у A303CF06 заполнение продолжается ещё
-на один байт. Это наблюдаемый тип содержимого образа, **не доказательство
-неиспользуемой/свободной области**. Назначение этой области не установлено.
-Простые поиски EXTP+литерального адреса и упакованных far-указателей
-кандидатов не нашли; вычисляемые и runtime-обращения этим не исключаются.
+File offset 85FBC is 548796 decimal, EXTP page 21 hex, offset 1FBC. In the zero-based ST10
+import it maps to the same physical address. The actual hardware memory map was not
+independently verified.
 
-**Адрес входит в сумму.** Из native-процедуры КС извлекается цикл страницы
-21, суммирующий 84000..87FFF. У CE05 он расположен в 1C5F8;
-соответствующий листинг сохранён. При изменении только 85FBC:FF→00
-текущий checksum-алгоритм меняет сумму на -255 modulo 65536.
-У I303CE05 ожидаемые четыре байта меняются с `27 C2 D8 3D` на
-`28 C1 D7 3E` (C227→C128). При отдельной правке настоящей ячейки карты
-65FBC:21→00 дельта -21, сумма C227→C212.
+In all six stock images this FF byte lies in an uninterrupted FF run from 6EFF8 through 8FFFB
+inclusive, one byte longer in A303CF06. The observed fill pattern **does not establish that the
+region is unused or free**. Its purpose remains unknown. Simple searches for EXTP with a
+literal address and for packed far pointers found no candidates. Computed or runtime accesses
+remain possible.
 
-Это воспроизводимый измеримый потребитель данных спорного адреса:
-включение байта в checksum range. В этом опыте полный native-цикл КС
-заново не эмулировался: проверены извлечённые из образа границы, листинг,
-расчёт текущим алгоритмом и независимая ожидаемая дельта одиночной правки.
-Функциональный потребитель 85FBC, помимо суммы, пока не установлен.
+**The checksum includes this address.** The loop extracted from the native checksum routine
+sums 84000..87FFF on page 21. In CE05 the loop is at 1C5F8 and its listing is archived. With
+only 85FBC:FF→00 changed, the current checksum algorithm gives a delta of -255 modulo 65536. In
+I303CE05 the four expected bytes change from `27 C2 D8 3D` to `28 C1 D7 3E` (C227→C128). A
+separate edit to the actual map cell 65FBC:21→00 yields a delta of -21, changing C227→C212.
 
-## Реальный внутрипроцедурный порядок
+Inclusion in the checksum range is a reproducible, measurable use of the byte at the disputed
+address. This experiment checked the bounds extracted from the image, the listing, the current
+algorithm and the independently predicted single-edit delta. It did not re-emulate the full
+native checksum loop. Other functional uses of 85FBC remain unknown.
 
-Карта и проверка основного ROM-выключателя находятся **в одной функции**.
-Её линейный порядок — чтение прежнего FD5E.8 → карта/нулевая цель →
-сглаживание → производные RAM-величины/выбранный storage-leaf →
-ROM604B7 и изменение FD5E.8 → сохранение сглаженного состояния.
-Поэтому для этого пути нельзя предполагать, что выключатель прочитан
-до карты.
+## Actual order within the procedure
 
-| Версия I/A | Пролог | Master ROM-switch | Перед RETS | State |
+The map and the master ROM switch check are **in the same function**. The linear order is
+previous FD5E.8 read → map or zero target → smoothing → derived RAM values and selected storage
+leaf → ROM604B7 and FD5E.8 update → smoothed state saved. Assuming the switch is read before
+the map would be incorrect for this path.
+
+| I/A version | Prologue | Master ROM-switch | Before RETS | State |
 |---|---|---|---|---|
 | CD04 | 4D4B0 | 4D676 | 4D71A | A494 |
 | CE05 | 4D542 | 4D708 | 4D7AC | A494 |
 | CF06 | 4E122 | 4E2E8 | 4E38C | A49E |
 
-Прямой CALLS-кандидат к прологу найден в 1D824 / 1D852 / 1DAB2
-соответственно. Это адреса найденных прямых вызовов, не доказательство
-периодичности, всех путей входа или начальных условий.
+Direct CALLS candidates targeting the prologue were found at 1D824 / 1D852 / 1DAB2
+respectively. These call sites alone establish neither frequency nor all entry paths or initial
+conditions.
 
-В native-варианте исполняется непрерывный корпус от пролога до RETS,
-включая настоящий интерполятор и выбранный арифметический leaf.
-CALLS/RETS заменены проверенными PC-мостами; аппаратный call stack
-не моделируется. Промежуточные флаги/данные не инъецируются.
+The native run executes the continuous body from the prologue to RETS, including the actual
+interpolator and selected arithmetic leaf. Verified PC bridges replace CALLS/RETS. The hardware
+call stack is outside the model. No intermediate flags or data are injected.
 
-Во втором варианте master-участок исполняется **перед** прологом, затем
-native-тело исполняется до прежнего места master и переносом PC пропускает
-уже исполненный master к хвосту. Это явный контрфактический контроль
-перестановки, не найденный второй аппаратный порядок. Для него вход r13
-задан FFFF как локально разрешающий порог; реальные параметры этого
-искусственного вызова не утверждаются.
+The second run executes the master section **before** the prologue. It then runs the native
+body up to the normal master position and advances the PC past that section to the tail. This
+deliberate counterfactual tests the effect of reordering. There is no evidence for this
+alternative order on hardware. Its r13 input is set to FFFF as a locally permissive threshold.
+Real parameters for this artificial call are unknown.
 
-## Измеренный переход под полным рецептом
+## Measured transition with the full recipe
 
-Координаты карты F4068/F4062 = 960/1250 выбирают остаточную ячейку
-65FBC=21. Native-потребитель преобразует её в target=21×128=2688.
-State приближается к цели вверх максимум на 20, вниз максимум на 256 за
-одно исполнение. Временная длительность одного исполнения не установлена.
-RAM F4122 и F489E получают целую часть state/128.
+Map coordinates F4068/F4062 = 960/1250 select residual cell 65FBC=21. The native consumer
+converts it to target=21×128=2688. State moves toward the target by at most 20 upward or 256
+downward per execution. The duration of an execution is unknown. RAM F4122 and F489E receive
+the integer part of state/128.
 
-Полный рецепт, прежний request FD5E.8=1:
+The full recipe starts here with previous request FD5E.8=1.
 
-| Порядок | Начальный state | Шаг | Прочитанная цель | State после | RAM quantity | Request после |
+| Order | Initial state | Step | Target read | State after | RAM quantity | Request after |
 |---|---|---|---|---|---|---|
 | native map→master | 0 | 1 | 2688 | 20 | 0 | 0 |
 | native map→master | 0 | 2 | 0 | 0 | 0 | 0 |
@@ -94,59 +85,54 @@ RAM F4122 и F489E получают целую часть state/128.
 | control master→map | 2688 | 2 | 0 | 2176 | 17 | 0 |
 | control master→map | 2688 | 3 | 0 | 1920 | 15 | 0 |
 
-Таким образом, из нулевого state остаточная ячейка даёт промежуточное20,
-но в этих профилях не даёт ненулевой целочисленной RAM quantity.
-Из ненулевой истории state сохраняется и затухает после снятия request.
-Даже master-first не обнуляет накопленное состояние немедленно.
-Достижимость такой истории при запуске именно модифицированной прошивки
-не установлена; это не доказательство реального открытия клапана.
+Starting at zero, the residual cell produces an intermediate state of 20. In these profiles the
+integer RAM quantity stays zero. With a nonzero history, state persists and decays after the
+request clears. Even master-first order does not immediately clear the accumulated state.
+Whether this history is reachable on startup with the modified firmware remains unknown. The
+result cannot establish actual valve opening.
 
-Исполненный арифметический leaf при ненулевой quantity также записывает
-число в SFR-хранилище FE30: low16(9897 hex - quantity×153).
-Это **наблюдение native-записи в модели памяти**, не модель периферийного
-таймера, PWM, проводов или клапана. Отдельная EXTR/peripheral-enable ветвь
-исключена выбранным входным состоянием; проба отказывает, если EXTR
-встречается. Не переносить этот результат на все режимы вывода.
+For a nonzero quantity the executed arithmetic leaf also writes low16(9897 hex - quantity×153)
+to SFR storage FE30. This **native write was observed in the memory model**. The model excludes
+the peripheral timer, PWM, wiring and valve. The selected input state excludes a separate
+EXTR/peripheral-enable branch. The probe fails on encountering EXTR. Do not generalize this
+result to all output modes.
 
-## Причинные контроли и покрытие
+## Causal controls and coverage
 
-192 шага на образ: четыре варианта × два порядка × прежний request 0/1 ×
-state 0/2688 × обычное разрешение либо альтернатива FD0E.5 × три повторных
-исполнения с переносом RAM/флагов между ними.
+The 192 steps per image cover four variants × two orders × previous request 0/1 × state 0/2688
+× normal enable or FD0E.5 alternative × three consecutive executions carrying RAM and flags
+forward.
 
-Варианты:
+The four variants are listed below.
 
-1. Сток, как положительный контроль чтения карты и установки request.
-2. Полный существующий рецепт из 61 ROM-правки.
-3. Тот же рецепт с дополнительным исследовательским обнулением 65FBC.
-   Он убирает target 2688 из начального шага, но сам по себе не обнуляет
-   ненулевую историю state. Это контроль, не одобренная замена рецепта.
-4. Тот же полный рецепт с восстановлением 85FBC=FF. Проверенные target,
-   state, request и производные RAM-выходы совпадают с полным рецептом.
-   Так установлен предел роли 85FBC в этой функции; checksum при этом
-   меняется, а общее отсутствие других потребителей не утверждается.
+1. Stock, a positive control for reading the map and setting the request.
+2. The complete existing recipe of 61 ROM edits.
+3. The same recipe with an additional experimental zero at 65FBC. This removes target 2688 from
+   the first step while preserving any prior nonzero state. It serves only as a control and has
+   no approval as a replacement recipe.
+4. The same full recipe with 85FBC=FF restored. The tested target, state, request and derived
+   RAM outputs match the full recipe. This limits the role of 85FBC in this function. The
+   checksum changes, and other consumers may still exist.
 
-Проверяются target, число реальных обращений к map-helper, state,
-два RAM-выхода, request и оба счётчика master; весь F0000..F7FFF с двумя
-ожидаемыми изменениями, восстановление r0/r6/r7/r8/r9 и границы локальных
-стековых записей. Выбранный SFR-storage путь сверяется арифметически.
-Регистры/входы первоначально синтетические, внешний scheduler не исполнен.
+Checks cover target, actual map-helper access count, state, two RAM outputs, request and both
+master counters. They also cover the whole F0000..F7FFF range with two expected changes,
+restoration of r0/r6/r7/r8/r9 and bounds on local stack writes. The selected SFR storage path
+is checked arithmetically. Initial registers and inputs are synthetic. The external scheduler
+was not executed.
 
-## Что можно сказать в продукте
+## Implications for the product
 
-Правка 85FBC остаётся неразрешённой аномалией и влияет на КС. Адрес
-автоматически не заменять. Дополнить предупреждение можно установленным
-фактом: выключатель снимает request, но карта читается раньше по прежнему
-request, а сохранённый state может затухать после него. Не приравнивать
-снятие FD5E.8 к немедленному нулю всех промежуточных величин.
+The 85FBC edit remains an unresolved anomaly and affects the checksum. Do not replace the
+address automatically. The warning can explain that the switch clears the request after the map
+reads the previous request and that saved state can then decay. Clearing FD5E.8 does not imply
+that all intermediate values immediately reach zero.
 
-При этом остаток 21 не доказывает ошибочность полного набора на автомобиле:
-в чистом state проверенная quantity остаётся 0; реальные начальные условия,
-reset/startup, scheduler и аппаратное исполнение не установлены.
-Для дальнейшего вывода нужны происхождение/сброс state, условия реального
-вызова и полная модель/измерение периферийной границы. Сохранить отдельное
-«не установлено» для назначения 85FBC, даже при отсутствии простых xrefs.
-Образы, общий код, source/DB и установка Ghidra не изменялись.
+The residual 21 alone cannot establish a defect in the full recipe on a vehicle. With clean
+state the tested quantity stays 0. Actual initial conditions, reset/startup, scheduling and
+hardware execution remain unverified. Further conclusions require the origin and reset behavior
+of state, real call conditions and a full model or measurement at the peripheral boundary. Keep
+the purpose of 85FBC explicitly unknown even in the absence of simple xrefs. Images, shared
+code, source/DB and the Ghidra installation remained unchanged.
 
-Проверки: текущий pytest — 140 passed, без пропусков; runner компилируется,
-whitespace-проверка пройдена.
+The current pytest run had 140 passed and no skips. The runner compiles and the whitespace
+check passed.

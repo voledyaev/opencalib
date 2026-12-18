@@ -55,7 +55,7 @@
           "ecu_functional_effect_verified": false
         },
         "dk1": {
-          "current_error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора",
+          "current_error": "Axis 0x7196F loses strict ordering when the edit at 0x71971 changes 9,25,41 to 9,25,0. Review the edit set.",
           "prior_byte_pipeline": "blocked",
           "ecu_functional_effect_verified": false
         },
@@ -141,7 +141,7 @@
           "ecu_functional_effect_verified": false
         },
         "dk1": {
-          "current_error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора",
+          "current_error": "Axis 0x7196F loses strict ordering when the edit at 0x71971 changes 9,25,41 to 9,25,0. Review the edit set.",
           "prior_byte_pipeline": "blocked",
           "ecu_functional_effect_verified": false
         },

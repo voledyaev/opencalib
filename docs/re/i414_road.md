@@ -1,69 +1,45 @@
-# I414DA01 · дроссель, температура впуска и отношение оборотов к скорости
+# I414DA01 · Throttle, intake air temperature and RPM to road speed ratio
 
-В [каталог точного заводского файла](m74_prototype_grids.md) добавлены
-11 матриц и две кривые. Все доступны для просмотра. X задаёт строки, Y задаёт
-столбцы. Адреса с 0x отсчитываются от начала файла. Адреса инструкций и
-рабочих данных относятся к памяти C166.
+English · [Русский](i414_road.ru.md)
 
-## Обороты по X
+The [stock image](m74_prototype_grids.md) has 11 additional matrices and two curves available for inspection. X selects rows and Y selects columns. Addresses starting with 0x are file offsets. Instructions and working data use C166 memory addresses.
 
-Вызовы C484AE читают слово по паре из слова и байта. X поступает из
-[BBDC](i414_rpm.md), Y из [E00C45 или E00C1C](i414_air_temperature.md).
+## RPM on X
 
-| Массив | Размер | Вызовы | Что проверено |
+C484AE calls read a word using a word and a byte as coordinates. X comes from [BBDC](i414_rpm.md), Y comes from [E00C45 or E00C1C](i414_air_temperature.md).
+
+| Array | Size | Calls | What's tested |
 |---|---|---|---|
-| 0x867A2 | 8×8 | C2CE10 | Нижняя граница E00A26 |
-| 0x86822 | 8×8 | C2CE32 | Верхняя граница E00A24 |
-| 0x89D28 | 6×6 | C054FC, C0A10C | База по оборотам и температуре впуска |
-| 0x8B4D6 | 6 | C05510, C0A120 | Добавка по оборотам через C4F93E |
+| 0x867A2 | 8×8 | C2CE10 | Lower boundary E00A26 |
+| 0x86822 | 8×8 | C2CE32 | Upper boundary E00A24 |
+| 0x89D28 | 6×6 | C054FC, C0A10C | Base by RPM and intake temperature |
+| 0x8B4D6 | 6 | C05510, C0A120 | Addition by RPM through C4F93E |
 
-В C2CDEE…C2CE5A пара значений R8 и R9 упорядочивается. FDCC.0 равен
-единице при пересечении этого интервала с отрезком между границами.
-На первом узле 500 об/мин и коде дросселя 9 (около 3,5 %) отрезок равен
-[19, 200]. Одна точка 18 даёт ноль, 19 и 200 дают единицу, 201 даёт ноль.
-Проверены оба порядка исходных значений. Физическая единица границ неизвестна.
+In C2CDEE…C2CE5A, the pair of values R8 and R9 is ordered. FDCC.0 is equal to one when this interval overlaps the interval defined by the bounds. On the first node 500 rpm and throttle code 9 (about 3.5 %) the segment is equal to [19, 200]. One point 18 gives zero, 19 and 200 give one, 201 gives zero. Both orders of reference values have been checked. The physical unit of the boundary is unknown.
 
-База и добавка используют одну ось 0x8B3CE. По Y базы идут коды 40…120
-по 0x8BAE2, что соответствует 0…80 °C на впуске. При 600 об/мин и 0 °C
-штатная сумма равна 3900 + 1115 = 5015. При FDF6.5 остаётся 3900.
-В обеих реализациях есть проверка переноса с заменой на 65535.
-Заводские узлы до насыщения не доходят.
+The base and the additive term use a single 0x8B3CE axis. The Y base codes are 40…120 by 0x8BAE2, which corresponds to 0…80 °C at the inlet. At 600 rpm and 0 °C, the stock sum is 3900 + 1115 = 5015. FDF6.5 leaves 3900. In both implementations, there is a carry check that saturates the sum at 65535. Factory nodes do not reach saturation.
 
-## Дроссель по X и обороты по Y
+## Throttle on X and RPM on Y
 
-Все пять матриц имеют размер 16×16. Для каждого заводского узла проверены
-вызов и ближайшее использование результата. Удельные величины без
-подтверждённой шкалы остаются кодами.
+All five matrices have a size 16×16. For each factory node, the call and the immediate use of the result are checked. Specific values without a confirmed scale remain codes.
 
-| Массив | Вызовы | Действие |
+| Array | Calls | Action |
 |---|---|---|
-| 0x8554C | C0C2D0, C1F2BA | Вход R6 или R8 умножается на байт ячейки. После деления на 128 младшее слово попадает в BC38 или BC36 соответственно. Для BC36 прослежен [PID 10](i414_air_temperature.md). |
-| 0x84D4C | C4F262 | Нулевые ячейки (192 из 256) и флаги FD86.9 или FD8A.9 ведут к сбросу E00C0B, BC2E получает 5, BBFC получает 65535. Коды 1…64 проходят через C615 и C614. Если код изменился и температура ОЖ не выше 120 °C, C4FBE0 записывает его в E00C0A. |
-| 0x8504C | C1B30E | На участке C28C7C…C28C9E весь код E00C5D копируется в E00CBE, четыре младших бита в E00CBF. |
-| 0x8514C | C1B35A | Индекс E00CBD равен `(min(7650, BBDC) × 4369) >> 18`. Из ряда слов 0x84A4C выбирается база. В BE68 попадает `min(65535, (база × ячейка) >> 7)`. |
-| 0x88AA2 | C1BAAA | Дроссель сохранён в локальном байте на C1B8FC. Промежуточное слово равно `((R8 × ячейка) >> 4) & 65535`. После умножения на второй байт и сдвига вправо на семь младшее слово попадает в BD1A. |
+| 0x8554C | C0C2D0, C1F2BA | The input of R6 or R8 is multiplied by the byte of the cell. After dividing by 128, the low word enters BC38 or BC36, respectively. BC36 was traced to [PID 10](i414_air_temperature.md). |
+| 0x84D4C | C4F262 | Zero cells (192 of 256) and FD86.9 or FD8A.9 flags lead to E00C0B reset, BC2E gets 5, BBFC gets 65535. The 1…64 codes pass through C615 and C614. If the code has changed and the coolant temperature is not higher than 120 °C, C4FBE0 writes it in E00C0A |
+| 0x8504C | C1B30E | On the C28C7C…C28C9E portion, the full E00C5D code is copied to E00CBE, the four lower bits to E00CBF |
+| 0x8514C | C1B35A | The E00CBD index equals `(min(7650, BBDC) × 4369) >> 18`. From a series of 0x84A4C words, the base is selected. BE68 receives `min(65535, (base × cell) >> 7)`. |
+| 0x88AA2 | C1BAAA | The throttle is saved in the local byte on C1B8FC. The intermediate word is `((R8 × cell) >> 4) & 65535`. After multiplying by a second byte and shifting to the right by seven, the low word enters BD1A |
 
-Для 0x8554C на первом пути проверено сохранение BBDC через вызов C54472.
-Множимые для проверки арифметики задаются отдельно. Для 0x84D4C проверена
-передача изменившегося кода при температурах 120 и 121 °C. Совпадение
-диапазона с осью [0x86AC3](i414_clock.md) не доказывает связи между ними.
+For 0x8554C on the first path, preservation of BBDC across the call to C54472 is checked. Factors for checking arithmetic are set separately. For 0x84D4C, the transmission of the changed code at temperatures 120 and 121 °C has been checked. The coincidence of the range with the [0x86AC3](i414_clock.md) axis does not prove the relationship between the two.
 
-## Как выбрать строку по скорости
+## Selecting a row by speed
 
-На участках C2BFD8…C2C034 и C44E00…C44E5A в E00880 записывается целая
-часть среднего трёх слов истории и нового значения. История начинается
-с C3C8 или C3AA. При FDFE.5 нулю равен только новый член. На проверенных
-примерах без этого флага новый член равен младшему слову частного
-37 497 600 и периода. В C4AE60…C4AED4 код X равен
-`min(255, E00880 div E00C1E)`. Скорость E00C1E задана в км/ч. При нулевой
-скорости X равен 255. Этот код записывается в E00C3F.
+C2BFD8…C2C034 and C44E00…C44E5A store the integer mean of three previous words and one new value in E00880. History starts at C3C8 or C3AA. With FDFE.5 set only the new term becomes zero. In the tested cases with this flag clear the new term equals the low word of 37,497,600 divided by the period. C4AE60…C4AED4 computes X as `min(255, E00880 div E00C1E)`, using speed E00C1E in km/h. Zero speed gives X = 255. The code stores X in E00C3F.
 
-При X ≤ 15 индекс E00BED сразу равен нулю. Иначе C4AEB4 вызывает C4FBE8
-для кривой 0x87DE9 с узлами 0, 27, 34, 47, 67, 120, 255.
-Индекс равен `((ячейка + 5) × 51) >> 9` для заводских значений.
-Проверены все 256 входных кодов, включая обход кривой.
+At X ≤ 15, the E00BED index is immediately zero. Otherwise, C4AEB4 calls C4FBE8 for the 0x87DE9 curve with nodes 0, 27, 34, 47, 67, 120, 255. The index is equal to `((cell + 5) × 51) >> 9` for factory values. All 256 input codes have been checked, including the curve bypass.
 
-| X | E00BED | Строка в редакторе |
+| X | E00BED | Row in the editor |
 |---|---:|---:|
 | 0…15 | 0 | 1 |
 | 16…29 | 5 | 6 |
@@ -73,35 +49,21 @@
 | 89…174 | 1 | 2 |
 | 175…255 | 0 | 1 |
 
-При E00880 = 2000 и скорости 50 км/ч код 40 даёт четвёртую строку.
-Связь индекса с физическим номером передачи не установлена.
-Три матрицы 6×7 используют индекс по X и BBDC по Y. Они имеют отдельные
-копии одинаковых осей. На обеих площадках каждой матрицы за C476F6
-следует расчёт `min(255, ((ячейка × вес) & 65535) >> 7)`.
+At E00880 = 2000 and speed 50 km/h, the code 40 gives the fourth row. The link between the index and the actual gear has not been established. The three 6×7 matrices use this index for X and BBDC for Y. They have separate copies of the same axes. At both sites of each matrix, C476F6 is followed by `min(255, ((cell × weight) & 65535) >> 7)`.
 
-| Массив | Вызовы | Результат |
+| Array | Calls | The result |
 |---|---|---|
-| 0x8A31A | C07086, C2D636 | E00D5B. Во втором случае на это значение делится R8, частное записывается в E00984. |
-| 0x8A2C6 | C07194, C2D758 | Значение в R6 |
+| 0x8A31A | C07086, C2D636 | E00D5B. In the second case, this value is divided by R8, the quotient is written in E00984 |
+| 0x8A2C6 | C07194, C2D758 | Value in R6 |
 | 0x8A398 | C0725A, C2D7F2 | E00D5C |
 
-### Пределы эмуляции
+### Limits of emulation
 
-При периодах 6000, 15000 и 65535 исполнялась короткая ветвь C4ED6E.
-Для периода 66000 локальная модель C166 дала ноль вместо 568. В длинной
-ветви после NEG R10 инструкции SHR в C4EDA6, C4EDAC и C4EDAE получают
-16-битное представление отрицательного числа. В дополнительной проверке
-для этих трёх инструкций берутся только четыре младших бита счётчика.
-Затем R10 восстанавливается. При этом условии деление совпало с целочисленным
-для 65536, 66000, 75000, 131071, 131072, 37497600 и 37497601.
-Это проверка гипотезы о модели сдвига. На блоке она не проверялась.
-Проверки кривой и матриц задают E00880 и E00BED отдельно и не зависят от
-этой поправки. В эмуляторе также воспроизведены значения осей по непереведённым
-адресам для инструкций сравнения в C4F93E и C4FBE8.
+For periods 6000, 15000 and 65535, the short branch C4ED6E ran. For the 66000 period, the C166 local model yielded zero instead of 568. In the long branch after NEG R10, the SHR instructions in C4EDA6, C4EDAC, and C4EDAE receive the 16-bit representation of a negative number. In an additional check, only the four lower bits of the counter are taken for these three instructions. The R10 is then restored. Under this condition, the result matched integer division for 65536, 66000, 75000, 131071, 131072, 37497600 and 37497601. It's a test of the shift model hypothesis. It wasn't checked on the ECU. Curve checks and matrices specify E00880 and E00BED separately and are independent of this correction. The emulator also reproduces the values of the axes at untranslated addresses for comparison instructions in C4F93E and C4FBE8.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166 выполнить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -113,9 +75,7 @@ for probe in Road Ratio; do
 done
 ```
 
-[Road](../../tools/ghidra/VerifyI414Road.java) и
-[Ratio](../../tools/ghidra/VerifyI414Ratio.java) проверяют SHA-256 до исполнения.
-Контрольные строки
+[Road](../../tools/ghidra/VerifyI414Road.java) and [Ratio](../../tools/ghidra/VerifyI414Ratio.java) check SHA-256 before execution. Check lines
 
 ```text
 I414_ROAD intervals=384 sums=144 scaled=512 indices=384 gains=256

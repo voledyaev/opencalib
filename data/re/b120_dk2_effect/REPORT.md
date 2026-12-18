@@ -1,102 +1,94 @@
-# B120EQ16 ДК2: stock / classes-only / full22
+# B120EQ16 DK2 across stock, classes-only and full22
 
-**756 сценариев прошли:** 714 native и42 MOV/PSW. Все18 приложенческих
-байтов имеют найденные native-потребители; четыре класса ошибок выделены
-отдельно. Старый DTC-cache не исполняется повторно. Это первый уровень
-приложенческой сверки, не новый полный runtime-proof ДК2.
+English · [Русский](REPORT.ru.md)
 
-Повторение: `uv run python tools/verify_b120_dk2_effect.py`.
-Путь Ghidra задаётся --headless. SHA-256, исходные значения всех22 правок
-и checksum стокового образа проверяются до опыта. Ghidra-импорт временный,
-read-only. Изменения находятся только в памяти эмулятора; изменённая КС
-не пересчитывается, файл прошивки не сохраняется.
-Результаты и измеренные структуры — B120EQ16.json и layouts.json.
+**756 cases passed**, 714 native cases and 42 MOV/PSW controls. The audit
+found native consumers for all 18 application bytes, separating four
+error classes. The old DTC cache tests were not repeated. This first
+application-level check leaves full DK2 runtime behavior open.
 
-## Состав и пересечения
+Run `uv run python tools/verify_b120_dk2_effect.py` with the Ghidra path
+in `--headless`. The runner verifies SHA-256, original values for all 22
+edits and the stock checksum. Ghidra uses a temporary read-only import.
+Only emulator memory changes, with no checksum recalculation or firmware
+file output. B120EQ16.json and layouts.json contain results and structures.
 
-| Группа | Адреса | Байтов | Изменение |
+## Edit groups and overlaps
+
+| Group | Addresses | Bytes | Change |
 |---|---|---|---|
-| Классы | B9A0D/B9A0E/B9A11/B9A1D | 4 | 3→0; индексы15/16/19/31 относительно B99FE |
-| Порог счётчика | B1D3D | 1 | 3→2 |
-| Порог отдельной ветви | B1D40 | 1 | 48→56 |
-| Верхняя граница окна | B0BCF..B0BD6 | 8 | Все точки255 |
-| Нижняя граница окна | B0BD7..B0BDE | 8 | Все точки0 |
+| Classes | B9A0D/B9A0E/B9A11/B9A1D | 4 | 3→0 at indices 15/16/19/31 relative to B99FE |
+| Counter threshold | B1D3D | 1 | 3→2 |
+| Separate branch threshold | B1D40 | 1 | 48→56 |
+| Upper window boundary | B0BCF..B0BD6 | 8 | All nodes 255 |
+| Lower window boundary | B0BD7..B0BDE | 8 | All nodes 0 |
 
-В текущей DB точных пересечений адресов ДК2 с ДК1/misfire/adsorber нет.
-Это не доказательство отсутствия взаимодействий: приложенческие источники
-F8A0/F85D используются и в исследовании DK1, а реальный общий контроллер
-не исполнен. Адреса не заменяются и новые значения не подбираются.
+DK2 shares no exact addresses with DK1/misfire/adsorber in this database.
+Interactions remain possible. F8A0/F85D also appear in the DK1 study and
+the full controller was outside scope. No addresses were substituted or
+new values selected.
 
-Три варианта каждого опыта:
+Each experiment compared stock, four class changes with stock application
+bytes, and the entire existing 22-edit set. Classes-only matched stock
+on the tested application paths. Earlier research supplies the evidence
+for diagnostic effects independently of these matching outputs.
 
-1. Сток.
-2. Только четыре изменения классов, приложенческие ROM-байты стоковые.
-3. Полный существующий набор22 правок.
+## Boundary arrays and the path to RAM
 
-В проверенных приложенческих путях classes-only совпадает со стоком.
-Эффект классов на диагностику берётся из прежнего исследования, а не
-выводится из совпадения прикладных выходов.
-
-## Два массива границ и реальная композиция до RAM
-
-Это не compact-кривые с собственным count/axis рядом с data.
-Найдены два массива unsigned u8[8], которым передаётся общий внешний
-packed Q8 coordinate:
+These unsigned u8[8] arrays share an external packed Q8 coordinate.
+They lack the adjacent count and axis of compact curves.
 
 ```text
 F8A0
  -> writer2783E..2784E, helper21E06
  -> F09B2
- -> A23BE..A23FC, helper2291A для B0BD7 и B0BCF
+ -> A23BE..A23FC, helper2291A for B0BD7 and B0BCF
  -> F020B.5
 ```
 
-Axis-блок: count u8 по B83EF=8, ось u8 B83F0..B83F7:
-20,25,50,60,75,100,125,150. В writer адрес03EF читается через исполненный
-startup DPP0=2E, то есть из B83EF. Helper21E06 формирует index<<8|fraction,
-ограничивая индекс0..7. Helper2291A читает u8 values через MOVB/MOVBZ;
-доля интерполируется signed-разностью соседних u8 с округлением вниз.
-Последняя точка имеет нулевую долю, поэтому чтение за массив не нужно.
-Эти layouts и ссылки на helpers сохранены отдельно с purpose=unknown.
+The axis block has u8 count B83EF=8 and u8 nodes at B83F0..B83F7 of
+20, 25, 50, 60, 75, 100, 125 and 150. Executed startup code sets DPP0=2E,
+so the writer reads address 03EF from B83EF. Helper 21E06 forms
+`index<<8|fraction` with index clamped to 0..7. Helper 2291A reads u8
+values via MOVB/MOVBZ and interpolates the signed difference between
+neighbors, rounding down. The last node has zero fraction, avoiding reads
+beyond the array. Separate layouts and helper references retain `purpose=unknown`.
 
-Реальный потребитель ставит F020B.5 ровно при:
+The native consumer sets F020B.5 exactly when
 
 ```text
 lower <= byte[F85D] <= upper
 ```
 
-Полный рецепт даёт lower0/upper255, поэтому этот **RAM-бит становится1**
-при любом u8 F85D и допустимой координате от writer. Это не утверждение
-о физическом разрешении ДК2: назначение бита пока не установлено.
+The full recipe yields lower 0 and upper 255. This **sets the RAM bit
+to 1** for any u8 F85D and valid writer coordinate. The bit's meaning
+and its role in physical DK2 permission remain unknown.
 
-Пример F8A0=20, F85D=0:
+For F8A0=20 and F85D=0 the results are
 
-| Вариант | Lower | Upper | F020B.5 |
+| Variant | Lower | Upper | F020B.5 |
 |---|---|---|---|
 | stock | 67 | 67 | 0 |
 | classes-only | 67 | 67 | 0 |
 | full22 | 0 | 255 | 1 |
 
-390 сценариев: все восемь узлов внешней оси, три внутренних точки,
-два clamp-профиля; значения ниже/внутри/выше стокового окна плюс0/255;
-прежний RAM-бит0/1; три ROM-варианта. Независимая модель проверяет
-нормализацию, обе интерполяции и итоговый inclusive predicate.
-Проверяется всё F0000..F7FFF: разрешены только F09B2 и F020B;
-окно FD00..FDFF сохраняется.
+The 390 cases cover all eight external nodes, three interior points,
+two clamping profiles, inputs below, inside and above the stock window
+plus 0/255, old bit states 0/1 and three ROM variants. An independent
+model checks normalization, both interpolations and the inclusive predicate.
+Only F09B2 and F020B may change in F0000..F7FFF. FD00..FDFF stays intact.
 
-## Factory bypass и счётчик с настоящим downstream RAM-history
+## Factory bypass, counter and RAM history
 
-Исполнен непрерывный участок3C8B2..3C978:
-selector → вычисление F02D8.3 → счётчик → FD52.0/FD52.1.
-Затем без подмены этих выходов исполняется прежний native-latch
-4148C..414A6, сохраняющий историю в F40EB.
+Continuous execution of 3C8B2..3C978 covers selector, F02D8.3, counter
+and FD52.0/FD52.1. The original latch at 4148C..414A6 then records history
+in F40EB using those actual outputs.
 
-**Неизменённый ROM B1D38.0 равен0.** Этот selector обходит ветвь,
-которая читает изменяемый B1D40. Поэтому 48→56 не влияет на данный
-factory-путь. Это не объявление B1D40 неиспользуемым вообще:
-другие вычисляемые входы/потребители не исключаются.
+**Unchanged ROM B1D38.0 equals 0.** The selector bypasses the branch
+reading B1D40, so 48→56 has no effect on this factory path.
+Other computed entries or consumers remain possible.
 
-В выбранной ветви:
+The selected branch follows this logic.
 
 ```text
 active = F02D8.7 || F02D8.5 || word[startup-mapped F3078].0
@@ -106,19 +98,19 @@ if !active:
     FD52.0 = 0
 else if counter < ROM[B1D3D]:
     counter += 1
-    FD52.0 сохраняется
+    FD52.0 is unchanged
 else:
     FD52.0 = 1
 FD52.1 = active && !FD52.0
 ```
 
-Далее F40EB OR-пополняется bit0 при FD52.0=1, bit1 при FD52.0=0.
-Ранее это отдельно проверялось в data/re/797_flags/; здесь исполнена
-новая композиция с настоящим ROM-selector и full22/classes-only.
+Next F40EB accumulates bit 0 by OR when FD52.0=1 and bit 1 when FD52.0=0.
+The separate check in `data/re/797_flags/` preceded this combined execution
+with the actual ROM selector and full22/classes-only.
 
-При active=1, начальных counter0/FD52.0=0/F40EB=0:
+Starting at active=1, counter=0, FD52.0=0 and F40EB=0 gives
 
-| Вариант | Вызов | Counter | FD52.0 | F40EB |
+| Variant | Call | Counter | FD52.0 | F40EB |
 |---|---|---|---|---|
 | stock/classes-only | 1 | 1 | 0 | 2 |
 | stock/classes-only | 2 | 2 | 0 | 2 |
@@ -129,53 +121,51 @@ FD52.1 = active && !FD52.0
 | full22 | 3 | 2 | 1 | 3 |
 | full22 | 4 | 2 | 1 | 3 |
 
-Это более ранний переход условного RAM-флага на один вызов, а не его
-обнуление. Единицы времени и физическая роль FD52.0 не присваиваются.
-Прежнее исследование data/re/797_consumers/ уже проверяло изолированный
-порог3→2 на всех u8 и сохранение sticky FD52.0; тысячи таких случаев
-здесь не повторяются.
+The conditional RAM flag transitions one call earlier. It is not forced
+to zero. Timing units and the physical role of FD52.0 remain open.
+Earlier work in `data/re/797_consumers/` already tested the isolated
+3→2 threshold for every u8 and retention of sticky FD52.0. Those
+thousands of cases were omitted here.
 
-288 композиций покрывают все восемь комбинаций альтернативных gates,
-начальный counter0/2/3, прежний FD52.0=0/1, history0/3 и три варианта.
-Ещё12 последовательных шагов дают указанную таблицу. Контроль RAM,
-прочих битов FD52, байта history и соседнего байта-guard выполняется на каждом шаге.
+The 288 combinations cover all eight alternative gate states, initial
+counter 0/2/3, previous FD52.0=0/1, history 0/3 and three variants.
+Another 12 sequential steps produce the table above. Each step checks
+RAM, the other FD52 bits, the history byte and its neighboring guard.
 
-F020B.5 из предыдущего исследования и F02D8.5 — **разные поля**.
-Связь между ними здесь не установлена и не инъецируется как якобы
-существующая. Поэтому это две проверенные композиции, а не утверждение
-о непрерывном пути от калибровки окна до FD52.0 всего контроллера.
+F020B.5 and F02D8.5 are **different fields**. No connection was proven
+or injected. These are two verified paths with a gap between the window
+calibration and FD52.0.
 
-## Что делает B1D40 в своей ветви
+## B1D40 on its own branch
 
-24 дополнительных контроля начинают исполнение непосредственно в
-3C8BE, после factory-selector. ROM B1D38 при этом не меняется.
-Это исследовательский вход в существующую ветвь, не доказательство
-её достижимости при stock-selector0.
+Another 24 controls enter directly at 3C8BE after the factory selector.
+ROM B1D38 remains unchanged. This cannot establish reachability with
+the stock selector at 0.
 
-Если F02D8.7=0 и word F3078.0=0, эта ветвь ставит active только при
-F02D8.5=1 и F402B < B1D40. Значит48→56 расширяет это условие на
-raw48..55. Ещё шесть контролей подтверждают обход при override через бит7 либо word F3078.0 температурное
-сравнение обходится. Физический смысл F402B и override пока неизвестен.
+If F02D8.7=0 and word F3078.0=0, this branch asserts active only for
+F02D8.5=1 and F402B < B1D40. The change 48→56 extends the condition
+to raw values 48..55. Six more controls confirm that an override via
+bit 7 or word F3078.0 bypasses the temperature comparison. F402B and
+override have no established physical meaning.
 
-## Итог первого уровня и оставшиеся вопросы
+## Findings and remaining questions
 
-Проверены native-потребители всех18 приложенческих байтов, полный22 ROM
-и контраст только классов. Установлены два внешне индексируемых u8 массива,
-перевод raw-входа в Q8-индекс, RAM-window bit, factory обход температурной
-ветви, счётчик/флаги и downstream OR-history. Это согласуется с различием
-между маскированием диагностики и изменением прикладных условий.
+The probe covered native consumers for all 18 application bytes, all
+22 ROM edits and classes alone. Findings include two externally indexed
+u8 arrays, raw input conversion into Q8, a RAM window bit, a factory
+bypass of the temperature branch, a counter and flags and downstream OR
+history. This distinguishes diagnostic masking from application changes.
 
-Но ни ненулевой F020B.5, ни FD52.0 не объявляются работой физического
-катализатора/ДК2 или ошибкой рецепта: их конечные роли не установлены.
-Нужно выяснить происхождение F02D8.5/.7 и F3078.0, связь F020B с другими
-полями и downstream-потребителей FD52.0/.1 до функционального результата.
-Реальное расписание вызовов, полный DTC-cache/transport и двигатель здесь
-не моделируются.
+Neither nonzero F020B.5 nor FD52.0 establishes physical catalyst or DK2
+activity or a defective recipe. Further work must trace the origins of
+F02D8.5/.7 and F3078.0, links from F020B to other fields and downstream
+FD52.0/.1 consumers through a functional result. Actual scheduling,
+the full DTC cache and transport, and the engine were outside the model.
 
-Startup DPP0..3=2E/2F/3C/3 исполнены нативно и читаются callback при каждом
-обращении. Runtime DPP-контекст не доказан. CALLS/RETS к lookup-helpers
-исполняются явными проверенными переносами PC; аппаратный call stack
-не эмулируется. Исходные RAM-входы/история задаются синтетически.
-Общие src/source/registry/maps, образы и установка Ghidra не менялись.
-Текущий pytest:164 passed, без пропусков; runner компилируется,
-whitespace-проверка пройдена.
+Startup instructions set DPP0..3=2E/2F/3C/3. The callback reads them on
+each access. Runtime DPP context remains unproven. Explicit checked PC
+transfers model lookup helper CALLS/RETS without a hardware call stack.
+Initial RAM inputs and history are synthetic. Shared src, source,
+registry, maps, images and Ghidra remained unchanged. At the time of the
+audit pytest reported 164 passed without skips. The runner compiled and
+the whitespace check passed.

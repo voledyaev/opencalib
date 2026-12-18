@@ -17,7 +17,7 @@
         },
         "dk1": {
           "status": "blocked",
-          "reason": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
+          "reason": "Axis 0x7196F loses strict ordering when the edit at 0x71971 changes 9,25,41 to 9,25,0. Review the edit set."
         },
         "misfire": {
           "status": "byte_pipeline_passed",
@@ -56,7 +56,7 @@
         },
         "dk1": {
           "status": "blocked",
-          "reason": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
+          "reason": "Axis 0x7196F loses strict ordering when the edit at 0x71971 changes 9,25,41 to 9,25,0. Review the edit set."
         },
         "misfire": {
           "status": "byte_pipeline_passed",

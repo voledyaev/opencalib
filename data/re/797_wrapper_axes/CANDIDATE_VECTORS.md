@@ -1,16 +1,40 @@
-# Bosch 797. Штатные векторы для 174 кандидатов
+# Bosch 797 — native vectors for 174 candidates
 
-В 42 исходных образах проверены 2759 адресов, по которым байты допускают форму таблицы s8/u8. Полный ROM каждого образа просмотрен на совпадение двух соседних слов с адресом его собственного кандидата. При обычном порядке «смещение, страница» найдено 174 совпадения в 40 образах. Все 174 образуют пары слотов, выбираемых штатными инструкциями. Эти дескрипторы не входят в группу из 669 адресов, передаваемых непосредственными загрузками. В качестве независимого контроля тем же способом восстановлены 240 ранее подтверждённых выборов слотов.
+English · [Русский](CANDIDATE_VECTORS.ru.md)
 
-На 127 площадках код загружает байт селектора, умножает его на 4, загружает оба слова указателя в R12/R13 и подготавливает координаты. При значениях селектора 0 и 1 получаются 254 сочетания вызова и выбора. Все вызовы передают дескриптор функции с двумя беззнаковыми поисками. Её тело сверено по каждому SHA. В B120EQ16 это функция по адресу 0x22C46. Например, слоты 0xBBCE4 и 0xBBCE8 указывают на 0xB069E и 0xB0702. Условия выбора в работающем ЭБУ для всех 127 площадок здесь не устанавливались. [Адреса по каждому SHA](candidate_vectors.json) · [Проверка геометрии в эмуляторе](VECTOR_GRIDS_NATIVE.md)
+In 42 source images, checks covered 2759 addresses whose bytes fit an s8/u8 table pattern. Each
+full ROM was searched for adjacent word pairs matching a candidate address from that same
+image. Normal offset/page order produced 174 matches across 40 images. All 174 form slot pairs
+selected by stock instructions. These descriptors fall outside the 669 addresses passed by
+immediate loads. As an independent control the same method recovered 240 previously confirmed
+slot selections.
 
-## Обратный порядок слов
+At 127 sites the code loads a selector byte, multiplies it by 4, loads both pointer words into
+R12/R13 and prepares coordinates. Selector values 0 and 1 yield 254 call and selection
+combinations. All calls pass the descriptor to a function with two unsigned searches. Its body
+was checked for each SHA. In B120EQ16 the function is at 0x22C46. For example, slots 0xBBCE4
+and 0xBBCE8 point to 0xB069E and 0xB0702. Selection conditions on a running ECU remain
+unverified across the 127 sites. [Addresses by SHA](candidate_vectors.json) · [Geometry checks
+in the emulator](VECTOR_GRIDS_NATIVE.md)
 
-При поиске двух слов в порядке «страница, смещение» найдено 169 совпадений. В 167 случаях второе слово совпадения является первым словом подтверждённого штатного слота с тем же адресом. Эти байты уже имеют проверенное объяснение — загрузку указателя из обычного слота. Перебор трёх ненулевых вариантов старших двух битов смещения для обоих порядков дополнительных совпадений не дал.
+## Reversed word order
 
-Остальные два совпадения принадлежат B13KSS02. По 0xB3BE8 и 0xB3CD8 лежат соседние слова 44 и 80. При чтении как пара «страница, смещение» они дают адрес 0xB0050. Однако два штатных вызова по 0x2E42C и 0x3B9C2 читают эти слова как ячейки матриц 16×6. Их дескрипторы находятся по 0xB3BA2 и 0xB3C92. В каждом массиве это последняя ячейка второй строки и первая третьей строки. Для каждого вызова исполнены оба выбора и все 96 узлов на исходных и различимых контрольных словах, всего 768 проверок. Адрес штатно переданного дескриптора, значение в R4 и восстановление стека сверены в каждой проверке. Дополнительное использование пары слов с другим назначением остаётся неподтверждённым. [Проба C166](../../../tools/ghidra/Probe797ReverseSlotWords.java)
+Searching for pairs in page/offset order produced 169 matches. In 167 cases the second matching
+word is the first word of a verified stock slot with the same address. A normal slot pointer
+load already accounts for these bytes. Testing all three nonzero combinations of the top two
+offset bits in both orders found no additional matches.
 
-Из корня opencalib при наличии исходных образов и установленного процессорного модуля C166:
+The other two matches belong to B13KSS02. At 0xB3BE8 and 0xB3CD8 adjacent words 44 and 80 give
+address 0xB0050 when interpreted as page/offset. Two stock calls at 0x2E42C and 0x3B9C2 read
+these words as cells in 16×6 matrices. Their descriptors are at 0xB3BA2 and 0xB3C92. In each
+array the words occupy the final cell of row two and the first cell of row three. Each call ran
+both selections and all 96 nodes on original and distinguishable control words, for 768 checks
+in total. Every check verified the native descriptor address passed, R4 value and stack
+restoration. Any additional use of the pair remains unconfirmed. [C166
+probe](../../../tools/ghidra/Probe797ReverseSlotWords.java)
+
+Run from the opencalib root with source images available and the C166 processor module
+installed.
 
 ```sh
 uv run python tools/audit_797_candidate_vectors.py
@@ -18,11 +42,19 @@ work=$(mktemp -d)
 "$GHIDRA_HOME/support/analyzeHeadless" "$work" grids -import "$PWD/images/stock_public_797/B13KSS02.bin" -readOnly -noanalysis -loader BinaryLoader -loader-baseAddr 0 -processor C166:LE:16:default -scriptPath "$PWD/tools/ghidra" -postScript Probe797ReverseSlotWords.java
 ```
 
-Проба сверяет полный заводской SHA-256 перед исполнением и печатает `REVERSE_SLOT_WORDS 768 PASS` после всех проверок. Заводская привязка к дальней процедуре со знаковой осью по этим совпадениям не установлена.
+The probe checks the full factory SHA-256 before execution and prints `REVERSE_SLOT_WORDS 768 PASS` after all checks. These matches established no factory binding to the far procedure with
+a signed axis.
 
-## Поиск от вызывающего кода
+## Search from callers
 
-Обратный поиск начинается с подготовки аргументов и сравнивает полное тело каждой целевой функции с проверенным беззнаковым интерполятором. Для этой формы вызова в 40 образах найдены 240 площадок, 480 выборов при индексах 0 и 1 и 400 различных дескрипторов. У B126ES01 и B126ER02 совпадающих площадок в проверенном диапазоне нет. В набор входят все 174 ранее найденные таблицы. У дополнительных 226 ось строк строго возрастает как u8 и переходит через 0x80. Например, у B120EQ16 по 0xB0469 последовательные значения 125 и 150 при чтении как s8 дают 125 и −106. Поэтому проверка строгого возрастания как s8 пропускает такой дескриптор. [Реестр всех 400 таблиц и их вызовов](unsigned_vectors.json) · [97 920 нативных проверок](UNSIGNED_VECTORS_NATIVE.md)
+The reverse search starts at argument preparation and compares the full body of each target
+function with the verified unsigned interpolator. This call pattern yielded 240 sites, 480
+selections with indices 0 and 1 and 400 distinct descriptors across 40 images. B126ES01 and
+B126ER02 have no matching sites in the checked range. The set includes all 174 previously found
+tables. The 226 additional tables have a strictly increasing u8 row axis crossing 0x80. For
+example, in B120EQ16 at 0xB0469 consecutive values 125 and 150 read as 125 and −106 in s8. A
+strict s8 increase check therefore misses this descriptor. [Inventory of all 400 tables and
+calls](unsigned_vectors.json) · [97 920 native checks](UNSIGNED_VECTORS_NATIVE.md)
 
 ```sh
 uv run python tools/audit_797_candidate_vectors.py --all-unsigned

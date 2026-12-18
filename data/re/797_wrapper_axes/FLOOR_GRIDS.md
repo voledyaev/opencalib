@@ -1,30 +1,57 @@
-# Bosch 797. Ступенчатый выбор узла по двум беззнаковым осям
+# Bosch 797 — step selection on two unsigned axes
 
-Функция по 0x238C8 в B120EQ16 на каждой оси выбирает последнюю точку, которая меньше или равна входу. Ниже первой точки выбирается первая, выше последней — последняя. При равенстве с внутренней точкой выбор сразу переходит на неё. Возвращается значение одной байтовой ячейки без смешивания значений соседей. Входные координаты — младшие байты r14 и r15. Возвращаемое слово r4 содержит байт, расширенный нулём.
+English · [Русский](FLOOR_GRIDS.ru.md)
 
-Первые два байта дескриптора задают число строк и столбцов. За ними подряд лежат возрастающие точки строк u8, точки столбцов u8 и ячейки u8. Адрес ячейки равен началу значений плюс номер строки, умноженный на число столбцов, плюс номер столбца. В референсном образе сравнения и поиск строки находятся по 0x238D8..0x238FA, поиск столбца по 0x238FE..0x23922, вычисление адреса и чтение по 0x23924..0x23936. Полное тело 0x238C8..0x23937 включительно совпало побайтно ровно в одном месте каждого из 42 заводских образов.
+On each axis, function 0x238C8 in B120EQ16 selects the last point at or below the input. Inputs
+below the first point select the first and those above the last select the last. Equality with
+an internal point immediately selects it. The function returns one byte cell without blending
+adjacent values. Input coordinates are the low bytes of r14 and r15. Returned word r4 contains
+the zero-extended byte.
 
-## Заводские вызовы и таблицы
+The first two descriptor bytes give row and column counts, followed in order by ascending u8
+row points, u8 column points and u8 cells. The cell address is the start of the values plus the
+row index times the column count plus the column index. In the reference image, comparisons and
+row search occupy 0x238D8..0x238FA, column search 0x238FE..0x23922 and address calculation and
+read 0x23924..0x23936. The complete body 0x238C8..0x23937 inclusive matched byte for byte
+exactly once in each of 42 factory images.
 
-Перебор каждого выровненного прямого CALLS с собственной целью в коде до 0xB0000 дал 168 площадок. На всех 88 площадках с непосредственным указателем подготовка адреса однозначна; для 80 индексных площадок установлены оба слота ROM при значениях селектора 0 и 1. Все 248 выбранных пар (SHA образа, адрес заголовка) различны. [Прежняя выборка структурных кандидатов](CANDIDATE_CALLS.md) охватывала 84 прямые ссылки на этот тип. Здесь поиск начинался с кода каждого образа.
+## Factory calls and tables
 
-| Строк × столбцов | Таблиц |
+Enumerating every aligned direct CALLS to the respective target in code below 0xB0000 yielded
+168 sites. Address preparation is unambiguous at all 88 immediate pointer sites. Both ROM slots
+were identified at 80 indexed sites for selector values 0 and 1. All 248 selected (image SHA,
+header address) pairs are distinct. The [previous structural candidate
+sample](CANDIDATE_CALLS.md) covered 84 direct references to this type. This search started from
+code in each image.
+
+| Rows × columns | Tables |
 |---|---:|
 | 6×6 | 84 |
 | 6×8 | 82 |
 | 12×12 | 82 |
 
-В B120EQ16 три примера демонстрируют адресацию и выбор.
+Three B120EQ16 examples illustrate addressing and selection.
 
-* CALLS по 0xA0230 передаёт заголовок 0xB07D0, за которым лежит таблица 6×6. Первые точки строк равны 0 и 25. При столбцовой координате 0 и строковой 24 функция выбирает первую ячейку со значением 0. При входе 25 возвращается значение 1 из следующей строки. Для строки 0 и столбцовой координаты 54 выбирается значение 0, а на следующей точке 55 возвращается 2.
-* CALLS по 0x38C2A выбирает один из заголовков 0xB15FE/0xB163E и читает таблицу 6×8.
-* CALLS по 0x38CB0 выбирает 0xB16B2/0xB175C для двух таблиц 12×12.
+- CALLS at 0xA0230 passes header 0xB07D0 followed by a 6×6 table. The first row points are 0
+  and 25. At column coordinate 0 and row coordinate 24 the function selects the first cell,
+  value 0. Input 25 returns value 1 from the next row. At row 0 and column coordinate 54 the
+  selected value is 0. The next point 55 returns 2.
+- CALLS at 0x38C2A selects header 0xB15FE or 0xB163E and reads a 6×8 table.
+- CALLS at 0x38CB0 selects 0xB16B2 or 0xB175C for two 12×12 tables.
 
-## Нативная сверка
+## Native comparison
 
-На каждой площадке выполняется штатная подготовка аргументов и вызов с исходными координатами. Для индексных площадок проба предварительно записывает выбранное значение селектора в частную память. Дальше на каждом дескрипторе проверяются все сочетания точек обеих осей, ближайших целых значений ниже и выше каждой точки, а также 0 и 255. Контроль включает **точный адрес выбранной ячейки** и r4. Это различает соседние одинаковые заводские значения. Проверки повторены со своим контрольным байтом для каждой ячейки. У координат выставлены ненулевые старшие байты. После обычного возврата проверяется указатель стека.
+Each site runs stock argument preparation and the call with original coordinates. At indexed
+sites the probe first writes the chosen selector to private memory. Each descriptor is then
+checked for all combinations of points on both axes, nearest integers below and above each
+point, and 0 and 255. Checking **the exact selected cell address** and r4 distinguishes
+adjacent identical factory values. Checks are repeated with a distinct control byte per cell.
+Coordinates have nonzero high bytes. The stack pointer is checked after normal return.
 
-Все 318 208 нативных проверок прошли на 42 заводских образах. Доказательство относится к обработке описанных заводских байтов с обычного входа функции. Физический смысл таблиц и единицы координат остаются неизвестными. [Прямые площадки, источники указателя, размеры и число проверок по SHA](floor_grids.json).
+All 318 208 native checks passed across 42 factory images. The evidence applies to processing
+the specified factory bytes from normal function entry. Physical table meanings and coordinate
+units remain unknown. [Direct sites, pointer sources, dimensions and check counts by
+SHA](floor_grids.json).
 
 ```sh
 uv run --frozen python tools/verify_797_floor_grids.py --headless PATH/TO/analyzeHeadless

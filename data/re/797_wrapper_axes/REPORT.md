@@ -1,8 +1,16 @@
-# 797. Геометрия матриц, передаваемых через три обёртки
+# 797 — matrix geometry for three wrappers
 
-В [исходном обзоре](../797_indirect_map_sites/REPORT.md) прямой вызов двумерного lookup найден внутри трёх обёрток каждого из 42 ROM. Для 84 из 126 площадок удалось установить входные указатели и разметить обе оси и массив значений. К этим 84 площадкам ведут 213 внешних вызовов. Адрес 93 матриц задан непосредственно. Ещё 120 вызовов берут указатель из ROM по селектору, и при входах 0 и 1 получены 240 различных матриц. Итого подтверждено 333 пары (SHA-256 образа, адрес массива). Каждая из них отличается от массивов [прямых вызовов с двумя указателями](../797_grid_axes/REPORT.md). Каталоги редактора в рамках этого исследования не менялись.
+English · [Русский](REPORT.ru.md)
 
-| Строки × столбцы | Точки строк | Точки столбцов | Матриц |
+The [initial survey](../797_indirect_map_sites/REPORT.md) found a direct two-dimensional lookup
+call in three wrappers per ROM across 42 ROMs. For 84 of 126 sites the input pointers were
+established and both axes and value arrays mapped. These 84 sites receive 213 external calls.
+Addresses for 93 matrices are specified directly. Another 120 calls select a pointer from ROM
+and yield 240 distinct matrices for inputs 0 and 1. In total 333 (image SHA-256, array address)
+pairs were confirmed. Each differs from arrays in [direct calls with two
+pointers](../797_grid_axes/REPORT.md). The study left editor catalogs unchanged.
+
+| Rows × columns | Row points | Column points | Matrices |
 |---|---|---|---:|
 | 5×3 | u16 | u8 | 84 |
 | 15×2 | u8 | u16 | 82 |
@@ -10,31 +18,70 @@
 | 4×4 | u16 | u8 | 82 |
 | 6×6 | u8 | u16 | 3 |
 
-## Как устроен дескриптор
+## Descriptor structure
 
-Первые два байта — число строк и число столбцов. Сразу за ними идут точки строк. Перед точками столбцов u16 соответствующая обёртка выравнивает адрес до чётного. Двумерный массив начинается после последней точки столбцов и содержит по одному u8 на ячейку. Шаг строки lookup читает из второго байта заголовка. Размер каждой оси и массива проверен на полном собственном ROM, включая строгое возрастание точек, границы страницы 16 КиБ и отсутствие пересечения с участком таблицы контрольных сумм. Ширины осей определены по двум вложенным helpers и затем проверены исполнением.
+The first two bytes hold row and column counts. Row points follow immediately. Before u16
+column points the corresponding wrapper aligns the address to an even boundary. The
+two-dimensional array starts after the last column point and contains one u8 per cell. Lookup
+reads row stride from the second header byte. Each axis and array size was checked on its full
+ROM, including strict point increase, 16 KiB page bounds and absence of overlap with the
+checksum table region. Two nested helpers identified axis widths, subsequently verified by
+execution.
 
-Например, у B120EQ16 внешний вызов 0xA0A40 передаёт в обёртку 0x2326A дескриптор 0xB4668. Пять точек строк u16 начинаются с 0xB466A, три точки столбцов u8 — с 0xB4674, массив из 15 байтов — с 0xB4677. Другой вызов, 0x2EF68, использует обёртку 0x2322A и при селекторе 0 выбирает дескриптор 0xB3DAC, при 1 — 0xB3DE0. В обоих случаях форма 15×2. Массивы начинаются в 0xB3DC2 и 0xB3DF6 соответственно. У индексных площадок оба слова указателя прочитаны из соответствующих слотов при собственных стартовых DPP.
+For example, in B120EQ16 external call 0xA0A40 passes descriptor 0xB4668 to wrapper 0x2326A.
+Five u16 row points start at 0xB466A, three u8 column points at 0xB4674 and a 15-byte array at
+0xB4677. Another call, 0x2EF68, uses wrapper 0x2322A and selects descriptor 0xB3DAC for
+selector 0 or 0xB3DE0 for 1. Both have shape 15×2. Arrays start at 0xB3DC2 and 0xB3DF6
+respectively. At indexed sites both pointer words were read from the corresponding slots under
+the image's startup DPPs.
 
-## Непривязанные обёртки
+## Wrappers without bindings
 
-В третьем варианте первая ось использует знаковые байтовые точки, вторая — беззнаковые байтовые. Такую форму удалось исполнить на синтетической структуре в памяти эмулятора. Для всех 42 вариантов отсутствует выровненная кодировка прямого вызова или перехода на вход в [0, B0000). Перед входом находится RETS. Для поиска внутри обёртки проверены также выровненные цели прямых переходов. Единственный дополнительный кандидат ведёт у B126ES01 из 0x2338E в 0x232A2. По исходным байтам команда CALLS начинается в 0x2338C, а спорная кодировка занимает её операнд.
+The third variant uses signed byte points on its first axis and unsigned byte points on its
+second. This format ran on a synthetic structure in emulator memory. All 42 variants lack an
+aligned direct call or jump encoding targeting their entry in [0, B0000). RETS precedes the
+entry. Aligned direct branch targets were also checked inside the wrapper. The sole extra
+candidate leads from 0x2338E to 0x232A2 in B126ES01. The original bytes show CALLS starting at
+0x2338C with the disputed encoding occupying its operand.
 
-Два совпадения offset/page в B105DR09 и B108DR09 принадлежат соседним объектам: 16-битному адресу перехода внутри сегмента A и отдельному счётчику байтовой оси. Ни одна из 1772 проверенных записей ограниченных таблиц переходов в собственном сегменте обёртки не указывает на её вход. Фактический указатель на заводской дескриптор у этих 42 обёрток остаётся неизвестным. [Проверка ссылок, потребителей и совпадающих дескрипторов](REFERENCES.md).
+Two offset/page matches in B105DR09 and B108DR09 belong to adjacent objects, a 16-bit branch
+address within segment A and a separate byte axis count. None of 1772 checked entries in
+bounded jump tables within the wrapper's own segment points to its entry. The actual factory
+descriptor pointer for these 42 wrappers remains unknown. [Checks of references, consumers and
+matching descriptors](REFERENCES.md).
 
-## Исполнение и ограничения
+## Execution and limits
 
-В Ghidra отдельно загружен каждый ROM и проверен его полный SHA-256. Для 333 заводских массивов исполняются подготовка внешнего указателя и полный вызов обёртки с обоими вложенными осевыми helpers, двумерным lookup и возвратом к вызывающему коду. Кроме этого, для заводского и синтетического набора значений сверяются шесть пар координат на границах, узлах и между узлами. На границе вызова lookup проверены оба слова Q8 в стеке, адрес данных, адрес шага строки; результат сопоставлен с независимым целочисленным расчётом. CALLS и RETS используют программный стек возвратов эмулятора.
+Each ROM was loaded separately in Ghidra and its full SHA-256 checked. For 333 factory arrays
+execution covers external pointer preparation and a full wrapper call with both nested axis
+helpers, two-dimensional lookup and return to the caller. Six coordinate pairs at boundaries,
+nodes and between nodes are also checked with factory and synthetic values. At the lookup call
+boundary both Q8 words on the stack, data address and row stride address were checked. The
+result was compared with an independent integer calculation. CALLS and RETS use the emulator's
+software return stack.
 
-На каждый собственный массив приходится 13 проверок, всего 4329. Для каждой из 42 обёрток без прямого вызывающего проверены ещё шесть вариантов синтетической знаковой оси, всего 252. Суммарно 4581. Отдельные 336 отрицательных статических контролей проверяют нарушение входного регистра указателя, немонотонность каждой из осей и пересечение страницы. При эмуляции использована инициализация DPP и управляемые входные значения в памяти. Достижимость обёрток в конкретном режиме двигателя, физические единицы и аппаратная работа не измерялись. Индексные адреса установлены для двух указанных значений селектора.
+Each native array has 13 checks, totaling 4329. Each of the 42 wrappers with no direct caller
+has six additional synthetic signed axis cases, totaling 252. The combined total is 4581.
+Another 336 negative static controls check a corrupted input pointer register, loss of
+monotonicity on each axis and page crossing. Emulation used DPP initialization and controlled
+input values in memory. Reachability in specific engine modes, physical units and hardware
+operation remain unmeasured. Indexed addresses are established for the two specified selector
+values.
 
-[Площадки, источник указателя и раскладка](layouts.json) сохранены отдельно для каждого SHA. В каждой записи `grids` перечислены адрес дескриптора, числа строк и столбцов, адрес точек строк и ширина точки, адрес точек столбцов и ширина точки, адрес значений. В [эмуляторном отчёте](native.json) приведены числовые строки «адрес внешнего вызова, селектор, дескриптор, число проверок». Нулевой адрес внешнего вызова обозначает синтетический опыт.
+[Sites, pointer sources and layouts](layouts.json) are saved separately by SHA. Each `grids`
+record lists descriptor address, row and column counts, row point address and width, column
+point address and width, and values address. The [emulator report](native.json) gives numeric
+rows of external call address, selector, descriptor and check count. A zero external call
+address denotes a synthetic experiment.
 
 ```sh
 uv run python tools/audit_797_wrapper_axes.py
 uv run python tools/verify_797_wrapper_axes.py --headless PATH/TO/analyzeHeadless --jobs 3
 ```
 
-Обе команды сравнивают результаты с сохранёнными отчётами. Опция `--write` пересобирает отчёт для всего корпуса.
+Both commands compare results with saved reports. Option `--write` rebuilds the report for the
+complete corpus.
 
-[Межверсионное сравнение 213 заводских ROM](RELATIVES.md) показывает, где сходная процедура с осью s16 имеет два непосредственных вызывающих и чем её аргументы отличаются от исследуемой процедуры с осью s8.
+The [cross-version comparison of 213 factory ROMs](RELATIVES.md) shows where a similar s16 axis
+procedure has two direct callers and how its arguments differ from the s8 axis procedure under
+study.

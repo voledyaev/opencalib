@@ -2,7 +2,7 @@ Ghidra 12.1.4 / C166:LE:16:default / base 0x0
 SHA256 daa9fec2ed1d7ae5ea057e821dcc256658c31d20132374efef931cf767263ece
 Instruction bytes checked against local input image.
 
-=== 01d5ea  функция: -
+=== 01d5ea  function: -
 01d5ea  d7403d00   extp 0x3d, #0x1
 01d5ee  f2fc6200   mov r12,0x62
 01d5f2  d7401d00   extp 0x1d, #0x1
@@ -15,7 +15,7 @@ Instruction bytes checked against local input image.
 01d60a  42fccc34   cmp r12,0x34cc
 01d60e  9d01       jmpr cc_NC,0x01d612
 01d610  1e37       bclr 0xfd6e.0x1
-=== 03f518  функция: -
+=== 03f518  function: -
 03f518  8880       mov [-r0],r8
 03f51a  9a020d20   jnb 0xfd04.0x2,0x03f538
 03f51e  d7401d00   extp 0x1d, #0x1
@@ -75,8 +75,8 @@ Instruction bytes checked against local input image.
 03f5c2  4a880168   bmov 0xfd02.0x8,0xff10.0x6
 03f5c6  9880       mov r8,[r0+]
 03f5c8  db00       rets
-=== 018512  функция: FUN_01850a 01850a
-    вызовы функции из: 032f66
+=== 018512  function: FUN_01850a 01850a
+    called from: 032f66
 018512  8a021170   jb 0xfd04.0x7,0x018538
 018516  8a370f10   jb 0xfd6e.0x1,0x018538
 01851a  3aeaea22   bmovn 0xffd4.0x2,0xffd4.0x2
@@ -90,8 +90,8 @@ Instruction bytes checked against local input image.
 018538  2fea       bset 0xffd4.0x2
 01853a  d7403d00   extp 0x3d, #0x1
 01853e  f2485200   mov 0xfe90,0x52
-=== 01855c  функция: FUN_018548 018548
-    вызовы функции из: 032faa
+=== 01855c  function: FUN_018548 018548
+    called from: 032faa
 01855c  8a021170   jb 0xfd04.0x7,0x018582
 018560  8a370f10   jb 0xfd6e.0x1,0x018582
 018564  3aeaea33   bmovn 0xffd4.0x3,0xffd4.0x3
@@ -105,8 +105,8 @@ Instruction bytes checked against local input image.
 018582  3fea       bset 0xffd4.0x3
 018584  d7403d00   extp 0x3d, #0x1
 018588  f2495000   mov 0xfe92,0x50
-=== 018592  функция: FUN_018592 018592
-    вызовы функции из: 032fee
+=== 018592  function: FUN_018592 018592
+    called from: 032fee
 018592  8a021170   jb 0xfd04.0x7,0x0185b8
 018596  8a370f10   jb 0xfd6e.0x1,0x0185b8
 01859a  3aeaea44   bmovn 0xffd4.0x4,0xffd4.0x4
@@ -120,8 +120,8 @@ Instruction bytes checked against local input image.
 0185b8  4fea       bset 0xffd4.0x4
 0185ba  d7403d00   extp 0x3d, #0x1
 0185be  f24a4e00   mov 0xfe94,0x4e
-=== 0185dc  функция: FUN_0185c8 0185c8
-    вызовы функции из: 033032
+=== 0185dc  function: FUN_0185c8 0185c8
+    called from: 033032
 0185dc  8a021170   jb 0xfd04.0x7,0x018602
 0185e0  8a370f10   jb 0xfd6e.0x1,0x018602
 0185e4  3aeaea55   bmovn 0xffd4.0x5,0xffd4.0x5

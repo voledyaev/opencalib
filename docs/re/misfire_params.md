@@ -1,442 +1,270 @@
-# Пропуски воспламенения, отсечка, вентилятор: разбор кода М74
+# M74 firmware analysis · misfires, fuel cutoff and cooling fan
 
-Проверка разметки для набора `misfire` (14 адресов) и параметров
-`Ind_FuelOff`, `Ind_Vent` собственным разбором машинного кода `I444GI04`
-и обобщение на 120 заводских образов. Пометки доверия — как в
-`docs/I444GI04.md`: **ПОДТВЕРЖДЕНО** — разобрано по коду; **ИЗМЕРЕНО** —
-проверено на образах или расчётом; **ГИПОТЕЗА** — форма и косвенные
-признаки; **НЕ УСТАНОВЛЕНО** — так и написано.
+English · [Русский](misfire_params.ru.md)
 
-Воспроизводится:
+We independently checked the `misfire` set (14 addresses), `Ind_FuelOff` and `Ind_Vent` against `I444GI04` machine code, then extended the analysis to 120 stock files. As in `docs/I444GI04.md`, **confirmed** means traced in code, **measured** means checked on images or by calculation, **hypothesis** indicates indirect evidence and **unknown** marks an open question.
+
+Reproduction command
 
 ```
 uv run python -I tools/derive_misfire_params.py images/stock_public
 ```
 
-Адреса — смещения в файле, физический адрес кода = `0xC00000 + смещение`.
-Калибровки в листингах — 16-битные операнды через DPP1 (`0x44CA` = файл
-`0x804CA`).
+Addresses are file offsets. Physical code addresses equal `0xC00000 + offset`. Calibration operands in listings are 16-bit DPP1 addresses (`0x44CA` corresponds to file offset `0x804CA`).
 
-## Итог
+## Findings
 
-| Адреса | Разметка | Код | Вердикт |
+| Addresses | Definition | Code | Verdict |
 |---|---|---|---|
-| `0x804CA–0x804CB` u16 | отсечка, «порог» 6500 | порог **жёсткой отсечки впрыска**, об/мин без множителя | ПОДТВЕРЖДЕНО |
-| `0x804CC–0x804CD` u16 | отсечка, «порог» 6000 | **уставка мягкого ограничителя** (ПИ-регулятор по оборотам), об/мин без множителя; впрыск не отсекает | ПОДТВЕРЖДЕНО; смысл в разметке неверен |
-| `0x80072` | вентилятор, отключение 98 °C | порог отключения, °C + 40 | ПОДТВЕРЖДЕНО |
-| `0x80073` | вентилятор, включение 102 °C | порог включения, °C + 40 | ПОДТВЕРЖДЕНО |
-| `0x801E4–0x801E7` u16 ×2 | 600 → 65535, 5600 → 0 | окно оборотов детектора пропусков; пустое окно приостанавливает детектор | ПОДТВЕРЖДЕНО |
-| `0x80658–0x80659` u16 | 3500 → 65535 | нижняя граница окна адаптивной поправки детектора (верхняя — `0x801E6`) | ПОДТВЕРЖДЕНО |
-| `0x8068C–0x8068D` u16 | 2200 → 0 | верхняя граница окна второй поправки (нижняя — `0x801E4`) | ПОДТВЕРЖДЕНО |
-| `0x80656` | 3 → 0 | биты 0 и 1 разрешают две поправки сигнала неравномерности | ПОДТВЕРЖДЕНО |
-| `0x89512–0x89516` | 3 → 0 | маска мониторов idx 35–39: P0300, P0301, P0303, P0304, P0302 | ПОДТВЕРЖДЕНО |
+| `0x804CA–0x804CB` u16 | Cutoff “threshold” 6500 | **Hard injection cutoff**, unscaled RPM | Confirmed |
+| `0x804CC–0x804CD` u16 | Cutoff “threshold” 6000 | **Soft limiter setpoint** (PI speed controller), unscaled RPM. Does not cut injection | Confirmed. Original interpretation incorrect |
+| `0x80072` | Fan off 98 °C | Switch-off, °C + 40 | Confirmed |
+| `0x80073` | Fan on 102 °C | Switch-on, °C + 40 | Confirmed |
+| `0x801E4–0x801E7` u16 ×2 | 600 → 65535, 5600 → 0 | Misfire detector RPM window. An empty window suspends detection | Confirmed |
+| `0x80658–0x80659` u16 | 3500 → 65535 | Adaptive correction window lower bound (upper bound `0x801E6`) | Confirmed |
+| `0x8068C–0x8068D` u16 | 2200 → 0 | Second correction window upper bound (lower bound `0x801E4`) | Confirmed |
+| `0x80656` | 3 → 0 | Bits 0 and 1 enable two corrections to the rotational irregularity signal | Confirmed |
+| `0x89512–0x89516` | 3 → 0 | Monitor mask indices 35–39, P0300, P0301, P0303, P0304, P0302 | Confirmed |
 
-20 адресов из 20 подтверждены кодом, опровергнутых нет. Ошибка разметки —
-в смысле, а не в адресе: два u16 «отсечки» — не два порога одной отсечки,
-а два разных механизма (см. ниже). Обобщение: на 119 из 120 образов все
-три набора выведены из кода, на всех 51 образе из разметки адреса
-совпали с разметкой.
+The code confirms 20 of 20 addresses. None were refuted. The two u16 “cutoff” fields represent separate mechanisms. All three groups were derived on 119 of 120 images. Addresses matched all 51 images with definitions.
 
-## Метод и две ловушки инструментария
+## Method and two tooling pitfalls
 
-**Ссылка на `0x804CA` есть, Ghidra её прячет.** Обращение — `cmp
-r9,0x44ca` @ `0xC3989C` сразу после `extp 0x380,#1 ; mov r9,0x1c34`. Модуль
-C166 приписывает адрес RAM `0xE004CA` и этой инструкции, хотя `extp #1`
-действует только на `mov` (ловушка из `REVERSE.md`). Поэтому в
-`data/re/I444GI04/e2_calib_xrefs.csv` есть `0x804CC`, но нет `0x804CA`.
-Поиск по тексту операнда с собственным учётом `extp` —
-`tools/ghidra/MFGrep.java`.
+**Ghidra hides a reference to `0x804CA`.** Instruction `cmp r9,0x44ca` at `0xC3989C` immediately follows `extp 0x380,#1 ; mov r9,0x1c34`. The C166 module incorrectly assigns RAM `0xE004CA` to the comparison even though `extp #1` affects only `mov` (see `REVERSE.md`). Thus `data/re/I444GI04/e2_calib_xrefs.csv` contains `0x804CC` but omits `0x804CA`. `tools/ghidra/MFGrep.java` searches operand text and independently tracks `extp`.
 
-**JMPA с битом предсказания не декодируется.** У C166SV2 второй байт
-`JMPA` — `cc<<4 | p`; модуль понимает только `p = 0`, на `EA x1 lo hi`
-дизассемблер останавливается, и весь код за ней и по её адресу остаётся
-данными. ИЗМЕРЕНО на копии проекта: `tools/ghidra/MFJmpa.java` размечает
-продолжение и цель каждой такой инструкции — покрытие кода
-`I444GI04` выросло с 96 799 до 124 172 инструкций; 468 из 468 целей легли
-на начало инструкции, ни одна — в середину. Детектор пропусков
-(`0xC26DEC–0xC27FFD`) лежал целиком в таком куске. Сами 4 байта `EA x1`
-остаются неразобранными — условие перехода читается по старшей тетраде
-второго байта.
+**Prediction-bit JMPA is not decoded.** The second byte of C166SV2 `JMPA` is `cc<<4 | p`. The module understands only `p = 0` and stops at `EA x1 lo hi`, leaving subsequent and target code as data. On a project copy, `tools/ghidra/MFJmpa.java` marked each continuation and target. **Measured** coverage for `I444GI04` rose from 96,799 to 124,172 instructions. All 468 of 468 targets landed on instruction boundaries. The entire misfire detector (`0xC26DEC–0xC27FFD`) was in such a gap. The 4 bytes of `EA x1` remain undecoded. The high nibble of the second byte gives the condition.
 
-Разбор ниже сделан на копии проекта с этим покрытием
-(`ghidra_work/MF/`).
+The analysis below used a project copy with this coverage (`ghidra_work/MF/`).
 
-## Обороты: единица — об/мин без множителя
+## One count per RPM
 
-ПОДТВЕРЖДЕНО: переменная оборотов — RAM `0x1C34` (под `extp 0x380`). Её
-пишет `FUN_c1469c` (@ `0xC14B5C`) из делителя `37 497 600 / период`
-(константа = байт `0x80004` = 40, × `0x000E4DE0` = 937 440, `calls
-0xC4FFA2` — умножение 32×32, `0xC5EA16` — деление на период из RAM
-`0x214C/0x214E`). Та же `0x1C34` без пересчёта подаётся входом X в
-интерполятор по оси `0x84F2A` = 600 … 7750 (дескриптор `0x81C88`,
-`0xC143E2`). Отсюда: всё, что сравнивается с `0x1C34`, — в об/мин, 1 об/мин
-на единицу.
+**Confirmed.** `FUN_c1469c` at `0xC14B5C` writes engine speed to RAM `0x1C34` under `extp 0x380` using `37 497 600 / period`. The numerator combines byte `0x80004` = 40 with `0x000E4DE0` = 937,440. `calls 0xC4FFA2` multiplies 32×32. `0xC5EA16` divides by the period in RAM `0x214C/0x214E`. The same unscaled `0x1C34` supplies X to the interpolator on axis `0x84F2A` = 600…7750 (descriptor `0x81C88`, `0xC143E2`). Comparisons with `0x1C34` therefore use 1 RPM per unit.
 
-ГИПОТЕЗА, согласуется: 37,5·10⁶ = 60 с × 625 кГц (40 МГц / 64) — частота
-таймера, по которому меряется период оборота.
+**Hypothesis.** The constant fits a rotation-period timer running at 625 kHz (40 MHz / 64), since 37.5·10⁶ = 60 s × 625 kHz.
 
-## Отсечка: `0x804CA` и `0x804CC`
+## Cutoff and governor at `0x804CA` and `0x804CC`
 
-### Код
+### Code
 
-Обе калибровки читает одна функция, `FUN_c3976a` (вызывается из
-`FUN_c07282` @ `0xC073E6`, периодическая задача).
+Periodic task `FUN_c07282` calls `FUN_c3976a` at `0xC073E6` to read both calibrations.
 
 ```
-c397f2  jb   0xfd4e.0xa,…  /  jnb 0xfd4e.0xe,…   ; аварийные флаги
-c397fa  mov  r12,r9          ; есть флаг: аварийный предел 2200…3700
-c397fe  mov  r12,#0xffff     ; нет флага: без предела
+c397f2  jb   0xfd4e.0xa,…  /  jnb 0xfd4e.0xe,…   ; fault flags
+c397fa  mov  r12,r9          ; flag set, fallback limit 2200…3700
+c397fe  mov  r12,#0xffff     ; no flag, unlimited
 c39802  cmp  r12,0x44cc      ; 0x804CC
 c39806  jmpr cc_NC,…
 c3980c  mov  0x18aa,r12      ; RAM 0x18AA = min(r12, [0x804CC])
 c39812  mov  r9,0x44cc
 c3981a  mov  0x18aa,r9
-c3981e  add  r12,0x49d8      ; +400 (0x809D8), с насыщением
-c39830  mov  0x1bc6,r12      ; второй предел (аварийный + 400)
+c3981e  add  r12,0x49d8      ; +400 (0x809D8), saturating
+c39830  mov  0x1bc6,r12      ; second limit (fallback + 400)
 …
-c39886  jb   0xfdd2.0xd,set  ; внешний предел с гистерезисом (ниже)
-c3988e  cmp  r12,0x1c34      ; обороты > второго предела → set
+c39886  jb   0xfdd2.0xd,set  ; external limit with hysteresis (below)
+c3988e  cmp  r12,0x1c34      ; RPM > second limit → set
 c39898  mov  r9,0x1c34
 c3989c  cmp  r9,0x44ca       ; 0x804CA
-c398a0  jmpr cc_ULE,clr      ; обороты <= 6500 → бит снят
+c398a0  jmpr cc_ULE,clr      ; RPM <= 6500 → bit cleared
 c398a2  bset 0xff10.6
-c398a8  bmov 0xfd6e.5,0xff10.6   ; БИТ ОТСЕЧКИ
+c398a8  bmov 0xfd6e.5,0xff10.6   ; CUTOFF BIT
 ```
 
-**`0x804CA` — жёсткая отсечка впрыска.** ПОДТВЕРЖДЕНО. Бит `fd6e.5`
-стоит, пока обороты **строго больше** порога, и снимается, как только они
-не выше — гистерезиса у этого порога нет, функция пересчитывает бит на
-каждом вызове. Потребители бита:
+**`0x804CA` sets the hard injection cutoff.** Confirmed. Bit `fd6e.5` is set while RPM is **strictly above** the threshold. It clears as soon as RPM falls to or below it. The function recalculates it on each call without hysteresis for this threshold.
 
-- четыре обработчика прерываний `FUN_c05428`, `FUN_c05674`, `FUN_c058d0`,
-  `FUN_c05b18` (по одному на цилиндр): `jb 0xfd6e.5` перед открытием —
-  ветка без импульса (`bclr` выходного бита `0xFFA4.4/.5/.6`, `0xFFA2.0`,
-  импульс не начинается);
-  ветка с импульсом прибавляет к таймеру длительность из RAM (`0x1334`
-  у первого, `0x134E` у второго);
-- `FUN_c3d220` @ `0xC3D81A`: при `fd6e.5` обнуляет RAM `0x195A`
-  (топливо цикла), а обработчики при `0x195A < 20` импульс тоже не дают.
+- Four interrupt handlers, `FUN_c05428`, `FUN_c05674`, `FUN_c058d0` and `FUN_c05b18`, serve one cylinder each. Before opening, `jb 0xfd6e.5` branches to a no-pulse path. It clears the output via `bclr` (`0xFFA4.4/.5/.6` and `0xFFA2.0`) and starts no pulse. The pulse path adds duration from RAM to the timer (`0x1334` for the first, `0x134E` for the second).
+- At `0xC3D81A`, `FUN_c3d220` zeros RAM `0x195A` (cycle fuel) when `fd6e.5` is set. The handlers also withhold pulses for `0x195A < 20`.
 
-Что это форсунки, а не катушки, — ГИПОТЕЗА с высокой уверенностью:
-длительность `0x1334` считает топливная `FUN_c3d220` (карта по нагрузке и
-оборотам), и та же функция обнуляет топливо по тому же биту.
+**Strong hypothesis.** These are injector outputs. Fuel routine `FUN_c3d220` computes duration `0x1334` from a load/RPM map and zeros fuel on the same bit. This weighs against an ignition coil interpretation.
 
-**`0x804CC` — уставка мягкого ограничителя, впрыск не трогает.**
-ПОДТВЕРЖДЕНО. `0x18AA = min(предел, 6000)`; читает её только `FUN_c4356a`
-(@ `0xC43576`):
+**`0x804CC` controls the soft limiter without cutting injection.** Confirmed. Only `FUN_c4356a` reads `0x18AA = min(limit, 6000)` at `0xC43576`.
 
 ```
 c43576  mov r9,0x18aa
-c4357e  sub r9,0x1c34        ; ошибка = уставка − обороты → RAM 0x13FE
-c43590  movbz r10,0x49d3     ; П-коэффициент (0x809D3)
-…                            ; интегратор 0xC4C0/0xC4C2, И-коэфф. 0x809D2/0x809D6
-c43744  mov 0x1458,r9        ; выход регулятора
+c4357e  sub r9,0x1c34        ; error = setpoint − RPM → RAM 0x13FE
+c43590  movbz r10,0x49d3     ; P gain (0x809D3)
+…                            ; integrator 0xC4C0/0xC4C2, I gain 0x809D2/0x809D6
+c43744  mov 0x1458,r9        ; controller output
 ```
 
-Регулятор включается, когда обороты превысили уставку (ошибка < 0), и
-выключается, когда обороты ушли ниже уставки больше чем на 1000
-(`0x809D4`) и выход уже не ниже запроса (RAM `0x2360`), либо когда выход
-ушёл в насыщение `0xFFFF`. Выход
-`0x1458` используется как верхняя граница (`cmp …,0x1458` + взятие
-меньшего) в `FUN_c20000`, `FUN_c3a97e`, `FUN_c3e3b8` и в обработчике
-`0xC41AD0`. Какая это величина — момент, наполнение или положение
-дросселя — НЕ УСТАНОВЛЕНО; ГИПОТЕЗА — запрос момента/дросселя.
+The controller activates when RPM exceeds the setpoint (error < 0). It disengages when speed drops more than 1000 (`0x809D4`) below the setpoint and the output reaches or exceeds the request (RAM `0x2360`), or when output saturates at `0xFFFF`. `FUN_c20000`, `FUN_c3a97e`, `FUN_c3e3b8` and handler `0xC41AD0` use output `0x1458` as an upper bound (`cmp …,0x1458` followed by minimum selection). The quantity could be torque, filling or throttle position. A torque/throttle request is a hypothesis.
 
-Итого у стока `I444GI04`: с 6000 об/мин регулятор прикрывает мотор, выше
-6500 впрыск отсекается полностью.
+On stock `I444GI04` the governor begins limiting above 6000 RPM. Injection cuts completely above 6500 RPM.
 
-### Что ещё отсекает впрыск в той же функции
+### Other injection cutoff paths in this routine
 
-- **Аварийный предел.** При флагах `fd4e.a`/`fd4e.e` (собираются в
-  `FUN_c1d232` из флагов неисправностей; что именно — НЕ УСТАНОВЛЕНО)
-  уставка регулятора = таблица `0x82600` (2200 … 3700 об/мин по RAM
-  `0x2032`, ограничена `0x80930` = 2500), а жёсткая отсечка = уставка +
-  400 (`0x809D8`). В этом же режиме на месте, выше 1450 об/мин
-  (`0x809FA` + `0x80B3E` со знаком), снимается впрыск одного цилиндра
-  (бит `fd28.9`, проверяется только во втором обработчике) — ПОДТВЕРЖДЕНО
-  кодом, назначение режима — ГИПОТЕЗА (аварийный режим).
-- **Внешний предел с гистерезисом.** `fdd2.d` ставится при оборотах
-  ≥ RAM `0x1B9E` и снимается ниже `0x1B9E − 300` (`0x80AE2`). `0x1B9E =
-  50 × байт RAM 0x2317`, а тот пишется из `0x80AC9` = 255 (12 750 об/мин —
-  фактически выключен) в `FUN_c49d0a` и `FUN_c4b7c0` (@ `0xC4B84C`),
-  расчёт — `FUN_c49eb8` @ `0xC49F00`. Третий писатель, `FUN_c49d90`,
-  копирует его из RAM `0x115C`; откуда там значение — НЕ УСТАНОВЛЕНО
-  (ГИПОТЕЗА: сохранённая комплектация).
+- **Fallback limit.** `FUN_c1d232` combines fault flags into `fd4e.a`/`fd4e.e`. The individual faults are unknown. In this mode, governor setpoint comes from table `0x82600` (2200…3700 RPM by RAM `0x2032`, limited by `0x80930` = 2500). Hard cutoff is setpoint + 400 (`0x809D8`). At standstill above 1450 RPM (`0x809FA` plus signed `0x80B3E`), one cylinder loses injection through `fd28.9`, checked only in the second handler. The code confirms the mechanism. A limp mode is a hypothesis.
+- **External limit with hysteresis.** `fdd2.d` sets at RPM ≥ RAM `0x1B9E` and clears below `0x1B9E − 300` (`0x80AE2`). `FUN_c49eb8` at `0xC49F00` computes `0x1B9E = 50 × RAM byte 0x2317`. `FUN_c49d0a` and `FUN_c4b7c0` (`0xC4B84C`) write that byte from `0x80AC9` = 255 (12,750 RPM, effectively disabled). A third writer, `FUN_c49d90`, copies RAM `0x115C`. Its source is unknown, possibly stored configuration.
 
-### Как править
+### Editing implications
 
-- Поднимать **оба** поля: одна `0x804CA` даёт отсечку выше, но мотор
-  упрётся в регулятор на `0x804CC`. Сток держит мягкую уставку на 500 ниже
-  жёсткой (6000/6500), чужой тюн — на 200 (6600/6800).
-- Мягкая выше жёсткой — регулятор не успеет вмешаться, будет «долбить»
-  отсечка.
-- Записи `opencalib` «порог 1 / порог 2» (`src/opencalib/params.py`) — это
-  `0x804CA` (жёсткая отсечка) и `0x804CC` (уставка регулятора). Подписи
-  смысла не передают.
+- Consider **both** fields when raising limits. Increasing only `0x804CA` leaves the governor at `0x804CC`. Stock places the soft limit 500 below the hard limit (6000/6500). A third-party tune uses a 200 gap (6600/6800).
+- A soft limit above the hard limit leaves no time for the governor to intervene before repeated cutoff.
+- The original `opencalib` labels “threshold 1 / threshold 2” (`src/opencalib/params.py`) obscured the distinction between hard cutoff `0x804CA` and governor setpoint `0x804CC`.
 
-## Вентилятор: `0x80072`, `0x80073`
+## Fan thresholds `0x80072` and `0x80073`
 
-### Код
+### Code
 
-`FUN_c1d2d8` (из `FUN_c07282` @ `0xC0745A`):
+`FUN_c07282` calls `FUN_c1d2d8` at `0xC0745A`.
 
 ```
 c1d6d8  jnb  0xfd8a.4,…
-c1d6dc  movb RL1,0x46e0       ; поправка 2 °C (0x806E0), если fd8a.4
-c1d6e2  movb RL1,#0           ; иначе 0
+c1d6dc  movb RL1,0x46e0       ; correction 2 °C (0x806E0), if fd8a.4
+c1d6e2  movb RL1,#0           ; otherwise 0
 c1d6e4  cmpb RL1,0x4072
-c1d6ee  movb RL2,0x4072       ; RL2 = max([0x80072] − RL1, 0)  — ОТКЛ
+c1d6ee  movb RL2,0x4072       ; RL2 = max([0x80072] − RL1, 0)  — OFF
 c1d6f2  subb RL2,RL1
 c1d6f4  cmpb RL1,0x4073
-c1d6fe  movb RL3,0x4073       ; RL1 = max([0x80073] − RL1, 0)  — ВКЛ
+c1d6fe  movb RL3,0x4073       ; RL1 = max([0x80073] − RL1, 0)  — ON
 c1d702  subb RL3,RL1
 c1d704  movb RL1,RL3
 …
 c1d772  extp 0x380,#1
-c1d776  cmpb RL1,0x2114       ; ВКЛ <= T ?
+c1d776  cmpb RL1,0x2114       ; ON <= T ?
 c1d77a  jmpr cc_UGT,…
-c1d77c  bset 0xfd8a.1         ; включить
+c1d77c  bset 0xfd8a.1         ; switch on
 c1d780  extp 0x380,#1
-c1d784  cmpb RL2,0x2114       ; ОТКЛ < T ?
+c1d784  cmpb RL2,0x2114       ; OFF < T ?
 c1d788  jmpr cc_C,…
-c1d78a  bclr 0xfd8a.1         ; выключить при T <= ОТКЛ
+c1d78a  bclr 0xfd8a.1         ; switch off at T <= OFF
 c1d78c  bmov 0xfd68.9,0xfd8a.1
 ```
 
-ПОДТВЕРЖДЕНО: `0x80073` — включение (вентилятор включается при T ≥ 142 =
-102 °C), `0x80072` — отключение (выключается при T ≤ 138 = 98 °C), между
-ними — гистерезис. Разметка и подписи `params.py` верны.
+**Confirmed.** `0x80073` switches on at T ≥ 142 = 102 °C. `0x80072` switches off at T ≤ 138 = 98 °C. The interval provides hysteresis. The definitions and `params.py` labels are correct.
 
-Далее `fd8a.1` (или неисправность датчика `fd60.7`, или `fd8a.3`, при
-разрешении `fd8c.1`) через задержку `0x8006F` ставит `fd28.2`, а тот в
-`FUN_c45ebe` @ `0xC45ED4` включает выход: `FUN_c08caa(4, 0xFF)`.
+With `fd8c.1` enabled, `fd8a.1`, sensor fault `fd60.7` or `fd8a.3` sets `fd28.2` after delay `0x8006F`. `FUN_c45ebe` at `0xC45ED4` activates the output through `FUN_c08caa(4, 0xFF)`.
 
-Поправка `0x806E0` = 2 °C вычитается из обоих порогов, пока стоит
-`fd8a.4` (RAM `0x1400` > `0x806E4` и RAM `0x1FC4` < `0x806E1` дольше
-`0x806E8`). ГИПОТЕЗА: жаркая стоянка (`0x1400` — температура воздуха,
-`0x1FC4` — скорость). Отсюда: в этом режиме вентилятор работает на 2 °C
-раньше заданного.
+Correction `0x806E0` = 2 °C is subtracted from both thresholds while `fd8a.4` is set (RAM `0x1400` > `0x806E4` and RAM `0x1FC4` < `0x806E1` for longer than `0x806E8`). A hot stationary vehicle is a hypothesis (`0x1400` air temperature and `0x1FC4` speed). The fan then switches 2 °C earlier than configured.
 
-### Вторая ступень
+### Second stage
 
-ПОДТВЕРЖДЕНО: в той же функции есть второй канал с собственными порогами
-`0x806E3` = 144 (104 °C, включение) и `0x806E2` = 139 (99 °C, отключение),
-гистерезис на `fd8a.2` → через задержку `fd28.8` → `FUN_c08caa(6, …)`
-(`0xC45FF0`). Оба канала учитываются как нагрузка в `FUN_c20000`
-(`0x805EA` и `0x806EE`). Какой выход блока — второй вентилятор или вторая
-скорость — НЕ УСТАНОВЛЕНО. `Ind_Vent` правит только первый канал; при
-снижении его порогов ниже второй ступени вторая включится позже первой,
-как и в стоке.
+**Confirmed.** A second channel in the same function uses `0x806E3` = 144 (104 °C on) and `0x806E2` = 139 (99 °C off). Hysteresis on `fd8a.2` leads after a delay to `fd28.8` and `FUN_c08caa(6, …)` (`0xC45FF0`). `FUN_c20000` accounts for both loads (`0x805EA` and `0x806EE`). Whether this drives another fan or a second speed remains unknown. `Ind_Vent` edits only the first channel. Lowering its thresholds below those of the second stage retains the stock order of engagement.
 
-Аварийное включение по `0x80B51` (70 °C) при аварийных флагах
-(`0xC1D2EC`) в стоке выключено: разрешающий байт `0x80B4C` = 1 не
-проходит условие `> 1`.
+Emergency activation at `0x80B51` (70 °C) under fault flags (`0xC1D2EC`) is disabled in stock. Enable byte `0x80B4C` = 1 fails the `> 1` condition.
 
-### Смещение −40
+<a id="смещение-40"></a>
 
-ПОДТВЕРЖДЕНО, что пороги сравниваются напрямую с RAM `0x2114` без
-пересчёта, а `0x2114` — температура ОЖ: она же вход X таблиц с осью
-5 … 155 шагом 10 (`0x85142` — обороты ХХ по температуре, дескрипторы
-`0x81D30`, `0x81D2A`). Пишет её `FUN_c2f6d8` @ `0xC2F71A`: АЦП 0…1023 →
-байт по таблице `0x85310` (при выходе АЦП за 20…1000 — подстановка
-`0x8063B` = 50, то есть 10 °C).
+### The −40 offset
 
-Вызов `0xC2F700` загружает указатель `0x64C8`. При рабочем DPP1
-`0x320` это дескриптор по смещению `0x824C8`. Он задаёт 33 узла АЦП
-u16 по адресу `0x852CE` и 33 значения температуры u8 по адресу `0x85310`.
+**Confirmed.** The comparisons use RAM `0x2114` directly. This coolant temperature byte also supplies X for tables with axis codes 5…155 in steps of 10 (`0x85142`, temperature-dependent reference speeds associated with idle, descriptors `0x81D30` and `0x81D2A`). `FUN_c2f6d8` writes it at `0xC2F71A`. Table `0x85310` converts ADC 0…1023 to a byte. Outside 20…1000 the code substitutes `0x8063B` = 50, or 10 °C.
 
-ИЗМЕРЕНО расчётом: таблица АЦП→байт с одним подтягивающим резистором
-≈ 2,1 кОм воспроизводит штатную характеристику датчика ВАЗ (3520 Ом при
-20 °C, 1459 Ом при 40 °C, 177 Ом при 100 °C) в байтах 60, 80, 140 с
-точностью ±1 °C при смещении −40. Номинал резистора в блоке не измерялся.
+Call site `0xC2F700` loads pointer `0x64C8`. With working DPP1 `0x320` this selects descriptor `0x824C8`. It defines 33 u16 ADC points at `0x852CE` and 33 u8 temperatures at `0x85310`.
 
-## Пропуски воспламенения
+**Measured by calculation.** With a single pull-up of approximately 2.1 kΩ, the ADC-to-byte table reproduces the standard VAZ sensor curve (3520 Ω at 20 °C, 1459 Ω at 40 °C, 177 Ω at 100 °C) as bytes 60, 80 and 140 within ±1 °C using offset −40. The actual ECU resistor has not been measured.
 
-### Как устроен детектор
+## Misfires
 
-ПОДТВЕРЖДЕНО разбором `FUN_c26c76` и её продолжения `0xC26DEC–0xC27FFD`
-(вызывается из `FUN_c06f3a` @ `0xC06FD2`, по одному цилиндру за вызов,
-номер — RAM `0x22CD`):
+### Detector operation
 
-- из длительностей сегментов коленвала (RAM `0x15D8`, `0x15DA`,
-  `0x15DE`, `0x15E0`) считается неравномерность вращения;
-- к ней прибавляются две поправки (их окна и разрешение — адреса набора);
-- результат сравнивается с порогом RAM `0x1898` (`FUN_c239de` @
-  `0xC24200`): `≥` порога — пропуск; бит цилиндра в RAM `0x1126` (биты
-  0–3 — цилиндры, бит 4 — любой), `0xC27CDA–0xC27DC8`;
-- `FUN_c289c2` маскирует `0x1126` байтом `0x803F2` (= `0xFF`), считает
-  пропуски по цилиндрам и ведёт диагностику (`FUN_c2850a`, `FUN_c2883a`).
+Analysis of `FUN_c26c76` and continuation `0xC26DEC–0xC27FFD` confirms the following sequence. `FUN_c06f3a` calls the routine at `0xC06FD2` once per cylinder, with cylinder number in RAM `0x22CD`.
 
-Флаг `fd46.2` — «детектор приостановлен»: при нём решение принудительно
-«нет пропуска» (`0xC27C92`: `mov r12,#0`), адаптация поправки не
-обновляется (`0xC27A6E`, `0xC27B06`, `0xC27B20`), оценка в `FUN_c2850a` и
-`FUN_c29154` пропускается.
+- Crankshaft segment durations (RAM `0x15D8`, `0x15DA`, `0x15DE` and `0x15E0`) determine rotational irregularity.
+- Two corrections apply. The set contains their window and enable fields.
+- A result ≥ threshold RAM `0x1898` (`FUN_c239de` at `0xC24200`) indicates a misfire. Code at `0xC27CDA–0xC27DC8` uses bits 0–3 of RAM `0x1126` for individual cylinders and bit 4 for any cylinder.
+- `FUN_c289c2` masks `0x1126` with byte `0x803F2` (= `0xFF`), counts per-cylinder misfires and handles diagnostics (`FUN_c2850a`, `FUN_c2883a`).
 
-### Адреса набора
+Flag `fd46.2` suspends detection. It forces a no-misfire decision (`0xC27C92`, `mov r12,#0`), prevents correction learning at `0xC27A6E`, `0xC27B06` and `0xC27B20` and skips evaluation in `FUN_c2850a` and `FUN_c29154`.
 
-**`0x801E4` / `0x801E6` — окно оборотов детектора.** ПОДТВЕРЖДЕНО.
-`FUN_c16792` (@ `0xC16816`, `0xC1682E`) и её вариант `FUN_c3b8c6`
-(@ `0xC3B95E`, `0xC3B976`):
+### Set addresses
+
+**Detector RPM window `0x801E4` / `0x801E6`.** Confirmed in `FUN_c16792` (`0xC16816`, `0xC1682E`) and variant `FUN_c3b8c6` (`0xC3B95E`, `0xC3B976`).
 
 ```
 c16812  mov r12,0x1c34
-c16816  cmp r12,0x41e6     ; обороты < 5600 → r8.a
+c16816  cmp r12,0x41e6     ; RPM < 5600 → r8.a
 c1682a  mov r12,0x1c34
-c1682e  cmp r12,0x41e4     ; обороты > 600  → r8.d
+c1682e  cmp r12,0x41e4     ; RPM > 600  → r8.d
 …
 c1691a  jnb r8.a,c16978
 c1691e  jnb r8.d,c16978
-c16978  bset 0xfd84.0      ; вне окна — детектор приостановлен
+c16978  bset 0xfd84.0      ; outside window, detector suspended
 c1697e  bmov 0xfd46.2,0xfd84.0
 ```
 
-Какой из двух вариантов работает, решает RAM `0x1654` (`0xC06FF0`: `== 1`
-→ `FUN_c3d964` → `FUN_c3b8c6`, иначе `FUN_c17b58` → `FUN_c16792`); оба
-читают одни и те же `0x801E4/0x801E6` и пишут `fd46.2`. Значения
-отключения 65535 / 0 делают окно пустым **каждое по отдельности** —
-детектор приостановлен на всех оборотах. Других читателей у этих двух
-полей нет (байтовый поиск по образу + `MFGrep`): правка затрагивает
-только подсистему пропусков и биты состояния RAM `0x20FA`.
+RAM `0x1654` selects the variant at `0xC06FF0`. Equality to 1 selects `FUN_c3d964` → `FUN_c3b8c6`, otherwise `FUN_c17b58` → `FUN_c16792`. Both read `0x801E4/0x801E6` and write `fd46.2`. Either replacement (65535 / 0) **independently** empties the window and suspends detection at all speeds. Byte search and `MFGrep` found no other readers. The change affects only misfire processing and status bits in RAM `0x20FA`.
 
-**`0x80658` — окно адаптивной поправки.** ПОДТВЕРЖДЕНО, `0xC26CC2`:
+**Adaptive correction window `0x80658`.** Confirmed at `0xC26CC2`.
 
 ```
 c26cbe  mov r9,0x1c34
-c26cc2  cmp r9,0x4658      ; обороты > 3500
+c26cc2  cmp r9,0x4658      ; RPM > 3500
 c26cc6  jmpr cc_ULE,clr
 c26ccc  mov r9,0x1c34
-c26cd0  cmp r9,0x41e6      ; и < 5600 (0x801E6)
-c26cdc  bmov r8.d,…        ; окно 3500…5600
+c26cd0  cmp r9,0x41e6      ; and < 5600 (0x801E6)
+c26cdc  bmov r8.d,…        ; window 3500…5600
 ```
 
-`r8.d` разрешает обучение поправки (`0xC27A76`) и её вычитание
-(`0xC27B54`, вместе с `fd9e.1`). 65535 — окно пустое.
+`r8.d` permits learning at `0xC27A76` and subtraction at `0xC27B54` together with `fd9e.1`. A value of 65535 empties the window.
 
-**`0x8068C` — окно второй поправки.** ПОДТВЕРЖДЕНО, `0xC27C58`:
+**Second correction window `0x8068C`.** Confirmed at `0xC27C58`.
 
 ```
 c27c46  jnb 0xfd9e.6,zero
 c27c4e  mov r12,0x1c34
-c27c52  cmp r12,0x41e4     ; обороты > 600 (0x801E4)
-c27c58  cmp r12,0x468c     ; и < 2200
+c27c52  cmp r12,0x41e4     ; RPM > 600 (0x801E4)
+c27c58  cmp r12,0x468c     ; and < 2200
 c27c5e  jb  0xfd10.b,zero
-c27c62  mov r12,r9         ; поправка прибавляется
+c27c62  mov r12,r9         ; add correction
 c27c66  mov r12,#0
 ```
 
-0 — окно пустое.
+A value of 0 empties the window.
 
-**`0x80656` — разрешение поправок.** ПОДТВЕРЖДЕНО: `movb RL7,0x4656 ;
-jnb r7.1` → `fd9e.6` (`0xC279DE`), `movb RL7,0x4656 ; jnb r7.0` →
-`fd9e.1` (`0xC27A40`). Сток 3 — обе включены, 0 — обе выключены.
+**Correction enable `0x80656`.** Confirmed. `movb RL7,0x4656 ; jnb r7.1` → `fd9e.6` (`0xC279DE`) and `movb RL7,0x4656 ; jnb r7.0` → `fd9e.1` (`0xC27A40`). Stock 3 enables both. Zero disables both.
 
-**`0x89512–0x89516` — маска мониторов idx 35–39** (механизм — `docs/I444GI04.md`
-§4, не переразбирался). Коды по таблицам `0x89572`/`0x89616`: idx 35 —
-P0363/P0300, 36 — P1301/P0301, 37 — P1303/P0303, 38 — P1304/P0304,
-39 — P1302/P0302.
+**Monitor mask `0x89512–0x89516`, indices 35–39.** See `docs/I444GI04.md` §4 for the mechanism, which was not reanalyzed. Tables `0x89572`/`0x89616` give 35 → P0363/P0300, 36 → P1301/P0301, 37 → P1303/P0303, 38 → P1304/P0304 and 39 → P1302/P0302.
 
-### Что делает набор «отключения»
+### Effect of the disable set
 
-ПОДТВЕРЖДЕНО: отключение работает, и работает избыточно. Решающее —
-окно `0x801E4/0x801E6`: детектор приостановлен на любых оборотах,
-пропуск не регистрируется, адаптация не учится. Маска гасит мониторы
-P0300–P0304. Правки `0x80656`, `0x80658`, `0x8068C` выключают поправки
-приостановленного детектора и на результат уже не влияют.
+Code confirms redundancy. The `0x801E4/0x801E6` window suspends detection at all speeds. Misfires are no longer registered and adaptation stops learning. The mask suppresses P0300–P0304. Edits at `0x80656`, `0x80658` and `0x8068C` disable corrections on an already suspended detector without affecting the result.
 
-### Отсекает ли ЭБУ впрыск по пропускам
+### Does misfire detection cut injection?
 
-НЕ УСТАНОВЛЕНО — в разобранном коде такого пути нет. Что проверено:
-у каждого из четырёх обработчиков форсунок найдены все флаги запрета
-импульса и все их писатели:
+**Unknown.** No such path appeared in the analyzed code. All pulse inhibition flags and their writers were identified for each of the four injector handlers.
 
-| Флаг | Кто пишет | Что это |
+| Flag | Writer | Meaning |
 |---|---|---|
-| `fd6e.5` (все четыре) | `FUN_c3976a` | отсечка по оборотам (выше) |
-| `fd76.4` (все четыре) | много мест | общий флаг, ГИПОТЕЗА — «мотор не вращается» |
-| `fd6a.b`, `fd6a.7`, `fd6a.4`, `fd6e.6` | `FUN_c35880` из `fd26.x`/`fd22.8` | отключение цилиндра по счётчикам `0x2184` и др. с порогом `0x80888`; входные флаги ставят обработчики `FUN_c04d08`/`FUN_c04e4a` сравнением вывода порта с командой (`bcmp 0xff84.3,0xfd12.7`) — ГИПОТЕЗА: обрыв/КЗ выходного каскада |
-| `fd74.8`, `fd74.3`, `fd74.0`, `fd78.1` | `0xC078B4` | шаблон пропуска цилиндров из таблицы `0x8AF68`, разрешение `0x8092E` (= 0 в стоке) — назначение НЕ УСТАНОВЛЕНО |
-| `fd28.9` (второй обработчик) | `FUN_c3976a` | аварийный режим на месте (выше) |
+| `fd6e.5` (all four) | `FUN_c3976a` | RPM cutoff above |
+| `fd76.4` (all four) | Multiple sites | Shared flag, possibly “engine stationary” |
+| `fd6a.b`, `fd6a.7`, `fd6a.4`, `fd6e.6` | `FUN_c35880` from `fd26.x`/`fd22.8` | Cylinder shutoff via counters including `0x2184` with threshold `0x80888`. Handlers `FUN_c04d08`/`FUN_c04e4a` compare port output to command (`bcmp 0xff84.3,0xfd12.7`) to set inputs. Possible output stage open or short circuit |
+| `fd74.8`, `fd74.3`, `fd74.0`, `fd78.1` | `0xC078B4` | Cylinder skip pattern from table `0x8AF68` enabled by `0x8092E` (0 in stock). Purpose unknown |
+| `fd28.9` (second handler) | `FUN_c3976a` | Stationary fallback mode described above |
 
-Ни один из этих флагов не пишется подсистемой пропусков (`FUN_c26c76`,
-`0xC26DEC`, `FUN_c289c2`, `FUN_c2850a`, `FUN_c2883a`, `FUN_c29154`), и
-результат пропусков (`0x1126`, `0x1B3A`, биты `fd24`, `fd62`, `fd30.8`)
-в топливо и в эти флаги не уходит. При этом в таблице кодов есть P0363
-(«пропуски, подача топлива отключена»), так что реакция в исходном
-замысле системы могла быть. Покрытие кода неполное — вывод «реакции нет»
-делать нельзя.
+None is written by the misfire subsystem (`FUN_c26c76`, `0xC26DEC`, `FUN_c289c2`, `FUN_c2850a`, `FUN_c2883a`, `FUN_c29154`). No path was found from results `0x1126`, `0x1B3A` or bits `fd24`, `fd62` and `fd30.8` to fuel or these flags. P0363 (“misfire detected, fueling disabled”) appears in the code tables, so the design may have included such a response. Incomplete coverage prevents ruling it out.
 
-## Обобщение на другие версии
+## Other versions
 
-`tools/derive_misfire_params.py` на каждом образе из его собственного
-кода находит: бит отсечки (общий для четырёх обработчиков форсунок), его
-писателя и пороги; пороги вентилятора и их роли (по условию сравнения с
-температурой); окно детектора пропусков, окна поправок, байт разрешения,
-маску и номера мониторов P0300–P0304. Затем сверяет с разметкой.
+`tools/derive_misfire_params.py` derives the common cutoff bit in four injector handlers, its writer and thresholds, fan thresholds and roles from temperature comparisons, misfire detector and correction windows, enable byte and mask and monitor indices for P0300–P0304. It compares each image's code-derived results against definitions.
 
-ИЗМЕРЕНО, 120 образов `images/stock_public`:
+Measured on 120 images from `images/stock_public`.
 
-| | Выведено из кода | В разметке | Совпало с разметкой | Расходится |
+| Group | Derived | Defined | Matched | Mismatched |
 |---|---|---|---|---|
-| Отсечка (жёсткая + мягкая) | 119 | 51 | 51 | 0 |
-| Вентилятор (с ролями) | 119 | 51 | 51 | 0 |
-| Пропуски (8 полей + 5 байт маски) | 119 | 51 | 51 | 0 |
+| Cutoff and governor | 119 | 51 | 51 | 0 |
+| Fan including roles | 119 | 51 | 51 | 0 |
+| Misfire (8 fields + 5 mask bytes) | 119 | 51 | 51 | 0 |
 
-Не выведено только у `I414DA01` (досерийная, аппаратно другая — как и в
-`docs/CHECKSUM.md`).
+Only preproduction `I414DA01` lacked the recognized layout. Its hardware differs (see `docs/CHECKSUM.md`).
 
-Что видно по версиям:
+- **Addresses vary.** Definitions reuse addresses for all 52 M74 ECUs, correctly for the 51 checked. Undefined `I465XX01` (21126, automatic) shifts by 2 bytes. Cutoff pair `0x804CC/0x804CE`, fan `0x80074/0x80075`, window `0x801E6/0x801E8`, `A` `0x8065A`, `B` `0x8068E` and `C` `0x80658`. Standard offsets there yield values such as 16 and −40/−8 °C. The P0300–P0304 mask is `0x8955C–0x89560` in 29 images and `0x8137F–0x81383` on `I464GJ06_NFR`.
+- **Second cutoff pair.** On 29 images (`I455A*`, `I465AG*`, `I465AH06`, `I465XX01`, `I474*`, `I475*`), hard and soft limits come from one of two pairs, normally `0x804CA/0x804CC` and `0x82370/0x8236E` = 4200/4000. Selection depends on `fd76.4` (meaning unknown here) and byte `0x81322`. It equals 1 on 13 images (`I474*`, `I475M*`), including defined `I474DD05`. The definitions leave the second pair unchanged. Increasing `Ind_FuelOff` cannot override that mode if active while driving. Its actual operating conditions remain unknown.
+- **Second misfire correction window.** On 90 images window `B` is followed by `[B2, B3]` (`0x81300/0x81302`, `0x81312/0x81314`, `0x8131E/0x81320` and others). Stock windows are 4000…5300 on 54 images and empty at 7000/7000 on 36. The definitions omit this window. The earlier `0x801E4/0x801E6` condition already suspends detection.
+- **Stock values.** RPM pairs are 6200/6000 (30 images), 6500/6000 (59), 6600/6300 (19), 6500/6200 (8), 7000/7000, 7500/7200 and 7500/7300. Fan pairs are 98/102 °C (110), 95/99 (6) and 96/100 (3).
+- The cutoff bit varies by version (`fd6e.5`, `fd6e.1`, `fd6e.f`, `fd7a.2` and others). Transfer only by matching code structure.
 
-- **Адреса не универсальны.** Разметка даёт всем 52 ЭБУ М74 одни адреса, и
-  на 51 проверенном это верно. Но `I465XX01` (21126, АКПП; в разметке
-  нет) сдвинут на 2: отсечка `0x804CC/0x804CE`, вентилятор
-  `0x80074/0x80075`, окно `0x801E6/0x801E8`, `A` `0x8065A`, `B` `0x8068E`,
-  `C` `0x80658`. По адресам разметки там лежат 16, −40/−8 °C и т. п.
-  Маска P0300–P0304 у 29 образов — `0x8955C–0x89560`, у
-  `I464GJ06_NFR` — `0x8137F–0x81383`.
-- **Вторая пара порогов отсечки.** У 29 образов (`I455A*`, `I465AG*`,
-  `I465AH06`, `I465XX01`, `I474*`, `I475*`) жёсткий и мягкий порог
-  выбираются по условию из двух пар: основная `0x804CA/0x804CC` и
-  `0x82370/0x8236E` = 4200/4000. Условие — бит `fd76.4` (в этих версиях
-  смысл НЕ УСТАНОВЛЕН) и байт `0x81322`; `0x81322 = 1` у 13 образов
-  (`I474*`, `I475M*`), в том числе `I474DD05` из разметки. Разметка вторую
-  пару не правит: если этот режим включается на ходу, поднятие
-  `Ind_FuelOff` его не снимет. При каком условии он действует — НЕ
-  УСТАНОВЛЕНО.
-- **Второе окно поправки пропусков.** У 90 образов за окном `B` идёт
-  второе, `[B2, B3]` (`0x81300/0x81302`, `0x81312/0x81314`,
-  `0x8131E/0x81320` …; у 54 из них в стоке рабочее окно 4000 … 5300, у 36 —
-  7000/7000, пустое). В набор разметки оно не входит. На отключение не влияет: детектор
-  приостановлен окном `0x801E4/0x801E6` раньше.
-- Значения в стоке: отсечка 6200/6000 (30 образов), 6500/6000 (59),
-  6600/6300 (19), 6500/6200 (8), 7000/7000, 7500/7200, 7500/7300;
-  вентилятор 98/102 °C (110), 95/99 (6), 96/100 (3).
-- Бит отсечки от версии к версии свой (`fd6e.5`, `fd6e.1`, `fd6e.f`,
-  `fd7a.2` …) — переносится только по структуре.
+## Discrepancies in the definitions
 
-## Ошибки и расхождения разметки
+1. **`Ind_FuelOff` semantics.** The original two “cutoff” labels obscured a hard injection cutoff without hysteresis (`0x804CA`) and a PI speed controller setpoint (`0x804CC`) that never cuts injection itself. Addresses and unscaled RPM units are correct.
+2. **Missing fields.** The second pair (`0x82370/0x8236E`) on `I474*` and `I475M*` may affect cutoff edits under unknown conditions. Omitting the second misfire correction window on 90 versions does not affect suspension.
+3. Shared M74 offsets work for 51 verified ECUs. `I465XX01` shows why extensions outside the database require stock verification, as enforced by the tool.
+4. The older statement in `docs/I444GI04.md` §6 about computed access to `0x804CA` was incorrect. Ghidra's `extp` handling hid the direct reference at `0xC3989C`.
 
-1. **Смысл `Ind_FuelOff`.** Параметр подан как «отсечка» с двумя
-   порогами. На деле `0x804CA` — жёсткая отсечка впрыска без гистерезиса,
-   `0x804CC` — уставка ПИ-регулятора оборотов, который впрыск не
-   отсекает. Адреса и единица (об/мин без множителя) верны.
-2. **Неполнота для части версий.** Вторая пара порогов отсечки
-   (`0x82370/0x8236E`) у `I474*`, `I475M*` и второе окно поправки
-   пропусков у 90 версий в разметке отсутствуют. Первое может влиять на
-   результат правки отсечки (условие не установлено), второе — нет.
-3. Адреса разметки одинаковы для всех М74; для 51 проверенного ЭБУ это
-   верно, но как правило не годится (`I465XX01`). Разметку нельзя
-   переносить на ЭБУ вне базы без сверки стока — ровно это и делает
-   инструмент.
-4. Утверждение в `docs/I444GI04.md` §6 «прямых ссылок кода [на `0x804CA`]
-   нет — доступ вычисляемый» неверно: ссылка прямая (`0xC3989C`), её
-   скрывает ошибка модуля Ghidra с `extp` (выше).
+## Scripts
 
-## Скрипты
-
-| Скрипт | Зачем |
+| Script | Purpose |
 |---|---|
-| `tools/ghidra/MFGrep.java` | поиск инструкций по тексту операнда с пометкой действующего `extp` — ссылки Ghidra для C166 после `extp #1` ошибочны |
-| `tools/ghidra/MFJmpa.java` | дизассемблирует код за `JMPA` с битом предсказания (`EA x1`), которые модуль не декодирует; нужен проект без `-readOnly` |
-| `tools/derive_misfire_params.py` | вывод адресов из кода по всем образам и сверка с разметкой |
+| `tools/ghidra/MFGrep.java` | Search operand text with active `extp` tracking to avoid incorrect Ghidra C166 references after `extp #1` |
+| `tools/ghidra/MFJmpa.java` | Decode paths after unsupported prediction-bit `JMPA` (`EA x1`). Requires a project without `-readOnly` |
+| `tools/derive_misfire_params.py` | Derive addresses across all images and compare with definitions |
 
-Запуск Ghidra-скриптов — как в `docs/REVERSE.md`, на копии проекта.
+Run Ghidra scripts on a project copy as described in `docs/REVERSE.md`.

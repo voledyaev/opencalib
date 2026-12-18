@@ -1,82 +1,87 @@
-# Предсерийный М74 · I414DA01
+# Preproduction M74 · I414DA01
 
-Для точного файла из описи открываются 72 матрицы и 60 кривых.
-Ниже разобраны 25 матриц с ячейками u8. Отдельно проверены
-[17 матриц и четыре кривые](i414_tables.md),
-[кривая ограничения оборотов](i414_rpm.md), [датчик ОЖ](i414_fan.md),
-[матрица 0x865F1 и ещё пять кривых](i414_selectors.md),
-[кривая канала 5 АЦП](i414_channel.md),
-[пять матриц с осями разной ширины и семь кривых](i414_warm.md),
-[множитель нагрузки и подстановка по оборотам](i414_flow.md),
-[две матрицы и семь кривых в расчётах E00C20, BE40 и смешивания](i414_air.md),
-[три кривые в расчётах C2D2, BE40 и BE42](i414_timing.md),
-[три матрицы порогов и пять кривых](i414_thresholds.md),
-[11 матриц и две кривые по дросселю, впуску и скорости](i414_road.md),
-[две кривые в расчётах среднего и веса](i414_clock.md),
-[две матрицы и 11 кривых в расчётах порогов, задержек и сумм](i414_speed.md),
-[три матрицы и кривая в расчётах границ и сглаженных оборотов](i414_bounds.md),
-[две матрицы шага вверх и вниз](i414_dual.md) и
-[кривая допуска P2138 по датчикам педали](i414_adc_faults.md).
-[Нормировка педали](i414_pedal.md) объясняет шкалу 0x8B4CA и 0x8900A.
-Ещё [восемь кривых](i414_blend.md) участвуют в расчётах BBFA, BC30 и BF16.
+English · [Русский](m74_prototype_grids.ru.md)
 
-По коду установлено, как используются 71 из 72 матриц и 60 кривых. Разборы по участкам программы
+The editor opens 72 grids and 60 curves for the exact file in the inventory.
+This report covers 25 grids with u8 cells. Separate analyses cover the following groups.
 
-- [Положение дросселя, впуск и диагностические параметры](i414_air_temperature.md)
-- [Порог по оборотам и две ветви расчёта по дросселю](i414_warm.md)
-- [Сохранённая и текущая температура ОЖ, расчёт BC02](i414_axis_state.md)
-- [Выбор поправки, ограничение шага и температурные добавки](i414_selectors.md)
-- [Три цели E00BEC](i414_gains.md) и [расчёт E00C20 и E00CFC](i414_singles.md)
-- [Граница цели и произведение BD52](i414_vertical.md)
-- [Пять матриц 6×7](i414_rect.md) и [три матрицы со словными ячейками](i414_words.md)
+- [17 grids and four curves](i414_tables.md)
+- [Engine speed limit curve](i414_rpm.md) and [coolant temperature sensor](i414_fan.md)
+- [Grid 0x865F1 and five more curves](i414_selectors.md)
+- [ADC channel 5 curve](i414_channel.md)
+- [Five grids with mixed axis widths and seven curves](i414_warm.md)
+- [Load multiplier and engine speed substitution](i414_flow.md)
+- [Two grids and seven curves in E00C20, BE40 and blending calculations](i414_air.md)
+- [Three curves in C2D2, BE40 and BE42 calculations](i414_timing.md)
+- [Three threshold grids and five curves](i414_thresholds.md)
+- [11 grids and two curves for throttle, intake and vehicle speed](i414_road.md)
+- [Two curves in averaging and weighting calculations](i414_clock.md)
+- [Two grids and 11 curves in threshold, delay and sum calculations](i414_speed.md)
+- [Three grids and a curve in limit and smoothed engine speed calculations](i414_bounds.md)
+- [Two grids for upward and downward steps](i414_dual.md)
+- [P2138 pedal sensor tolerance curve](i414_adc_faults.md)
 
-Для 0x85D4C установлено место записи, дальнейшее назначение неизвестно.
-[Окно 3500…5600 об/мин](i414_window.md) задаёт отдельный бит и не ограничивает
-чтение этой карты.
-Чтобы выделить её в списке, выберите «без названия» или добавьте
-`--unnamed` в команду `maps`.
+[Pedal normalization](i414_pedal.md) explains the scale of 0x8B4CA and 0x8900A.
+Another [eight curves](i414_blend.md) contribute to BBFA, BC30 and BF16 calculations.
 
-Обозначение
-I414DA01 взято из описи по SHA-256. Внутренний идентификатор ПО не найден.
-Имя файла не участвует в выборе. Редактор не назначает образу `sw_id`,
-[проверяет КС отдельным алгоритмом](../CHECKSUM.md#предсерийный-i414da01)
-и не разрешает сохранение.
+The code establishes how 71 of 72 grids and all 60 curves are used. These reports follow specific program fragments.
 
-## От программы к таблице
+- [Throttle position, intake and diagnostic parameters](i414_air_temperature.md)
+- [Engine speed threshold and two throttle calculation branches](i414_warm.md)
+- [Stored and current coolant temperature, BC02 calculation](i414_axis_state.md)
+- [Correction selection, step limiting and temperature addends](i414_selectors.md)
+- [Three E00BEC targets](i414_gains.md) and [E00C20 and E00CFC calculation](i414_singles.md)
+- [Target limit and BD52 product](i414_vertical.md)
+- [Five 6×7 grids](i414_rect.md) and [three grids with word cells](i414_words.md)
 
-Вместо серийной функции с аргументом R12 здесь вызывается C474C8.
-В коде до файлового смещения 0x60000 найдено 26 выровненных прямых
-вызовов. Адрес дескриптора поступает в R2, координаты в R3 и R4,
-байт результата возвращается в RL2. При исполнении C515B0…C515BB
-установлены DPP0…2 со значениями 0x321, 0x320 и 0x322. Дескриптор
-содержит число строк, указатель X, число столбцов, указатель Y и
-указатель на ячейки. Оси состоят из возрастающих беззнаковых слов.
-В массиве байтов столбец меняется быстрее строки.
+For 0x85D4C the write site is known. Subsequent use remains unresolved.
+The [3500…5600 rpm window](i414_window.md) sets a separate bit and does
+not restrict reads of this map. To isolate the map in the list select
+“без названия” (unnamed) or add `--unnamed` to the `maps` command.
 
-У C25F2C и C33CBC возможны по две загрузки R2. Дескрипторы 0x82B70 и
-0x82B34 указывают на 0x84E4C, а 0x82B7A и 0x82B3E на 0x85A4C.
-У 0x86B04 также два дескриптора. Итого 28 привязок к 25 массивам.
+The designation I414DA01 comes from the SHA-256 inventory. No internal
+software identifier was found. Selection ignores the filename. The editor
+leaves `sw_id` unset, [checks the checksum with a separate algorithm](../CHECKSUM.md#preproduction-i414da01)
+and disallows saving.
 
-Во всех привязках [проверен вход оборотов](i414_rpm.md). У 0x86265,
-0x86325 и 0x86D44 он соответствует строкам X, у остальных 22 матриц
-столбцам Y. Для матриц с подтверждённым входом BC02 редактор показывает
-[расчётную нагрузку PID 04](i414_calculated_load.md) рядом с кодом узла.
-Физическая единица самого BC02 не установлена.
+## From code to table
 
-## Сопоставление с серийной I444GI04
+This version calls C474C8 in place of the production routine that takes
+R12. The code before file offset 0x60000 contains 26 aligned direct calls.
+R2 receives the descriptor address, R3 and R4 receive the coordinates and
+RL2 returns the result byte. Execution at C515B0…C515BB sets DPP0…2 to
+0x321, 0x320 and 0x322. The descriptor contains the row count, X pointer,
+column count, Y pointer and cell pointer. Both axes consist of increasing
+unsigned words. In the byte array the column index varies fastest.
 
-Для 17 из 25 байтовых массивов совпали размеры, типы, обе оси и все ячейки с единственной
-матрицей в основном заводском каталоге I444GI04. У остальных восьми такого
-совпадения нет. В числе совпавших есть семь матриц 16×16 с общими осями
-0x87232 и 0x87392. Например, 0x85D4C совпадает с
-[0x87446 в I444GI04](m74_seventh.md). За вызовом C0D19E следует запись
-RL2 в E00D24. Дальнейшее использование этого байта неизвестно.
-[Проверка косвенных обращений](i414_rows.md) пока не установила потребителя. [Чтение по C51D20](i414_page.md) возвращает исходное слово в память без расчёта по его содержимому.
-[Проверка блочного копирования в 120 образах](i414_d24_blocks.md) исключила
-два цикла обработки RAM для каждой версии.
-[Поиск во всех четырёх позициях EXTP и EXTS](i414_d24_windows.md) выявил только записи.
-В остальных форматах нашлись ещё 29 совпадений с I444GI04.
-Это матрица 0x8534C → 0x849FA и кривые 0x86F90 → 0x85310, 0x86FB1 → 0x85640,
+At both C25F2C and C33CBC there are two possible R2 loads.
+Descriptors 0x82B70 and 0x82B34 point to 0x84E4C, while 0x82B7A and
+0x82B3E point to 0x85A4C. Two descriptors also reference 0x86B04.
+This gives 28 references to 25 arrays.
+
+The [engine speed input](i414_rpm.md) is confirmed for all references.
+It supplies X rows for 0x86265, 0x86325 and 0x86D44 and Y columns for
+the other 22 grids. For grids with a confirmed BC02 input, the editor
+displays [PID 04 calculated load](i414_calculated_load.md) beside the
+node code. The physical unit of BC02 itself remains unknown.
+
+## Comparison with production I444GI04
+
+For 17 of 25 byte arrays, exactly one grid in the main stock I444GI04
+catalog matched dimensions, types, both axes and every cell. The other
+eight have no such match. The matches include seven 16×16 grids sharing
+axes 0x87232 and 0x87392. For example, 0x85D4C matches
+[0x87446 in I444GI04](m74_seventh.md). Call C0D19E is followed by a write
+of RL2 to E00D24. Subsequent use of this byte remains unknown.
+The [indirect access check](i414_rows.md) has yet to identify a consumer.
+The [read at C51D20](i414_page.md) writes the original word back to memory
+without computing anything from its contents.
+[Block copy checks across 120 images](i414_d24_blocks.md) ruled out two
+RAM processing loops in each version. A [search across all four EXTP and EXTS positions](i414_d24_windows.md)
+found only writes.
+
+Other formats yielded another 29 matches with I444GI04.
+These include grid 0x8534C → 0x849FA and curves 0x86F90 → 0x85310, 0x86FB1 → 0x85640,
 0x87CDC → 0x86B5A, 0x87CD2 → 0x86B50, 0x87C7E → 0x84F1C,
 0x87A8E → 0x851F7, 0x8B792 → 0x88D0A, 0x8798E → 0x85384, 0x87BE2 → 0x876B4,
 0x87EFA → 0x8573C, 0x8B6E2 → 0x8A342, 0x87DDB → 0x85788,
@@ -84,41 +89,40 @@ RL2 в E00D24. Дальнейшее использование этого бай
 0x87AF8 → 0x8575E, 0x8B1DA → 0x8ABDA, 0x8BA58 → 0x8862E,
 0x8BA9A → 0x88634, 0x87E15 → 0x857AA, 0x87E69 → 0x8579D,
 0x87DCD → 0x8578F, 0x87D76 → 0x85FED, 0x87ECA → 0x85FFB, 0x87DE9 → 0x85087,
-0x877DE → 0x85CD4, 0x879BE → 0x84FEE и 0x87292 → 0x85100. Сопоставляются полные оси, типы,
-размеры и все значения. Совпадение не переносит названия, единицы и допуск
-к правке из I444GI04.
+0x877DE → 0x85CD4, 0x879BE → 0x84FEE and 0x87292 → 0x85100.
+The comparison covers complete axes, types, dimensions and every value.
+A match does not transfer names, units or editing permissions from I444GI04.
 
-## От порога до суммы четырёх накопителей
+## From threshold to the sum of four accumulators
 
-По собственному коду I414DA01 подтверждены [две роли](i414_factors.md)
-для 0x84B4C и 0x85C4C. Первая матрица участвует в формировании порога
-0xBE78. Вторая использует этот порог для обновления отдельной величины.
-[Вес события 0x88BA2](i414_weights.md) прибавляется к одному из четырёх
-накопителей на разрешённой ветви.
+The I414DA01 code itself confirms [two roles](i414_factors.md) for 0x84B4C
+and 0x85C4C. The first grid contributes to threshold 0xBE78. The second
+uses it to update a separate value. On an enabled branch
+[event weight 0x88BA2](i414_weights.md) is added to one of four accumulators.
 
-Для [0x84F4C и 0x8564C](i414_terms.md) прослежены выбор множителя и
-добавка к расчёту порога. [0x84C4C](i414_four.md) входит в расчёт
-другого порога в 0xBD26, с которым выполняются четыре сравнения.
-В сумме установлены роли шести матриц из семи с общей парой осей.
+For [0x84F4C and 0x8564C](i414_terms.md) the analysis traces multiplier
+selection and an addend in the threshold calculation. [0x84C4C](i414_four.md)
+contributes to another threshold at 0xBD26 used in four comparisons.
+This establishes roles for six of the seven grids sharing a pair of axes.
 
-В `VerifyI414Decision.java` исполнены исходные фрагменты для 864 сочетаний.
-Вызов интерполятора и возврат соединены явно. Из заводской 0x88BA2 берутся
-три узла диагонали со значениями 19, 62 и 254. После записи результата
-в E00CCB рабочие регистры очищаются. Для каждого индекса 0…3 проверены
-шесть значений сигнала от −1 до 32767 и пороги 0, 100 и 32768.
-Проверены установка и сброс бита в E00CC3, объединение с E00CC2,
-маскирование через RH6 и отдельный запрет для каждого канала. Начальные
-накопители 65530…65533 позволяют проверить переполнение. Для каждого опыта
-проверены все четыре слова, сумма по модулю 65536 и нулевое старшее слово.
+`VerifyI414Decision.java` executed the original fragments for 864 combinations.
+The probe explicitly links the interpolator call and return. It samples
+three diagonal nodes from stock 0x88BA2 with values 19, 62 and 254. After
+writing the result to E00CCB it clears the working registers. For each
+index 0…3 the probe checks six signal values from −1 to 32767 and thresholds
+0, 100 and 32768. Checks cover setting and clearing a bit in E00CC3,
+combination with E00CC2, masking via RH6 and separate inhibition of each
+channel. Initial accumulator values 65530…65533 exercise overflow. Each
+case checks all four words, their sum modulo 65536 and a zero high word.
 
-В пробе выборка веса, решение по заданному порогу, применение маски и
-суммирование выполняются последовательно с общей памятью. Планировщик,
-код между фрагментами, порядок вызовов в ездовом цикле и физическая причина
-события не проверялись.
+The probe performs weight lookup, decision against a supplied threshold,
+mask application and summation in sequence with shared memory. It omits
+the scheduler, code between fragments, call order in a driving cycle and
+the physical cause of the event.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта с Ghidra 12.1.4 и модулем C166 запустить
+Run from the project root with Ghidra 12.1.4 and the C166 module.
 
 ```sh
 work=$(mktemp -d)
@@ -134,12 +138,12 @@ uv run pytest tests/test_m74_factory_grids.py -k prototype
 uv run opencalib maps images/stock_public/I414DA01.bin
 ```
 
-Критерии Ghidra — `PROTOTYPE arrays=25 nodes=4140 controls=308` и `DECISION_CHECK 864`.
-Первый скрипт независимо находит прямые вызовы, исполняет фрагменты от каждой
-загрузки R2 до CALLS и отдельно вызывает интерполятор для всех пар узлов
-каждого дескриптора. Повторные привязки проверяются отдельно. На копии
-массива в памяти эмулятора байты заменяются порядковыми номерами, затем
-проверяются девять сочетаний строки и столбца, а также входы (0, 0)
-и (65535, 65535). Так проверяется порядок ячеек даже на постоянной
-таблице. Промежуточные значения между узлами, достижимость ветвей на
-машине и назначение таблиц не устанавливались.
+Expected Ghidra results are `PROTOTYPE arrays=25 nodes=4140 controls=308` and `DECISION_CHECK 864`.
+The first script independently locates direct calls, executes the fragments
+from each R2 load to CALLS and invokes the interpolator separately for
+every pair of nodes in each descriptor. Repeated references are checked
+individually. On a copy of the array in emulator memory it replaces the
+bytes with consecutive indices and checks nine row/column combinations
+plus inputs (0, 0) and (65535, 65535). This verifies cell order even for
+a constant table. The probe leaves intermediate values between nodes,
+branch reachability on a vehicle and table purposes unverified.

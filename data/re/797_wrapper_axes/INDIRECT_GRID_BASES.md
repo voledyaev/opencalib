@@ -1,16 +1,30 @@
-# Откуда берётся база при 798 чтениях через регистр
+# Base sources for 798 register-indirect reads
 
-На каждом из 42 образов проверены все 19 площадок из [реестра источников](KNOWN_VECTOR_ROUTES.md), где два слова считываются через один указатель с постинкрементом. Во всех 798 ближайшая подготовка действительно читает базу из рабочей памяти при стартовых DPP этого образа. Память, в которой лежит указатель, и память, из которой затем считываются два слова, устанавливались отдельно.
+English · [Русский](INDIRECT_GRID_BASES.ru.md)
 
-| Подготовка перед чтением пары | Площадок | Что известно об адресе данных |
+All 19 sites from the [source inventory](KNOWN_VECTOR_ROUTES.md) reading two words through one
+post-incremented pointer were checked in each of 42 images. In all 798 cases the nearest
+preparation reads the base from working memory under the image's startup DPPs. The location
+holding the pointer and the location supplying the two words were examined separately.
+
+| Preparation before reading the pair | Sites | Evidence for the data address |
 |---|---:|---|
-| Загрузка ближнего указателя из рабочего слова | 210 | До чтения пары локальная последовательность не присваивает этому регистру константный адрес калибровок. |
-| Загрузка общей ближней базы из рабочего слова и прибавление индекса | 378 | Во всех 42 образах обнаружены записи двух констант по тому же логическому адресу базы. При стартовых DPP обе константы адресуют ROM. Указатели и соответствующие им адреса чтения при нулевом индексе проверены по известным слотам. |
-| Загрузка смещения и страницы из двух соседних рабочих слов с EXTP перед чтением | 210 | Для 84 площадок среди записываемых пар констант есть страница области калибровок. Для 126 найденные буквальные пары задают другие страницы. |
+| Load a near pointer from a working word | 210 | The local sequence assigns no constant calibration address to this register before the read. |
+| Load a shared near base from a working word and add an index | 378 | All 42 images contain writes of two constants to the same logical base address. Both address ROM under startup DPPs. Pointers and corresponding zero-index read addresses were checked against known slots. |
+| Load offset and page from adjacent working words with EXTP before the read | 210 | For 84 sites, written constant pairs include a calibration page. For 126 the literal pairs found specify other pages. |
 
-Сопоставление выполнено по 1040 проверенным ROM-слотам известных калибровочных векторов, раздельно для каждого SHA. Ни одна из найденных буквальных баз с областью калибровок не совпала с началом такого слота. Для ближней индексируемой группы ни один адрес чтения при нулевом индексе также не совпал со слотом. База и входной индекс могут поступить из разных источников; числовое значение одних только констант не устанавливает, какая запись дошла до конкретного чтения. Ненулевые индексы и изменения DPP во внешнем потоке этим выводом не охватываются.
+The comparison covered 1040 verified ROM slots of known calibration vectors, separately for
+each SHA. No identified literal base in the calibration region matched the start of such a
+slot. No zero-index read address in the near indexed group matched a slot either. Base and
+input index can come from different sources. Numeric constants alone cannot establish which
+write reached a given read. Nonzero indices and DPP changes in external flow fall outside this
+conclusion.
 
-Из этих 798 площадок **ни для одной не установлено**, что конечная пара взята из одного из известных калибровочных векторов или обязательно находится в RAM. Доказанные ранее 210 чтений из RAM при любом байтовом индексе относятся к другой группе с непосредственным адресом в инструкции. Исследование ограничено статическим происхождением данных; адресаты косвенных переходов не исполнялись. [Результаты по 42 SHA](indirect_grid_bases.json)
+For **none of these 798 sites** was it established that the final pair comes from a known
+calibration vector or must lie in RAM. The 210 earlier reads proven to access RAM for any byte
+index belong to a different group with immediate addresses encoded in instructions. This study
+was limited to static data origins. Indirect branch targets were not executed. [Results for 42
+SHAs](indirect_grid_bases.json)
 
 ```sh
 uv run python tools/audit_797_indirect_grid_bases.py

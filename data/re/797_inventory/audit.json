@@ -8,7 +8,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -65,7 +65,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -107,7 +107,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -149,7 +149,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -191,7 +191,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -233,7 +233,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -275,7 +275,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -317,7 +317,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -359,7 +359,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -401,7 +401,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -443,7 +443,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -485,7 +485,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -527,7 +527,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk1": {
           "edits": 117,
@@ -561,7 +561,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -603,7 +603,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -645,7 +645,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -687,7 +687,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -729,7 +729,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -771,7 +771,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -813,7 +813,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -855,7 +855,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -897,7 +897,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -939,7 +939,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -981,7 +981,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1023,7 +1023,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1065,7 +1065,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1107,7 +1107,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1149,7 +1149,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1191,7 +1191,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1233,7 +1233,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1275,7 +1275,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1317,7 +1317,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk1": {
           "edits": 117,
@@ -1351,7 +1351,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1393,7 +1393,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1435,7 +1435,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1477,7 +1477,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1519,7 +1519,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1561,7 +1561,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1603,7 +1603,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1645,7 +1645,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1687,7 +1687,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1729,7 +1729,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1771,7 +1771,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1813,7 +1813,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1855,7 +1855,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,
@@ -1897,7 +1897,7 @@
       "database_type": "797+",
       "architecture": "not established",
       "checksum_supported": false,
-      "unsupported_reason": "797+: КС не реализована; точное семейство требует сверки по образу",
+      "unsupported_reason": "797+ checksum support was unavailable at the time of this audit. Verify the exact family against the image.",
       "functions": {
         "dk2": {
           "edits": 22,

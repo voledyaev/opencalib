@@ -1,22 +1,51 @@
-# Bosch 797. Все прямые вызовы выбора байта по старшему байту Q8
+# Bosch 797 — all direct calls selecting a byte by the high byte of Q8
 
-Полное 12-байтовое тело функции 0x23848 из B120EQ16 найдено ровно один раз в каждом из 42 заводских образов. В коде до 0xB0000 распознаны все 744 выровненных прямых CALLS на собственный вход. Перед каждым вызовом штатный участок загружает в r12/r13 заводской offset/page, затем читает слово Q8 из рабочей памяти в r14. Возврат в RL4 представляет единственный байт по адресу «начало значений + старший байт Q8». Сама функция не читает заголовок, данные оси или размер. Ось установлена через производителей того же RAM-слова.
+English · [Русский](ALL_HIGH_BYTE.ru.md)
 
-| Ось | Штатных CALLS | Различных массивов значений на своих SHA | Подготовка координаты |
+The complete 12-byte body of function 0x23848 from B120EQ16 occurs exactly once in each of 42
+factory images. Code below 0xB0000 contains 744 aligned direct CALLS to the respective entry
+points, all recognized. Before each call, stock code loads the factory offset/page into r12/r13
+and then reads a Q8 word from working memory into r14. RL4 returns the single byte at the start
+of the values plus the high byte of Q8. The function itself reads no header, axis data or size.
+Producers of the same RAM word identify the axis.
+
+| Axis | Native CALLS | Distinct value arrays per SHA, combined | Coordinate preparation |
 |---|---:|---:|---|
-| 16 точек u8 | 630 | 630 | Два участка в каждом образе загружают один и тот же исходный байт и одну ось, затем записывают Q8. |
-| 8 точек u8 | 114 | 84 | Один участок в каждом образе использует ещё и предыдущее значение того же слова Q8 как подсказку для поиска. |
-| **Всего** | **744** | **714** | У каждой группы в каждом образе свой RAM-адрес. |
+| 16 u8 points | 630 | 630 | Two sites per image load the same input byte and axis, then write Q8. |
+| 8 u8 points | 114 | 84 | One site per image also uses the previous value of the same Q8 word as a search hint. |
+| **Total** | **744** | **714** | Each group has its own RAM address in each image. |
 
-На каждом из 42 образов установлено 15 разных массивов на 16 значений и два массива на 8 значений. Некоторые восьмибайтовые массивы используются более чем одним вызовом. Оба значения длины относятся к достижимым байтам при установленной цепочке производителей. Полный список воспроизводит все [26 ранее проверенных кандидатов](HIGH_BYTE_INDEX.md) с их адресами значений, осей и обеих подготовок. Полные тела обоих типов осевого helper сверены с соответствующими эталонами B120EQ16.
+Each of the 42 images has 15 distinct arrays of 16 values and two arrays of 8. Some eight-byte
+arrays serve multiple calls. Both lengths refer to reachable bytes under the identified
+producer chain. The full list reproduces all [26 previously verified
+candidates](HIGH_BYTE_INDEX.md) with value and axis addresses and both preparation sites. The
+full bodies of both axis helper types match the respective B120EQ16 references.
 
-Например, в B120EQ16 ось по 0xB2184 содержит восемь узлов 20, 25, 38, 50, 75, 100, 125, 150. Производитель с вызовом по 0x4A190 и записью в 0xF4376 рассчитывает Q8. По 0x4926C вызывается исследуемая функция для массива 0xB210C..0xB2113. При входе 49 читается третий байт со значением 1; при 50 — четвёртый со значением 0. Дробная часть Q8 меняется между узлами. Чтение значения выбирает последнюю точку, которая не превышает вход, с прижатием к краям. Для шестнадцатиточечной оси того же образа заголовок находится по 0xB00B2; вызов 0x3696E читает массив 0xB0F27..0xB0F36.
+In B120EQ16, for example, the axis at 0xB2184 contains eight nodes 20, 25, 38, 50, 75, 100,
+125, 150. The producer calling at 0x4A190 and writing to 0xF4376 computes Q8. The call at
+0x4926C invokes the function under study for array 0xB210C..0xB2113. Input 49 reads the third
+byte with value 1. Input 50 reads the fourth with value 0. The Q8 fraction varies between
+nodes. The read selects the last point at or below the input, clamping at the ends. The
+sixteen-point axis header in the same image is at 0xB00B2. Call 0x3696E reads array
+0xB0F27..0xB0F36.
 
-## Нативная проверка
+## Native verification
 
-По собственному SHA исполняются штатные подготовки и вызовы обоих видов. Эмулятор сверяет все 16 бит записанной координаты с независимым расчётом, отслеживает фактическое чтение в калибровочном ROM (одно чтение шириной один байт по ожидаемому адресу) и проверяет возвращаемый RL4. Благодаря наблюдению адреса одинаковые соседние заводские значения не скрывают неправильный выбор элемента. Входной байт проходит все 256 значений. Для восьмиточечной оси функция сдвигает предыдущую координату вправо на 8 перед начальным поиском (в B120EQ16 по 0x22200). Проба задаёт по очереди каждый допустимый предыдущий старший байт 0..7 при ненулевой дробной части 0xA5. Произвольное предшествующее состояние вне оси в границу доказательства не входит.
+Both kinds of stock preparation and calls run on their respective SHA. The emulator checks all
+16 bits of the stored coordinate against an independent calculation, tracks the actual
+calibration ROM read (one byte at the expected address) and checks returned RL4. Tracking the
+address reveals incorrect selection even when adjacent factory values are identical. The input
+byte covers all 256 values. For the eight-point axis, the function shifts the previous
+coordinate right by 8 before the initial search (at 0x22200 in B120EQ16). The probe supplies
+each valid previous high byte 0..7 with nonzero fraction 0xA5. Arbitrary prior states outside
+the axis remain beyond the evidence.
 
-Всего выполнено 556 032 проверки чтения и возвращаемого байта: 322 560 при 16 узлах и 233 472 при 8 узлах. Для каждого из 26 прежних случаев совпадают площадка, начало значений, ось и адреса производителей. Проверка обычных площадок ограничена прямым CALLS и распознанными прямыми записями в RAM со страницей EXTP 0x3D. Межзадачное расписание и возможные косвенные записи в это слово не устанавливались. Физический смысл значений остаётся открытым. [Площадки, обе оси, источники, производители и результаты для каждого SHA](all_high_byte.json).
+The run made 556 032 checks of the read and returned byte, including 322 560 with 16 nodes and
+233 472 with 8. Each of the 26 earlier cases matched on site, value start, axis and producer
+addresses. Ordinary site verification is limited to direct CALLS and recognized direct RAM
+writes using EXTP page 0x3D. Scheduling between tasks and possible indirect writes to this word
+remain unknown. Physical meaning remains open. [Sites, both axes, sources, producers and
+results by SHA](all_high_byte.json).
 
 ```sh
 uv run --frozen python tools/verify_797_all_high_byte.py --headless PATH/TO/analyzeHeadless

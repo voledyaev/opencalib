@@ -1,57 +1,27 @@
-# М74 · опорные обороты по температуре охлаждающей жидкости
+# M74 · Reference engine speed from coolant temperature
 
-В 119 заводских файлах проверены 231 кривая и пути передачи их результатов.
-В 112 файлах код [выбирает одну из двух кривых](m74_rpm_selection.md) с общей осью. В семи найдена
-одна. Для I414DA01 привязки нет. Две кривые I444GI04 уже есть в его основном
-каталоге. Индекс остальных 118 файлов добавляет 229 кривых только для просмотра.
+English · [Русский](m74_reference_curves.ru.md)
 
-Кривая даёт одно из исходных значений для расчёта опорной частоты вращения.
-Дальше действуют поправки, сравнения и выбор источника. Значение в таблице
-само по себе не определяет обороты двигателя. Связь с конкретным режимом
-холостого хода и физический смысл флагов выбора не установлены.
+The analysis checked 231 curves and their result paths in 119 stock files. In 112 files the code [selects one of two curves](m74_rpm_selection.md) with a common axis. Seven files have a single curve. I414DA01 has no matching reference. Both I444GI04 curves already appear in its main catalog. The index for the remaining 118 files adds 229 view-only curves.
 
-## Что проверено
+Each curve supplies one starting value for calculating reference engine speed. Corrections, comparisons and source selection follow. The table value alone cannot determine engine speed. The specific idle mode and physical meaning of the selection flags remain unknown.
 
-1. По коду вентиляторов `derive_fan_channels` устанавливает переменную
-   температуры. У каждого вызова R13 получает тот же байт. Как в
-   [расчёте порогов](misfire_params.md#смещение-40), шкала равна °C + 40.
-   Обе кривые пары ссылаются на одни узлы, но между версиями шаг меняется.
-2. Непосредственный аргумент R12 даёт дескриптор с 16 узлами u8 и 16
-   значениями u16. Цель каждого CALLS совпадает всеми 124 байтами с телом
-   C165C4 из [I444GI04](i444gi04_idle_pair.md). В варианте с парой условные
-   переходы предшествуют двум вызовам. Вторая ветвь объединяется с первой
-   через R9. В одиночном варианте поправка прибавляется к R4.
-3. Проверены смещение локального слова, его запись и последующая загрузка
-   в R12. До неё не найдено второй прямой записи вида MOV [R0+#offset],Rw
-   в тот же слот. Это ограниченный поиск, он не исключает косвенной записи.
-4. Результат одной из ветвей сохраняется в RAM через R13 либо R14. В том
-   же участке программы это слово вычитается из измеренных оборотов без
-   изменения шкалы. Переменная измеренных оборотов установлена отдельно
-   по коду регулятора. В программе вычитание предшествует обновлению опоры.
+## Verified behavior
 
-## Контроль передачи значения
+1. `derive_fan_channels` identifies the temperature variable from fan control code. At each call R13 receives that same byte. As in the [threshold calculation](misfire_params.md#the-40-offset), the encoding is °C + 40. Both curves of a pair share the same nodes, but spacing varies between versions.
+2. The immediate R12 argument identifies a descriptor with 16 u8 nodes and 16 u16 values. Each CALLS target matches all 124 bytes of the C165C4 body from [I444GI04](i444gi04_idle_pair.md). In the paired variant conditional jumps precede the two calls. The second branch joins the first via R9. In the single-curve variant the correction is added to R4.
+3. Checks cover the local word offset, its write and subsequent reload into R12. Before the reload no second direct write of the form `MOV [R0+#offset],Rw` to that slot was found. This limited search leaves indirect writes possible.
+4. One branch stores its result in RAM via R13 or R14. In the same part of the program this word is subtracted from measured engine speed without rescaling. The governor code independently identifies the measured speed variable. In program order the subtraction precedes the reference update.
 
-Для Ghidra подготовлены отдельные фрагменты на каждый образ. Код перенесён
-без изменения относительных переходов. В R4 после каждого вызова независимо
-подаются 840 и 1300. Выполняется участок до записи в локальную переменную.
-Перед вторым участком регистры R1…R15 обнуляются. Содержимое локальной
-переменной сохраняется. Затем исполняется участок от повторной загрузки до
-записи опоры в RAM. В отдельной проверке инструкция вычитания получает
-измеренную частоту 1100 и сохранённую опору. Ожидаемые знаковые разности
-равны 260 и −200.
+## Checking value propagation
 
-Во всех 462 проверках оба контрольных значения дошли до RAM и дали обе
-ожидаемые разности. Внешние вызовы внутри фрагментов заменены возвратом
-нуля в R4. Исходные поправки и флаги обнулены. В этих проверках не
-исполняются сам интерполятор, промежуток между фрагментами и остальная
-программа. Это проверка передачи значения при заданных входах. Достижимость
-на автомобиле и поведение при других поправках не измерялись.
+Separate fragments were prepared for each image in Ghidra, preserving relative branches when relocating the code. The probe supplies 840 and 1300 independently in R4 after each call and executes the first fragment through the local store. Before the second fragment it clears R1…R15, preserving the local variable. It then executes the code from the reload through the RAM write of the reference. A separate check supplies measured speed 1100 and the stored reference to the subtraction instruction. Expected signed differences are 260 and −200.
 
-## Воспроизведение
+Across all 462 checks both control values reached RAM and yielded the expected differences. External calls inside the fragments returned a simulated zero in R4. Initial corrections and flags were cleared. These tests omit the interpolator, the gap between fragments and the rest of the program. They check propagation under supplied inputs. Reachability on a vehicle and behavior with other corrections remain unmeasured.
 
-Нужны локальная опись 120 файлов, Ghidra 12.1.4 и модуль C166. Команды
-запускаются в корне репозитория. Фрагменты содержат машинный код и должны
-оставаться во временном каталоге.
+## Reproduction
+
+Use the local 120-file inventory, Ghidra 12.1.4 and the C166 module. Run from the repository root. Fragments contain machine code and must stay in the temporary directory.
 
 ```sh
 work=$(mktemp -d)
@@ -61,6 +31,4 @@ uv run python tools/audit_m74_rpm_curves.py --fixtures "$work/cases.bin"
   -processor C166:LE:16:default -scriptPath tools/ghidra -postScript VerifyM74Reference.java
 ```
 
-Критерии проверки — 30 отрицательных контролей и `REFERENCE_CHECKS 462`.
-Сборщик `tools/build_m74_grids.py` сверяет общий SHA-256 фрагментов с тем же
-отпечатком. При смене раскладки потребуется повторная проверка.
+Expect 30 negative controls and `REFERENCE_CHECKS 462`. The builder `tools/build_m74_grids.py` checks the combined SHA-256 of the fragments against the same fingerprint. A layout change requires reverification.

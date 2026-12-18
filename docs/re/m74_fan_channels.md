@@ -1,8 +1,10 @@
-# Два температурных запроса и условная поправка на М74
+# Two temperature requests and a conditional correction on M74
 
-В каталоге `images/stock_public` проверены 120 заводских образов. У 119 опознаны два запроса по температуре одного и того же входа. Среди них все 51 доступное ПО с разметкой М74 и 68 ПО без неё. У предсерийного I414DA01 соответствие не найдено. Для ещё одного ID из разметки, L646AF06, в этом каталоге нет образа.
+English · [Русский](m74_fan_channels.ru.md)
 
-| Канал 1: выкл./вкл., °C | Канал 2: выкл./вкл., °C | Условная поправка, °C | Образов |
+The survey checked 120 stock images in `images/stock_public`. It identified two requests based on the same temperature input in 119 images, including all 51 available software versions with M74 layout definitions and 68 without them. No match was found in preproduction I414DA01. The directory lacks an image for one other ID in the layout definitions, L646AF06.
+
+| Channel 1 off/on, °C | Channel 2 off/on, °C | Conditional correction, °C | Images |
 |---|---|---:|---:|
 | 98 / 102 | 98 / 103 | 2 | 55 |
 | 98 / 102 | 98 / 105 | 2 | 22 |
@@ -13,18 +15,18 @@
 | 96 / 100 | 98 / 103 | 10 | 3 |
 | 95 / 99 | 95 / 100 | 2 | 1 |
 
-В 109 образах первый канал выбирает нулевую либо калиброванную поправку по биту режима, затем вычитает её из обоих сырых порогов с насыщением до нуля. Это относится ко всем 51 доступным размеченным образам. Например, I444GI04 содержит 98/102 °C первого и 99/104 °C второго канала. Когда бит режима первого канала установлен, его пороги составляют 96/100 °C. В файле можно увидеть калибровку и оба сценария. Текущее состояние бита в машине по файлу неизвестно.
+In 109 images the first channel selects zero or a calibrated correction according to a mode bit, then subtracts it from both raw thresholds with saturation at zero. This covers all 51 available images with layout definitions. For example, I444GI04 contains 98/102 °C for channel 1 and 99/104 °C for channel 2. Setting the first channel's mode bit changes its thresholds to 96/100 °C. The file reveals the calibration and both scenarios. The current bit state in the vehicle remains unknown.
 
-Для I455ADK2, I455AE07, I455AEK3, I455AEK4, I465AH06, I474GH05, I475DK00, I475MCK6, I475MCK7, I475MD02 прямое условное вычитание калибровки подтверждено только для включения первого канала. Для нижнего порога используется отдельно подготовленный операнд. У I474GH05, I475MCK6 и I475MCK7 калибровка равна 10 °C, у остальных семи — 2 °C. Пересчёт нижнего порога по единому числу для этих десяти не обоснован.
+For I455ADK2, I455AE07, I455AEK3, I455AEK4, I465AH06, I474GH05, I475DK00, I475MCK6, I475MCK7 and I475MD02, direct conditional subtraction of the calibration is confirmed only for switching channel 1 on. The lower threshold uses a separately prepared operand. The correction is 10 °C on I474GH05, I475MCK6 and I475MCK7 and 2 °C on the other seven. There is insufficient evidence to recalculate the lower threshold using the same correction for these ten images.
 
-## Критерии сопоставления
+## Matching criteria
 
-- Операнды калибровок разрешаются через DPP своего образа. Проверяется последовательность начальной настройки DPP0…2. У 118 прошивок пороги первого канала находятся в 0x80072/73, поправка в 0x806E0 и пороги второго канала в 0x806E2/E3. У I465XX01 все пять байтов смещены на два.
-- У первого канала проверяются загрузка поправки или нуля, насыщающее вычитание и регистры порогов. Две команды сравнения обращаются к одному входу через EXTP 0x380; ветвления задают установку при T ≥ верхнего и снятие при T ≤ нижнего. Проверяются изменяемые биты.
-- Для второго запроса независимо проверяются две загрузки того же температурного входа и прямые сравнения с двумя ROM-байтами, условные переходы и запись в собственный бит. В I444GI04 это последовательность по файловому 0x1D3D4, конечные проверки первого запроса — с 0x1D772. Порядок этих двух участков в ROM у разных версий отличается.
-- Привязка различает два логических запроса. Особенности проводки, второй мотор или вторая скорость, фактическое включение выхода, конкретное физическое условие активации поправки по каждому из 119 образов не проверялись. Пороговые сравнения могут иметь дополнительные разрешения и задержки. Разбор назначения на I444GI04 приведён в [описании кода](misfire_params.md).
+- Calibration operands are resolved through each image's DPP values. The initial DPP0…2 setup sequence is checked. In 118 images channel 1 thresholds are at 0x80072/73, the correction at 0x806E0 and channel 2 thresholds at 0x806E2/E3. In I465XX01 all five bytes are shifted by two.
+- For channel 1 the checks cover loading the correction or zero, saturating subtraction and threshold registers. Two comparison instructions access the same input via EXTP 0x380. Branches set the request when T ≥ the upper threshold and clear it when T ≤ the lower threshold. The modified bits are verified.
+- Independent checks for the second request cover two loads of the same temperature input, direct comparisons with two ROM bytes, conditional branches and a write to its own bit. In I444GI04 this sequence starts at file offset 0x1D3D4. The final checks for the first request start at 0x1D772. Their order in ROM varies by version.
+- The mapping distinguishes two logical requests. Wiring, whether a second motor or speed is involved, physical output activation and the exact physical condition enabling the correction were not checked for each of the 119 images. Additional enables and delays may apply to threshold comparisons. See the [I444GI04 code analysis](misfire_params.md) for the interpretation.
 
-`tools/audit_m74_fan_channels.py` печатает значения отдельно для каждого полного SHA. Функция `derive_fan_channels(im)` принимает `Img` из `tools/derive_misfire_params.py`, возвращает файловые адреса и границы проверки машинного кода. `corrects_off=False` означает, что общая поправка нижнего порога не подтверждена. Без однозначной привязки возвращается `None`.
+`tools/audit_m74_fan_channels.py` prints values separately for each full SHA. The function `derive_fan_channels(im)` accepts an `Img` from `tools/derive_misfire_params.py` and returns file addresses and the limits of machine code verification. `corrects_off=False` means that applying the same correction to the lower threshold remains unconfirmed. The function returns `None` when it cannot identify a unique mapping.
 
 ```sh
 uv run python tools/audit_m74_fan_channels.py

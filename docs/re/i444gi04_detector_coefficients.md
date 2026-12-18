@@ -1,36 +1,38 @@
-# I444GI04 · три матрицы в расчёте порогов детектора пропусков
+# I444GI04 · Three grids in the misfire detector threshold calculation
 
-| Ячейки | Назначение в коде | Заводские узлы | Где используется |
+English · [Русский](i444gi04_detector_coefficients.ru.md)
+
+| Cells | Role in code | Stock values | Use |
 |---|---|---:|---|
-| 0x86FD6 | Множитель порога детектора пропусков | 51 во всех 256 ячейках | Множитель /256 перед общим делением на два и записью порога E01898 |
-| 0x870D6 | Базовая величина для выбора множителя порога | 34…254 | Входит в порог переключения E01E40, по которому выбирается первая матрица либо постоянный множитель |
-| 0x87326 | Добавка к порогу четырёх сравнений детектора | 22…97 | Входит в формирование отдельного порога E02018 |
+| 0x86FD6 | Misfire detector threshold multiplier | 51 in all 256 cells | Factor divided by 256 before the common division by two and write to threshold E01898 |
+| 0x870D6 | Base value for threshold multiplier selection | 34…254 | Contributes to switching threshold E01E40, which selects the first grid or a constant multiplier |
+| 0x87326 | Addend in the threshold for four detector comparisons | 22…97 | Contributes to a separate threshold E02018 |
 
-У каждой карты один прямой вызов штатного беззнакового интерполятора C1642C: C23E4A, C23D76 и C23AB2 соответственно. В R13 подаётся рабочее слово E01D68, в R14 — обороты E01C34. Дескрипторы 0x82230, 0x8224C и 0x82214 указывают на одни оси: строки X 0x84752 (180…2700), столбцы Y 0x84730 (600…7500 об/мин). Оси — u16, ячейки — u8. Код использует X как расчётный вход, его физическая единица остаётся открытой. [Происхождение рабочего входа](i444gi04_four_grids.md#как-выбирается-карта).
+Each map has one direct call to the stock unsigned interpolator C1642C at C23E4A, C23D76 and C23AB2 respectively. R13 receives working word E01D68 and R14 receives engine speed E01C34. Descriptors 0x82230, 0x8224C and 0x82214 share the same axes, with X rows at 0x84752 (180…2700) and Y columns at 0x84730 (600…7500 rpm). Axes are u16 and cells are u8. X is a calculated input whose physical unit remains unknown. [Source of the working input](i444gi04_four_grids.md#map-selection).
 
-## Множитель 0x86FD6
+## Multiplier 0x86FD6
 
-В ветви C23E1C…C23E4E сравниваются старшие байты двух слов. Если старший байт обновлённого E01E40 меньше старшего байта E017E0, результат карты помещается в локальный байт [R0]. В остальных случаях этой ветви туда поступает 255. Ещё один путь по C23E16 подставляет калибровочный байт 0x805CE (сток 230). Выбранное значение также копируется в E016FA.
+The branch at C23E1C…C23E4E compares the high bytes of two words. If the high byte of the updated E01E40 is less than that of E017E0, local byte `[R0]` receives the map result. Otherwise this branch supplies 255. A separate path at C23E16 substitutes calibration byte 0x805CE (230 stock). The selected value is also copied to E016FA.
 
-Основное использование найдено по стеку. C241DC извлекает тот же локальный байт непосредственно перед освобождением шестибайтового кадра. C241E0…C24200 вычисляет беззнаковое произведение ранее рассчитанного слова E01D96 и выбранного байта M, записывает `floor(E01D96 × M / 256)` в E01EB0 и половину этого результата с округлением вниз в E01898. На ветви карты M = 51, её безразмерный коэффициент составляет 51/256; после него применяется общий сдвиг ещё на один разряд. Порог E01898 непосредственно участвует в сравнении с неравномерностью вращения. [Сравнение внутри детектора](i444gi04_misfire_grids.md#как-карта-0x87546-входит-в-порог-решения).
+Tracing the stack reveals the main use. C241DC retrieves the same local byte just before releasing the six-byte frame. C241E0…C24200 computes the unsigned product of the previously calculated E01D96 word and selected byte M. It writes `floor(E01D96 × M / 256)` to E01EB0 and half that result rounded down to E01898. On the map branch M = 51 gives a dimensionless factor of 51/256 before the common one-bit shift. Threshold E01898 is compared directly with rotational irregularity. [Comparison inside the detector](i444gi04_misfire_grids.md#how-map-0x87546-contributes-to-the-decision-threshold).
 
-## Величина выбора множителя 0x870D6
+## Multiplier selection value 0x870D6
 
-C23D76…C23D94 умножает результат T на байт K, ограничивает промежуточное значение и сдвигает вправо на 7. Получается `min(255, floor(T × K / 128))`. K выбирается между 128 и калибровочным байтом 0x81264; его сток тоже 128. Далее на рассматриваемой ветви идут две добавки с насыщением: выбираемая по режиму кривая оборотов либо ноль, затем кривая по температуре ОЖ E02114. Совокупный u8 переводится в слово сдвигом влево на 8. Другой режим может сформировать начальную величину из двух кривых вместо этой карты.
+C23D76…C23D94 multiplies result T by byte K, clamps the intermediate value and shifts right by 7 to produce `min(255, floor(T × K / 128))`. K is either 128 or calibration byte 0x81264, also 128 stock. Two saturating additions follow on this branch. The first adds a mode-selected engine speed curve or zero, the second a curve indexed by coolant temperature E02114. A left shift by 8 converts the combined u8 to a word. Another mode can derive the initial value from two curves in place of this map.
 
-Обновление E01E40 по C23DE0…C23E0E асимметрично. Цель выше прежнего слова немедленно записывается; в остальных случаях записывается прежнее слово за вычетом заводского шага 126 с нижней границей ноль. Даже равная цель попадает во вторую ветвь. В C23E2A…C23E4E старший байт результата участвует в выборе множителя 0x86FD6. В C293D8 встречается отдельное сравнение полных слов E017E0 и E01E40. Сдвиг на восемь устанавливает масштаб внутреннего сравнения, физическую единицу числа в ячейке код здесь не определяет.
+The update to E01E40 at C23DE0…C23E0E is asymmetric. A target above the previous word is written immediately. Otherwise the code subtracts the stock step of 126 from the previous word, clamps at zero and writes that value. Even equality takes the second branch. At C23E2A…C23E4E the high byte of the result contributes to selecting multiplier 0x86FD6. C293D8 separately compares the full E017E0 and E01E40 words. The eight-bit shift establishes the scale of the internal comparison. The physical unit of a cell remains unknown.
 
-## Добавка 0x87326
+## Addend 0x87326
 
-C23AB2…C23AD0 передаёт в локальный байт +1 выражение `min(255, floor(T × K / 128))`. Штатные варианты K — 128 и байт 0x81266, также 128. Есть ветвь, заполняющая этот же локальный байт по другой кривой. При выборе ветви C24022…C2403A рабочая сумма с ним насыщается до 255 и записывается в E01D98. Часть режимов берёт другой источник и обходит сложение.
+C23AB2…C23AD0 stores `min(255, floor(T × K / 128))` in local byte +1. Stock choices for K are 128 and byte 0x81266, also 128. Another branch fills the same byte from a different curve. On the C24022…C2403A path, the sum including this byte saturates at 255 and is written to E01D98. Some modes choose a different source and skip this addition.
 
-Далее к сумме прибавляется локальный байт +3 с насыщением. Результат переводится в слово сдвигом влево на 8 (E01BAA). Рабочее слово E021CA следует за этой целью: при снижении может пройти только установленный шаг. Половина обновлённого слова входит в сумму с другим расчётным членом, результат после проверки знака записывается в E02018 (C240A4…C240C2).
+The code then adds local byte +3 with saturation and shifts the result left by 8 to form word E01BAA. Working word E021CA tracks that target, with a limited step on decreases. Half the updated word is added to another calculated term. After a sign check the code writes the result to E02018 (C240A4…C240C2).
 
-Четыре отдельных участка сравнивают расширенный знаковый рабочий результат с беззнаковым E02018 по условию «достиг или превысил» (C27E80, C27F4C, C2800A, C280BC). Признаки этих сравнений попадают в биты 13, 14, 15 и 12 регистра R12 соответственно. Это даёт назначение порога в вычислении. Соответствие четырёх сравнений конкретным цилиндрам, физическая единица и окончательное диагностическое решение по одному этому слову не установлены.
+Four separate fragments compare an extended signed working result against unsigned E02018 using a greater-than-or-equal condition (C27E80, C27F4C, C2800A, C280BC). Their flags go to bits 13, 14, 15 and 12 of R12 respectively. This identifies the computational role of the threshold. The correspondence to specific cylinders, physical unit and final diagnostic decision based on this word alone remain unknown.
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта:
+Run from the project root.
 
 ```sh
 python3 tools/audit_i444gi04_detector_coefficients.py
@@ -38,4 +40,4 @@ project_dir=$(mktemp -d)
 "$GHIDRA_HOME/support/analyzeHeadless" "$project_dir" three -import images/I444GI04_stock.bin -readOnly -noanalysis -loader BinaryLoader -loader-baseAddr 0xC00000 -processor C166:LE:16:default -scriptPath tools/ghidra -postScript AuditI444DetectorGridPaths.java
 ```
 
-Проверки привязаны к SHA-256 `166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b`. Python сверяет дескрипторы, оси, адреса, штатные калибровочные байты и отпечатки 11 участков инструкций. Десять отрицательных контролей изменяют в памяти адреса, операнды, выбор ветви или калибровочный байт и проходят через ту же проверку структуры без стартовой проверки SHA. Проба для Ghidra 12.1.4 и модуля C166 независимо декодирует ключевые участки записи и потребления. Оба запуска работают офлайн с заводским образом.
+The checks require SHA-256 `166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b`. Python verifies descriptors, axes, addresses, stock calibration bytes and fingerprints of 11 instruction ranges. Ten negative controls modify addresses, operands, branch selection or a calibration byte in memory and run the same structural check without the initial SHA check. The Ghidra 12.1.4 probe with the C166 module independently decodes key writes and consumers. Both tests operate offline on the stock image.

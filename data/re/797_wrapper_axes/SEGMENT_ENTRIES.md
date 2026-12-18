@@ -1,45 +1,103 @@
-# 797. Вход в дальнюю обёртку s8/u8 из собственного сегмента
+# 797 — entry to the far s8/u8 wrapper from its own segment
 
-Для 42 заводских SHA проверены обычное продолжение предыдущей процедуры и выровненные байты 9C/AB в том же сегменте кода размером 64 КиБ. Найдены **32 дополнительных JMPI**. Они выбирают второй набор из восьми исполняемых слотов. Среди проверенных целей этих векторов входа в обёртку нет. Данные относятся к дальнему ABI. Отдельный ближний ABI с доказанным указателем на заводскую матрицу описан в соседнем исследовании.
+English · [Русский](SEGMENT_ENTRIES.ru.md)
 
-## Может ли код перейти на следующий адрес после предыдущей процедуры
+For 42 factory SHAs, the normal continuation of the preceding procedure and aligned 9C/AB bytes
+in the same 64 KiB code segment were checked. **32 additional JMPI instructions** select a
+second set of eight executable slots. None of the checked vector targets is the wrapper entry.
+These findings concern the far ABI. A separate study describes the near ABI with a confirmed
+factory matrix pointer.
 
-В каждом ROM обёртке предшествует 64-байтовая калибровочная процедура из 28 достижимых инструкций. Граф от её штатного пролога включает одну локальную развилку и три CALLS. Декодированы обе ветви, все три цели CALLS и все продолжения после возврата. Единственный выход из предыдущей процедуры — RETS за два байта до искомого входа. Декодер не задаёт ему линейного продолжения. У вложенных процедур 29, 32 и 68 инструкций; у них соответственно один, один и два возврата. В измеренном графе нет непроверенного косвенного перехода.
+## Can execution fall through from the preceding procedure?
 
-У B120EQ16 предыдущая процедура начинается по 0x23176, развилка по 0x231A2 имеет прямую цель 0x231A8. После последнего вложенного вызова код доходит до RETS по 0x231B4. Искомая обёртка начинается по 0x231B6. Достижимость самого предыдущего пролога из режима работы двигателя этим графом не проверялась. [Все графы по полному SHA](previous_grid.json)
+In each ROM a 64-byte calibration routine of 28 reachable instructions precedes the wrapper.
+The graph from its normal prologue contains one local branch and three CALLS. Both branches,
+all three CALLS targets and all return continuations were decoded. The only exit from the
+preceding routine is RETS two bytes before the target entry. The decoder gives it no
+fallthrough. The nested routines contain 29, 32 and 68 instructions with one, one and two
+returns respectively. The measured graph has no unchecked indirect jump.
 
-## Границы инструкций с байтами 9C и AB
+In B120EQ16 the preceding routine starts at 0x23176. The branch at 0x231A2 targets 0x231A8
+directly. After the last nested call the code reaches RETS at 0x231B4. The wrapper under study
+starts at 0x231B6. This graph leaves reachability of the preceding prologue from an engine
+operating mode untested. [All graphs by full SHA](previous_grid.json)
 
-Сначала учтены все 2968 выровненных позиций двух байтовых префиксов: 2393 с 9C и 575 с AB. Первый байт 9C в начале инструкции кодирует JMPI, AB — CALLI. Тот же байт во втором слове четырёхбайтовой инструкции может принадлежать её операнду. Отдельно прослежены три группы начальных адресов:
+## Instruction boundaries containing bytes 9C and AB
 
-* ранее измеренные калибровочные процедуры, их штатные вызовы и проверенные начала индексных переходов;
-* начала после инструкции возврата, куда указывает отдельно декодированный прямой вызов;
-* начала после возврата, полные адреса которых лежат в калибровочном ROM среди других адресов процедур. Требуются по меньшей мере два разных соседних адреса с аналогичной границей.
+The first count covered all 2968 aligned positions of the two byte prefixes, 2393 with 9C and
+575 with AB. As the first byte of an instruction, 9C encodes JMPI and AB encodes CALLI. In the
+second word of a four-byte instruction the same byte may be part of an operand. Three groups of
+start addresses were traced independently.
 
-Для каждого начала обходятся обычные продолжения, прямые переходы и вызовы, остающиеся в сегменте. Для ранее разобранных таблиц используются их доказанные рёбра. Неизвестному косвенному переходу цель не приписывается. Две последние группы дают структурные основания начать декодирование. Реальное исполнение всех таких входов на ЭБУ не наблюдалось.
+- Previously measured calibration routines, their stock calls and verified indexed branch
+  starts.
+- Starts after a return instruction targeted by a separately decoded direct call.
+- Starts after a return whose full addresses appear in calibration ROM among other routine
+  addresses. At least two distinct neighboring addresses with a similar boundary are required.
 
-| Итог основного обхода | 9C | AB |
+From each start, traversal follows normal continuations, direct jumps and calls remaining
+within the segment. Previously analyzed tables use established edges. Unknown indirect jumps
+receive no assumed target. The last two groups provide structural reasons to begin decoding.
+Actual execution of all such entries on the ECU remains unobserved.
+
+| Main traversal result | 9C | AB |
 | --- | ---: | ---: |
-| Ранее проверенный JMPI | 372 | 0 |
-| Дополнительный JMPI | 32 | 0 |
-| Второе слово инструкции на достигнутом пути | 1986 | 573 |
-| Позиция вне этих путей | 3 | 2 |
+| Previously checked JMPI | 372 | 0 |
+| Additional JMPI | 32 | 0 |
+| Second instruction word on a reached path | 1986 | 573 |
+| Position outside these paths | 3 | 2 |
 
-На B120EQ16 все 60 позиций классифицированы: девять известных JMPI и 51 второе слово. Например, 9C по 0x20380 является частью CALLS по 0x2037E на пути из 0x202FE. Полная ссылка на это начало находится в ROM по 0xBA0AE. Для всех 42 версий записаны позиция, байт, классификация, признак принадлежности прежнему вектору и свидетельства трёх групп. В свидетельстве указаны начальные адреса путей, достигших самой позиции или начала охватывающей инструкции. Значение −1 означает отсутствие пути из этой группы. [Реестр границ](segment_boundaries.json)
+In B120EQ16 all 60 positions were classified as nine known JMPI instructions and 51 second
+words. For example, 9C at 0x20380 belongs to CALLS at 0x2037E on the path from 0x202FE. A full
+reference to this start lies in ROM at 0xBA0AE. For all 42 versions, records include position,
+byte, classification, membership in an earlier vector and evidence from the three groups.
+Evidence records the start addresses of paths reaching either the position itself or the start
+of the enclosing instruction. Value −1 indicates no path from that group. [Boundary
+inventory](segment_boundaries.json)
 
-## Вторичные векторы
+## Secondary vectors
 
-На каждом из 16 ROM найдено по два дополнительных JMPI. При обычном выборе первичного слота R1 содержит его адрес. От общего продолжения к следующему ADD есть условный путь без изменения R1. На другом локальном пути управление может закончиться раньше. Проверены обе возможности декодирования управляющих инструкций. На пути к следующему JMPI к адресу первого слота прибавляется 0x54 либо 0x4A; полученный адрес указывает на соответствующий слот второго вектора. Шаг в обоих векторах восемь байтов.
+Each of 16 ROMs has two additional JMPI instructions. On normal primary slot selection R1 holds
+its address. A conditional path leads from the shared continuation to the next ADD without
+changing R1. Another local path may end earlier. Both control instruction decoding
+possibilities were checked. On the path to the next JMPI, 0x54 or 0x4A is added to the first
+slot address. The result points to the corresponding slot of the second vector. Both vectors
+have an eight-byte stride.
 
-Пример B13KSS02. Первая пара имеет начала наборов слотов 0x2921A и 0x2926E, вторичный JMPI по 0x2926C; во второй паре начала 0x29340 и 0x2938A, JMPI по 0x29388. Для каждого номера 0…7 нативно выполнены вычисление первого адреса и первый переход. С сохранённым R1 выполнены второе сложение и переход. Локальная связь между участками установлена по графу с контролем записей в R1. Выполнение пробы останавливается до инструкции выбранного вторичного слота. Для 32 вторичных переходов проверены **256 целей**; ни одна не совпадает с адресом исследуемой обёртки. Назначение условных флагов и режимы других подсистем не исследовались. [Нативная проверка](secondary_slots.json)
+In B13KSS02 the first pair has slot sets starting at 0x2921A and 0x2926E, with secondary JMPI
+at 0x2926C. The second pair starts at 0x29340 and 0x2938A with JMPI at 0x29388. For each number
+0…7 the first address calculation and jump ran natively. The second addition and jump ran with
+R1 preserved. A graph tracking writes to R1 established the local link between sections. The
+probe stops before the selected secondary slot instruction. Across 32 secondary jumps **256
+targets** were checked. None matches the wrapper address under study. Flag purposes and
+operating modes of other subsystems were outside scope. [Native
+verification](secondary_slots.json)
 
-## Остаток основного обхода
+## Positions remaining after the main traversal
 
-* **B126ES01 0x2686A и B126ER02 0x26876.** Обе позиции занимают второе слово CMPB на локальном пути от одинакового пролога после RETS (0x26858 и 0x26864 соответственно). До него предыдущее тело восстанавливает регистры и возвращается. Мотив с тем же порядком операций и короткими ветвями встречается по одному разу в каждом из 42 ROM. Ни один из 42 гомологичных прологов не достигается из трёх исходных групп корней. Свидетельство здесь ограничено последовательным локальным декодированием и межверсионным совпадением.
-* **22YC041S 0x28F6C.** На локальном пути от условной ветви 0x28F56 управление приходит к сравнению 0x28F66, затем к четырёхбайтовому JMPA по 0x28F6A. Спорное слово кодирует адрес перехода. То же окружение с перемещёнными операндами встречается четырежды в каждом из 42 ROM. Первые три таких блока достигнуты из первоначальных корней у всех 42 ROM. Для четвёртого, соответствующего спорному месту, это удалось в 16 версиях, например у B13KSS02 от 0x28604 до второго слова 0x28DA0. Путь из тех же групп до четвёртого блока самого 22YC041S не восстановлен.
-* **B133ER17 и 33XCO305, 0x20012.** В 42 из 42 ROM по 0x2000C и 0x20010 лежит пара 32-битных слов, дающая при XOR 0xFFFFFFFF. Байт AB попадает в старшую половину второго слова только у двух указанных версий. Сразу за парой, по 0x20014, во всех 42 ROM есть вход, на который указывает прямой CALLS. В двух указанных ROM не найдена прямая передача управления на 0x20012. Установлена структура взаимного дополнения; назначение чисел и невозможность любого косвенного входа в них остаются недоказанными.
+- **B126ES01 0x2686A and B126ER02 0x26876.** Both positions occupy the second word of CMPB on a
+  local path from an identical prologue after RETS (0x26858 and 0x26864 respectively). Before
+  that, the preceding body restores registers and returns. A pattern with the same operation
+  order and short branches occurs once in each of 42 ROMs. None of the 42 corresponding
+  prologues is reached from the three original root groups. Evidence here is limited to
+  sequential local decoding and a cross-version match.
+- **22YC041S 0x28F6C.** A local path from conditional branch 0x28F56 reaches comparison 0x28F66
+  and then the four-byte JMPA at 0x28F6A. The disputed word encodes the jump address. The same
+  context with relocated operands occurs four times in each of 42 ROMs. The original roots
+  reached the first three blocks in all 42 ROMs. For the fourth block corresponding to the
+  disputed location, this succeeded in 16 versions, for example from 0x28604 to second word
+  0x28DA0 in B13KSS02. No path from the same groups to the fourth block of 22YC041S itself was
+  recovered.
+- **B133ER17 and 33XCO305, 0x20012.** In 42 of 42 ROMs, 32-bit words at 0x2000C and 0x20010
+  yield 0xFFFFFFFF when XORed. Only in these two versions does byte AB lie in the high half of
+  the second word. Immediately after the pair at 0x20014 all 42 ROMs have an entry targeted by
+  a direct CALLS. Neither of the two ROMs showed a direct transfer to 0x20012. The
+  complementary structure is established. The numbers' purpose remains unknown and indirect
+  entry cannot be ruled out.
 
-[Сравнение с гомологичными участками и обычными локальными путями](residual_context.json) сохраняет адреса по каждому SHA. Обнаруженные границы и диапазон восьми слотов не являются доказательством отсутствия любого пути с иным состоянием регистров или альтернативной точкой входа.
+The [comparison with corresponding sections and normal local paths](residual_context.json)
+records addresses by SHA. The identified boundaries and eight-slot range leave open other paths
+with different register states or alternative entries.
 
 ```sh
 uv run python tools/verify_797_previous_grid.py --headless PATH/TO/analyzeHeadless --jobs 3

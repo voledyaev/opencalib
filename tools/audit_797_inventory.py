@@ -10,6 +10,8 @@ from pathlib import Path
 
 from opencalib import markup
 
+REASONS = json.loads(Path(__file__).with_name('report_text.json').read_text(encoding='utf-8'))['diagnostics']
+
 
 def audit(folder):
     entries = {sw: entry for sw, entry in markup.load().items() if entry.get('type') == '797+'}
@@ -45,9 +47,10 @@ def audit(folder):
                                'maximum_address': max(addresses) if addresses else None,
                                'structural_problems': problems, 'stock_bytes_verified': False,
                                'functional_effect_verified': False}
+        reason = entry.get('unsupported')
         reports.append({'software': sw, 'database_type': entry['type'],
                         'architecture': 'not established', 'checksum_supported': bool(entry.get('checksum_profile')),
-                        'unsupported_reason': entry.get('unsupported'),
+                        'unsupported_reason': REASONS.get(reason, reason),
                         'functions': functions, 'candidate_images': candidates[sw]})
     return {'scope': 'preserved markup and local identifier search; no disassembly/ECU validation',
             'files_scanned': checked, 'versions': len(reports), 'entries': reports}

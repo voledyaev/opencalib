@@ -1,28 +1,27 @@
-# М73 Bosch. Знак разности и порядок ячеек
+# M73 Bosch — difference sign and cell order
 
-В 30 заводских образах проверены 732 таблицы: по одному дескриптору каждой
-встретившейся размерности в каждом образе. В совокупности это 27 размерностей
-и 8263 вызова интерполяторов. Образ выбирается по полному SHA-256; варианты
-с одинаковым ID проходят проверку раздельно. В [controls.json](controls.json)
-сохранены адреса фактических вызовов, индексы, дескрипторы, адреса массивов,
-размерности, число пройденных проверок и отпечатки декодера и скриптов.
+English · [Русский](REPORT.ru.md)
 
-Штатный инициализатор устанавливает базу таблицы указателей. В памяти
-эмулятора проба подставляет слова в массив значений и упакованные индексы
-в кэш осей. Затем исполняются штатная загрузка номера таблицы, диспетчер и
-интерполятор. Управление на CALLS/RETS передаётся программным стеком
-возвратов. В эту проверку не входит вычисление кэша из физических сигналов.
+Checks covered 732 tables in 30 factory images, one descriptor for every shape found per image.
+Together these comprise 27 shapes and 8263 interpolator calls. Image selection uses the full
+SHA-256. Variants sharing an ID are checked separately. [controls.json](controls.json) records
+actual call addresses, indices, descriptors, array addresses, shapes, passed check counts and
+decoder and script fingerprints.
 
-В каждом опыте проверены четыре узла, включая последний и асимметричную
-пару. Контрольные слова в массиве различаются, даже если исходная таблица
-постоянна. Для двумерных таблиц ячейка native X,Y читается из массива
-16-битных слов с индексом `Y * nX + X`. В редакторе строке соответствует
-native Y, а столбцу native X. Для native 16×8 это 8 строк по 16 ячеек.
+The native initializer sets the pointer table base. In emulator memory, the probe substitutes
+words in the values array and packed indices in the axis cache. The native table number load,
+dispatcher and interpolator then run. A software return stack transfers control at CALLS/RETS.
+Computing the cache from physical signals lies outside this check.
 
-Следующие значения проверяются отдельно вдоль каждой оси. Доля задаётся
-в единицах 1/256; остальные столбцы содержат шестнадцатеричные слова.
+Each trial checks four nodes including the last and an asymmetric pair. Control words in the
+array differ even when the original table is constant. In two dimensions the native X,Y cell is
+read from a 16-bit word array at index `Y * nX + X`. In the editor, native Y maps to rows and
+native X to columns. Native 16×8 therefore displays 8 rows of 16 cells.
 
-| Левое слово | Правое слово | Доля | Результат |
+The following values are checked separately along each axis. Fractions are in units of 1/256.
+The other columns contain hexadecimal words.
+
+| Left word | Right word | Fraction | Result |
 |---:|---:|---:|---:|
 | 7FF0 | 8010 | 128 | 8000 |
 | FFF0 | 0010 | 128 | 0000 |
@@ -30,12 +29,11 @@ native Y, а столбцу native X. Для native 16×8 это 8 строк п
 | 8000 | 0000 | 128 | 4000 |
 | 1000 | 0FFF | 1 | 0FFF |
 
-Результаты соответствуют прибавлению к левому слову знаковой 16-битной
-разности, умноженной на долю и сдвинутой арифметически вправо на 8 бит.
-Для разности `0x8000` направление пары особенно важно. Убывание на единицу
-при доле 1 даёт округление вниз. Значения ячеек в редакторе показываются
-как исходные 16-битные слова. Физический знак и единица измерения самого
-параметра по такой арифметике не определяются.
+The results match adding to the left word a signed 16-bit difference multiplied by the fraction
+and arithmetically shifted right by 8 bits. Pair direction is especially important for
+difference `0x8000`. A decrease of one at fraction 1 rounds down. The editor displays the
+original 16-bit cell words. This arithmetic alone cannot identify the physical sign or unit of
+the parameter.
 
 ```sh
 uv run python tools/verify_m73_bosch_word_order.py --headless PATH/TO/analyzeHeadless --out data/re/m73_bosch_word_order/controls.json

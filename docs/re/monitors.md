@@ -1,304 +1,190 @@
-# Мониторы диагностики М74: раскладка из кода и проверка разметки
+# M74 diagnostic monitors · deriving the layout from code and checking definitions
 
-Маска мониторов, таблицы кодов DTC, таблицы свойств классов выведены из
-машинного кода каждой прошивки, без разметки. На этой раскладке проверены
-все адреса разметки, попадающие в маску.
+English · [Русский](monitors.ru.md)
 
-Воспроизводится одной командой (`-v` — полный список мониторов по образам):
+The monitor mask, DTC tables and class property tables were derived from each firmware's machine code independently of the definitions. Every defined address inside the mask was checked against that layout.
+
+Run this command to reproduce the analysis. Add `-v` to list all monitors per image.
 
 ```
 python3 -I tools/derive_monitors.py images/stock_public
 ```
 
-Результат по образам — `data/re/monitors_layout.csv`.
+See `data/re/monitors_layout.csv` for per-image results.
 
-## Что делает ЭБУ
+## ECU behavior
 
-Разобрано на `I444GI04` (листинги — `tools/ghidra/FuncDump.java` на
-`0xc32918 0xc31b9e 0xc31c10 0xc325cc 0xc327ea 0xc31d86 0xc30396`).
+The reference is `I444GI04`. Generate listings with `tools/ghidra/FuncDump.java` at `0xc32918 0xc31b9e 0xc31c10 0xc325cc 0xc327ea 0xc31d86 0xc30396`.
 
-### Диспетчер — маска и число мониторов
+### Dispatcher, mask and monitor count
 
-ПОДТВЕРЖДЕНО: `FUN_c32918` (вызов из `FUN_c07d50`) — два цикла по счётчику
-RAM `0xA5E4` / `0xADA5`:
+**Confirmed.** `FUN_c32918`, called from `FUN_c07d50`, runs two loops with RAM counters `0xA5E4` / `0xADA5`.
 
 ```
 c32942  movbz r12,0x25e4            ; c2 fc e4 25
-c32946  movb  RL1,[r12+#0x94ef]     ; f4 2c ef 94   маска, DPP2 -> 0x894EF
-c3294a  jmpr  cc_EQ,0xc329cc        ; 2d 40         ноль -> мимо обработки
+c32946  movb  RL1,[r12+#0x94ef]     ; f4 2c ef 94   mask, DPP2 -> 0x894EF
+c3294a  jmpr  cc_EQ,0xc329cc        ; 2d 40         zero -> skip processing
 ...
 c329cc  extp 0x2,#0x2 ; subb 0x25e4,ONES ; movbz r8,0x25e4
 c329d8  cmp  r8,#0x50 ; jmpr cc_SLE  ; idx = 0..80
 ```
 
-Внутри цикла сравниваются слово состояния монитора `0xE03000+2*idx`
-(текущее, r8) и его копия `0xAD00+2*idx` (прошлое, r9). Фронт бита 0
-вызывает `FUN_c32030` (неисправность появилась), спад — `FUN_c325cc`
-(ушла), бит 1 — `FUN_c327ea`. Второй цикл ту же маску проверяет перед
-обработкой битов 8–11. **Мониторов в цикле 81 (0…80), а не 82**: таблицы
-кодов на одну запись длиннее, индекс 81 диспетчер не обходит. Счётчик
-`0xA5E4`, конец цикла `cmp r8,#0x50` — у всех версий с N=81.
+Each iteration compares current monitor status `0xE03000+2*idx` (r8) with the previous copy `0xAD00+2*idx` (r9). A rising edge of bit 0 calls `FUN_c32030` (fault appeared), a falling edge calls `FUN_c325cc` (fault cleared), and bit 1 calls `FUN_c327ea`. The second loop checks the same mask before processing bits 8–11. **The dispatcher processes 81 monitors (0…80).** Code tables have 82 entries, with index 81 outside the loop. All N=81 versions use counter `0xA5E4` and terminate with `cmp r8,#0x50`.
 
-**Ноль в маске гасит обработку неисправности, а не сам тест.** Код
-проверки пишет слово состояния независимо от маски: проверка КС
-`FUN_c03f6a` ставит бит в `0xE03000+2*49` всегда. ПОДТВЕРЖДЕНО:
-`FUN_c31c10` и `FUN_c31d86` (их вызывает тот же диспетчер) читают класс
-из маски и для класса 0 по таблицам классов не доходят до подтверждения
-неисправности и записи кода (см. ниже). Значит, «ноль» = нет счётчиков
-подтверждения, нет кода, нет лампы; сам тест продолжает работать.
+**A zero mask suppresses fault handling while the test continues.** Checks write status independently of the mask. The checksum routine `FUN_c03f6a` always sets the bit in `0xE03000+2*49`. Code confirms that `FUN_c31c10` and `FUN_c31d86`, called by the same dispatcher, read the mask class. For class 0 the class tables prevent confirmation and code storage. There are no confirmation counters, code or lamp for this case.
 
-### Трансляция индекс → код и селектор
+### Index-to-code translation and selector
 
-ПОДТВЕРЖДЕНО: `FUN_c31b9e` (вызовы из `FUN_c3147e`, `FUN_c31d86`):
+`FUN_c31b9e` is confirmed through calls from `FUN_c3147e` and `FUN_c31d86`.
 
 ```
 c31b9e  mov   r1,r12 ; movbz r12,RL1
-c31ba2  extp  0x2,#1 ; movb RL2,[r12+#0x296b]   селектор, RAM 0xA96B+idx
-c31baa  jnb   r2.0 -> ... mov r4,[r13+#0x9572]  бит 0 -> таблица 0x89572
-c31bb8  jnb   r2.1 -> ... mov r4,[r13+#0x9616]  бит 1 -> 0x89616
-c31bc6  jnb   r2.2 -> ... mov r4,[r13+#0x96ba]  бит 2 -> 0x896BA
-c31bd4                 mov r4,[r13+#0x975e]     иначе  -> 0x8975E
+c31ba2  extp  0x2,#1 ; movb RL2,[r12+#0x296b]   selector, RAM 0xA96B+idx
+c31baa  jnb   r2.0 -> ... mov r4,[r13+#0x9572]  bit 0 -> table 0x89572
+c31bb8  jnb   r2.1 -> ... mov r4,[r13+#0x9616]  bit 1 -> 0x89616
+c31bc6  jnb   r2.2 -> ... mov r4,[r13+#0x96ba]  bit 2 -> 0x896BA
+c31bd4                 mov r4,[r13+#0x975e]     else  -> 0x8975E
 ```
 
-Селектор — байт на монитор в RAM: по нему монитор выбирает, какой из
-кодов своей группы выдать (обрыв / КЗ на массу / на плюс и т. п.).
-Статически выбор не определяется; в отчёте у монитора перечисляется весь
-набор кодов из четырёх таблиц. Кто пишет `0xA96B+idx` — НЕ УСТАНОВЛЕНО
-(для разметки не нужно).
+One RAM selector byte per monitor chooses the code within a group, such as open circuit, short to ground or short to supply. Static analysis cannot establish the runtime selection. The report lists all codes from the four tables for each monitor. The writer of `0xA96B+idx` is unknown and unnecessary for the definitions.
 
-В `FUN_c31d86` код из трансляции при подтверждении неисправности
-кладётся в `0xE02438` (если там ноль), номер монитора — в `0xE023E3`:
-это «первый подтверждённый код». ПОДТВЕРЖДЕНО листингом `c31e02–c31e28`.
+On confirmation, `FUN_c31d86` writes the translated code to `0xE02438` if that location is zero and the monitor index to `0xE023E3`. Listing `c31e02–c31e28` confirms this first confirmed code record.
 
-### Классы: восемь таблиц по 22 байта
+### Eight class tables of 22 bytes each
 
-Байт маски — номер класса, индекс в восемь таблиц по 22 байта. У
-`I444GI04` они на странице `0x31C` (файл `0x70012`, шаг `0x16`):
-семь читаются как `extp 0x31c,#1 ; movb Rb,[Rw+#off]` (`off` = `0x28`,
-`0x3E`, `0x54`, `0x6A`, `0x80`, `0x96`, `0xAC`), восьмая (`+0x12`) —
-через базу в регистре (`mov r14,#0x12 ; add r14,r12 ; extp r15` в
-`c31e30`). `docs/I444GI04.md` §4 перечисляет пять из них; таблицы `+0x12`,
-`+0x6A`, `+0x80` там не указаны.
+A mask byte is the class index into eight 22-byte tables. On `I444GI04` these occupy page `0x31C` at file offset `0x70012` with stride `0x16`. Seven use `extp 0x31c,#1 ; movb Rb,[Rw+#off]` with `off` equal to `0x28`, `0x3E`, `0x54`, `0x6A`, `0x80`, `0x96` or `0xAC`. The eighth (`+0x12`) uses a register base (`mov r14,#0x12 ; add r14,r12 ; extp r15` in `c31e30`). Section 4 of `docs/I444GI04.md` lists five, omitting `+0x12`, `+0x6A` and `+0x80`.
 
-ИЗМЕРЕНО: **во всех 119 разобранных образах восемь таблиц побайтно
-одинаковы** — и у поздних версий (страница `0x31C`), и у ранних, где те
-же таблицы лежат в калибровках (`0x8952E`, обращения `movb …,[Rw+#0x9544]`
-… `#0x95C8` и `mov r14,#0x952E`). Значения для используемых классов:
+**Measured. All eight tables are byte-identical across 119 analyzed images.** Later versions use page `0x31C`. Early versions store the same tables among calibrations at `0x8952E`, with reads `movb …,[Rw+#0x9544]` through `#0x95C8` and `mov r14,#0x952E`.
 
-| смещение (стр. 0x31C) | кл. 0 | кл. 3 | кл. 4 | кл. 5 | Что делает код с этим значением |
+| Offset (page 0x31C) | Class 0 | Class 3 | Class 4 | Class 5 | Use |
 |---|---|---|---|---|---|
-| `+0x12` | 2 | 1 | 1 | 2 | 1 или 3 → при подтверждении ставится бит 3 в `0xA7D1+idx`, иначе снимается (`c31e30–c31e82`) |
-| `+0x28` | 0 | 2 | 1 | 2 | режим счётчика подтверждения `0xAF2C+idx`: 2 — счёт по событиям внутри цикла (`FUN_c325cc`, `FUN_c327ea`, `FUN_c31c10`), 1 — по ездовым циклам в `FUN_c31d86`, при обнулении — подтверждение (биты 0,1 в `0xA7D1`, запись кода); 0 — ни то ни другое |
-| `+0x3E` | 255 | 3 | 5 | 3 | начальное значение / предел счётчика `0xAF2C+idx` |
-| `+0x54` | 1 | 2 | 2 | 2 | режим счётчика `0xA540+idx` (2 — по событиям, 1 — по циклам); при обнулении снимается бит 3 `0xA7D1`, `0xAF2C` перезаряжается |
-| `+0x6A` | 12 | 3 | 3 | 3 | значение `0xA540+idx` при подтверждении |
-| `+0x80` | 0 | 1 | 1 | 1 | читается в `0xC3247A` — НЕ УСТАНОВЛЕНО |
-| `+0x96` | 2 | 3 | 3 | 3 | режим счётчика самостирания `0xA875+idx` (2/3 — зарядка из `+0xAC` при уходе неисправности; 2 — счёт и стирание `FUN_c31510` в `FUN_c31c10`; 1 — то же в `FUN_c31d86`) |
-| `+0xAC` | 2 | 40 | 40 | 40 | значение счётчика самостирания |
+| `+0x12` | 2 | 1 | 1 | 2 | On confirmation 1 or 3 sets bit 3 of `0xA7D1+idx`. Other values clear it (`c31e30–c31e82`) |
+| `+0x28` | 0 | 2 | 1 | 2 | Confirmation counter `0xAF2C+idx` mode. 2 counts events within the cycle (`FUN_c325cc`, `FUN_c327ea`, `FUN_c31c10`). 1 counts driving cycles in `FUN_c31d86`. Zero count confirms the fault (bits 0 and 1 in `0xA7D1`, code stored). Mode 0 does neither |
+| `+0x3E` | 255 | 3 | 5 | 3 | Initial value or limit of `0xAF2C+idx` |
+| `+0x54` | 1 | 2 | 2 | 2 | Mode of `0xA540+idx` (2 by event, 1 by cycle). Reaching zero clears bit 3 of `0xA7D1` and reloads `0xAF2C` |
+| `+0x6A` | 12 | 3 | 3 | 3 | `0xA540+idx` on confirmation |
+| `+0x80` | 0 | 1 | 1 | 1 | Read at `0xC3247A`. Purpose unknown |
+| `+0x96` | 2 | 3 | 3 | 3 | Auto-clear counter `0xA875+idx` mode. 2/3 load from `+0xAC` when a fault disappears. 2 counts and clears via `FUN_c31510` in `FUN_c31c10`. 1 does the same in `FUN_c31d86` |
+| `+0xAC` | 2 | 40 | 40 | 40 | Auto-clear counter value |
 
-Выводы:
+- **Confirmed.** Classes 3 and 4 differ in `+0x28` and `+0x3E`. Class 3 takes 3 events to confirm and class 4 takes 5 driving cycles. Class 5 differs from 3 only in `+0x12`.
+- **Strong hypothesis.** Bit 3 of `0xA7D1+idx` requests the check-engine lamp. `FUN_c30396` scans all 81 monitors. If any has bit 3 or 4 set, it sets `0xFDB2.3–5` and `0xFF10.6`. This resembles lamp control. It would mean **class 5 leaves the lamp off**. The class 5 codes in `I444GI04` fit this interpretation. P1602 (supply), P0627–29 (fuel pump), P1640 (EEPROM), P0615–17 (starter relay), P1570 (immobilizer) and P0522/23 (oil pressure) are unrelated to emissions.
+- **Measured.** Classes 1, 2 and 6–21 exist in the tables but never appear in the 119 masks. Only 0, 3, 4 and 5 occur.
 
-- ПОДТВЕРЖДЕНО: класс 3 отличается от 4 таблицами `+0x28` и `+0x3E`
-  (подтверждение: класс 3 — 3 события, класс 4 — 5 ездовых циклов);
-  класс 5 отличается от 3 только таблицей `+0x12`.
-- ГИПОТЕЗА (сильная): бит 3 `0xA7D1+idx` — запрос лампы «Check Engine».
-  `FUN_c30396` обходит все 81 монитор, при бите 3 (или 4) у любого ставит
-  биты `0xFDB2.3–5` и `0xFF10.6` — это похоже на управление лампой. Тогда
-  **класс 5 не зажигает лампу**. С этим согласуются коды класса 5 у
-  `I444GI04`: P1602 (питание), P0627–29 (бензонасос), P1640 (EEPROM),
-  P0615–17 (реле стартера), P1570 (иммобилайзер), P0522/23 (давление
-  масла) — коды, не связанные с токсичностью.
-- Классы 1, 2 и 6–21 в таблицах есть, в масках 119 образов не стоят ни
-  разу: ИЗМЕРЕНО, значения маски только 0, 3, 4, 5.
+Restore the original class from the stock file for that version. Neighboring entries can mislead. Even the same monitor (idx 32, P0130–34) has class 3 in 60 versions and class 4 in 59.
 
-Отсюда же правило для обратного включения: исходный класс брать из стока
-версии, а не «как у соседей» — он различается по версиям у одного и того
-же монитора (idx 32, P0130–34: класс 3 у 60 версий, 4 у 59).
+## Layouts by version
 
-## Раскладка по версиям
+`tools/derive_monitors.py` identifies these structures in every image.
 
-`tools/derive_monitors.py` для каждого образа находит:
+1. **Mask.** Dispatcher pattern `C2 FC cc cc F4 2C mm mm 2D` (movbz r12,[counter], movb RL1,[r12+#mask], jmpr cc_EQ) occurs exactly twice per version, once per loop with identical mask. Translate the 16-bit address using the working DPP derived from initialization (`verify_checksum.dpp_layout`).
+2. **Count.** The first loop ends with `25 8F cc cc` (subb [counter],ONES), followed by `C2 Fn cc cc 46 Fn NN 00 BD` on later versions (movbz, cmp Rw,#N, jmpr cc_SLE) or `F3 Fn cc cc 47 Fn NN 00 FD` on early versions (movb, cmpb RL,#N, jmpr cc_ULE). The count is N+1.
+3. **Four code tables and selector.** Match the entire translation routine using `RE_TRANS`. All versions use identical registers and exactly one match per image.
+4. **Class tables.** Locate the page referenced with all seven offsets, or seven addresses at stride `0x16` near the mask on early versions. The eighth starts `0x16` earlier.
 
-1. **Маску** — по диспетчеру: `C2 FC cc cc F4 2C mm mm 2D` (movbz r12,
-   [счётчик]; movb RL1,[r12+#маска]; jmpr cc_EQ). У каждой версии таких
-   мест ровно два (оба цикла диспетчера) с одной и той же маской.
-   16-битный адрес переводится в файл по рабочей DPP, выведенной из кода
-   инициализации (`verify_checksum.dpp_layout`).
-2. **Число мониторов** — по концу первого цикла: `25 8F cc cc` (subb
-   [счётчик],ONES), затем либо `C2 Fn cc cc 46 Fn NN 00 BD` (поздние:
-   movbz; cmp Rw,#N; jmpr cc_SLE), либо `F3 Fn cc cc 47 Fn NN 00 FD`
-   (ранние: movb; cmpb RL,#N; jmpr cc_ULE). Мониторов N+1.
-3. **Четыре таблицы кодов и селектор** — по функции трансляции (шаблон
-   полностью, см. `RE_TRANS` в скрипте). Регистры у всех версий одни и те
-   же, шаблон находится ровно один раз в каждом образе.
-4. **Таблицы классов** — страница, на которую есть обращения со всеми
-   семью смещениями, или (ранние версии) семь адресов с шагом `0x16`
-   рядом с маской; восьмая — на `0x16` раньше.
-
-| Маска | N | Таблицы кодов | Шаг | Таблицы классов | Образов | Из них в разметке |
+| Mask | N | Code tables | Stride | Class tables | Images | With definitions |
 |---|---|---|---|---|---|---|
-| `0x894EF` | 81 | `0x89572` `0x89616` `0x896BA` `0x8975E` | `0xA4` | `0x70012` | 65 | 28 (+ `L464AF06`, см. ниже) |
+| `0x894EF` | 81 | `0x89572` `0x89616` `0x896BA` `0x8975E` | `0xA4` | `0x70012` | 65 | 28 (+ `L464AF06`, see below) |
 | `0x89539` | 81 | `0x89590` `0x89634` `0x896D8` `0x8977C` | `0xA4` | `0x70012` | 29 | 1 |
 | `0x894EF` | 62 | `0x8960A` `0x89688` `0x89706` `0x89784` | `0x7E` | `0x8952E` | 22 | 20 |
 | `0x894EF` | 81 | `0x89546` `0x895EA` `0x8968E` `0x89732` | `0xA4` | `0x70012` | 2 | 2 |
 | **`0x8135C`** | 81 | `0x89520` `0x895C4` `0x89668` `0x8970C` | `0xA4` | `0x70012` | 1 (`I464GJ06_NFR`) | 0 |
 
-Охват: **119 из 120**. Не разобран `I414DA01` (досерийная, аппаратно
-другая): ни диспетчера, ни функции трансляции в этом виде в ней нет —
-НЕ УСТАНОВЛЕНО.
+Coverage is **119 of 120**. Preproduction `I414DA01` has different hardware. Neither the dispatcher nor translation routine occurs in this form. Its layout is unknown.
 
-Семейство с N=62: `I414D*`, `I444C*` (кроме `I444CI07`), `I444GF01`,
+Family with N=62 includes `I414D*`, `I444C*` (except `I444CI07`), `I444GF01`,
 `I444GG02`, `I484DD01`, `I484DE0x`, `I484DG01`, `I484DH01`, `I484GF0x`,
-`I484GG03`. Семейство `0x89539`: `I455A*`, `I465AG*`, `I465AH06`,
+`I484GG03`. Family `0x89539`: `I455A*`, `I465AG*`, `I465AH06`,
 `I465XX01`, `I474*`, `I475*`. `0x89546`: `I484AC05`, `I484AD06`.
 
-У `I464GJ06_NFR` маска лежит в окне DPP1 (16-битный `0x535C` → файл
-`0x8135C`), а по адресу `0x894EF` в этом образе — другие данные.
+On `I464GJ06_NFR` the mask is in DPP1 (16-bit `0x535C` → file `0x8135C`). Offset `0x894EF` holds unrelated data.
 
-### Проверка независимым путём: P0601
+### Independent check using P0601
 
-Номер монитора P0601 берётся из кода проверки КС (запись результата
-`or [0x3000+2*idx],Rn` под `extp 0x380` в той же процедуре, что
-`tools/verify_checksum.py`), а код 0x0601 ищется в выведенных таблицах.
+Read the P0601 monitor index from the checksum result store (`or [0x3000+2*idx],Rn` under `extp 0x380` in the routine identified by `tools/verify_checksum.py`), then look for 0x0601 in the derived tables.
 
-ИЗМЕРЕНО: **на 119 из 119 код 0x0601 стоит ровно на индексе 49, и этот же
-индекс пишет проверка КС.** Раскладка таблиц верна во всех пяти
-семействах.
+**Measured. In 119 of 119 images, 0x0601 occurs exactly at index 49 and the checksum check writes that index.** The layouts agree across all five families.
 
-### P0601 выключен в маске — 15 версий
+### P0601 disabled in 15 versions
 
-ПОДТВЕРЖДЕНО (байт маски на idx 49 = 0, маска выведена из кода):
+Confirmed from a zero byte at index 49 in the code-derived mask.
 
-- все 10 версий из `docs/CHECKSUM.md`: `I464AC03`, `I464SG03`,
-  `I464SG04`, `I464SN02_NFR`, `I465AH01`, `I465GH01`, `I465XX01`,
-  `I474GG05`, `I484GW18`, `L464AF06`;
-- **ещё 4, у которых поле КС при этом верное**: `I444GV13`, `I455AEK3`,
-  `I455GDT4`, `I475MA02` — `verify_checksum.py` их не помечает, потому что
-  ищет причину только при расхождении поля;
-- **`I464GJ06_NFR`** — в `docs/CHECKSUM.md` числится «не объяснено» (поле
-  `3D34`, расчёт `1609`). Причина та же: P0601 выключен. Его не видел
-  `verify_checksum.p0601_monitor`: функция принимает маску только в окне
-  `0x88000–0x8C000`, а у этой версии маска в `0x8135C`. Остаются
-  необъяснёнными `I465AI01` и `I484DH01` — у них P0601 включён (класс 4).
+- All 10 versions originally listed in `docs/CHECKSUM.md`, namely `I464AC03`, `I464SG03`, `I464SG04`, `I464SN02_NFR`, `I465AH01`, `I465GH01`, `I465XX01`, `I474GG05`, `I484GW18` and `L464AF06`.
+- **4 more with a matching checksum field**, namely `I444GV13`, `I455AEK3`, `I455GDT4` and `I475MA02`. `verify_checksum.py` only seeks a cause for mismatches.
+- **`I464GJ06_NFR`** was originally unexplained in `docs/CHECKSUM.md` (field `3D34`, calculated `1609`). P0601 is also disabled here. The original `verify_checksum.p0601_monitor` only accepted `0x88000–0x8C000` and missed the mask at `0x8135C`. `I465AI01` and `I484DH01` remain unexplained with P0601 enabled (class 4).
 
-## Разметка против кода
+## Definitions compared with code
 
-Разметка есть у 51 образа; ещё один — `L646AF06` в `data/markup.json` —
-**это `L464AF06` с перепутанными цифрами в идентификаторе**: все 176
-значений `stock` его правок совпадают с образом `L464AF06` (ИЗМЕРЕНО).
-Ниже 52 ЭБУ.
+51 images have definitions. A further entry `L646AF06` in `data/markup.json` has transposed digits in `L464AF06`. All 176 `stock` values match image `L464AF06` by measurement. The analysis below covers 52 ECUs.
 
-Все адреса функций и сырых групп, попадающие в выведенную из кода маску,
-сопоставлены с индексом монитора и кодами по таблицам этой же версии.
-Значение `stock` в разметке совпадает с байтом образа у всех, `off`
-везде 0.
+Every function and raw group address in the derived mask was matched to the monitor index and code tables of the same version. Every `stock` value matches the image byte and every `off` is 0.
 
-| Группа разметки | idx | Коды (по коду прошивки) | ЭБУ | Вердикт |
+| Group | idx | Codes derived from firmware | ECUs | Verdict |
 |---|---|---|---|---|
-| dk2 | 15 | P0141 | 52 | ПОДТВЕРЖДЕНО |
-| dk2 | 16 | P0036/37/38 | 52 | ПОДТВЕРЖДЕНО |
-| dk2 | 19 | P0422 | 52 | ПОДТВЕРЖДЕНО |
-| dk2 | 31 | P0136/37/38/40 | 52 | ПОДТВЕРЖДЕНО |
-| dk1 | 12 | P0171/P0172 | 52 | ПОДТВЕРЖДЕНО (это контроль коррекции топлива, см. ниже) |
-| dk1 | 17 | P0135 | 52 | ПОДТВЕРЖДЕНО |
-| dk1 | 18 | P0030/31/32 | 52 | ПОДТВЕРЖДЕНО |
-| dk1 | 27 | P0133 | 52 | ПОДТВЕРЖДЕНО |
-| dk1 | 32 | P0130/31/32/34 | 52 | ПОДТВЕРЖДЕНО |
-| dk1 | 46 | P2187/P2188 | 52 | ПОДТВЕРЖДЕНО (коррекция на ХХ) |
-| misfire | 35 | P0300/P0363 | 52 | ПОДТВЕРЖДЕНО |
-| misfire | 36–39 | P0301–P0304 (+P1301–P1304) | 52 | ПОДТВЕРЖДЕНО |
-| adsorber | 55 | P0441 | 52 | ПОДТВЕРЖДЕНО |
-| adsorber | 56 | P0443/44/58/59 (у `I414DB02`, `I414DC03`, `I444CB02`, `I444CC03` без P0443) | 52 | ПОДТВЕРЖДЕНО |
-| raw brake | 47 | P0504 | 52 | ПОДТВЕРЖДЕНО как байт маски этого монитора |
-| raw clutch | 52 | P0830 | 52 | ПОДТВЕРЖДЕНО как байт маски этого монитора |
-| raw immo | 61 | P1570 | 52 (адрес в группе дважды) | ПОДТВЕРЖДЕНО как байт маски этого монитора |
-| raw pressure | 63 | P0522/P0523 | 31 | ПОДТВЕРЖДЕНО как байт маски этого монитора |
-| raw pressure | 63 | кодов нет, класс 0 | 1 (`I444CI07`) | адрес — пустой монитор |
-| raw pressure | — | **вне маски** | 20 (семейство N=62) | ОПРОВЕРГНУТО, см. ниже |
+| dk2 | 15 | P0141 | 52 | Confirmed |
+| dk2 | 16 | P0036/37/38 | 52 | Confirmed |
+| dk2 | 19 | P0422 | 52 | Confirmed |
+| dk2 | 31 | P0136/37/38/40 | 52 | Confirmed |
+| dk1 | 12 | P0171/P0172 | 52 | Confirmed (fuel trim monitoring, see below) |
+| dk1 | 17 | P0135 | 52 | Confirmed |
+| dk1 | 18 | P0030/31/32 | 52 | Confirmed |
+| dk1 | 27 | P0133 | 52 | Confirmed |
+| dk1 | 32 | P0130/31/32/34 | 52 | Confirmed |
+| dk1 | 46 | P2187/P2188 | 52 | Confirmed (idle trim) |
+| misfire | 35 | P0300/P0363 | 52 | Confirmed |
+| misfire | 36–39 | P0301–P0304 (+P1301–P1304) | 52 | Confirmed |
+| adsorber | 55 | P0441 | 52 | Confirmed |
+| adsorber | 56 | P0443/44/58/59 (in `I414DB02`, `I414DC03`, `I444CB02`, `I444CC03` without P0443) | 52 | Confirmed |
+| raw brake | 47 | P0504 | 52 | Confirmed as this monitor's mask byte |
+| raw clutch | 52 | P0830 | 52 | Confirmed as this monitor's mask byte |
+| raw immo | 61 | P1570 | 52 (address appears twice) | Confirmed as this monitor's mask byte |
+| raw pressure | 63 | P0522/P0523 | 31 | Confirmed as this monitor's mask byte |
+| raw pressure | 63 | no codes, class 0 | 1 (`I444CI07`) | Unused monitor |
+| raw pressure | — | **outside mask** | 20 (family N=62) | Refuted, see below |
 
-Итого по адресам в маске: 52 × 17 адресов функций = 884 ПОДТВЕРЖДЕНО;
-сырые группы — 187 адресов ПОДТВЕРЖДЕНО как байты маски мониторов с
-кодами, 1 — байт маски пустого монитора, 20 ОПРОВЕРГНУТО.
-Разметка использует правильную, свою для каждой версии маску во всех
-семействах (`0x894EF`, `0x89539`, N=62).
+Totals for function sets are 52 × 17 = 884 confirmed addresses. Raw groups contain 187 confirmed mask addresses with codes, 1 unused monitor and 20 refuted assignments. Definitions use the correct version-specific mask across all represented families (`0x894EF`, `0x89539`, N=62).
 
-Состав по версиям: **набор dk2 у всех 52 ЭБУ — ровно idx 15, 16, 19, 31**
-(P0141, P0036–38, P0422, P0136–40), чужих мониторов не гасит. Заводская
-версия `I444GV13` (Гранта 8V, 2023) сама держит нули ровно на этих
-четырёх индексах (и ещё на 33, 34, 48, 49, 55, 60) — у разметки тот же
-набор, что у завода. Евро-2 `I444GI04_EVRO2_track.bin` и чужой тюн
-отличаются от стока в маске тоже ровно этими четырьмя байтами.
+**All 52 dk2 sets affect exactly indices 15, 16, 19 and 31** (P0141, P0036–38, P0422, P0136–40). They leave unrelated monitors alone. Stock `I444GV13` (Granta 8V, 2023) already has zeros at those four indices plus 33, 34, 48, 49, 55 and 60. The Euro 2 build `I444GI04_EVRO2_track.bin` and a third-party tune differ from stock at precisely these four mask bytes.
 
-## Найденные ошибки и расхождения разметки
+## Errors and discrepancies in the definitions
 
-1. **`raw.pressure` у 20 ранних версий указывает не на монитор.** У
-   семейства с 62 мониторами (`I414D*`, `I444C*`, `I444GF01`, `I444GG02`,
-   `I484D*`, `I484GF02`, `I484GG03` из разметки) адрес `0x8952E` лежит за
-   концом маски (`0x894EF + 63`); это первый байт таблицы свойств классов
-   `+0x12` (класс 0), код читает её как `mov r14,#0x952E ; add r14,r6 ;
-   movb RL6,[r14]` (`0xC3005C`, `0xC3094E` у `I414DC03`). Адрес
-   скопирован из поздних версий, где idx 63 — P0522/P0523. ОПРОВЕРГНУТО.
-2. **Набор dk2 неполон для `I474DD05`.** В этой версии включён монитор
-   idx 65 — P0421 (эффективность катализатора при прогреве), класс 5.
-   Набор разметки его не трогает. Если монитор при снятом катализаторе
-   сработает, код будет записан; лампу класс 5, по гипотезе выше, не
-   зажигает. ИЗМЕРЕНО (байт маски и коды); срабатывает ли монитор на
-   машине — НЕ УСТАНОВЛЕНО. Для версий без разметки то же самое касается
-   idx 65 (P0420/P0421) и idx 66 (P2270/P2271 — залипание сигнала ДК2):
-   - idx 65 включён: `I465AGK4`, `I465AGK5`, `I465AH01` (P0420),
+1. **`raw.pressure` points outside the monitor mask in 20 early versions.** In the defined 62-monitor family (`I414D*`, `I444C*`, `I444GF01`, `I444GG02`, `I484D*`, `I484GF02`, `I484GG03`), `0x8952E` lies beyond the mask (`0x894EF + 63`). It is the first byte of class table `+0x12` (class 0), read by `mov r14,#0x952E ; add r14,r6 ; movb RL6,[r14]` (`0xC3005C` and `0xC3094E` on `I414DC03`). The offset was copied from later versions where idx 63 means P0522/P0523. The assignment is refuted.
+2. **The dk2 set is incomplete for `I474DD05`.** Monitor 65 (P0421, warm-up catalyst efficiency) remains enabled at class 5. A trigger with the catalyst removed would store a code. Under the hypothesis above, class 5 leaves the lamp off. The mask byte and codes were measured. Actual triggering on the vehicle is unknown. Versions without definitions also need checks for idx 65 (P0420/P0421) and 66 (P2270/P2271, downstream signal stuck).
+   - idx 65 enabled on `I465AGK4`, `I465AGK5`, `I465AH01` (P0420),
      `I465AH06`, `I465XX01`, `I474*`, `I475*`;
-   - idx 66 включён: `I464SN02_NFR`, `I465AGK4/5`, `I465AH01`,
+   - idx 66 enabled on `I464SN02_NFR`, `I465AGK4/5`, `I465AH01`,
      `I465AH06`, `I465AI01`, `I465GH01`, `I465XX01`, `I466AIK2`,
      `I466GIK2`, `I475DB04`, `I475DC06`, `I485GJ06`.
-   Кто будет переносить набор dk2 на эти версии — четырёх индексов мало.
-3. **Идентификатор `L646AF06` — опечатка** вместо `L464AF06` (см. выше);
-   отметка `checked: false` у этой записи.
-4. Не ошибка, но стоит знать: набор **dk1 гасит не только датчик**, но и
-   контроль коррекции топлива P0171/P0172 (idx 12) и P2187/P2188 (idx 46).
-   При выключенном регулировании по ДК1 это последовательно; при
-   включённом — теряется диагностика смеси.
+   Four indices are insufficient for those versions.
+3. **`L646AF06` is a typo for `L464AF06`.** The entry carries `checked: false`.
+4. **dk1 also suppresses fuel trim diagnostics** P0171/P0172 (idx 12) and P2187/P2188 (idx 46). This is consistent with disabled upstream regulation. If regulation stays active, mixture diagnostics are lost.
 
-## Ошибка структурного поиска в `src/opencalib/dtc.py`
+## Historical structural search failure in `src/opencalib/dtc.py`
 
-ИЗМЕРЕНО (`find_layout(data, None)` на всех образах): структурный поиск
-**не верен ни на одном образе**: 97 — неверная маска и таблицы, 22 — ничего
-не найдено (семейство N=62 с шагом `0x7E`). На `I444GI04` он находит
-таблицы `0x89550…` и маску `0x894CD` — сдвиг на 17 записей: эвристика
-«≥25 % `0xFFFF` и P-коды» проходит на окне, начинающемся 34 байта раньше
-настоящей таблицы, и сдвинутые окна с шагом `0xA4` тоже проходят. Кроме
-того, смещение «маска = таблица − `0x83`» не постоянно: у семейства
-`0x89539` оно `0x57`, у `I484AC05` — `0x57`, у `I464GJ06_NFR` маска вообще
-в другом окне. И `KNOWN["I444GI04"]["count"] = 82` — мониторов в цикле 81.
+**Measured** by running `find_layout(data, None)` on all images. The original structural search failed on every one. In 97 cases it found incorrect masks and tables. In 22 it found nothing (N=62 with stride `0x7E`). On `I444GI04` it returned tables at `0x89550…` and mask `0x894CD`, shifted by 17 entries. The heuristic requiring ≥25% `0xFFFF` and P-codes passed a window 34 bytes before the real table and subsequent shifted windows at stride `0xA4`. The assumption that mask = table − `0x83` also failed. The gap was `0x57` for the `0x89539` family and `I484AC05`, while `I464GJ06_NFR` used a different window entirely. `KNOWN["I444GI04"]["count"] = 82` exceeded the 81 monitors in the loop.
 
-Предложение — заменить структурный поиск выводом из кода, как в
-`tools/derive_monitors.py`:
+The proposed replacement derives the layout from code as in `tools/derive_monitors.py`.
 
-1. Раскладка DPP — `dpp_layout` (как в `verify_checksum.py`).
-2. Маска — все совпадения `rb"\xc2\xfc(..)\xf4\x2c(..)\x2d"` в
-   `data[:0x80000]`; требовать одну и ту же маску во всех (их два);
-   перевод в файл по DPP (окна 0x320–0x323).
-3. Число мониторов — от конца диспетчера: `rb"\x25\x8f"+cnt+
+1. Get the DPP layout from `dpp_layout` as in `verify_checksum.py`.
+2. Find every match for `rb"\xc2\xfc(..)\xf4\x2c(..)\x2d"` in `data[:0x80000]`. Require the same mask at both sites and map through DPP pages 0x320–0x323.
+3. Within `0x100` bytes after the mask match, derive `count = N + 1` from the dispatcher tail using this pattern.
+
+```python
+pattern = (rb"\x25\x8f"+cnt+
    rb"(?:\xc2[\xf0-\xff]"+cnt+rb"\x46[\xf0-\xff](..)\xbd|\xf3[\xf0-\xff]"+cnt+
-   rb"\x47[\xf0-\xff](.)\x00\xfd)"` в пределах `0x100` байт после маски;
-   `count = N + 1`.
-4. Таблицы — единственное совпадение `RE_TRANS` (функция трансляции);
-   четыре адреса через DPP; проверка: шаг одинаковый и `шаг/2 == count+1`.
-5. Самопроверка: если в образе находится проверка КС, её индекс P0601
-   должен давать 0x0601 в таблицах; иначе — не возвращать раскладку.
-6. Доверие — «выведено из кода» (не EXPERIMENTAL), а при неудаче —
-   `None` и сообщение; эвристику по `0xFFFF` убрать совсем: она не
-   срабатывает правильно ни разу.
-7. В `KNOWN` для `I444GI04` поставить `count = 81` или убрать запись:
-   вывод из кода даёт ту же раскладку.
+   rb"\x47[\xf0-\xff](.)\x00\xfd)")
+```
 
-Это же исправление нужно `verify_checksum.p0601_monitor`: окно маски
-`0x88000–0x8C000` не пускает `I464GJ06_NFR` (маска `0x8135C`).
+4. Require exactly one `RE_TRANS` match, translate the four addresses via DPP and check equal strides and `stride/2 == count+1`.
+5. When the checksum check is identifiable, its P0601 index must yield 0x0601 in the tables. Reject the layout on mismatch.
+6. Use “derived from code” confidence instead of EXPERIMENTAL. Return `None` with an explanation on failure. Remove the `0xFFFF` heuristic entirely because it never gave a correct result.
+7. Set `count = 81` in `KNOWN` for `I444GI04` or remove that entry. Code derivation yields the same layout.
 
-## Что не установлено
+The same fix was required in `verify_checksum.p0601_monitor` because the `0x88000–0x8C000` window excluded `I464GJ06_NFR` (mask `0x8135C`).
 
-- Кто пишет селектор `0xA96B+idx` и при каком условии монитор выбирает
-  ту или иную из четырёх таблиц.
-- Роль таблицы `+0x80` (читается в `0xC3247A`).
-- Что бит 3 `0xA7D1+idx` — именно лампа: связь `0xFF10.6` с выводом лампы
-  не прослежена.
-- `I414DA01` — раскладка не выведена.
+## Open questions
+
+- Which routine writes selector `0xA96B+idx`, and under which conditions does a monitor select each table?
+- What does table `+0x80` do at `0xC3247A`?
+- Does bit 3 of `0xA7D1+idx` request the lamp? The path from `0xFF10.6` to a lamp output has not been traced.
+- The `I414DA01` layout remains unknown.

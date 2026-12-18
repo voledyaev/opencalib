@@ -6157,7 +6157,7 @@
       "IMAGE 589824 e6a0b8ca0cca68dfc82f44ff91c86082508f2c5cdf04decc6ec6b89027304f49 PASS",
       "RESULT 42/42 move/PSW cases passed",
       "RESULT 768/768 curve cases passed",
-      "=== 045b18  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+      "=== 045b18  function: -",
       "045b18  e6fc681a   mov r12,#0x1a68",
       "045b1c  e6fd1100   mov r13,#0x11",
       "045b20  d7403d00   extp 0x3d, #0x1",

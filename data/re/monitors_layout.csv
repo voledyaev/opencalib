@@ -1,5 +1,5 @@
 sw_id,error,dispatcher,mask,mask16,count,translate,selector_ram,table0,table1,table2,table3,step,table_len,class_tables,p0601_idx_code,p0601_mask_byte,p0601_idx_tables,classes
-I414DA01,диспетчер не найден,,,,,,,,,,,,,,,,,
+I414DA01,dispatcher not found,,,,,,,,,,,,,,,,,
 I414DB02,,0xC3139A,0x894EF,0x94EF,62,0xC306C6,0xE029A4,0x8960A,0x89688,0x89706,0x89784,0x7E,63,0x8952E,49,4,49,0:3 3:28 4:26 5:5
 I414DC03,,0xC31488,0x894EF,0x94EF,62,0xC306DE,0xE038B6,0x8960A,0x89688,0x89706,0x89784,0x7E,63,0x8952E,49,4,49,0:3 3:29 4:25 5:5
 I414DD04,,0xC31698,0x894EF,0x94EF,62,0xC308EE,0xE038B6,0x8960A,0x89688,0x89706,0x89784,0x7E,63,0x8952E,49,4,49,0:3 3:29 4:25 5:5

@@ -1,75 +1,161 @@
-# 797. Проверка возможных ссылок на обёртку со знаковой осью
+# 797 — checking possible references to the signed-axis wrapper
 
-В 42 заводских ROM проверены конкретные [прежние совпадения](REPORT.md), короткие адреса кода, таблицы переходов и пригодные по формату дескрипторы. Заводской массив для исходной обёртки с дальним указателем остаётся неизвестным. Для 97 кандидатов, у которых первая ось достигает или пересекает ноль, установлены реальные потребители их байтов. [Привязка 42 таблиц с ближним указателем и разбор остальных 55 интервалов](NEAR_SIGNED.md)
+English · [Русский](REFERENCES.ru.md)
 
-Проверка [границ инструкций в собственном сегменте](SEGMENT_ENTRIES.md) охватывает также 32 вторичных косвенных перехода. В [дополнительном архивном варианте B13KSS02](LOCAL_ARCHIVES.md) отдельно воспроизведён штатный ближний вызов.
+Checks across 42 factory ROMs covered specific [previous matches](REPORT.md), short code
+addresses, jump tables and structurally suitable descriptors. The factory array for the
+original far pointer wrapper remains unknown. Actual consumers of the bytes were identified for
+97 candidates whose first axis reaches or crosses zero. [Binding 42 near pointer tables and
+analyzing the other 55 intervals](NEAR_SIGNED.md)
 
-Для 174 кандидатов прослежены [штатные ROM-векторы и потребители](CANDIDATE_VECTORS.md). Отдельно проверены [остаточная пара чтений из RAM](STORED_GRID_ORIGIN.md) и [остальные способы подготовки адреса](KNOWN_VECTOR_ROUTES.md).
+The [instruction boundary check in the same segment](SEGMENT_ENTRIES.md) also covers 32
+secondary indirect branches. The native near call was reproduced separately in an [additional
+archived B13KSS02 variant](LOCAL_ARCHIVES.md).
 
-Для оставшихся 1260 площадок отдельно проверены [798 регистровых баз](INDIRECT_GRID_BASES.md), [42 индексируемых записи](INDEXED_RECORD_GEOMETRY.md) и [420 стековых и регистровых передач](PRIOR_VECTOR_LOADS.md). Для беззнакового интерполятора прослежены также [852 вызова с непосредственной передачей дескриптора](LITERAL_GRID_NODES.md).
+[Native ROM vectors and consumers](CANDIDATE_VECTORS.md) were traced for 174 candidates.
+Separate checks covered the [remaining pair of RAM reads](STORED_GRID_ORIGIN.md) and [other
+address preparation methods](KNOWN_VECTOR_ROUTES.md).
 
-Для группы из 378 площадок восстановлены [формула индекса и границы на локальных путях](INDEXED_GRID_STEPS.md), а в ROM сверены [две последовательности по пять записей](INDEXED_ROM_RECORDS.md). Для 84 дальних чтений проверено [пересечение возможных диапазонов с размеченными таблицами](CAL_PAGE_BOUNDS.md). Знаковое чтение ячеек на беззнаковых осях отдельно установлено для [210 таблиц другой обёртки](SIGNED_CELL_GRIDS.md).
+Checks for the remaining 1260 sites covered [798 register bases](INDIRECT_GRID_BASES.md), [42
+indexed records](INDEXED_RECORD_GEOMETRY.md) and [420 stack and register
+transfers](PRIOR_VECTOR_LOADS.md). For the unsigned interpolator, [852 calls passing the
+descriptor directly](LITERAL_GRID_NODES.md) were also traced.
 
-Для двух ROM-баз установлены [условие выбора и первое чтение](ROM_BASE_CHOICE.md). Отдельно проверены [сравнения первого слова каждой записи](RECORD_HEADER_USES.md) и [таблицы с выбором нижнего узла](FLOOR_GRIDS.md).
+For 378 sites the [index formula and bounds along local paths](INDEXED_GRID_STEPS.md) were
+recovered and [two sequences of five records](INDEXED_ROM_RECORDS.md) verified in ROM. The 84
+far reads were checked for [overlap between possible ranges and annotated
+tables](CAL_PAGE_BOUNDS.md). Signed cell reads on unsigned axes were independently established
+for [210 tables of another wrapper](SIGNED_CELL_GRIDS.md).
 
-Для 126 ранее не полностью ограниченных чтений найдены [пути сохранения обоих счётчиков](INDEX_PRESERVATION.md). Для оставшегося класса из 26 совпадений формы установлены [отдельная ось и чтение 16 байтов данных](HIGH_BYTE_INDEX.md).
+The [selection condition and first read](ROM_BASE_CHOICE.md) were established for two ROM
+bases. Separate checks covered [comparisons of each record's first word](RECORD_HEADER_USES.md)
+and [tables selecting the lower node](FLOOR_GRIDS.md).
 
-Полная [сверка 2759 кандидатов с изученными областями](CANDIDATE_COVERAGE.md) включает все прямые вызовы [чтения по старшему байту Q8](ALL_HIGH_BYTE.md). Для повторных итераций проверены [условия повторной загрузки счётчиков](COUNTER_RELOAD.md), для двух прямых ветвей — [локальные размеры стековых кадров](LOCAL_FRAMES.md).
+For 126 previously incompletely bounded reads, [paths preserving both
+counters](INDEX_PRESERVATION.md) were found. The remaining class of 26 structural matches was
+shown to have [a separate axis and reads of 16 data bytes](HIGH_BYTE_INDEX.md).
 
-## Два соседних объекта у B105DR09 и B108DR09
+The full [comparison of 2759 candidates with studied regions](CANDIDATE_COVERAGE.md) includes
+all direct calls [reading by the high byte of Q8](ALL_HIGH_BYTE.md). Checks covered [counter
+reload conditions](COUNTER_RELOAD.md) for subsequent iterations and [local stack frame
+sizes](LOCAL_FRAMES.md) for two direct branches.
 
-В обоих образах четырёхбайтовая последовательность в 0xBBEEA образует пару слов 31B6 и 0008. Как offset/page для данных она численно совпадает с адресом входа 0x231B6. У каждого слова обнаружен отдельный потребитель.
+## Two adjacent objects in B105DR09 and B108DR09
 
-* Слово по 0xBBEEA — последний из пяти 16-битных адресов таблицы, начинающейся в 0xBBEE2. Перед JMPI по 0xA3040 проверяется верхняя граница индекса 4, индекс удваивается и прибавляется к базе. Сохранённые слова задают адреса внутри сегмента A. При индексе 4 получается **0xA31B6**. Это проверено для каждого из пяти обычных значений индекса с остановкой на вычисленном адресе до исполнения целевой инструкции.
-* Подготовка аргументов по 0xA3304 передаёт адрес **0xBBEEC** в отдельный helper 0x2373C. Helper читает первый байт 08 как количество элементов и увеличивает указатель на единицу. По 0xBBEED лежит первая байтовая точка 00. Проверены исходный указатель, загрузка количества, продвижение указателя и завершение вызова с собственными байтами каждого образа.
+In both images the four-byte sequence at 0xBBEEA forms words 31B6 and 0008. Interpreted as a
+data offset/page pair, it numerically matches entry address 0x231B6. Each word has its own
+consumer.
 
-В пробе исполняется стартовая установка DPP. Для операции декодера `c166_switch_load` предусмотрено чтение собственного 16-битного ROM-слота под DPP только на измеренном адресе инструкции. Переход JMPI исполняется в P-code. Эмуляция проверила обычную обработку двух объектов. Второе, пока неизвестное использование каких-либо из этих байтов этим не исключается.
+- The word at 0xBBEEA is the last of five 16-bit addresses in a table starting at 0xBBEE2.
+  Before JMPI at 0xA3040 the index is checked against upper bound 4, doubled and added to the
+  base. Stored words specify addresses in segment A. Index 4 yields **0xA31B6**. All five
+  normal index values were checked by stopping at the computed address before executing the
+  target instruction.
+- Argument preparation at 0xA3304 passes address **0xBBEEC** to separate helper 0x2373C. The
+  helper reads first byte 08 as an element count and increments the pointer by one. The first
+  byte point 00 is at 0xBBEED. Checks used each image's own bytes to verify the original
+  pointer, count load, pointer advance and call completion.
 
-## Проверка остальных вариантов адресации
+The probe executes startup DPP setup. Decoder operation `c166_switch_load` reads the respective
+16-bit ROM slot under DPP only at the measured instruction address. JMPI executes in P-code.
+Emulation verified normal handling of both objects. Additional uses of any of these bytes
+remain possible.
 
-Для каждого собственного входа выполнен поиск по всему образу, в том числе с нечётных смещений, упакованных трёхбайтовых и четырёхбайтовых представлений сегмент/смещение в обоих порядках. Совпадений нет. Для пары 16-битных слов offset/page найдены только два описанных выше совпадения, для обратного порядка — ни одного.
+## Other addressing forms
 
-Отдельно проверены выровненные короткие слова, совпадающие с IP обёртки. Найдено 62: два слова из таблиц сегмента A и 60 по 22YB072S. У 22YB072S вход 0x2325C. Те же байты, прочитанные как инструкция C166, кодируют двухбайтовый сдвиг SHL r2,#3. Для всех 60 позиций найден локальный путь к этой команде: для 21 от цели декодированного прямого вызова, для 15 от пролога после возврата с указателем в ROM, для 24 от локальной цели декодированного перехода. Вычисление внутри этих путей не подготавливает адрес обёртки. [Опоры и длины локальных путей](reference_controls.json).
+For each entry the entire image was searched, including odd offsets, for packed three-byte and
+four-byte segment/offset representations in both orders. No matches were found. Searching for
+two 16-bit offset/page words produced only the two matches above, with none in reverse order.
 
-В сегменте 2 каждого образа независимо найдены 246 реализаций ограниченной схемы: сравнение, ветвь по превышению, удвоение индекса, прибавление базы, чтение слова и JMPI в том же сегменте. Всего проверены 1772 слота, ни один не передаёт управление на собственный искомый вход. Охват ограничен этой формой и собственными стартовыми DPP. Разнесённые таблицы, адреса, вычисляемые из нескольких значений, и регистры, загруженные из RAM в другой задаче, не перебирались.
+A separate check found 62 aligned short words matching the wrapper IP, two in segment A tables
+and 60 in 22YB072S. In 22YB072S the entry is 0x2325C. As a C166 instruction the same bytes
+encode a two-byte shift SHL r2,#3. All 60 positions had a local path to this instruction. Of
+those, 21 start at a decoded direct call target, 15 at a prologue after a return with a pointer
+in ROM, and 24 at a local decoded branch target. Computations along these paths do not prepare
+a wrapper address. [Local path anchors and lengths](reference_controls.json).
 
-## Почему одного дескриптора по форме недостаточно
+A separate search in segment 2 of each image found 246 instances of a bounded pattern
+comprising comparison, branch on exceeding the limit, index doubling, base addition, word read
+and JMPI within the same segment. Across 1772 checked slots none transfers control to the
+respective target entry. Coverage is limited to this pattern and the respective initial DPPs.
+The search excluded split tables, addresses computed from multiple values and registers loaded
+from RAM in another task.
 
-В калибровочных окнах B0000..B77FF и B7B00..BFFFF проверено каждое возможное начало, включая нечётные адреса. Для двух счётчиков размером u8 проверены минимум две точки, строгий рост первой оси как s8 и второй как u8, наличие всех ячеек и размещение на одной странице 16 КиБ. Эти условия выполняются **в 2759 местах**, включая 97 участков, где первая ось пересекает ноль. Для 669 из 2759 мест в коде есть соседние непосредственные загрузки их offset и page в r12/r13. Среди 97 структур с переходом через ноль таких загрузок нет. У 669 таких кандидатов установлены назначения всех 713 передач указателя. Первый прямой вызов после загрузки ведёт в одну из четырёх других процедур. [Разбор площадок и целей](CANDIDATE_CALLS.md) Для привязки требуется потребитель, который подготавливает аргумент дескриптора и передаёт управление этой обёртке, либо наблюдение этих регистров из независимого источника.
+## Why descriptor shape alone is insufficient
 
-[Площадки, SHA-256, таблицы и счётчики каждого образа](references.json) можно повторно проверить без записи. Для повторения контроля трёх образов с короткими совпадениями нужна подготовленная Ghidra 12.1.4 с C166.
+Every possible start in calibration windows B0000..B77FF and B7B00..BFFFF was checked,
+including odd addresses. With two u8 counts, requirements included at least two points, strict
+increase of the first axis as s8 and the second as u8, all cells present and placement within
+one 16 KiB page. **2759 locations** meet these conditions, including 97 where the first axis
+crosses zero. For 669 of 2759 locations the code has adjacent immediate offset and page loads
+into r12/r13. None of the 97 zero-crossing structures has these loads. For the 669 candidates,
+targets of all 713 pointer transfers were established. The first direct call after loading
+reaches one of four other procedures. See [site and target analysis](CANDIDATE_CALLS.md). A
+binding requires a consumer that prepares the descriptor argument and transfers control to this
+wrapper, or independent observation of these registers.
+
+[Sites, SHA-256, tables and counts for each image](references.json) can be rechecked without
+writing. Reproducing controls on the three images with short matches requires Ghidra 12.1.4
+configured with C166.
 
 ```sh
 uv run python tools/audit_797_wrapper_references.py
 uv run python tools/verify_797_wrapper_references.py --headless PATH/TO/analyzeHeadless
 ```
 
-## Переходы с вычислением адреса слота
+## Branches computing slot addresses
 
-В том же сегменте кода у каждого из 42 образов найдены три участка, где процессор читает слово состояния, умножает его на 8, прибавляет базу и выполняет JMPI. Сразу за переходом расположены восемь исполняемых слотов. У первых семи есть переход на общее продолжение, из восьмого управление переходит туда последовательно. В B120EQ16 один из векторов начинается по `0x2928A`. В Ghidra для всех 126 участков исполнены сдвиг, сложение и косвенный переход для номеров слотов от 0 до 7. На каждой из 1008 проверок остановка произошла на ожидаемой инструкции слота, до её исполнения. Ни один слот не указывает на вход искомой обёртки.
+In each of 42 images the same code segment has three sites where the processor reads a state
+word, multiplies it by 8, adds a base and executes JMPI. Eight executable slots follow the jump
+immediately. The first seven branch to a shared continuation and the eighth falls through to
+it. In B120EQ16 one vector starts at `0x2928A`. For all 126 sites Ghidra executed the shift,
+addition and indirect branch for slot numbers 0 through 7. Each of 1008 checks stopped at the
+expected slot instruction before executing it. No slot points to the target wrapper entry.
 
-Для 105 участков адрес обёртки несовместим с шагом слота при любом 16-битном значении состояния. Для остальных 21 участка проверена зависимость от значения. На локальных путях к распознанным прямым записям в слова состояния источник 294 раза расширяется из байта без знака; ещё 42 записи копируют слово с такими же локальными производителями. В диапазоне от 0 до 255 вычисление адреса не даёт вход обёртки ни в одном образе. Начальное содержимое RAM и иные способы записи в неё остаются за границей этой проверки. [Адреса инструкций и результаты по образам](inline_slots.json)
+At 105 sites the wrapper address is incompatible with the slot stride for any 16-bit state
+value. For the other 21 sites the dependence on value was checked. On local paths to recognized
+direct writes to state words, 294 sources are zero-extended from bytes and another 42 writes
+copy a word with the same kinds of local producers. In the range 0 to 255 the computed address
+never yields the wrapper entry in any image. Initial RAM contents and other ways to write RAM
+lie outside this check. [Instruction addresses and results by image](inline_slots.json)
 
 ```sh
 uv run python tools/verify_797_slot_jumps.py
 uv run python tools/verify_797_slot_jumps.py --headless PATH/TO/analyzeHeadless --jobs 3
 ```
 
-Поиск родственных реализаций в 213 заводских ROM установил 88 массивов с другой знаковой осью, включая четыре массива на двух внешних образах. [Проверенные типы и пределы переноса между версиями](RELATIVES.md)
+A search for related implementations across 213 factory ROMs identified 88 arrays with a
+different signed axis, including four arrays in two external images. [Verified types and limits
+on transfer across versions](RELATIVES.md)
 
-## Адреса целей, сохранённые двумя словами
+## Target addresses stored as two words
 
-В каждом из 42 образов проверен путь передачи адреса через два слова памяти. Поиск охватывает область кода до файлового смещения 0xB0000. В каждом образе есть 62 выровненных совпадения прямого CALLS на трёхинструкционную последовательность с передачей управления по R5:R4. На 27 из этих площадок R4 и R5 непосредственно перед вызовом загружаются из соседних слов. Для 26 из 27 в образе найдены пары непосредственных констант, которые код сохраняет по тем же логическим адресам. Все найденные константные назначения относятся к сегментам 1 и 9. Искомая процедура находится в сегменте 2. На 42 SHA это 1092 площадки с найденной записью констант и 42 площадки с парной загрузкой без подходящей записи констант. Ещё на 1470 площадках подготовка регистров имеет другую форму.
+Each of 42 images was checked for a path passing addresses through two memory words. The search
+covers code up to file offset 0xB0000. Each image has 62 aligned matches for a direct CALLS to
+a three-instruction sequence transferring control via R5:R4. At 27 of these sites adjacent
+words load R4 and R5 immediately before the call. For 26 of 27 the image contains immediate
+constant pairs stored by code at the same logical addresses. All identified constant targets
+lie in segments 1 and 9. The target routine is in segment 2. Across 42 SHAs this gives 1092
+sites with an identified constant write and 42 with paired loads lacking a matching constant
+write. Another 1470 sites prepare registers differently.
 
-Это статическое сопоставление коротких последовательностей. Общий адрес слова сам по себе не устанавливает, какая запись достигла чтения при работе ЭБУ. Поиск не прослеживает все возможные записи в RAM, другие способы подготовки адреса и переключения DPP. [Счётчики по SHA](stored_targets.json)
+This is a static comparison of short sequences. A shared word address alone cannot identify
+which write reached a read on a running ECU. The search does not trace every possible RAM
+write, alternative address preparation or DPP change. [Counts by SHA](stored_targets.json)
 
 ```sh
 uv run python tools/audit_797_stored_targets.py
 ```
 
-## Одна таблица на двух процедурах
+## One table used with two procedures
 
-В каждом исходном ROM проверена его собственная таблица 5×4. Один результат получен штатным вызовом с ближним указателем. Для второго в эмуляторе явно заданы дальний указатель на тот же дескриптор и те же координаты на входе дальней процедуры. Сопоставлены 20 узлов, 12 внутренних точек и 10 сочетаний с краями байтового входа столбца. Все 1764 пары результатов совпали, указатель стека восстановился. Поведение на этих входах совместимо. Принадлежность дескриптора подтверждена только для штатного ближнего вызова. [Проверенные дескрипторы и адреса функций](signed_grid_abi.json) · [Проверка разнесённых загрузок указателя](SPLIT_FAR.md)
+Each source ROM was checked with its own 5×4 table. A native call with a near pointer supplied
+one result. For the second, the emulator explicitly supplied a far pointer to the same
+descriptor and the same coordinates at far procedure entry. Comparisons covered 20 nodes, 12
+interior points and 10 combinations with column input byte extremes. All 1764 result pairs
+matched and the stack pointer was restored. Behavior on these inputs is compatible. Descriptor
+ownership is confirmed only for the native near call. [Checked descriptors and function
+addresses](signed_grid_abi.json) · [Split pointer load checks](SPLIT_FAR.md)
 
 ```sh
 uv run python tools/verify_797_near_signed_grid.py --compare-abi --headless PATH/TO/analyzeHeadless

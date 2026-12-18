@@ -1,95 +1,86 @@
 # I373DB04: continuous scheduler/cache flow
 
-## Измеренный результат
+English · [Русский](REPORT.ru.md)
 
-Два прогона в **независимых временных Ghidra projects** дали одинаковую
-последовательность исполнения и событий (flow SHA256 в `result.json`).
-Получен **continuous ROM CFG with explicit PRIOR/ABI bridges**:
-реальный scheduler → штатная init task 3 → producer task 9 → producer task 16.
-Обе оси выбранной 2D-таблицы обновились через настоящие вызовы helpers.
-Исследовательских PC-gap между producer slices и ручных cache/denominator
-seeds в финальном прогоне нет. **Selected 2D lookup и его RAM consumer не
-исполнены**: штатный gate холодного состояния закрыл этот путь. Следующая
-естественно поставленная задача дошла до конкретного peripheral-ready wait.
-A308DA01 в этой партии не исследован; product/catalogue trust не изменён.
+## Measured result
 
-Исполнены 11 899 уникальных адресов инструкций. С учётом полных CFG
-критических enclosing bodies проверено 25 114 listing rows против заводских
-байт. Полные direct CFG 19 roots, CALL edges, computed boundaries и SHA
-непрерывных code spans находятся в `result.json`. Транзитивный граф всего
-контроллера не объявлен разобранным.
+Two runs in **independent temporary Ghidra projects** produced identical execution and event
+sequences (flow SHA256 in `result.json`). The **continuous ROM CFG with explicit PRIOR/ABI
+bridges** follows the actual scheduler → standard initialization task 3 → producer task 9 →
+producer task 16. Actual helper calls updated both axes of the selected 2D table. The final run
+used no artificial PC gaps between producer slices or manual cache/denominator seeds. **The
+selected 2D lookup and its RAM consumer did not run.** The normal cold-state gate closed this
+path. The next naturally scheduled task reached a specific peripheral-ready wait. This batch
+excluded A308DA01. Product and catalog trust levels remain unchanged.
 
-## Собственные caller и расписание
+Execution covered 11 899 unique instruction addresses. Including the full CFGs of critical
+enclosing bodies, 25 114 listing rows were checked against factory bytes. `result.json`
+contains full direct CFGs for 19 roots, CALL edges, computed boundaries and SHA hashes of
+continuous code spans. The full transitive graph of the controller remains beyond this
+analysis.
 
-При входе заданы только RAM/ABI baseline и очередь запросов: E002=1040,
-E004=8000 (tasks 3, 9, 16). Состояние XRAM EC000..F7FFF и internal RAM
-очищено; R0=BEF0, SP=FD80. Реальные инструкции 426A..4288 устанавливают
-runtime DPP **3B/1C/3C/3** и CP; реальный initializer 19382 задаёт indexed
-base **0005:9038**, relocation byte E67A=0. Это ограниченная подготовка
-состояния до entry 595A, не полный cold boot и не аппаратный источник
-запросов scheduler. После entry RAM-входы больше не подменяются.
+## Native callers and scheduling
 
-Scheduler 595A читает ready words E002.., выбирает приоритет через PRIOR
-596E и читает far pointer из `30800 + 4*task_index`:
+Entry conditions specify only the RAM/ABI baseline and request queue, E002=1040 and E004=8000
+(tasks 3, 9, 16). XRAM EC000..F7FFF and internal RAM are cleared, with R0=BEF0 and SP=FD80.
+Actual instructions 426A..4288 set runtime DPP **3B/1C/3C/3** and CP. The actual initializer
+19382 sets indexed base **0005:9038** and relocation byte E67A=0. This limited preparation
+before entry 595A excludes full cold boot and hardware sources of scheduler requests. After
+entry, RAM inputs remain under program control.
 
-| Task | Slot | Wrapper | Реальный следующий путь |
+Scheduler 595A reads ready words E002.., selects priority through PRIOR 596E and reads a far
+pointer from `30800 + 4*task_index`.
+
+| Task | Slot | Wrapper | Actual subsequent path |
 |---|---|---|---|
-| 3 | 3080C | 6FC66 | штатные initializers, включая 81B28 и 856F8 |
+| 3 | 3080C | 6FC66 | standard initializers including 81B28 and 856F8 |
 | 9 | 30824 | 6FCC8 | 2BD46 → 29A8C, producer Y |
-| 16 | 30840 | 6FD24 | 24F88, producer X и условный caller карты |
+| 16 | 30840 | 6FD24 | 24F88, producer X and conditional map caller |
 | 19 | 3084C | 6FD62 | 57AC0 → 3FB88 → peripheral routines |
 
-Task 19 не добавлялась host-кодом: она появилась из исполнения программы.
-Init task 3 сама формирует необходимые исходные параметры, включая
-F0936 через 81CC2 и F0472=2000 hex через 85F7C. Значения делителей в
-positive bootstrap flow не задаются вручную.
+Program execution itself queued task 19 without host intervention. Initialization task 3
+generates the necessary initial parameters including F0936 via 81CC2 and F0472=2000 hex via
+85F7C. The positive bootstrap flow uses no manual divisor values.
 
-Enclosing X body 24F88 имеет 6279 decoded instructions, Y body 29A8C —
-2903; map caller 20002 — 871. Порядок обновлений в финальном trace:
+Enclosing X body 24F88 has 6279 decoded instructions, Y body 29A8C has 2903 and map caller
+20002 has 871. The final trace shows the following update order.
 
-- task 9: CALLS word-axis helper для index 1A, descriptor 5CC48,
-  запись **F0068=0206**, исходный signed input **0831** в соседнее слово;
-- task 16: index 19, descriptor 5CBC0,
-  запись **F0064=0000**, input **0000**.
+- Task 9 uses CALLS to the word-axis helper for index 1A, descriptor 5CC48. It writes
+  **F0068=0206** and the original signed input **0831** to the adjacent word.
+- Task 16 uses index 19, descriptor 5CBC0. It writes **F0064=0000** with input **0000**.
 
-Packed результаты независимо сверены с signed16 inline axes
-5CC6E/5CBE6 и целочисленной bracket/fraction моделью. Для Y это index 2,
-fraction 6; для X — нижнее насыщение. В показанном изолированном исполнении
-между этими stores нет host-вмешательств или инъекции прерываний. Реальные
-interrupt timing/cache coherence всех остальных режимов остаются неизвестны.
+The packed results were independently checked against signed16 inline axes 5CC6E/5CBE6 and an
+integer bracket/fraction model. Y has index 2 and fraction 6. X saturates at the lower bound.
+In this isolated run there is no host intervention or interrupt injection between these stores.
+Actual interrupt timing and cache coherence in all other modes remain unknown.
 
-## Почему consumer не исполнен
+## Why the consumer did not run
 
-Физический адрес gate — **F0CF4** (instruction operand 8CF4 при DPP2=3C).
-Это не F08CF4. Собственный writer найден на **28806**, reader —
-**2880A**, ветвление — **2880E**. Full CFG enclosing 24F88 и отдельный
-byte guard 286D0..2885A входят в result.
+The gate's physical address is **F0CF4** (instruction operand 8CF4 with DPP2=3C). F08CF4 would
+be incorrect. Its writer is at **28806**, reader at **2880A** and branch at **2880E**. The
+result includes the full CFG enclosing 24F88 and a separate byte guard for 286D0..2885A.
 
-В исполненном состоянии F0CF8=0, поэтому 28806 обновляет F0CF4 из RL7,
-скопированного из F247C. Получено **F247C=0, F0CF4=0**. Native trace
-286D0..28720 устанавливает F2478=0: F0CAC=0 и signed сравнение ROM word
-**72782** с RAM **F05FC** не допускает активную ветку. Затем 287C8/287CC
-читают нулевой F2478, и 287D8/287DA записывают F247C=0. RL6 при gate=1;
-ложным остаётся другое условие. Общая локальная логика F247C также зависит
-от F2480; дополнительные prerequisites F062A/F0E80 и табличное сравнение
-есть в CFG, но в этом short-circuit пути не исполняются.
+In the executed state F0CF8=0, so 28806 updates F0CF4 from RL7 copied from F247C. The result
+was **F247C=0, F0CF4=0**. Native trace 286D0..28720 sets F2478=0 because F0CAC=0 and the signed
+comparison of ROM word **72782** with RAM **F05FC** prevents the active branch. Then
+287C8/287CC read zero from F2478 and 287D8/287DA write F247C=0. At the gate RL6 is 1. The other
+condition remains false. The general local logic for F247C also depends on F2480. Additional
+prerequisites F062A/F0E80 and a table comparison appear in the CFG but are skipped on this
+short-circuit path.
 
-По 2880E условие NE не выполнено: поток идёт 28810..28842 → 28B1E,
-минуя 21442 → 20002 → selected index 641 / descriptor 684F2. Поэтому
-арифметический lookup здесь не наблюдался. Его следующий настоящий
-consumer в 20022 прибавляет F22CE и сохраняет r4 в **F2312/F0F38**
-(20026/2002A); это статически установленные адреса, без native результата
-для этого пути. Gate не форсировался.
+At 2880E the NE condition fails. Flow follows 28810..28842 → 28B1E, bypassing 21442 → 20002 →
+selected index 641 / descriptor 684F2. No arithmetic lookup was observed here. Its next actual
+consumer at 20022 adds F22CE and stores r4 in **F2312/F0F38** (20026/2002A). These addresses
+are established statically, with no native result on this path. The gate was left unforced.
 
-Нужно установить реальные upstream conditions F0CAC/F05FC и остальные
-enable gates для активного состояния, либо воспроизвести сохранённое
-валидное состояние машины. Нулевой исход этой одной bootstrap модели
-не устанавливает неработоспособность карты или функции.
+Further work needs the actual upstream conditions for F0CAC/F05FC and the remaining enable
+gates for an active state, or reproduction of a saved valid machine state. A zero result in
+this single bootstrap model cannot establish that the map or function is inoperative.
 
-## Конкретный I/O blocker
+## Specific I/O blocker
 
-После producer task 16 программа естественно поставила task 19. Выполнены
-её реальные CALLS и остановка перед self-loop **8D166**:
+After producer task 16 the program naturally queued task 19. Its actual CALLS ran and execution
+stopped before self-loop **8D166**.
 
 ```
 8D15E  bclr FF62.7
@@ -98,61 +89,55 @@ enable gates для активного состояния, либо воспро
 8D166  jnb FF62.7,8D166
 ```
 
-На границе **FF62=0000, FF42=0040, FE42=0000**. Hardware-ready transition
-FF62.7 отсутствует в offline модели. Он не инъецировался; чтение/сравнение
-лежит в полном присутствующем ROM. Назначение конкретной периферии здесь
-не устанавливалось, missing ROM не заявлен. Для продолжения нужны её
-реальный completion input и временная модель либо отдельный явно
-ограниченный peripheral bridge. Watchdog/reset и реальные прерывания
-могут изменить аппаратную достижимость этой границы.
+At the boundary **FF62=0000, FF42=0040, FE42=0000**. The offline model lacks the hardware-ready
+transition FF62.7. No transition was injected. The full ROM contains the read and comparison.
+This work neither identifies the peripheral's specific purpose nor suggests missing ROM.
+Continuing requires the actual completion input and timing model or a separate, explicitly
+bounded peripheral bridge. Watchdog/reset and real interrupts may affect hardware reachability
+of this boundary.
 
-## CPU и ABI границы
+## CPU and ABI boundaries
 
-**Установлен backend defect, не дефект ЭБУ.** Infineon C166 Instruction Set
-Manual V2.0, printed p110 / PDF p114 описывает snapshot source перед
-записью destination у PRIOR; для source=0 результат 0, Z=1; иначе count
-leading zeros, Z=0; E/V/C/N очищены, остальные PSW bits сохранены.
-[Первичный manual Infineon, Keil-hosted](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf).
+**The defect was traced to the backend.** The Infineon C166 Instruction Set Manual V2.0,
+printed p110 / PDF p114, specifies that PRIOR snapshots the source before writing the
+destination. For source=0 the result is 0 with Z=1. Otherwise the result counts leading zeros
+with Z=0. E/V/C/N are cleared and other PSW bits preserved. See the [original Infineon manual
+hosted by Keil](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf).
 
-`PRIOR_backend_control.txt` сохраняет все 16 single bits + 0/FFFF,
-alias/nonalias, flags и guards: **18 distinct native cases прошли;
-17 из 18 alias native cases не совпали с manual**. Для 8000/FFFF результат
-может случайно совпасть, но Z всё равно неверен. В установленной SLEIGH
-запись destination предшествует чтению aliased source. Установленная
-Ghidra не менялась.
+`PRIOR_backend_control.txt` records all 16 single bits plus 0/FFFF, alias/nonalias, flags and
+guards. **18 native cases with distinct operands passed. Of 18 native alias cases, 17 disagreed
+with the manual.** For 8000/FFFF the result may happen to match while Z is still wrong. The
+installed SLEIGH writes the destination before reading the aliased source. The Ghidra
+installation remained unchanged.
 
-36 manual-bridge comparisons и RAM/register guards прошли. Bridge применяется
-**только 596E / opcode 2B22**, с SHA полного stock body 595A..5A3A. Другие
-nonalias PRIOR исполняются backend; незнакомый alias останавливает probe.
-Отдельные 42 move/PSW controls прошли. Это не верификация всей C166 ISA.
+All 36 manual bridge comparisons and RAM/register guards passed. The bridge applies **only at
+596E / opcode 2B22**, with the SHA of the full stock body 595A..5A3A. The backend executes
+other nonalias PRIOR instructions. An unknown alias stops the probe. A separate set of 42
+move/PSW controls passed. Verification of the complete C166 ISA lies outside these checks.
 
-CALLS/CALLA/RET/RETS и единственный scheduler RETI 59F8 соединяются через
-явно моделируемый physical-SP ABI stack. CALLI разрешены только для
-собственных ROM table operands: 30894 (7 near targets, проверяемый setup)
-и 307F0 (44EA, phase index ограничен 0..7). Это разрешение реальных
-indirect calls, без прыжков между несвязанными producer slices.
-Same-register MOV использует адресный callback и NZE/CV модель; EXTS/EXTP
-и actual DPP SFR учитываются явно. ATOMIC имеет effect-free callback
-только для пяти известных opcode/PC в модели без injected interrupts.
+CALLS/CALLA/RET/RETS and the single scheduler RETI 59F8 use an explicitly modeled physical-SP
+ABI stack. CALLI is allowed only for native ROM table operands 30894 (7 near targets, checked
+setup) and 307F0 (44EA, phase index bounded to 0..7). This resolves actual indirect calls
+without jumps between unrelated producer slices. Same-register MOV uses an address callback and
+an NZE/CV model. EXTS/EXTP and actual DPP SFRs are handled explicitly. ATOMIC uses a callback
+without effects only for five known opcode/PC pairs in the model with no injected interrupts.
 
-SRVWDT **3FB8C / A7 58 A7 A7** имеет отдельный **watchdog-unmodelled bridge**:
-PSW не меняется, но reload таймера и невозможность subsequent disable не
-эмулируются. Manual p124 / PDF p128 описывает эти реальные эффекты.
-Это clockless/no-reset assumption, не полная эквивалентная семантика.
-Отсутствие влияния реального watchdog/timer/interrupt timing на достижимость
-I/O wait не доказано. Timer/MMIO-зависимости за границей не исследуются.
+SRVWDT **3FB8C / A7 58 A7 A7** has a separate **watchdog-unmodelled bridge**. PSW is unchanged.
+Timer reload and the inability to disable the watchdog afterward are omitted. Manual p124 / PDF
+p128 describes those real effects. This assumes no clock or reset and falls short of full
+semantic equivalence. Real watchdog, timer and interrupt timing may affect reachability of the
+I/O wait. Timer/MMIO dependencies beyond the boundary remain unexplored.
 
-## Воспроизведение и итоговый scope
+## Reproduction and final scope
 
-`uv run python tools/verify_m73_bosch_map_flow.py` выполняет controls и
-flow в двух свежих read-only projects; traces/events должны совпасть.
-`--reuse` проверяет artifact SHA, заводские bytes, controls, порядок задач,
-оба cache results, selected gate, CFG guards и точный peripheral stop.
-Заводской BIN SHA: be44fee171178b685f8ea9f9d909875f52f68ac73ae74cd0d97136aa7a1cd246.
-ROM вне 8000..17FFF сохранён в shadow memory; исходный BIN не изменяется.
+`uv run python tools/verify_m73_bosch_map_flow.py` runs controls and flow in two fresh
+read-only projects. Traces and events must match. `--reuse` checks the artifact SHA, factory
+bytes, controls, task order, both cache results, selected gate, CFG guards and exact peripheral
+stop. The factory BIN SHA is be44fee171178b685f8ea9f9d909875f52f68ac73ae74cd0d97136aa7a1cd246.
+Shadow memory preserves ROM outside 8000..17FFF. The source BIN remains unchanged.
 
-Доказаны условная bootstrap scheduling/coherence двух осей и штатный skip
-выбранного consumer. Полный scheduler→обе оси→2D consumer/store остаётся
-**не установлен**. Следующий узкий шаг: активные gate conditions вместе с
-completion FF62.7, с сохранением всех перечисленных CPU/time assumptions.
-A308, hardware effects и edit/save этим результатом не разрешаются.
+These results establish conditional bootstrap scheduling, coherence of both axes and the normal
+skip of the selected consumer. The full scheduler→both axes→2D consumer/store path **remains
+unverified**. The next narrow step is to examine active gate conditions together with FF62.7
+completion while retaining all CPU and timing assumptions above. This result grants no approval
+for A308, hardware effects or editing and saving.

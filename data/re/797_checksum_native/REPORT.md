@@ -1,168 +1,81 @@
-# B120EQ16: offline proof контрольной суммы
+# B120EQ16 offline checksum verification
 
-Для данного B120EQ16 подтверждён offline-пересчёт всех 48 записей КС:
-нативный помощник `958F0–95948` исполнен в Ghidra и совпадает с независимой
-арифметической моделью на заводском образе, контролях переноса и копиях
-с изменениями. Согласованный repair суммы и инверсии восстанавливает
-все 48 проверок, включая блок 41, который содержит саму таблицу.
+English · [Русский](REPORT.ru.md)
 
-Это исходный proof байтового алгоритма B120EQ16 в модели C166,
-не аппаратная проверка прошивки. В редакторе та же схема включена для
-**42 canonical primary ID** через `checksum_b120.py` и `word_profiles.py`,
-с собственными code/ID/BOUNDS guards. Из них 34 stock tables совпали с
-расчётом, восемь имеют отдельный stored-mismatch status: это не опровергает
-нативно проверенную арифметику. Расширенный proof и точные fields —
-`../797_groups/REPORT_all.md` и `../797_groups/guardmanifest_all.json`.
-Исследовательский runner исходные образы не меняет.
+All 48 checksum entries on this B120EQ16 were successfully recalculated offline. Native helper `958F0–95948` ran in Ghidra and matched an independent arithmetic model on the stock image, carry tests and modified copies. Repairing sums together with their complements restores all 48 checks, including block 41 containing the table itself.
 
-## Воспроизведение и артефакты
+This original verification establishes the B120EQ16 byte algorithm in the C166 model only. Hardware remains untested. The editor enables this scheme for **42 canonical primary IDs** through `checksum_b120.py` and `word_profiles.py` with profile-specific code/ID/BOUNDS guards. Of these, 34 stock tables matched the calculation and eight have a separate stored-mismatch status. These mismatches do not contradict the native arithmetic. See [extended verification](../797_groups/REPORT_all.md) and [exact fields](../797_groups/guardmanifest_all.json). The research runner leaves original images unchanged.
+
+## Reproduction and artifacts
 
 ```sh
 .venv/bin/python tools/verify_797_checksum_native.py
 ```
 
-Требуется локальный заводской файл `images/stock_public_797/B120EQ16.bin`:
-размер `D0000`, SHA-256
-`ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`.
-Runner проверяет его до исполнения, импортирует read-only в установленный
-Ghidra `C166:LE:16:default`, запускает `ProbeMoveFlags.java`,
-`Probe797Checksum.java`, сохраняет JSON с листингом и 48 расчётами.
-Путь Ghidra задан в runner. Изменённые образы существуют только в памяти;
-изменения во флеш-файлы не записываются.
+The local stock file `images/stock_public_797/B120EQ16.bin` must have size `D0000` and SHA-256 `ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b`. The runner checks the file before execution, imports it read-only into Ghidra using `C166:LE:16:default`, runs `ProbeMoveFlags.java` and `Probe797Checksum.java` and saves the listing and 48 calculations as JSON. The runner specifies the Ghidra path. Modified images exist only in memory. No flash files are written.
 
-- `tools/ghidra/Probe797Checksum.java` — нативное исполнение и охрана состояния.
-- `tools/verify_797_checksum_native.py` — независимая Python-сверка,
-  candidate-регрессии, запуск Ghidra и JSON.
-- `tools/797checksum_candidate.py` — чистый Python API-кандидат для review;
-  не зарегистрирован в редакторе и не выполняет файловых операций.
-- `checksum_listing.json` — результат текущего полного запуска.
+- `tools/ghidra/Probe797Checksum.java` handles native execution and state guards.
+- `tools/verify_797_checksum_native.py` runs independent Python checks, candidate regressions and Ghidra, and generates JSON.
+- `tools/797checksum_candidate.py` is a pure Python API candidate for review.
+  It is not registered in the editor and does not perform file operations.
+- `checksum_listing.json` contains the full run results.
 
-## Алгоритм и границы
+## Algorithm and boundaries
 
-Помощник читает аккумулятор `87BC/87BE`, текущий 32-битный линейный адрес
-`87C2/87C4`, счётчик четырёхбайтовых групп `87CA`. Временно меняет DPP0
-на страницу исходных слов. Каждая итерация выполняет два `ADD` младшего
-слова и два `ADDC` переноса в старшее. Итог — unsigned сумма little-endian
-16-битных слов по модулю `2^32`; DPP0 восстанавливается.
+The helper reads accumulator `87BC/87BE`, current 32-bit linear address `87C2/87C4` and four-byte group counter `87CA`. It temporarily sets DPP0 to the source word page. Each iteration performs two `ADD` instructions on the low word and two `ADDC` instructions propagating carry to the high word. The result is the unsigned sum of little-endian 16-bit words modulo `2^32`. DPP0 is restored.
 
-`9594A–95A36` выбирает страницу `2D`, смещение `3800`, то есть файловый
-адрес `B7800`. Альтернативный адрес `1E0` на stock отвергается первым u32:
-`01E000FA`, тогда как условие требует ноль. При индексе >=2 либо сброшенном
-`FF12.10` основной адрес выбирается сразу. В исходном прогоне этого отчёта динамически исполнен помощник суммы;
-selector дополнительно исполнен в групповых проверках, описанных в
-`../797_groups/REPORT.md`. Полный runtime calling context не установлен.
+`9594A–95A36` selects page `2D` and offset `3800`, i.e. file address `B7800`. The first u32 at alternative address `1E0` on stock is `01E000FA`, failing the requirement for zero. An index >=2 or cleared `FF12.10` selects the main address immediately. The original run executed the sum helper dynamically. The [group checks](../797_groups/REPORT.md) also executed the selector. The complete runtime calling context remains unknown.
 
-Таблица `B7800..B7AFF`: 48 записей по 16 байт:
+Table `B7800..B7AFF` contains 48 records of 16 bytes each.
 
 ```text
-+0  u32 LE начало
-+4  u32 LE конец включительно
-+8  u32 LE сумма слов
-+12 u32 LE полная инверсия суммы
++0  u32 LE start
++4  u32 LE inclusive end
++8  u32 LE sum of words
++12 u32 LE bitwise complement of the sum
 ```
 
-Вызывающий код обнуляет аккумулятор и передаёт
-`(конец + 1 - начало) >> 2` групп. Все 48 реальных диапазонов выровнены,
-не пересекают 16-КБ страницу и находятся в файле. Полные границы — в JSON
-и фиксированном профиле кандидата. Исключены:
+The caller clears the accumulator and passes `(end + 1 - start) >> 2` groups. All 48 actual ranges are aligned and each stays within one 16-KB page and within the file. JSON and the fixed candidate profile contain all boundaries. The following ranges are excluded.
 
 - `8000..17FFF`;
 - `1FE00..1FFFF`;
 - `B7F04..B7FFF`.
 
-Особые включённые диапазоны: запись 3 — `1C000..1FDFF`, запись 41 —
-`B4000..B7F03`. Остальные записи покрывают полные соответствующие страницы.
-Переход от нулевого счётчика с младшим адресом 0000 увеличивает старшую
-половину возвращаемого указателя: это отдельно воспроизведённая особенность
-помощника, а не допустимый пустой блок production-профиля.
+Entry 3 covers `1C000..1FDFF` and entry 41 covers `B4000..B7F03`. All other entries cover full pages. A zero counter with low address word 0000 increments the high half of the returned pointer. This helper behavior was reproduced separately. Production profiles do not allow empty blocks.
 
-## Проверки
+## Checks
 
-Полный запуск: **352 нативных + 42 CPU + 156 candidate-проверок**.
-Дополнительно 196 строк листинга побайтово совпадают с образом.
+The full run included **352 native + 42 CPU + 156 candidate checks**. Another 196 listing lines matched the image byte for byte.
 
-| Нативные случаи | Количество | Что проверяется |
+| Native cases | Count | Coverage |
 |---|---:|---|
-| Stock | 96 | Все 48 блоков, исходный DPP0 `0/3FF`, начальная сумма 0 |
-| Синтетические | 108 | Группы `0/1/2/3/16/4096`, данные `00/FF/pattern`, аккумулятор `0/FFFF/FFFFFFF0`, DPP0 `2E/3D` |
-| Границы | 4 | Последние 4/8/12 байт страницы, нулевой счётчик с low16=0 |
-| Изменённые | 48 | По одной мутации последнего байта каждого блока |
-| Исправленные | 48 | Совместные 48 мутаций, repair всех пар |
-| Нормализованные | 48 | Все пары предварительно испорчены, затем нормализованы и исправлены |
+| Stock | 96 | All 48 blocks, initial DPP0 `0/3FF`, initial sum 0 |
+| Synthetic | 108 | `0/1/2/3/16/4096` groups, `00/FF/pattern` data, `0/FFFF/FFFFFFF0` accumulator, DPP0 `2E/3D` |
+| Boundaries | 4 | Last 4/8/12 bytes of the page, zero counter with low16=0 |
+| Altered | 48 | One mutation of the last byte of each block |
+| Corrected | 48 | All 48 mutations together, all pairs repaired |
+| Normalized | 48 | All pairs deliberately corrupted, then normalized and repaired |
 
-На каждом нативном запуске сравниваются вся RAM `F0000..F7FFF`, результат
-суммы, возвращаемый указатель, все четыре DPP, сохранность GPR
-`r0/r6/r7/r8/r9/r13/r14/r15`, ROM вне окна `FE00..FFFF`.
-Окно исключено из ROM guard, поскольку в линейном пространстве модели там
-находятся SFR/CPU context и меняется PSW; оно не входит ни в один диапазон
-КС. Данные и логические RAM-операнды инъецированы; внешний runtime-контекст
-не доказан. Итоговый RETS не выполняется, стек вызова не моделируется.
+Each native run checks all RAM at `F0000..F7FFF`, the sum, returned pointer, all four DPP registers, preservation of GPRs `r0/r6/r7/r8/r9/r13/r14/r15` and ROM outside `FE00..FFFF`. The ROM guard excludes that window because it holds the model's SFR/CPU context and PSW changes there. It lies outside all checksum ranges. Data and logical RAM operands are injected. External runtime context remains unproven. The final RETS is skipped and the call stack is omitted.
 
-Проверки candidate используют независимые golden-дельты `+256/-256` для
-каждой из 48 мутаций, сверяют точные результирующие байты и неизменность
-входа. Проверены одновременные мутации, испорченные инверсии и 56 отказов
-на неизвестных размерах/ID/коде/границах/альтернативной таблице.
+Candidate tests use independent expected deltas `+256/-256` for each of 48 mutations and check exact output bytes and unchanged input. They also cover simultaneous mutations, corrupted complements and 56 rejection cases involving unknown sizes, IDs, code, boundaries or the alternate table.
 
-## Самопокрытие таблицы и правильный repair
+## Repairing a table that covers itself
 
-Таблица входит в блок 41. Каждая каноническая пара `sum/~sum` даёт вклад
-`1FFFE` в сумму 16-битных слов независимо от значения суммы. Поэтому при
-целых инверсиях запись новой согласованной пары не меняет сумму блока 41.
+The table lies in block 41. Each canonical `sum/~sum` pair contributes `1FFFE` to the sum of 16-bit words regardless of the sum value. With intact complements, replacing a pair with another consistent pair leaves the block 41 sum unchanged.
 
-Если старая инверсия уже повреждена, нельзя сначала посчитать блок 41
-по повреждённой таблице и затем заменить пары: получится неверная сумма.
-Кандидат сначала выставляет **все 48 пар** в `0/FFFFFFFF` в отдельной
-копии, считает все суммы, пишет суммы и инверсии, затем проверяет все
-48 записей заново. Этот путь прошёл нативное исполнение всех 48 блоков;
-байтовый результат совпадает с repair канонической таблицы.
+With a damaged complement, calculating block 41 before replacing pairs would yield an incorrect sum. The candidate first sets **all 48 pairs** to `0/FFFFFFFF` in a separate copy, calculates every sum, writes sums and complements, then rechecks all 48 entries. All 48 blocks passed native execution and produced bytes identical to repair of the canonical table.
 
-## Профиль в редакторе
+## Profile in the editor
 
-API `params(data) / verify(data) / repair(data)` реализован в
-`src/opencalib/checksum_b120.py` для **42 явно зарегистрированных canonical
-profiles**. `repair` возвращает новую `bytes`; изменяться могут только
-384 байта полей суммы/инверсии. Проверка всех дескрипторов и anchors
-предшествует изменению копии. Input с согласованной таблицей возвращается
-без изменений. Stored mismatch сохраняется как отдельный статус input,
-а не как отказ распознавать измеренный алгоритм.
+`src/opencalib/checksum_b120.py` implements `params(data) / verify(data) / repair(data)` for **42 explicitly registered canonical profiles**. The `repair` function returns a new `bytes` object. Only the 384 bytes in sum/complement fields may change. The code checks all descriptors and anchors before modifying the copy. Consistent inputs return unchanged. Stored mismatches have a separate input status and do not prevent algorithm recognition.
 
-В продукте используется отдельный `BlockParams` для
-32-битных сумм слов и множества полей: существующий M74 Params с одним
-16-битным полем здесь не подходит. Профиль разрешён только при совпадении
-размера, primary ID, собственных SHA-256 anchors полного helper/selector/caller,
-связанных callsite fragments и startup DPP, всех 48 точных границ и условия,
-исключающего выбор альтернативной таблицы. Образы вне явно
-проверенного списка продолжают отклоняться. Профиль повторно проверяется
-даже при закешированном `BlockParams`; изменённые anchors/границы
-нельзя лечить как обычное несовпадение КС.
+The product uses a dedicated `BlockParams` for multiple 32-bit word sums. M74 Params supports one 16-bit field only. Acceptance requires matching size, primary ID, profile-specific SHA-256 anchors for the complete helper/selector/caller, associated callsite fragments, startup DPP, all 48 exact boundaries and a condition excluding alternate table selection. Images outside the explicit verified list are rejected. The profile is rechecked even with cached `BlockParams`. Changed anchors or boundaries cannot be repaired as ordinary checksum mismatches.
 
-До изменения живого образа repair нормализует копию и повторно проверяет
-все 48 записей. Сохранена обязательность пересчёта; обхода через M74 нет.
-`tests/test_b120_checksum.py` проверяет независимые дельты всех блоков,
-нормализацию испорченных пар, отказ до изменения данных/лога/создания файла
-при смене профиля и apply/save/reopen четырёх наборов. Это байтовый путь,
-не подтверждение аппаратного действия рецептов. Первичная побайтовая сверка B120EQ16 дала четыре набора checked,
-скаляры unverified и общий статус partial; расширение checksum registry
-не повышает эти статусы автоматически.
+Repair normalizes a copy and verifies all 48 records again before changing the live image. Recalculation remains mandatory with no M74 fallback. `tests/test_b120_checksum.py` checks independent deltas for every block, normalization of corrupted pairs, rejection after profile changes before modifying data, logging or creating a file, and apply/save/reopen for four sets. This verifies bytes only. Hardware effects remain unknown. Initial B120EQ16 verification rated four sets `checked`, scalars `unverified` and overall status `partial`. Expanding the checksum registry does not automatically raise these ratings.
 
-На восьми canonical stock inputs с 44/48 либо 47/48 stored matches отдельно
-проверен host repair RAM-копий. B174DR03/B126ES01 дали 200 original helper,
-32 selector и 96 repaired-block native cases; все 48 исправленных полей
-каждого representative совпали с независимым расчётом. Это не запись
-stock BIN и не доказательство повреждения исходного образа. Условие
-logical0341=55 допускает bypass, но actual runtime DPP/flags и обязательность
-проверки на ECU не установлены. Подробности — `../797_groups/REPORT_all.md`.
+Host repair was tested separately on RAM copies of eight canonical stock inputs with 44/48 or 47/48 stored matches. B174DR03/B126ES01 yielded 200 original helper, 32 selector and 96 repaired-block native cases. All 48 repaired fields of each representative matched independent calculations. No stock BIN was written. These results do not establish damage to the original image. Logical address `0341=55` permits skipping the check. Actual runtime DPP/flags and whether the ECU requires verification remain unknown. See [group results](../797_groups/REPORT_all.md).
 
-22XC052S/33XCO305 не являются самостоятельными canonical profiles вместо
-B122HR01/B120ER17; B1C02Q05 имеет иной неполный external layout,
-B174DR04 — контейнер без установленной payload map. Они не добавлены
-в word registry по ярлыку семейства. Неизвестный или изменённый профиль
-по-прежнему требует `UnsupportedECU`, без подстановки алгоритма М74.
+22XC052S/33XCO305 are not separate canonical profiles replacing B122HR01/B120ER17. B1C02Q05 has a different incomplete external layout. B174DR04 is a container with an unknown payload map. A family label alone cannot qualify these files for the word registry. Unknown or altered profiles still require `UnsupportedECU` without M74 fallback.
 
-Физическое отображение флеша, выполнение полной проверки ЭБУ, реакция
-на ошибку `956F0`, загрузка/запуск исправленного образа, устройство и стенд
-в этом исследовании не проверены. Отдельный B103EQ09 external-image proof
-не покрывает отсутствующие внутренние ROM bytes и не разрешает общий save.
-М73 Bosch использует другую application CRC32: в продукте доступны только
-проверки 30 измеренных файлов/вариантов, не repair/save. Проверка CRC не
-определяет допустимые адреса правок или полную boot validation.
+Untested areas include physical flash mapping, the full ECU check, error handling at `956F0`, loading/running the repaired image, the device and bench operation. Separate B103EQ09 external-image evidence excludes missing internal ROM bytes and does not authorize general saving. M73 Bosch uses a different application CRC32. The product only verifies 30 measured files/versions and offers no repair/save for that scheme. CRC verification establishes neither valid edit addresses nor complete boot validation.

@@ -31,10 +31,10 @@
   "hardware_executed": false,
   "decoded_instructions": 24,
   "observations": [
-    "=== 000000  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 000000  function: -",
     "000000  fa000002   jmps 0x000200",
     "000004  fa000400   jmps 0x000004",
-    "=== 000200  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 000200  function: -",
     "000200  ca000402   calla cc_UC,0x000204",
     "000204  e60800fc   mov 0xfe10,#0xfc00",
     "000208  e60900fc   mov 0xfe12,#0xfc00",

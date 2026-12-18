@@ -545,7 +545,7 @@
     "RESULT 3 sequential source visits passed; initial old flag clear, no state reinjection between visits",
     "RESULT 96 source-derived continuous cases passed; bypassOutside=24",
     "RESULT 336 continuous misfire cases passed; permitted=116 bypassOutside=72 executedInstructions=279",
-    "=== 02c3dc  \u0444\u0443\u043d\u043a\u0446\u0438\u044f: -",
+    "=== 02c3dc  function: -",
     "02c3dc  8a0e03b0   jb 0xfd1c.0xb,0x02c3e6",
     "02c3e0  8a2201a0   jb 0xfd44.0xa,0x02c3e6",
     "02c3e4  0d02       jmpr cc_UC,0x02c3ea",

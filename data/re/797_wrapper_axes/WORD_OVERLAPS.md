@@ -1,18 +1,40 @@
-# Тринадцать кандидатов 3×2 и семь слов на общую ось
+# Thirteen 3×2 candidates and seven words per shared axis
 
-Во всех 13 образах каждый байт предполагаемой формы 3×2 участвует в штатной интерполяции **двух смежных семиточечных массивов 16-битных значений**. Первые восемь байтов формы принадлежат концу одного массива, последние пять — началу следующего. Отдельная проверка каждого байта показала его влияние на соответствующее слово результата. Доказательств дополнительного использования этих адресов в качестве двумерной карты s8/u8 не получено.
+English · [Русский](WORD_OVERLAPS.ru.md)
 
-В B105DQ09 производитель с адреса `0x27A1C` передаёт подпрограмме `0x222FE` указатель на ось `0xB32D2`, слово из `0xF85E` и предыдущую координату. Ось начинается с числа 7 и содержит точки 80, 200, 400, 800, 1520, 2400, 3600. Подпрограмма возвращает координату Q8, которую вызывающий сохраняет в `0xF41D8`: старший байт — индекс, младший — доля интервала. На обоих концах и за пределами оси координата ограничивается первым либо последним узлом.
+In all 13 images every byte of the proposed 3×2 pattern participates in native interpolation of
+**two adjacent seven-point arrays of 16-bit values**. The first eight bytes belong to the end
+of one array and the last five to the start of the next. Testing each byte separately showed
+its effect on the corresponding result word. No evidence was found for additional use of these
+addresses as a two-dimensional s8/u8 map.
 
-| Начало подготовки аргументов B105DQ09 | Адрес первого слова | Пересечение с кандидатом `0xB3F08…0xB3F14` |
+In B105DQ09 the producer starting at `0x27A1C` passes routine `0x222FE` an axis pointer
+`0xB32D2`, the word from `0xF85E` and the previous coordinate. The axis starts with count 7 and
+contains points 80, 200, 400, 800, 1520, 2400, 3600. The routine returns a Q8 coordinate that
+the caller stores at `0xF41D8`. Its high byte holds the index and its low byte the interval
+fraction. At and beyond either endpoint the coordinate clamps to the first or last node.
+
+| B105DQ09 argument preparation start | First word address | Overlap with candidate `0xB3F08…0xB3F14` |
 |---|---:|---|
-| `0x30CB0` | `0xB3EF4` | соседний массив перед кандидатом |
+| `0x30CB0` | `0xB3EF4` | adjacent array preceding the candidate |
 | `0x30C98` | `0xB3F02` | `0xB3F08…0xB3F0F` |
 | `0x3080C`, `0x30850` | `0xB3F10` | `0xB3F10…0xB3F14` |
 
-Четыре площадки загружают одну и ту же координату и вызывают интерполятор слов (в B105DQ09 — `0x22966`). На узлах фильтр обращений в Ghidra зарегистрировал одно чтение размером два байта по адресу `base + 2×index`, в середине интервала — два последовательных слова. Результат в R4 совпал с независимым расчётом. В B11KSS01 и B13KSS02 начало кандидата сдвинуто на два байта до `0xB3F06`, ось лежит в `0xB32D0`, координата — в `0xF41D4`. В отчёте для каждого SHA указаны собственные цели вызовов и все исходные слова.
+Four sites load the same coordinate and call the word interpolator (`0x22966` in B105DQ09). At
+nodes the Ghidra access filter recorded one two-byte read at `base + 2×index`. At interval
+midpoints it recorded two consecutive words. R4 matched an independent calculation. In B11KSS01
+and B13KSS02 the candidate start shifts by two bytes to `0xB3F06`, the axis lies at `0xB32D0`
+and the coordinate at `0xF41D4`. The report lists the respective call targets and all original
+words for each SHA.
 
-Для каждого из 13 образов проверены четыре штатных участка, семь узлов, шесть промежуточных входов и два входа за пределами оси. Расчёт повторён с предыдущими координатами 0 и `0x500`, затем с тремя различимыми массивами в памяти эмулятора: всего 3120 композиций и 4368 проверенных чтений калибровочных слов. Ещё в 169 опытах изменялся младший бит только одного байта кандидата при фиксированной узловой координате. Результат менялся на этот бит соответствующего младшего или старшего байта слова. Выполнялись отдельные срезы производителя и потребителей, соединённые через штатную RAM. Порядок внешних вызовов на ЭБУ и физические единицы данных не измерялись. [Результаты по 13 образам](word_overlaps.json)
+For each of 13 images checks covered four native sites, seven nodes, six intermediate inputs
+and two inputs outside the axis. The calculation ran with previous coordinates 0 and `0x500`,
+then with three distinguishable arrays in emulator memory. Totals were 3120 compositions and
+4368 verified calibration word reads. In another 169 experiments only the low bit of one
+candidate byte changed at a fixed node coordinate. The corresponding bit changed in the low or
+high byte of the result word. Separate producer and consumer slices ran linked through native
+RAM. External call order on the ECU and physical data units remain unmeasured. [Results for 13
+images](word_overlaps.json)
 
 ```sh
 uv run python tools/verify_797_word_overlaps.py --headless PATH/TO/analyzeHeadless

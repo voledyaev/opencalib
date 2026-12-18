@@ -84,7 +84,7 @@
       "against": "I303CD04.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",
@@ -190,7 +190,7 @@
       "against": "I303CE05.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",
@@ -296,7 +296,7 @@
       "against": "I303CF06.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",
@@ -402,7 +402,7 @@
       "against": "A303CD04.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",
@@ -508,7 +508,7 @@
       "against": "A303CE05.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",
@@ -614,7 +614,7 @@
       "against": "A303CF06.bin",
       "markup": "143/143",
       "checksum": "ok",
-      "source": "\u0437\u0430\u0432\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u0431\u0440\u0430\u0437",
+      "source": "factory image",
       "scope": "field_coverage",
       "checked_fields": [
         "Index_DK2",

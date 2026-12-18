@@ -18,7 +18,7 @@ SWITCH entry=2cd32 disabled_target=2d2c6 monitor_only_keeps_enabled PASS
 SWITCH entry=494b2 disabled_target=499b8 monitor_only_keeps_enabled PASS
 SIGNAL entry=2a454 recipe_zero_F428A monitor_only_preserves_input PASS
 RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
-=== 02a12e  функция: -
+=== 02a12e  function: -
 02a12e  d7401d00   extp 0x1d, #0x1
 02a132  f3fe2c32   movb RL7,0x322c
 02a136  4af7f80f   bmov r8.0xf,r7.0x0
@@ -41,7 +41,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 02a176  d7403d00   extp 0x3d, #0x1
 02a17a  f3fef403   movb RL7,0x3f4
 02a17e  d7401d00   extp 0x1d, #0x1
-=== 02a454  функция: -
+=== 02a454  function: -
 02a454  d7401d00   extp 0x1d, #0x1
 02a458  f3fe2c32   movb RL7,0x322c
 02a45c  4af7fc0f   bmov r12.0xf,r7.0x0
@@ -64,7 +64,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 02a490  db00       rets
 02a492  0000       add r0,r0
 02a494  0000       add r0,r0
-=== 02a58a  функция: -
+=== 02a58a  function: -
 02a58a  d7401d00   extp 0x1d, #0x1
 02a58e  f3fc2c32   movb RL6,0x322c
 02a592  4af6fc0f   bmov r12.0xf,r6.0x0
@@ -87,7 +87,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 02a5c6  f6f6b200   mov 0xb2,r6
 02a5ca  9afc09e0   jnb r12.0xe,0x02a5e0
 02a5ce  9afc05f0   jnb r12.0xf,0x02a5dc
-=== 02a878  функция: -
+=== 02a878  function: -
 02a878  d7401d00   extp 0x1d, #0x1
 02a87c  f3fe2c32   movb RL7,0x322c
 02a880  9af70200   jnb r7.0x0,0x02a888
@@ -110,7 +110,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 02a8b2  f2f78002   mov r7,0x280
 02a8b6  f6f716a1   mov 0xa116,r7
 02a8ba  d7403d00   extp 0x3d, #0x1
-=== 02cd32  функция: -
+=== 02cd32  function: -
 02cd32  d7401d00   extp 0x1d, #0x1
 02cd36  f3f21033   movb RL1,0x3310
 02cd3a  4af1f80b   bmov r8.0xb,r1.0x0
@@ -133,7 +133,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 02cd74  4a88fc6e   bmov r12.0xe,0xff10.0x6
 02cd78  d7403d00   extp 0x3d, #0x1
 02cd7c  f2f98a02   mov r9,0x28a
-=== 03a368  функция: -
+=== 03a368  function: -
 03a368  d7401d00   extp 0x1d, #0x1
 03a36c  f3f2b932   movb RL1,0x32b9
 03a370  4920       cmpb RL1,#0x0
@@ -156,7 +156,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03a3a6  248f00a2   sub 0xa200,0xff1e
 03a3aa  ae4e       bclr 0xfd9c.0xa
 03a3ac  0d03       jmpr cc_UC,0x03a3b4
-=== 03bdae  функция: -
+=== 03bdae  function: -
 03bdae  d7401d00   extp 0x1d, #0x1
 03bdb2  42fc3632   cmp r12,0x3236
 03bdb6  8d06       jmpr cc_C,0x03bdc4
@@ -179,7 +179,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03bdee  8a0d4220   jb 0xfd1a.0x2,0x03be76
 03bdf2  3e68       bclr 0xfdd0.0x3
 03bdf4  ea006cbe   jmpa cc_UC,0x03be6c
-=== 03beb8  функция: -
+=== 03beb8  function: -
 03beb8  d7401d00   extp 0x1d, #0x1
 03bebc  42f93e32   cmp r9,0x323e
 03bec0  ed30       jmpr cc_UGT,0x03bf22
@@ -202,7 +202,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03befe  f2fe6200   mov r14,0x62
 03bf02  da032409   calls 0x030924
 03bf06  d7403d00   extp 0x3d, #0x1
-=== 03beca  функция: -
+=== 03beca  function: -
 03beca  d7401d00   extp 0x1d, #0x1
 03bece  42f93832   cmp r9,0x3238
 03bed2  8d27       jmpr cc_C,0x03bf22
@@ -225,7 +225,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03bf10  8a110700   jb 0xfd22.0x0,0x03bf22
 03bf14  8a500520   jb 0xfda0.0x2,0x03bf22
 03bf18  9a4f01a0   jnb 0xfd9e.0xa,0x03bf1e
-=== 0494b2  функция: -
+=== 0494b2  function: -
 0494b2  d7401d00   extp 0x1d, #0x1
 0494b6  f3f21033   movb RL1,0x3310
 0494ba  4af1f80d   bmov r8.0xd,r1.0x0
@@ -248,7 +248,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 0494f0  f68eea02   mov 0x2ea,0xff1c
 0494f4  0d0f       jmpr cc_UC,0x049514
 0494f6  e009       mov r9,#0x0
-=== 049fac  функция: -
+=== 049fac  function: -
 049fac  d7401d00   extp 0x1d, #0x1
 049fb0  42fc3632   cmp r12,0x3236
 049fb4  8d06       jmpr cc_C,0x049fc2
@@ -271,7 +271,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 049fea  8f62       bset 0xfdc4.0x8
 049fec  0d01       jmpr cc_UC,0x049ff0
 049fee  8e62       bclr 0xfdc4.0x8
-=== 049ff8  функция: -
+=== 049ff8  function: -
 049ff8  d7401d00   extp 0x1d, #0x1
 049ffc  42fc3e32   cmp r12,0x323e
 04a000  ed30       jmpr cc_UGT,0x04a062
@@ -294,7 +294,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 04a03e  f2fe6200   mov r14,0x62
 04a042  da032409   calls 0x030924
 04a046  d7403d00   extp 0x3d, #0x1
-=== 04a00a  функция: -
+=== 04a00a  function: -
 04a00a  d7401d00   extp 0x1d, #0x1
 04a00e  42fc3832   cmp r12,0x3238
 04a012  8d27       jmpr cc_C,0x04a062
@@ -317,7 +317,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 04a050  8a110700   jb 0xfd22.0x0,0x04a062
 04a054  8a620590   jb 0xfdc4.0x9,0x04a062
 04a058  9a620180   jnb 0xfdc4.0x8,0x04a05e
-=== 03bda6  функция: -
+=== 03bda6  function: -
 03bda6  d7403d00   extp 0x3d, #0x1
 03bdaa  f2fcb400   mov r12,0xb4
 03bdae  d7401d00   extp 0x1d, #0x1
@@ -330,7 +330,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03bdc4  6e88       bclr 0xff10.0x6
 03bdc6  4a88f86e   bmov r8.0xe,0xff10.0x6
 03bdca  4af811e6   bmov 0xfd22.0x6,r8.0xe
-=== 049fa4  функция: -
+=== 049fa4  function: -
 049fa4  d7403d00   extp 0x3d, #0x1
 049fa8  f2fcb400   mov r12,0xb4
 049fac  d7401d00   extp 0x1d, #0x1
@@ -343,7 +343,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 049fc2  6e88       bclr 0xff10.0x6
 049fc4  4a88f86f   bmov r8.0xf,0xff10.0x6
 049fc8  4af811f6   bmov 0xfd22.0x6,r8.0xf
-=== 03beb0  функция: -
+=== 03beb0  function: -
 03beb0  d7403d00   extp 0x3d, #0x1
 03beb4  f2f96200   mov r9,0x62
 03beb8  d7401d00   extp 0x1d, #0x1
@@ -356,7 +356,7 @@ RESULT cases=352 groups=[192, 56, 64, 16, 24] PASS
 03bed2  8d27       jmpr cc_C,0x03bf22
 03bed4  e6fc563a   mov r12,#0x3a56
 03bed8  e6fd0e00   mov r13,#0xe
-=== 049ff0  функция: -
+=== 049ff0  function: -
 049ff0  d7403d00   extp 0x3d, #0x1
 049ff4  f2fc6200   mov r12,0x62
 049ff8  d7401d00   extp 0x1d, #0x1
