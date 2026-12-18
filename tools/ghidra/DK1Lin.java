@@ -1,10 +1,11 @@
-/* Линейный дизассемблер диапазона с обходом неизвестной модулю C166 формы
- * JMPA (байты EA c1 lo hi: младший бит второго байта — признак
- * предсказания перехода у ядра C166SV2). Модуль на ней останавливается,
- * и всё, что за ней, остаётся неразобранным — так «обрезаны» FUN_c2d246 и
- * хвост регулятора λ. Скрипт в памяти (без сохранения, запускать с
- * -readOnly) снимает этот бит и печатает листинг; переход помечается '*'.
- * Аргументы: <start_hex> <end_hex>
+/* Disassemble a range linearly, handling the C166 module's unknown JMPA form.
+ *
+ * In EA c1 lo hi, the low bit of byte two predicts branches on C166SV2. Decoding
+ * stops there, truncating FUN_c2d246 and the λ controller tail. Run with -readOnly.
+ * The script clears this bit in memory and marks each affected branch with '*' in the
+ * listing.
+ *
+ * Arguments are <start_hex> <end_hex>.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

@@ -1,4 +1,4 @@
-"""Адрес поля и координаты относятся к выбранному узлу, в том числе в черновике."""
+"""Field address and coordinates track the selected node, including in drafts."""
 from pathlib import Path
 
 import pytest

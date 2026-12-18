@@ -1,43 +1,34 @@
-"""Раскладка мониторов диагностики М74 -- из кода каждой прошивки, без разметки.
+"""Derive M74 diagnostic monitor layouts directly from each image.
 
-Для каждого образа из его собственного машинного кода выводится:
+Find the mask and counter in the dispatcher (FUN_c32918 on I444GI04). A zero mask byte
+skips the handler.
+    movbz r12,[cnt], movb RL1,[r12+#mask], jmpr cc_EQ past the call
+    C2 FC cc cc     F4 2C mm mm           2D ..
 
-  - маска мониторов и счётчик цикла -- из диспетчера мониторов (аналог
-    FUN_c32918 у I444GI04):
-        movbz r12,[cnt] ; movb RL1,[r12+#маска] ; jmpr cc_EQ мимо вызова
-        C2 FC cc cc     F4 2C mm mm              2D ..
-    Ноль в маске -- обработчик не вызывается.
-  - число мониторов -- из конца того же цикла:
-        subb [cnt],ONES ; movbz Rn,[cnt] ; cmp Rn,#N ; jmpr cc_SLE
-        25 8F cc cc     C2 Fn cc cc      46 Fn NN 00 BD
-    Счётчик растёт от 0 до N включительно, мониторов N+1.
-  - четыре таблицы кодов DTC и селектор -- из функции трансляции индекс->код
-    (аналог FUN_c31b9e):
-        movb RL2,[r12+#сел] под extp ; jnb r2.0 ; mov r4,[r13+#табл0] ;
-        jnb r2.1 ; mov r4,[r13+#табл1] ; jnb r2.2 ; mov r4,[r13+#табл2] ;
-        mov r4,[r13+#табл3]
-    Селектор -- байт в RAM на каждый монитор: бит 0 выбирает первую
-    таблицу, бит 1 -- вторую, бит 2 -- третью, иначе четвёртая. Поэтому
-    какая таблица сработает, статически не определяется -- только набор
-    кодов монитора.
-  - таблицы свойств классов -- обращения extp <стр>,#1 ; movb Rb,[Rw+#off]
-    из функций обработки неисправностей (offsets 0x28/0x3E/0x54/0x6A/0x80/
-    0x96/0xAC у I444GI04), байт маски -- индекс в эти таблицы.
+The loop ends after counting from 0 through N inclusive, giving N+1 monitors.
+    subb [cnt],ONES, movbz Rn,[cnt], cmp Rn,#N, jmpr cc_SLE
+    25 8F cc cc      C2 Fn cc cc     46 Fn NN 00 BD
 
-16-битные адреса таблиц и маски переводятся в файл по раскладке DPP из
-кода инициализации (tools/verify_checksum.dpp_layout), а не по
-предположению DPP2=0x322: у части версий маска лежит в окне DPP1.
+The index-to-code function (FUN_c31b9e) identifies four DTC tables and a selector.
+    movb RL2,[r12+#sel] under extp, jnb r2.0, mov r4,[r13+#table0]
+    jnb r2.1, mov r4,[r13+#table1], jnb r2.2, mov r4,[r13+#table2]
+    mov r4,[r13+#table3]
 
-Проверка независимым путём: номер монитора P0601 берётся из кода проверки КС
-(запись результата or [0x3000+2*idx] в проверке КС, см. p0601_idx),
-и в выведенных таблицах на этом индексе должен стоять код 0x0601.
+Each monitor has a RAM selector byte. Bits 0, 1 and 2 select the first three tables in
+order, otherwise the fourth applies. Static analysis identifies only the set of
+possible codes.
 
-Схема выведена разбором I444GI04 в Ghidra (FuncDump: c32918, c31b9e, c31c10,
-c325cc, c327ea). Если в образе шаблон не находится -- это печатается, а не
-угадывается.
+Fault handlers use extp <page>,#1 then movb Rb,[Rw+#off] to index class properties by
+mask byte (I444GI04 offsets 0x28/0x3E/0x54/0x6A/0x80/0x96/0xAC).
 
-    python3 -I tools/derive_monitors.py [папка_с_bin] [--markup data/markup.json]
-            [--csv data/re/monitors_layout.csv] [-v]
+Translate 16-bit table and mask addresses using the DPP layout from initialization
+(tools/verify_checksum.dpp_layout). Assuming DPP2=0x322 misses versions with the mask
+in DPP1.
+
+Check that the P0601 index from the checksum routine (or [0x3000+2*idx], see p0601_idx)
+maps to 0x0601 in the derived tables. See Ghidra FuncDump on I444GI04 at c32918,
+c31b9e, c31c10, c325cc, c327ea. Report missing patterns explicitly.
+    python3 -I tools/derive_monitors.py [bin_dir] [--markup data/markup.json] [--csv data/re/monitors_layout.csv] [-v]
 """
 
 from __future__ import annotations
@@ -57,17 +48,17 @@ from verify_checksum import (dpp_layout, find_routine,  # noqa: E402
 NO_CODE = 0xFFFF
 CLASS_OFFS = (0x28, 0x3E, 0x54, 0x6A, 0x80, 0x96, 0xAC)
 
-# Диспетчер: movbz r12,[cnt]; movb RL1,[r12+#mask]; jmpr cc_EQ.
+# Dispatcher uses movbz r12,[cnt], movb RL1,[r12+#mask], jmpr cc_EQ.
 RE_DISP = re.compile(rb"\xc2\xfc(..)\xf4\x2c(..)\x2d", re.S)
-# Трансляция индекс->код. Регистры у всех 119 версий одни и те же, поэтому
-# шаблон жёсткий: лишняя вольность в нём дала бы ложные совпадения в данных.
+# All 119 versions use identical registers for index-to-code translation.
+# A strict pattern avoids false matches in data.
 RE_TRANS = re.compile(
     rb"\xf0\x1c\xc0\x2c\xd7\x40(..)\xf4\x4c(..)"
     rb"\x9a\xf2.\x00\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d."
     rb"\x9a\xf2.\x10\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d."
     rb"\x9a\xf2.\x20\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d."
     rb"\xc0\x2d\x5c\x1d\xd4\x4d(..)\xdb\x00", re.S)
-# Таблицы классов: extp #page,#1 ; movb Rb,[Rw+#off] (off < 0x100).
+# Class tables use extp #page,#1 then movb Rb,[Rw+#off] (off < 0x100).
 RE_CLS = re.compile(rb"\xd7\x40(..)\xf4.(.)\x00", re.S)
 
 
@@ -76,7 +67,7 @@ def u16(b: bytes) -> int:
 
 
 def to_file(a16: int, dpp) -> int | None:
-    """16-битный адрес калибровки -> смещение в файле по рабочей DPP."""
+    """Translate a 16-bit calibration address to a file offset via runtime DPP."""
     page = [p for p in dpp.get(a16 >> 14, []) if 0x320 <= p <= 0x323]
     if len(page) != 1:
         return None
@@ -84,7 +75,7 @@ def to_file(a16: int, dpp) -> int | None:
 
 
 def ram(page: int, a16: int) -> int:
-    """Адрес под extp page,#1 (page 2 -> 0x8000.., 0x380 -> 0xE00000..)."""
+    """Resolve an address under extp page,#1 (page 2 -> 0x8000.., 0x380 -> 0xE00000..)."""
     return (page << 14) | (a16 & 0x3FFF)
 
 
@@ -104,9 +95,9 @@ def derive(d: bytes) -> dict:
     cnt = m0.group(1)
     mask16 = masks.pop()
     mask = to_file(mask16, dpp)
-    # Конец цикла: два варианта компиляции. Поздние версии -- слово
-    # (movbz; cmp Rw,#N; jmpr cc_SLE), ранние (I414*, I444C*, I484D* ...) --
-    # байт (movb RL; cmpb RL,#N; jmpr cc_ULE). Оба сравнения «<= N».
+    # Two loop endings. Later versions compare a word with
+    # movbz, cmp Rw,#N, jmpr cc_SLE. Early I414*, I444C*, I484D*, etc.
+    # use movb RL, cmpb RL,#N, jmpr cc_ULE. Both test <= N.
     c = re.escape(cnt)
     end = re.compile(rb"\x25\x8f" + c + rb"(?:\xc2[\xf0-\xff]" + c + rb"\x46[\xf0-\xff](..)\xbd"
                      rb"|\xf3[\xf0-\xff]" + c + rb"\x47[\xf0-\xff](.)\x00\xfd)", re.S
@@ -130,10 +121,10 @@ def derive(d: bytes) -> dict:
         mask16=mask16, mask=mask, count=count, trans=0xC00000 + t.start(),
         sel=ram(u16(t.group(1)), u16(t.group(2))), tables=tables,
         step=steps.pop() if len(steps) == 1 else None, dpp=dpp)
-    # Таблицы кодов на одну запись длиннее, чем мониторов в цикле (82 при
-    # N=81, 63 при N=62): последний индекс диспетчер не вызывает.
+    # The code tables have one extra entry (82 for N=81, 63 for N=62).
+    # The dispatcher never calls the last index.
     out["tlen"] = out["step"] // 2 if out["step"] else None
-    # Таблицы классов: страница с обращениями ко всем 7 смещениям.
+    # Look for a page with references to all seven class table offsets.
     pages = collections.defaultdict(set)
     for cm in RE_CLS.finditer(code):
         pages[u16(cm.group(1))].add(cm.group(2)[0])
@@ -144,21 +135,21 @@ def derive(d: bytes) -> dict:
         base = (out["cls_page"] - 0x300) << 14
         out["cls_base"] = base + CLASS_OFFS[0]
     else:
-        # Ранние версии (таблицы 62 записи, шаг 0x7E) держат те же семь
-        # таблиц по 22 байта не на странице 0x31C, а в калибровках рядом с
-        # маской и читают их через DPP: movb Rb,[Rw+#a16] (F4 .. lo hi).
-        # Ищем семь адресов с шагом 0x16, на которые есть такие обращения.
+        # Early versions (62 entries, stride 0x7E) place the same seven 22-byte
+        # tables in calibrations near the mask instead of on page 0x31C.
+        # They use DPP with movb Rb,[Rw+#a16] (F4 .. lo hi).
+        # Find seven such addresses spaced by 0x16.
         tgt = {u16(cm.group(1)) for cm in re.finditer(rb"\xf4.(..)", code, re.S)}
         for b in range(mask16, mask16 + 0x200):
             if all(b + k * 0x16 in tgt for k in range(7)):
                 out["cls_base"] = to_file(b, dpp)
                 break
     if out["cls_base"] is not None:
-        # Восьмая таблица лежит на 0x16 раньше первой (+0x12 на странице
-        # 0x31C) и читается через базу в регистре (mov r14,#0x12 ; add ;
-        # extp r15) -- шаблоном [Rw+#off] её не видно, поэтому добавляется
-        # по смещению. Её использование подтверждено в FUN_c31d86 I444GI04
-        # и в mov r14,#0x952E у ранних версий.
+        # The eighth table starts 0x16 before the first (+0x12 on page 0x31C).
+        # Code reads via a register base (mov r14,#0x12, add, extp r15)
+        # so [Rw+#off] misses it. Add it by offset. Usage is confirmed
+        # in FUN_c31d86 on I444GI04 and in mov r14,#0x952E
+        # on early versions.
         out["cls_base"] -= 0x16
         b = out["cls_base"]
         out["cls_tables"] = tuple(tuple(d[b + k * 0x16: b + k * 0x16 + 0x16]) for k in range(8))
@@ -182,13 +173,11 @@ def fmt_codes(cs) -> str:
 
 
 def p0601_idx(d: bytes):
-    """
-    Номер монитора P0601 из кода проверки КС -- независимый ориентир.
+    """Use the P0601 index in the checksum check as an independent anchor.
 
-    Берётся из записи результата в самой проверке (or [0x3000+2*idx],Rn под
-    extp 0x380), как в verify_checksum.p0601_monitor, но байт маски читается
-    по выведенной здесь маске: p0601_monitor признаёт маску только в окне
-    0x88000-0x8C000 и на I464GJ06_NFR (маска 0x8135C, окно DPP1) молчит.
+    Read it from or [0x3000+2*idx],Rn under extp 0x380 as in
+    verify_checksum.p0601_monitor. Use the mask derived here because that function only
+    recognizes 0x88000-0x8C000, missing I464GJ06_NFR (mask 0x8135C in DPP1).
     """
     dpp = dpp_layout(d)
     routine = find_routine(d)
@@ -205,7 +194,7 @@ def p0601_idx(d: bytes):
 
 
 def markup_hits(entry: dict, lay: dict, d: bytes):
-    """Все адреса разметки, попадающие в маску: (группа, idx, stock, off, сток_в_образе)."""
+    """List markup addresses in the mask as (group, idx, stock, off, stock_in_image)."""
     lo, hi = lay["mask"], lay["mask"] + lay["count"]
     hits = []
     for fn, f in (entry.get("functions") or {}).items():
@@ -270,7 +259,7 @@ def main() -> int:
         layouts[(lay["mask"], lay["count"], tuple(lay["tables"]), lay["step"])] += 1
         if lay.get("cls_tables"):
             cls_variants[lay["cls_tables"]].append(sw)
-        # P0601 по таблицам
+        # P0601 from the tables.
         idx_tab = [i for i in range(lay["count"]) if 0x0601 in codes_at(d, lay, i)]
         pi = p0601_idx(d)
         mon = (pi, d[lay["mask"] + pi]) if pi is not None else None
@@ -332,7 +321,7 @@ def main() -> int:
             print(f"     +0x{k * 0x16:02X} (стр.0x31C: +0x{0x12 + k * 0x16:02X}): "
                   f"{' '.join(f'{v:>3}' for v in t)}")
 
-    # --- Разметка против раскладки из кода ---
+    # --- Compare markup against the layout derived from code ---
     if markup:
         print()
         print("разметка: адреса в маске мониторов -> индекс, коды")

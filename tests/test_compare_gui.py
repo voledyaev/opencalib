@@ -1,4 +1,4 @@
-"""Переход от адреса в отчёте к ячейке или общей оси и её графику."""
+"""Navigate from a report address to a cell or shared axis and its plot."""
 from pathlib import Path
 
 import pytest

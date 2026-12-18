@@ -1,4 +1,4 @@
-"""Подписи по проверенным потребителям I444GI04. Не дают прав на запись."""
+"""Label I444GI04 data by verified code references without granting write access."""
 
 import hashlib
 
@@ -9,7 +9,7 @@ PROGRAM = "a83e9ee665a73231e095fdf878bdca3c33934f54bfa91d2863b3e8dcb1e3ffcb"
 # docs/re/m74_rpm_selection.md. Valid only with the guarded program and both descriptors.
 RPM_SELECTOR = {"flags": [[0xFD28, 6], [0xFD34, 11]], "any_set": 0x8505E, "both_clear": 0x85152}
 
-# docs/re/i444gi04_four_grids.md. Порядок проверок важен, условия пересекаются.
+# Conditions overlap, so check them in the order in docs/re/i444gi04_four_grids.md.
 PHASE_SELECTION = {
     0x849FA: "Первая по приоритету в обеих процедурах. Выбирается при FD5E.10 или FD08.1.",
     0x84772: "Особая ветвь только в C144AA. При FD5C.3 имеет приоритет после 0x849FA.",
@@ -20,8 +20,8 @@ PHASE_NOTE = ("При FD12.14 сохраняется прежний вход р�
               "После поправок и ограничений одна единица фазы соответствует 0,75° коленвала. "
               "Связь с искрой и отсчёт от ВМТ не подтверждены.")
 
-# Дескрипторы перечислены в порядке вызовов. Один изменённый дубликат
-# снимает подпись для общего массива, даже когда первый ещё совпадает.
+# Descriptors follow call order. Changing any duplicate invalidates
+# the shared array's label, even if the first descriptor still matches.
 DESCRIPTORS = {
     0x84FEE: (0x81E56, 0x81E62, 0x82794),
     0x85CE4: (0x81E7A, 0x827BC),
@@ -37,8 +37,8 @@ DESCRIPTORS = {
     0x8A370: (0x81CDC, 0x81DB4),
 }
 
-# См. docs/re/i444gi04_warm_gains.md и docs/re/i444gi04_misfire_grids.md.
-# Действие пар на заводском файле прослежено в i444gi04_signed_roles.md.
+# See docs/re/i444gi04_warm_gains.md and docs/re/i444gi04_misfire_grids.md.
+# See i444gi04_signed_roles.md for the paired operations traced in the factory image.
 CORRECTION = "знаковые поправки"
 GAIN_NOTE = ("Множитель равен значению ячейки, делённому на 8. Вклад этой ветви равен "
              "нулю, поскольку все веса 0x8672D нулевые.")
@@ -67,7 +67,7 @@ ROLES = {
     0x8A514: ("расчёт топлива", "Множитель температурной кривой",
               ("В двух ветвях результат интерполяции делится на 256 при умножении на базовую "
               "величину. Единицы входов и пересчёт в процент обогащения не установлены.")),
-    # docs/re/i444gi04_detector_coefficients.md и i444gi04_cylinder_weights.md
+    # See docs/re/i444gi04_detector_coefficients.md and i444gi04_cylinder_weights.md.
     0x86FD6: ("пропуски", "Множитель порога детектора пропусков",
               ("В одной ветви расчёта значение делится на 256 при умножении. "
                "Затем результат делится ещё на два. Это не итоговый порог.")),

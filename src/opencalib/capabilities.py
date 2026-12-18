@@ -1,4 +1,4 @@
-"""Возможности конкретного снимка файла при текущей защите правок."""
+"""Capabilities of a file snapshot with the current edit protection settings."""
 from __future__ import annotations
 
 from collections import Counter

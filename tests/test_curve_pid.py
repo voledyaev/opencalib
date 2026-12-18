@@ -1,4 +1,4 @@
-"""На графике код определяет координату точки, а PID объясняет её для каждого снимка."""
+"""The code places each point on the plot. PID values explain it for each snapshot."""
 from pathlib import Path
 
 import pytest

@@ -1,8 +1,7 @@
-/* Верификация кандидатов на флаги/пороги диагностики.
+/* Check candidate diagnostic flags and thresholds.
  *
- * Для каждой точки чтения печатает контекст дизассемблера, чтобы понять:
- * сравнение с порогом? установка флага? условие аварийного режима?
- *
+ * Show disassembly around each read to distinguish threshold comparisons, flag writes
+ * and emergency mode conditions.
  * @category opencalib
  */
 
@@ -14,15 +13,15 @@ import ghidra.program.model.symbol.Reference;
 
 public class DVProbe extends GhidraScript {
 
-    // точки чтения кандидатов: адрес инструкции, подпись
+    // Candidate read sites (instruction address, label).
     static final long[][] SITES = {
-        {0xC22890L, 0x80402L},   // cmpb  -- сравнение
+        {0xC22890L, 0x80402L},   // cmpb comparison
         {0xC35196L, 0x80310L},   // movb
         {0xC18732L, 0x800F1L},   // movbz
         {0xC36CE6L, 0x80812L},   // movb
-        {0xC32946L, 0x894F0L},   // movb -- рядом с 0x894FE
+        {0xC32946L, 0x894F0L},   // movb near 0x894FE
         {0xC32A08L, 0x894F0L},
-        {0xC4377AL, 0x89522L},   // рядом с 0x8950E
+        {0xC4377AL, 0x89522L},   // Near 0x8950E
     };
 
     static final int BEFORE = 10, AFTER = 16;
@@ -42,7 +41,7 @@ public class DVProbe extends GhidraScript {
             println("### функция: " + (f == null ? "?" : f.getName() + " @ " + f.getEntryPoint()));
             println("################################################################");
 
-            // отматываем назад
+            // Walk backwards.
             Instruction ins = l.getInstructionAt(at);
             if (ins == null) { println("  нет инструкции"); continue; }
             Instruction cur = ins;

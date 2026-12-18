@@ -1,9 +1,10 @@
-Правки модуля keyhana/c166-ghidra-module v1.2.0 (data/languages/c166.sinc):
-- регистр CP, на который ссылается c166.cspec;
-- JMPA/CALLA с битом предсказания (второй байт cc<<4 | p).
-Применение: patch -p1 -d "$GH/Ghidra/Extensions/c166-ghidra-module" < tools/ghidra/c166-module.patch
-Лицензия модуля — MIT, Copyright (c) 2024 Keyhan Asadi; строки его кода в контексте
-патча распространяются на тех же условиях.
+Changes to keyhana/c166-ghidra-module v1.2.0 (data/languages/c166.sinc)
+- Define the CP register referenced by c166.cspec.
+- Handle JMPA/CALLA with the prediction bit (second byte cc<<4 | p).
+
+Apply with patch -p1 -d "$GH/Ghidra/Extensions/c166-ghidra-module" < tools/ghidra/c166-module.patch
+The module uses the MIT license, Copyright (c) 2024 Keyhan Asadi. The same terms
+apply to its source lines in the patch context.
 
 --- a/data/languages/c166.sinc
 +++ b/data/languages/c166.sinc

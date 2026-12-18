@@ -1,10 +1,11 @@
-/* Полный листинг программы в текстовый файл: адрес, байты, инструкция,
- * функция-владелец. Нужен потому, что поиск потребителей калибровок идёт
- * по тексту операндов ([rX+#off], extp-контекст), а getScalar() смещения
- * в косвенных операндах не возвращает (REVERSE.md, «Ловушки»). Один раз
- * снятый листинг позволяет искать по тексту и по байтам без перезапуска
- * Ghidra.
- * Аргумент: путь к выходному файлу.
+/* Export the program listing with addresses, bytes, instructions and owning
+ * functions.
+ *
+ * Search operand text for calibration consumers ([rX+#off], extp context).
+ * getScalar() misses offsets in indirect operands (REVERSE.md). A single export
+ * supports text and byte searches without restarting Ghidra.
+ *
+ * Pass the output path.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

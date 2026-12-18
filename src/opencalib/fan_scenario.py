@@ -1,4 +1,4 @@
-"""Предпросмотр порогов первой ступени на проверенном профиле I444GI04."""
+"""Preview first-stage fan thresholds on the verified I444GI04 profile."""
 from __future__ import annotations
 
 import tkinter as tk

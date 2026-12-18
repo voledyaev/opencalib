@@ -1,4 +1,4 @@
-"""Черновик ячеек карты проходит реальные Tk-события и файловые операции."""
+"""Exercise draft map cells through real Tk events and file operations."""
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -418,7 +418,7 @@ def test_curve_tracks_each_axis_and_never_draws_an_invalid_draft(editor):
     root.update()
     assert len(graph.lines) == 3 and "скрыт" in graph.status.cget("text")
     edit(app, "x", 1, m.x.stock[1])
-    graph.destroy()  # отложенная перерисовка ещё в очереди Tk
+    graph.destroy()  # Tk still has a pending redraw.
     button.invoke()
     root.update()
     assert len(ed["graph"].lines) == 4
@@ -562,7 +562,7 @@ def test_report_link_opens_saved_cells_and_two_file_graph(editor, tmp_path, monk
     monkeypatch.setattr(gui.filedialog, "askopenfilename", lambda **kw: str(target))
     app.compare_file()
     root.update()
-    target.unlink()  # Отчёт и график обязаны использовать проверенный снимок.
+    target.unlink()  # Both the report and plot must use the verified snapshot.
     window = widget(app, tk.Toplevel)
     body = widget(window, tk.Text)
     start = body.tag_ranges(f"{m.id}_data")[0]

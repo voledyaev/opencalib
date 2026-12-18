@@ -1,17 +1,15 @@
-/* Исполняет процедуру КС ПЗУ М73 / М74К (ST10F27x) в эмуляторе Ghidra.
+/* Run M73 / M74K (ST10F27x) ROM checksum routines in Ghidra.
  *
- * Отличия от EmuChecksum.java (М74):
- *   - у М73 проверка поля стоит в самой процедуре: «extp #стр,#1 ; cmp r14,
- *     [поле]». Прямой адрес под EXTP модуль C166 выражает операцией
- *     GetPagedOffset(mem), которую эмулятор не исполняет и EmuChecksum.java
- *     не реализует -- здесь она вычисляется как в процессоре
- *     (страница EXTP << 14 | смещение & 0x3FFF, без EXTP -- через DPP);
- *   - эмуляция идёт до первого rets процедуры, а не до конца тела функции:
- *     у М73 тело включает соседний код;
- *   - сумма 16-битная (add без addc): результат -- r4 (= r14).
+ * Unlike M74 EmuChecksum.java, M73 checks the field inside the routine with extp
+ * #page,#1 then cmp r14,[field]. The emulator and EmuChecksum.java lack
+ * GetPagedOffset(mem) for direct EXTP addresses. Implement the processor's bitwise OR
+ * of page << 14 and offset & 0x3FFF, using DPP outside EXTP.
  *
- * Аргументы через -scriptArgs: <адрес процедуры> <адрес поля КС>
- *   (I303CE05: 0x1C3C8 0x6A254; I428RF09: 0x1C168 0x7605E)
+ * Stop at the first rets because the M73 function body includes adjacent code. The
+ * 16-bit sum uses add without addc and returns r4 (= r14).
+ *
+ * -scriptArgs <routine_address> <checksum_address> (I303CE05 uses 0x1C3C8 0x6A254 and
+ * I428RF09 uses 0x1C168 0x7605E).
  * @category opencalib
  */
 
@@ -55,7 +53,7 @@ public class EmuChecksumFam extends GhidraScript {
                 }
                 String m = ins.getMnemonicString().toLowerCase();
                 if (m.equals("rets")) break;
-                if (m.equals("calls")) {          // сторожевой таймер -- перешагнуть
+                if (m.equals("calls")) {          // Step over the watchdog.
                     emu.writeRegister(emu.getPCRegister(), ins.getNext().getAddress().getOffset());
                     continue;
                 }
@@ -98,7 +96,7 @@ public class EmuChecksumFam extends GhidraScript {
         }
     }
 
-    /** 16-битный адрес -> физический под EXTP или через DPP. a, b -- входы-слагаемые. */
+    /** Translate a 16-bit address via EXTP or DPP. Inputs a and b are addends. */
     private class Translate extends BreakCallBack {
         private final int a, b;
 

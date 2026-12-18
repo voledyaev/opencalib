@@ -1,11 +1,10 @@
-/* Принудительно дизассемблирует код, до которого анализ не дошёл, и
- * создаёт там функцию.
+/* Disassemble missed code and create a function there.
  *
- * Зачем: анализ идёт от векторов прерываний, и всё, что вызывается только
- * из недоразобранного кода, остаётся данными. Так процедура КС ПЗУ
- * (0xC0CB32 у I444GI04) пролежала неразобранной три захода подряд.
+ * Analysis from interrupt vectors leaves routines called only from uncovered code
+ * classified as data. The ROM checksum routine at 0xC0CB32 on I444GI04 went
+ * undetected for three passes.
  *
- * Аргументы через -scriptArgs: <адрес_hex> [<адрес_hex> ...]
+ * -scriptArgs <hex_address> [<hex_address> ...]
  * @category opencalib
  */
 

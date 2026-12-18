@@ -1,19 +1,16 @@
-/* Дизассемблирует код за инструкциями JMPA с битом предсказания.
+/* Disassemble code after JMPA instructions carrying the prediction bit.
  *
- * Почему: у C166SV2 второй байт JMPA — `cc<<4 | p`, где младший бит p —
- * статическое предсказание перехода (JMPA+/JMPA-). Модуль C166 для Ghidra
- * декодирует только p = 0; на `EA x1 lo hi` дизассемблер останавливается,
- * и всё, что за ней (ветка «не перешли») и по её адресу (ветка «перешли»),
- * остаётся данными. ИЗМЕРЕНО на I444GI04: неразобранные куски кода почти
- * все начинаются с `ea 31`, `ea 71`, `ea f1`, `ea 81` …; детектор пропусков
- * воспламенения (0xC26DEC…) лежал именно в таком куске.
+ * On C166SV2 the second JMPA byte combines cc<<4 with the low static prediction bit p
+ * (JMPA+/JMPA-). Ghidra's C166 module decodes only p = 0. EA x1 lo hi stops decoding
+ * and leaves both the fall-through and taken paths as data. On I444GI04 almost all
+ * missed blocks started with ea 31, ea 71, ea f1, ea 81, etc., including misfire
+ * detection at 0xC26DEC.
  *
- * Сама инструкция остаётся неразобранной (4 байта); скрипт размечает
- * продолжение (адрес + 4) и цель (сегмент текущего адреса : lo hi) и
- * повторяет до неподвижной точки. Условие перехода в листинге не видно —
- * его читать по байту: старшая тетрада второго байта, коды cc_* C166.
+ * Leave the four-byte instruction undecoded. Mark its continuation (address + 4) and
+ * target (current segment and lo hi) until coverage stabilizes. Read the condition
+ * from the high nibble of byte two using C166 cc_* codes.
  *
- * Аргументы: [начало_hex] [конец_hex]. Нужен проект без -readOnly.
+ * Pass [start_hex] [end_hex]. Use a project without -readOnly.
  * @category opencalib
  */
 
@@ -41,7 +38,7 @@ public class MFJmpa extends GhidraScript {
                 int b1 = mem.getByte(at.add(1)) & 0xFF;
                 if ((b1 & 0x0F) != 0x01) continue;
                 if (l.getInstructionContaining(at) != null) continue;
-                // Только если перед ней разобранный код: иначе это байты данных.
+                // Require preceding disassembled code to avoid interpreting data.
                 Instruction prev = l.getInstructionContaining(at.subtract(1));
                 if (prev == null) continue;
                 int tlo = mem.getByte(at.add(2)) & 0xFF, thi = mem.getByte(at.add(3)) & 0xFF;

@@ -1,4 +1,4 @@
-"""Просмотр изменений по ячейкам двух файлов, независимо от редактора карт."""
+"""Inspect cell differences between two files independently of the map editor."""
 
 import tkinter as tk
 from tkinter import ttk

@@ -1,4 +1,4 @@
-"""Номинальная шкала E00732 относится к входному слову кривой и матрицы."""
+"""The nominal E00732 scale applies to the input word of both curves and matrices."""
 from pathlib import Path
 
 import pytest

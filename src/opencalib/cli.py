@@ -1,6 +1,6 @@
-"""Командная строка для проверки, сравнения и редактирования прошивок.
+"""Command line for checking, comparing and editing firmware.
 
-Правки и подготовка копии используют те же проверки, что и интерфейс Tk.
+Edits and output preparation share validation with the Tk interface.
 """
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ def cmd_info(args) -> int:
         print(f"ВНИМАНИЕ : семейство не поддержано -- {entry['unsupported']}")
     print(f"разметка: {_fmt_trust(entry)}")
 
-    # КС выводится из кода образа, а не из разметки (docs/CHECKSUM.md).
+    # Derive checksum parameters from firmware code (docs/CHECKSUM.md).
     _show_checksum(fw)
     _show_readonly_tables(fw)
 
@@ -459,7 +459,7 @@ def cmd_set(args) -> int:
             print("Для правки непроверенного параметра добавьте --force")
             return 2
 
-    # Значения позиционные, по числу слотов. Пропуск -- прочерк.
+    # Values are positional. A dash leaves the corresponding slot unchanged.
     raw = args.values
     if len(raw) != len(prm.slots):
         print(f"{prm.title}: нужно {len(prm.slots)} значений "
@@ -765,9 +765,10 @@ def _parse_range(s: str, n: int):
 
 
 def _parse_specs(specs, current, dims):
-    """
-    'R,C=V', 'R,C+=N', 'R,C-=N' (для 1D и осей -- 'I=V').
-    R, C, I -- число, диапазон 3-5 или '*'. Возвращает {индекс: значение}.
+    """Parse 'R,C=V', 'R,C+=N' or 'R,C-=N' ('I=V' for curves and axes).
+
+    R, C and I accept a number, a range such as 3-5 or '*'.
+    Return a mapping from index to value.
     """
     out = {}
     for spec in specs:

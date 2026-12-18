@@ -1,27 +1,26 @@
-"""Паспорт блока: VIN и заводские поля в области эмуляции EEPROM.
+"""ECU identification data in emulated EEPROM, including VIN and factory fields.
 
-VIN, который ЭБУ отдаёт сканеру, лежит не в коде, а в области `0xC0000+`,
-которую ЭБУ переписывает сам. ПОДТВЕРЖДЕНО разбором `I444GI04`:
+Analysis of I444GI04 traces the VIN sent to the diagnostic scanner to the
+rewritable area starting at 0xC0000.
 
-- ответ на `$1A 90` (VIN) собирается из RAM `0xE01CD3`, 17 байт
-  (`FUN_c61d74` @ `0xC61E9E`, то же в K-line-обработчике `FUN_c51bca`);
-- таблица дескрипторов EEPROM по `0x815DC` (записи `ptr, page, len, off`)
-  связывает `0x380:0x1CD3` со смещением 0 полезной нагрузки блока; ей же
-  пользуется драйвер (`FUN_c02ee4`, `FUN_c459fa`);
-- строка по `0x70000` в VIN не попадает: страницу `0x31C` со смещением 0
-  читают только две процедуры КС ПЗУ (`FUN_c0cb32` при старте и фоновый
-  побайтный обход `0xC39E40–0xC3A02A`). Проверено после принудительного
-  дизассемблирования всех непокрытых участков кода (`FillGaps.java`). Это заводская заглушка,
-  ИЗМЕРЕНО одинаковая у 90 заводских образов разных
-  версий. Править её для смены VIN бесполезно.
+* The $1A 90 reply copies 17 bytes from RAM 0xE01CD3 in FUN_c61d74 at
+  0xC61E9E and in K-line handler FUN_c51bca.
+* The EEPROM descriptor table at 0x815DC holds (ptr, page, len, off)
+  entries. It maps 0x380:0x1CD3 to payload offset zero. The driver uses
+  the same table in FUN_c02ee4 and FUN_c459fa.
+* The string at 0x70000 is a factory placeholder shared by 90 factory
+  images across software versions. Only two ROM checksum routines read
+  page 0x31C at offset zero, the startup check FUN_c0cb32 and the
+  background scan at 0xC39E40-0xC3A02A. This was checked after disassembling
+  uncovered code with FillGaps.java. Changing this string leaves the VIN
+  response unchanged.
 
-Запись блока (ИЗМЕРЕНО на 834 записях четырёх образов): `5A id id 56`,
-номер записи (u32), сумма (u32), полезная нагрузка. Сумма — 32-битная сумма
-всех слов записи, кроме самого поля суммы. Паспорт хранится в двух блоках,
-`0x22` (`0xC4000–0xC5FFF`) и `0x33` (`0xC6000–0xC7FFF`), по два сектора на
-блок, запись 0x80 байт. Какую запись драйвер считает текущей, НЕ УСТАНОВЛЕНО,
-поэтому VIN меняется во всех записях обоих блоков: при любом правиле выбора
-ЭБУ прочитает один и тот же VIN.
+Across 834 records in four images, each record starts with 5A id id 56,
+a u32 sequence number and a u32 checksum followed by the payload.
+The 32-bit sum covers all words except the checksum itself. Blocks 0x22
+(0xC4000-0xC5FFF) and 0x33 (0xC6000-0xC7FFF) each use two sectors of
+0x80-byte records. The driver's record selection rule remains unknown,
+so update all records in both blocks to keep their VIN fields consistent.
 """
 
 from __future__ import annotations
@@ -36,14 +35,14 @@ SECTOR = 0x1000
 RECORD = 0x80
 HEADER = 12
 
-# блок -> его сектора
+# Block ID to sector offsets.
 BLOCKS = {0x22: (0xC4000, 0xC5000), 0x33: (0xC6000, 0xC7000)}
 
-# Таблица дескрипторов паспорта в I444GI04 и то, что в ней ожидается.
-# Сверяется с образом перед любой правкой: другая версия ПО — другие адреса.
+# Expected I444GI04 identification descriptors. Check these against
+# the actual image before editing because addresses vary by version.
 TABLE = 0x815DC
-# (RAM, длина, смещение, что это). Назначение полей, кроме VIN, — по номеру
-# идентификатора, которым код их отдаёт и пишет ($1A / $3B / $2E).
+# Each entry gives RAM address, length, offset and field role. For fields
+# other than VIN, roles follow the diagnostic IDs used by $1A, $3B and $2E.
 FIELDS = [
     (0x1CD3, 17, 0x00, "VIN ($1A 90)"),
     (0x21F0, 7, 0x11, "поле $1A 98"),
@@ -51,16 +50,16 @@ FIELDS = [
     (0x1346, 7, 0x1F, "поле $1A A2"),
     (0x16D0, 10, 0x26, "поле $1A A3 (дата)"),
 ]
-# Числовые поля паспорта (RAM, длина, смещение). Назначение НЕ УСТАНОВЛЕНО;
-# ИЗМЕРЕНО: первые растут с возрастом блока (у блоков 2012 года сотни, у
-# блока 2013 года с пробегом -- десятки тысяч, у только что с конвейера --
-# десятки). Их читает и код вне диагностики (FUN_c43870, FUN_c497d6,
-# FUN_c0502a, FUN_c17570, FUN_c3d220). ПОДТВЕРЖДЕНО: если при загрузке все
-# байты паспорта 0xFF (паспорт ни разу не записан), загрузчик FUN_c1055e
-# (@ 0xC1066E -> 0xC111FA) ставит флаг 0x21BA = 0xFF и вызывает FUN_c12e00,
-# которая заливает эти переменные из ONES (`F6 8F`/`F7 8F`). То есть 0xFF --
-# состояние пустого паспорта. Каково значение у нового блока после конвейера,
-# НЕ УСТАНОВЛЕНО.
+# Numeric fields (RAM address, length, offset). Their purpose is unknown.
+# The first fields held hundreds on 2012 units, tens of thousands on a
+# used 2013 unit and tens on a newly produced unit. Code outside the
+# diagnostic handlers also reads them (FUN_c43870, FUN_c497d6,
+# FUN_c0502a, FUN_c17570, FUN_c3d220). When the whole identification
+# record contains 0xFF at startup, FUN_c1055e (0xC1066E -> 0xC111FA)
+# sets flag 0x21BA to 0xFF and calls FUN_c12e00. This initializes the
+# variables from ONES (F6 8F / F7 8F). The empty record therefore
+# contains 0xFF throughout. The values on a new unit after factory
+# programming remain unknown.
 COUNTERS = [
     (0x1D34, 4, 0x30), (0x1D5C, 4, 0x34), (0x18D0, 4, 0x38),
     (0x1AD2, 2, 0x3C), (0x166A, 2, 0x3E), (0x1C76, 2, 0x40), (0x1C78, 2, 0x42),
@@ -68,13 +67,13 @@ COUNTERS = [
     (0x2276, 2, 0x4C), (0x1DEA, 2, 0x4E), (0x1C24, 2, 0x50), (0x1E00, 2, 0x52),
     (0x1786, 2, 0x54), (0x11EE, 1, 0x56),
 ]
-# Флаг 0x21BA: при значении 1 запись текстовых полей через диагностику
-# отклоняется (FUN_c66940 @ 0xC66A06 -> ответ 0x22). По умолчанию 0xFF.
+# Flag 0x21BA defaults to 0xFF. A value of 1 blocks diagnostic writes
+# to text fields (FUN_c66940 at 0xC66A06 returns 0x22).
 LOCK = (0x21BA, 1, 0x57)
 LOCK_OFF = LOCK[2]
 DATE_OFF = 0x26
-BODY_OFF = 0x11    # $1A 98, ГИПОТЕЗА: номер кузова (docs/I444GI04.md §7а)
-ENGINE_OFF = 0x1F  # $1A A2, ГИПОТЕЗА: номер двигателя
+BODY_OFF = 0x11    # $1A 98, possible body number (docs/I444GI04.md, section 7a)
+ENGINE_OFF = 0x1F  # $1A A2, possible engine number
 DATE_RE = re.compile(r"(\d\d)-(\d\d)-(\d{4})")
 
 VIN_RE = re.compile(r"[A-HJ-NPR-Z0-9]{17}")
@@ -94,7 +93,7 @@ def is_record(data: bytes, off: int, block: int) -> bool:
 
 
 def records(data: bytes, block: int) -> List[Tuple[int, int, bool]]:
-    """(смещение, номер записи, сумма верна) для всех записей блока."""
+    """Yield (offset, sequence number, checksum valid) for each block record."""
     out = []
     for sec in BLOCKS[block]:
         for off in range(sec, sec + SECTOR, RECORD):
@@ -112,7 +111,7 @@ def _check_eeprom_size(data: bytes) -> None:
 
 
 def check_layout(data: bytes) -> None:
-    """Отказ, если таблица дескрипторов не та, по которой разобран паспорт."""
+    """Reject a descriptor table that differs from the one used to map the fields."""
     _check_eeprom_size(data)
     layout = [f[:3] for f in FIELDS] + COUNTERS + [LOCK]
     for i, (ptr, ln, off) in enumerate(layout):
@@ -125,7 +124,7 @@ def check_layout(data: bytes) -> None:
 
 
 def read(data: bytes) -> Dict:
-    """Поля из проверенной записи с наибольшим номером и состояние всех записей."""
+    """Read fields from the highest-numbered valid record and report all record states."""
     check_layout(data)
     out = {}
     for block in BLOCKS:
@@ -153,10 +152,10 @@ def read(data: bytes) -> Dict:
 
 
 def set_fields(data: bytearray, values: Dict[int, bytes]) -> int:
-    """
-    Пишет поля паспорта ({смещение: байты}) во все записи блоков 0x22 и 0x33
-    и пересчитывает их суммы. Ничего не меняет, если хоть одна запись битая
-    или блок пуст. Возвращает число переписанных записей.
+    """Write fields by payload offset to all records in blocks 0x22 and 0x33.
+
+    Recalculate their checksums and return the number of records rewritten.
+    An invalid record or an empty block leaves the image unchanged.
     """
     check_layout(data)
     known = {o: n for _, n, o, _ in FIELDS}
@@ -189,10 +188,10 @@ def set_vin(data: bytearray, vin: str) -> int:
 
 
 def all_records_ok(data: bytes) -> Tuple[int, List[str]]:
-    """Проверка сумм всех записей области EEPROM: (сколько верных, список неверных).
+    """Return the valid record count and all checksum failures across EEPROM.
 
-    Длина записи у разных блоков разная; берётся расстояние между соседними
-    заголовками в секторе.
+    Record length varies by block. Derive it from the distance between
+    adjacent headers in the sector.
     """
     _check_eeprom_size(data)
     ok, bad = 0, []
@@ -213,7 +212,7 @@ def all_records_ok(data: bytes) -> Tuple[int, List[str]]:
 
 
 def set_date(data: bytearray, date: str) -> int:
-    """Поле $1A A3 в том виде, в каком его пишет завод: ДД-ММ-ГГГГ."""
+    """Encode field $1A A3 in the factory DD-MM-YYYY format."""
     m = DATE_RE.fullmatch(date.strip())
     if not m or not (1 <= int(m[1]) <= 31 and 1 <= int(m[2]) <= 12):
         raise PassportError(f"{date!r}: дата нужна в виде ДД-ММ-ГГГГ, как в заводских блоках")
@@ -221,18 +220,20 @@ def set_date(data: bytearray, date: str) -> int:
 
 
 def default_counters(data: bytearray) -> int:
-    """Счётчики паспорта -- как у незаписанного паспорта: 0xFF во всех байтах.
+    """Set all identification counter bytes to 0xFF, the unwritten state.
 
-    ИЗМЕРЕНО: наш блок до наших правок (`m74_fc9531f8`, живая машина) работал
-    с паспортом, целиком залитым 0xFF.
+    One vehicle operated with every identification byte set to 0xFF
+    before any edits.
     """
     return set_fields(data, {o: b"\xff" * n for _, n, o in COUNTERS})
 
 
 def set_text(data: bytearray, off: int, text: str) -> int:
-    """Текстовое поле паспорта ровно своей длины: в заводских паспортах поля
-    заполнены целиком (7 цифр), дополнение пробелами есть только у `0`
-    поздних блоков, и его смысл не установлен."""
+    """Require exact-width text fields.
+
+    Observed factory records use all seven digits. Only the value '0' on
+    later units has space padding, whose meaning is unknown.
+    """
     n = {o: ln for _, ln, o, _ in FIELDS}.get(off)
     if not n or off == 0x00:
         raise PassportError(f"нет текстового поля со смещением 0x{off:02X}")

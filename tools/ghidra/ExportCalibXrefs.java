@@ -1,13 +1,10 @@
-/* Экспорт перекрёстных ссылок код -> зона калибровок.
+/* Export code references to the calibration region.
  *
- * Задача: узнать, какая функция читает какую таблицу. Это то, чего нельзя
- * получить структурным анализом байтов, и то, что даёт настоящую разметку.
- *
- * Пишет два файла в каталог проекта:
- *   xrefs.csv     -- target,from_addr,function,mnemonic
- *   callsites.csv -- функция,сколько_раз_вызвана,сколько_аргументов-указателей
- *                    в зону калибровок (кандидаты в функцию интерполяции)
- *
+ * Identifying which functions read each table requires more than structural byte
+ * analysis. Write two files to the project directory.
+ *   xrefs.csv contains target,from_addr,function,mnemonic.
+ *   callsites.csv contains the function, call count and number of calibration pointer
+ *     arguments to identify potential interpolators.
  * @category opencalib
  */
 
@@ -20,7 +17,7 @@ import java.util.*;
 
 public class ExportCalibXrefs extends GhidraScript {
 
-    // зона калибровок в физических адресах ST10 (file 0x80000-0x8C000)
+    // Calibration region in physical ST10 addresses (file 0x80000-0x8C000).
     static final long CAL_LO = 0xC80000L;
     static final long CAL_HI = 0xC8C000L;
 
@@ -35,9 +32,9 @@ public class ExportCalibXrefs extends GhidraScript {
         PrintWriter xw = new PrintWriter(new FileWriter(out + "/xrefs.csv"));
         xw.println("target,from,function,mnemonic,reftype");
 
-        // сколько раз каждая функция трогает калибровки
+        // Count calibration accesses per function.
         Map<String, Integer> fnHits = new HashMap<>();
-        // какие адреса калибровок трогает каждая функция
+        // Track the calibration addresses each function accesses.
         Map<String, TreeSet<Long>> fnTargets = new HashMap<>();
 
         int total = 0;
@@ -65,8 +62,8 @@ public class ExportCalibXrefs extends GhidraScript {
         }
         xw.close();
 
-        // Функции, которые читают МНОГО РАЗНЫХ адресов калибровок -- главные
-        // кандидаты в интерполятор / диспетчер карт.
+        // Functions reading many distinct calibration addresses are likely
+        // interpolators or map dispatchers.
         PrintWriter cw = new PrintWriter(new FileWriter(out + "/calib_functions.csv"));
         cw.println("function,refs,distinct_targets,called_by,min_target,max_target");
 
@@ -90,7 +87,7 @@ public class ExportCalibXrefs extends GhidraScript {
         println("функций-потребителей     : " + fnHits.size());
         println("записано в               : " + out);
 
-        // краткая сводка в лог
+        // Brief log summary.
         int shown = 0;
         for (String n : names) {
             println(String.format("  %-30s refs=%-5d distinct=%d",

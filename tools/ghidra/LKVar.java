@@ -1,5 +1,6 @@
-/* Кто читает/пишет конкретные RAM-переменные лямбда-контура.
- * Аргументы: список 16-битных адресов через пробел.
+/* Find readers and writers of specific lambda loop RAM variables.
+ *
+ * Pass space-separated 16-bit addresses.
  * @category opencalib
  */
 

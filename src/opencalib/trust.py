@@ -1,25 +1,21 @@
-"""Уровни доверия к разметке.
+"""Trust levels for firmware definitions.
 
-Инструмент показывает адреса, полученные разными путями, и путь этот
-неравноценен. Уровень доверия -- часть данных, а не примечание в
-документации: он влияет на то, что печатает CLI и что показывает GUI,
-и на то, требуется ли явное подтверждение перед правкой.
+The strength of the evidence varies by address. Store it with the data
+so the CLI and GUI can display it and require confirmation when needed.
 
-    VERIFIED      сверено с заводским образом И подтверждено независимо
-                  (собственный разбор кода прошивки дал тот же ответ)
-    CHECKED       заявленные стоковые значения сверены с заводским образом
-                  побайтово; назначение взято из разметки
-    UNVERIFIED    полной сверки нет: нет эталона либо не подтверждены
-                  его принадлежность, исходные значения или целостность
-    EXPERIMENTAL  структура найдена, назначение не доказано
-    UNKNOWN       есть только список адресов: ни пары «сток -> отключить»,
-                  ни подтверждённого назначения. Правка вслепую
+VERIFIED means the factory bytes match and independent firmware analysis
+confirms the definition. CHECKED means the specified stock bytes match
+the factory image and the role comes from the definition. UNVERIFIED
+means the reference, its identity, its integrity or the original values
+still need checking. EXPERIMENTAL identifies a structure whose purpose
+remains unproven. UNKNOWN provides addresses alone, with neither a
+confirmed purpose nor a verified pair of stock and disabled values.
 
-Почему это отдельная сущность, а не булев флаг: разница между CHECKED и
-VERIFIED -- ровно та, на которой мы дважды ошиблись. Адрес отсечки был
-забракован, потому что «нет прямых ссылок» (доступ оказался вычисляемым),
-и флаг ДК2 отброшен как спорный (оказался штатным). Оба раза правильным
-ответом было «сверено, но независимо не подтверждено», а не «неверно».
+Distinguishing CHECKED from VERIFIED avoids rejecting a valid field
+when evidence is incomplete. A fuel cutoff address once appeared unused
+because the code calculated its address indirectly. A downstream oxygen
+sensor flag also proved to be a normal part of the edit set. In both
+cases the bytes had matched before the independent confirmation.
 """
 
 from __future__ import annotations
@@ -40,7 +36,7 @@ LABEL = {
     UNKNOWN: "назначение неизвестно",
 }
 
-# Короткая пометка для табличного вывода.
+# Short marker for tabular output.
 MARK = {
     VERIFIED: "++",
     CHECKED: "+",
@@ -57,17 +53,17 @@ DESCRIPTION = {
     UNKNOWN: "адреса известны. Влияние правки на работу ЭБУ не установлено.",
 }
 
-# Требуют явного --force перед записью.
+# These levels require explicit --force before writing.
 NEEDS_CONFIRM = (UNVERIFIED, EXPERIMENTAL, UNKNOWN)
 
 
 def rank(level: str) -> int:
-    """Чем меньше, тем надёжнее. Неизвестный уровень -- в конец."""
+    """Rank stronger evidence first and unknown levels last."""
     return ORDER.index(level) if level in ORDER else len(ORDER)
 
 
 def worst(levels) -> str:
-    """Наименее надёжный уровень из набора -- им и характеризуется целое."""
+    """Use the least trusted component to characterize the whole set."""
     levels = [x for x in levels if x]
     return max(levels, key=rank) if levels else UNVERIFIED
 

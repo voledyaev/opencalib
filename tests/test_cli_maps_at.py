@@ -1,4 +1,4 @@
-"""Файловое смещение из CSV должно находить все поля, включая второй байт слова."""
+"""A CSV file offset must find all fields, including the second byte of a word."""
 from pathlib import Path
 
 import pytest

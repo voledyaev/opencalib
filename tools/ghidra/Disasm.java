@@ -1,5 +1,6 @@
-/* Выводит дизассемблер диапазона.
- * Аргументы через -scriptArgs: <start_hex> <count>
+/* Print disassembly for a range.
+ *
+ * -scriptArgs <start_hex> <count>
  * @category opencalib
  */
 

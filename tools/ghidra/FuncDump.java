@@ -1,5 +1,6 @@
-/* Листинг функции, содержащей адрес, и список её вызывающих.
- * Аргументы через -scriptArgs: <адрес_hex> [<адрес_hex> ...]
+/* List the function containing an address and its callers.
+ *
+ * -scriptArgs <hex_address> [<hex_address> ...]
  * @category opencalib
  */
 

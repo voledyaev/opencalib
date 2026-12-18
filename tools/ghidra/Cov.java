@@ -1,4 +1,5 @@
-/* Покрытие: байты в инструкциях по секторам 4К, плюс проверка, лежат ли смещения из аргументов внутри инструкций.
+/* Count instruction bytes per 4 KiB sector and check whether supplied offsets fall
+ * within instructions.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

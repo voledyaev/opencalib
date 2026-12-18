@@ -1,8 +1,7 @@
-"""Тесты движка на реальных образах.
+"""Engine tests on real images.
 
-Образы не лежат в репозитории: это чужие прошивки, и держать их в git
-незачем. Тесты, которым они нужны, пропускаются, если файлов нет, --
-но те, что проверяют логику на синтетике, идут всегда.
+Third-party firmware stays outside the repository. Tests that require missing files are
+skipped. Synthetic tests always run.
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ from _images import DONOR, PROD, STOCK
 need_stock = pytest.mark.skipif(not os.path.exists(STOCK), reason="нет заводского образа")
 
 
-# --- база разметки ---
+# --- Markup database ---
 
 def test_db_loads():
     db = markup.load()
@@ -36,27 +35,26 @@ def test_our_ecu_is_checked():
 
 
 def test_checksum_refuses_when_not_derivable():
-    """КС выводится из кода образа; если процедуры нет -- явный отказ.
+    """Derive the checksum from the image code and reject a missing routine explicitly.
 
-    На мусоре (не прошивка М74) find_params обязан бросить UnsupportedECU,
-    а не вернуть неверные параметры молча. Так же сработает для семейств с
-    другой схемой КС (797+): их код не содержит нашу процедуру.
+    find_params must raise UnsupportedECU for junk input. Other checksum schemes (797+)
+    also lack the M74 routine.
     """
     with pytest.raises(checksum.UnsupportedECU):
         checksum.find_params(bytes(0x90000))
 
 
-# --- логика правок на синтетике ---
+# --- Edit logic on synthetic data ---
 
 def _fw(size=64):
     return core.Firmware(bytes(range(size)) if size <= 256 else bytes(size))
 
 
 def test_apply_is_atomic():
-    """Одна несовпавшая правка отменяет весь набор."""
+    """One mismatch cancels the entire set."""
     fw = _fw()
     good = core.Edit(0x10, 0x10, 0xAA)
-    bad = core.Edit(0x20, 0xFF, 0xBB)  # там на самом деле 0x20
+    bad = core.Edit(0x20, 0xFF, 0xBB)  # The actual value is 0x20.
     with pytest.raises(core.ApplyError) as ei:
         fw.apply([good, bad])
     assert len(ei.value.mismatches) == 1
@@ -65,7 +63,7 @@ def test_apply_is_atomic():
 
 def test_apply_counts_only_real_changes():
     fw = _fw()
-    same = core.Edit(0x05, 0x05, 0x05)   # значение уже целевое
+    same = core.Edit(0x05, 0x05, 0x05)   # Already at the target value.
     real = core.Edit(0x06, 0x06, 0x99)
     assert fw.apply([same, real]) == 1
 
@@ -77,7 +75,7 @@ def test_check_does_not_modify():
     assert bytes(fw.data) == before
 
 
-# --- контрольная сумма ---
+# --- Checksum ---
 
 @need_stock
 def test_stock_checksum_valid():
@@ -97,7 +95,7 @@ def test_checksum_breaks_on_edit_and_fix_restores():
 
 @need_stock
 def test_checksum_independent_of_current_field():
-    """Пересчёт не зависит от того, что лежит в поле КС сейчас."""
+    """Recalculation is independent of the current checksum field."""
     fw = core.Firmware.load(STOCK)
     hi1, lo1 = fw.fix_checksum()
     for p in fw._csum_params().pos:
@@ -106,13 +104,12 @@ def test_checksum_independent_of_current_field():
     assert (hi1, lo1) == (hi2, lo2)
 
 
-# --- воспроизводимость боевой сборки ---
+# --- Reproduce the production build ---
 
 @need_stock
 def test_dk2_matches_production_build():
-    """
-    Отключение ДК2 из разметки должно дать ровно ту сборку, что стоит в
-    машине -- с точностью до VIN и зависящей от него суммы.
+    """Applying the downstream oxygen sensor (DK2) disable set must reproduce the
+    installed build except for the VIN and its dependent checksum.
     """
     if not os.path.exists(PROD):
         pytest.skip("нет боевого образа")
@@ -130,29 +127,27 @@ def test_dk2_matches_production_build():
 
 @need_stock
 def test_plan_refuses_on_already_patched_image():
-    """Повторное применение к уже правленому образу должно быть отвергнуто."""
+    """Reject a second application to an already edited image."""
     fw = core.Firmware.load(STOCK)
     edits = fw.plan("dk2")
     fw.apply(edits)
     assert fw.check(edits), "проверка обязана заметить, что сток уже не сток"
 
 
-# --- дампы, снятые с блока ---
+# --- Dumps read from the ECU ---
 
 @pytest.mark.skipif(not os.path.exists(DONOR), reason="нет дампа чужого тюна")
 def test_block_dump_with_reserved_9b1e_verifies_as_is():
-    """
-    Сектор 0x0F000 при чтении с блока отдаёт повтор 9b1e. У I444GI04 (как и у
-    всех поздних версий) процедура КС этот сектор НЕ суммирует, поэтому дамп с
-    блока проходит проверку как есть -- занулять сектор не нужно.
+    """Reading sector 0x0F000 from the ECU returns repeating 9b1e. On I444GI04 and all
+    later versions the checksum routine skips this sector, so the dump passes
+    unchanged.
 
-    Это исправляет прежнее заблуждение: расчёт из базы суммировал всю область
-    0..0x8FFFE, включая сектор, и ошибочно браковал такой дамп. Донорский дамп
-    тюнингованный, но его КС самого тюна валидна -- тюнер её пересчитал.
+    The database calculation covered 0..0x8FFFE including this sector and falsely
+    rejected such dumps. The donor dump has a valid checksum recalculated by the tuner.
     """
     fw = core.Firmware.load(DONOR)
     assert bytes(fw.data[0xF000:0xF004]) == bytes.fromhex("9b1e9b1e")
-    # предел страницы 0x303 -- 0x2FFF: сектор 0x0F000 вне суммы
+    # Page 0x303 ends at 0x2FFF, excluding sector 0x0F000 from the checksum.
     assert (0x303, 0x2FFF) in fw._csum_params().routine
     assert fw.verify_checksum()
 

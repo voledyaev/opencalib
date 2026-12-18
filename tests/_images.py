@@ -1,9 +1,8 @@
-"""Где тесты берут образы прошивок.
+"""Firmware image locations for tests.
 
-Образы лежат в images/ репозитория (в git не попадают, опись -- в
-images/README.md). Переменная OPENCALIB_IMAGES переносит их в другое место.
-Абсолютный путь в чужой рабочий каталог здесь уже был и не годится: стоит
-каталогу переехать, и тест боевой сборки молча превращается в пропуск.
+Images live under images/ and stay outside Git. See images/README.md for the inventory.
+Set OPENCALIB_IMAGES to use another directory. A hard-coded absolute path silently
+skips the production build test when the directory moves.
 """
 
 from __future__ import annotations
@@ -17,5 +16,5 @@ STOCK = os.path.join(DIR, "I444GI04_stock.bin")
 PROD = os.path.join(DIR, "I444GI04_EVRO2_track.bin")
 DONOR = os.path.join(DIR, "I444GI04_donor_tune.bin")
 
-# Родственные C166-семейства (М74к, М73 итэлмовской линии) -- в git не входят.
+# Related C166 families (M74K and Itelma M73). Images stay outside Git.
 C166_DIR = os.path.join(DIR, "stock_public_c166")

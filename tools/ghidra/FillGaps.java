@@ -1,4 +1,5 @@
-/* Принудительно дизассемблирует непокрытые участки кода 0xC00400-0xC6C000 (кроме таблицы 0xC04000-0xC04FFF), считает, сколько добавилось.
+/* Force disassembly of uncovered code at 0xC00400-0xC6C000 except the table at
+ * 0xC04000-0xC04FFF and count additions.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

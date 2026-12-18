@@ -1,4 +1,4 @@
-"""Один снимок, одинаковое объяснение в CLI и Tk и обновление при смене байтов."""
+"""CLI and Tk explain the same snapshot and refresh when bytes change."""
 from pathlib import Path
 
 import pytest

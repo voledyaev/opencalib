@@ -1,9 +1,7 @@
-/* Ищет, где код инициализирует DPP0..DPP3.
+/* Locate initialization of DPP0..DPP3.
  *
- * Без известных значений DPP все обращения к данным висят в сегменте 0x0000 и
- * зона калибровок остаётся невидимой. Значения задаются кодом (обычно в reset),
- * поэтому находим соответствующие записи.
- *
+ * Without known DPP values, all data references stay in segment 0x0000 and hide the
+ * calibration region. Find the writes, usually in reset code.
  * @category opencalib
  */
 
@@ -26,8 +24,8 @@ public class FindDPPInit extends GhidraScript {
             Instruction ins = it.next();
             String txt = ins.toString();
 
-            // DPP0..DPP3 -- SFR по адресам 0xFE00,0xFE02,0xFE04,0xFE06.
-            // SLEIGH не именует их в тексте, поэтому ищем по операнду-адресу.
+            // DPP0..DPP3 are SFRs at 0xFE00,0xFE02,0xFE04,0xFE06.
+            // SLEIGH omits their names, so match address operands.
             String dpp = null;
             for (String d : new String[]{"DPP0", "DPP1", "DPP2", "DPP3"}) {
                 if (txt.contains(d)) { dpp = d; break; }
@@ -47,7 +45,7 @@ public class FindDPPInit extends GhidraScript {
             }
             if (dpp == null) continue;
 
-            // ищем непосредственный операнд
+            // Find the immediate operand.
             Long imm = null;
             for (int i = 0; i < ins.getNumOperands(); i++) {
                 Scalar s = ins.getScalar(i);

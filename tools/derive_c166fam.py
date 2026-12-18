@@ -1,36 +1,27 @@
-"""КС ПЗУ и раскладка мониторов М73 (итэлмовская линия) и М74К по коду прошивки.
+"""Derive ROM checksums and monitor layouts for Itelma M73 and M74K from code.
 
-Один инструмент на оба механизма семейства ST10F27x (флеш с физического нуля,
-16-битная сумма, адресация калибровок через EXTP со страницей 0x1A/0x1D).
-Всё выводится из машинного кода каждого образа, без разметки.
-Самодостаточен (никаких импортов): запускается под `python3 -I`.
+Both ST10F27x families use flash based at physical zero, a 16-bit sum and EXTP
+calibration addressing on page 0x1A/0x1D. This standalone tool runs under `python3 -I`
+and derives everything from each image without markup.
 
-Разбор и проверка -- docs/re/m74k_m73.md. Шаблоны те же, что в
-tools/verify_checksum_c166fam.py (КС) и tools/derive_monitors.py (мониторы
-М74), но с адресной моделью ST10: база флеша 0, страницы через EXTP.
+See docs/re/m74k_m73.md for analysis and verification. Adapt the checksum patterns in
+tools/verify_checksum_c166fam.py and M74 monitor patterns in tools/derive_monitors.py
+to ST10 flash base 0 and EXTP pages.
 
-Для каждого образа:
+For each image check the following.
+  - Recover the flash base from 128 JMPS vectors at 0x000000 and reset in segment 0.
+  - Extract checksum loop pages, bounds, 16-bit sum, result variable and P0601 field
+    and monitor number. Compare the calculated sum, stored field and VAZ table.
+  - Recover the mask (calibration page offset 0x4EF), monitor count, four DTC tables
+    and full idx -> DTC mapping. Independently match the 0x0601 table index to the one
+    written by the checksum check as in derive_monitors.py.
 
-  - база флеша по векторам (128 JMPS с 0x000000, сброс в сегмент 0);
-  - КС: процедура-цепочка циклов по страницам (откуда страницы, пределы и
-    16-битная сумма), переменная результата, проверка P0601 (поле и номер
-    монитора, который пишет проверка), сверка расчёт = поле = таблица ВАЗ;
-  - мониторы: маска (смещение 0x4EF на странице калибровок), число мониторов,
-    четыре таблицы кодов DTC, и полное соответствие idx -> DTC; проверка, что
-    индекс кода 0x0601 в таблицах совпадает с индексом, который пишет проверка
-    КС (независимый якорь, как в derive_monitors.py).
-
-«Бошевская» линия М73 (строка 0261204999, I308/I317/I373/A308/A317/A373/
-A3028) устроена иначе -- для неё эти шаблоны не находятся, что печатается,
-а не угадывается.
-
-    python3 -I tools/derive_c166fam.py <папка_с_bin> [official_checksums.csv]
-            [-v] [--layout SW1,SW2,...] [--csv ПУТЬ]
-
-    -v              дамп idx -> DTC по каждому разобранному образу
-    --layout SW,... дамп idx -> DTC только по этим ПО (по умолчанию -- по
-                    первому образу итэлмовской линии и первому М74К)
-    --csv ПУТЬ      выгрузить раскладку мониторов в CSV (по умолчанию не пишется)
+Bosch M73 (string 0261204999, I308/I317/I373/A308/A317/A373/A3028) has a different
+layout. Report missing patterns without guessing.
+    python3 -I tools/derive_c166fam.py <bin_dir> [official_checksums.csv] [-v] [--layout SW1,SW2,...] [--csv PATH]
+    -v              Dump idx -> DTC for every parsed image.
+    --layout SW,... Dump only selected versions. Defaults to the first Itelma and M74K images.
+    --csv PATH      Export the monitor layout to CSV. Disabled by default.
 """
 
 from __future__ import annotations
@@ -41,21 +32,21 @@ import re
 import struct
 import sys
 
-# --- КС: шаблоны (как в tools/verify_checksum_c166fam.py) -----------------
+# --- Checksum patterns as in tools/verify_checksum_c166fam.py ---
 
-# mov r13,#стр: короткая форма E0 (стр<<4 | 0xD) для страниц 0..15, длинная E6 FD pp 00
+# mov r13,#page uses short E0 (page<<4 OR 0xD) for pages 0..15 or long E6 FD pp 00.
 _SHORT = b"".join(re.escape(bytes([(p << 4) | 0xD])) for p in range(16))
 RE_LOOP = re.compile(rb"(?:\xe0([" + _SHORT + rb"])|\xe6\xfd(.)\x00)"
                      rb"\xdc\x4d\x99\x2c\xc0\x2f\x00\xef\x46\xfc(..)", re.S)
 RAM_PAGES = (0x3C, 0x3D)  # XRAM 0xF0000-0xF7FFF
 
-# --- Мониторы: шаблоны (адресация EXTP; отличие от derive_monitors -- D7 40 pp) ---
+# --- EXTP monitor patterns with D7 40 pp in place of derive_monitors addressing ---
 
-# Диспетчер: extp #0x3C; movbz r12,[cnt]; extp #стр; movb RL1,[r12+#маска]; jmpr.
+# Dispatcher uses extp #0x3C, movbz r12,[cnt], extp #page, movb RL1,[r12+#mask], jmpr.
 RE_DISP = re.compile(rb"\xd7\x40(.)\x00\xc2\xfc(..)\xd7\x40(.)\x00\xf4\x2c(..)\x49\x20", re.S)
-# Массив состояний мониторов (база), читается рядом с диспетчером.
+# The monitor state array base is read near the dispatcher.
 RE_ARR = re.compile(rb"\x5c\x1c\xd7\x40(.)\x00\xd4\x8c(..)", re.S)
-# Функция трансляции индекс -> код: селектор под EXTP, затем четыре таблицы.
+# Index-to-code translation uses an EXTP selector followed by four tables.
 RE_TRANS = re.compile(
     rb"\xf0\x1c\xc0\x2c\xd7\x40(.)\x00\xf4\x4c(..)"
     rb"\x9a\xf2.\x00\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\x0d."
@@ -76,7 +67,7 @@ def phys(page: int, a16: int) -> int:
 
 
 def vectors(d: bytes):
-    """База флеша по векторам: число JMPS в таблице 0 и цель сброса."""
+    """Infer flash base from JMPS count in vector table 0 and the reset target."""
     n = sum(1 for i in range(0, 0x200, 4) if d[i] == 0xFA)
     if d[0] != 0xFA:
         return n, None, None
@@ -88,7 +79,7 @@ def vectors(d: bytes):
 
 
 def find_routine(d: bytes):
-    """Самая длинная цепочка циклов по возрастающим страницам (дыры допустимы)."""
+    """Find the longest ascending chain of page loops, allowing gaps."""
     loops = []
     for m in RE_LOOP.finditer(d):
         page = (m.group(1)[0] >> 4) if m.group(1) is not None else m.group(2)[0]
@@ -103,7 +94,7 @@ def find_routine(d: bytes):
 
 
 def find_store(d: bytes, routine):
-    """Вход процедуры (calls) и RAM-переменная, куда кладётся r4."""
+    """Return the routine entry (calls) and RAM variable receiving r4."""
     first = routine[0][0]
     for m in re.finditer(rb"\xda(.)(..)", d, re.S):
         tgt = (m.group(1)[0] << 16) | u16(m.group(2))
@@ -116,14 +107,13 @@ def find_store(d: bytes, routine):
 
 
 def find_check(d: bytes, routine, var):
-    """Проверка P0601: cmp Rn,[поле] под EXTP. Возвращает (адрес, поле, res|None).
+    """Locate P0601 cmp Rn,[field] under EXTP. Return (address, field, res or None).
 
-    Вариант 1 (I303/I327/A303/A327) -- сразу за последним циклом, сравнивается
-    r14. Вариант 2 (I428/I429) -- отдельно: mov Rn,[переменная] под EXTP RAM,
-    затем cmp Rn,[поле]. res -- адрес слова состояния монитора, куда пишет
-    `or [res],#0x203` при несовпадении (номер монитора P0601).
+    I303/I327/A303/A327 compare r14 just after the final loop. I428/I429 separately
+    load mov Rn,[variable] under RAM EXTP and then cmp Rn,[field]. On mismatch `or
+    [res],#0x203` writes the monitor state word at res, identifying the P0601 monitor.
     """
-    end = routine[-1][0] + 18  # 16 байт цикла + jmpr cc_ULE назад
+    end = routine[-1][0] + 18  # 16 loop bytes plus a backward jmpr cc_ULE.
     cands = []
     m = re.match(rb"\xd7\x40(.)\x00\x42\xfe(..)", d[end:end + 8], re.S)
     if m:
@@ -146,7 +136,7 @@ def find_check(d: bytes, routine, var):
 
 
 def checksum_sum(d: bytes, routine) -> int:
-    """16-битная сумма байт страниц процедуры (add без addc)."""
+    """Sum page bytes modulo 16 bits using add without addc."""
     s = 0
     for _, p, lim in routine:
         s += sum(d[p << 14:(p << 14) + lim + 1])
@@ -154,7 +144,7 @@ def checksum_sum(d: bytes, routine) -> int:
 
 
 def monitors(d: bytes):
-    """Маска, число мониторов, база массива состояний, таблицы кодов."""
+    """Return the mask, monitor count, state array base and code tables."""
     out = {}
     disp = list(RE_DISP.finditer(d))
     if disp:
@@ -182,12 +172,12 @@ def monitors(d: bytes):
 
 
 def codes_at(d: bytes, tables, idx):
-    """Сырые 16-битные значения четырёх таблиц на индексе idx."""
+    """Return raw 16-bit values from all four tables at idx."""
     return [u16(d[t + 2 * idx:t + 2 * idx + 2]) for t in tables]
 
 
 def dtc_at(d: bytes, tables, idx):
-    """Уникальные ненулевые коды на индексе idx как строки PXXXX."""
+    """Return unique nonzero codes at idx as PXXXX strings."""
     uniq = []
     for c in codes_at(d, tables, idx):
         if c != NO_CODE and c not in uniq:
@@ -196,14 +186,14 @@ def dtc_at(d: bytes, tables, idx):
 
 
 def p0601_idx(mon, res):
-    """Индекс монитора P0601 из res (цель записи or [res]) и базы массива."""
+    """Derive the P0601 index from res (the or [res] destination) and array base."""
     if res is None or "arr" not in mon:
         return None
     return ((res - mon["arr"]) & 0x3FFF) // 2
 
 
 def dump_layout(d: bytes, sw: str, mon: dict, pi) -> None:
-    """Полное соответствие idx -> DTC по образу."""
+    """Build the complete idx -> DTC mapping for this image."""
     print(f"\n  раскладка мониторов {sw}: маска 0x{mon['mask']:05X}, N={mon.get('n', '?')}, "
           f"таблицы {','.join(f'{t:05X}' for t in mon.get('tables', []))}")
     if "tables" not in mon or "n" not in mon:
@@ -319,7 +309,7 @@ def main() -> int:
               f"{'ok' if off == s else ('-' if off is None else f'{off:04X}'):<6}"
               f"{p601s:<6}{'СХОДИТСЯ' if ok else 'НЕ СХОДИТСЯ'}")
 
-        # учёт раскладки мониторов
+        # Account for monitor layout.
         if "mask" in mon and "tables" in mon and "n" in mon:
             st["layn"] += 1
             st["lay"] += 1
@@ -339,8 +329,8 @@ def main() -> int:
         else:
             st["layn"] += 1
 
-        # дамп idx->DTC (после сводки): по -v все; по --layout заданные; иначе
-        # по умолчанию -- первый образ каждого семейства (итэлма / М74К).
+        # Dump idx -> DTC after the summary. Use -v for all, --layout for selected
+        # versions or the first image per family (Itelma / M74K) by default.
         family = "m74k" if sw.startswith(("I428", "I429")) else "itelma"
         default_dump = want_layout is None and not opts["-v"] and family not in seen_family
         if "tables" in mon and "n" in mon and (

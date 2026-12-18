@@ -8,17 +8,16 @@ build/
 *.egg-info/
 .DS_Store
 
-# Образы прошивок в репозиторий не кладём: это чужие файлы, и место им
-# не в истории git.
+# Keep third-party images and archives out of the repository.
 *.bin
 *.rar
 
-# Проекты Ghidra: двоичная база анализа, пересоздаётся по docs/REVERSE.md
+# Recreate local Ghidra projects using docs/REVERSE.md.
 ghidra_proj/
 ghidra_work/
 
-# Служебные подпапки каталогов образов: чужие файлы
+# Local working directories can contain third-party files.
 images/*/_*/
 
-# Незавершённая временная копия прошивки после сбоя при сохранении.
+# A temporary file left after an interrupted save can contain firmware.
 .opencalib-*

@@ -1,14 +1,11 @@
-"""Движок: образ прошивки, безопасные правки, пересчёт контрольной суммы.
+"""Firmware images, checked edits and checksum calculation.
 
-Два правила, из которых следует остальное.
+Check each edit against its expected current value. A valid offset for a
+different ECU may point into an unrelated map here, so apply a set atomically.
 
-**Каждая правка сверяется с ожидаемым текущим значением.** Адрес из разметки
-чужого ЭБУ формально существует и в этом образе тоже -- и молча испортит
-соседнюю карту. Поэтому набор применяется целиком или не применяется вовсе.
-
-**Перед сохранением пересчитываем и проверяем КС.** Если для профиля доступна
-только проверка, сохранение запрещено. ИЗМЕРЕНО: образ с 22
-изменёнными байтами и старой КС даёт P0601 через ~3 минуты работы двигателя.
+Recalculate the checksum on normal saves and reject verification-only profiles.
+In one measured case, 22 modified bytes with the old checksum triggered P0601
+after roughly three minutes of engine operation.
 """
 
 from __future__ import annotations
@@ -23,7 +20,7 @@ from . import checksum, m74, markup
 
 
 class Edit:
-    """Одна правка: адрес, ожидаемое значение, новое значение."""
+    """A single edit with an address, expected byte and replacement byte."""
 
     __slots__ = ("addr", "expect", "value", "note")
 
@@ -38,7 +35,7 @@ class Edit:
 
 
 class Mismatch:
-    """Правка, не прошедшая проверку."""
+    """An edit that failed its precondition."""
 
     __slots__ = ("edit", "actual")
 
@@ -54,7 +51,7 @@ class Mismatch:
 
 
 class ApplyError(Exception):
-    """Набор не применён. Содержит список расхождений."""
+    """A rejected edit set with the list of mismatches."""
 
     def __init__(self, mismatches: Sequence[Mismatch]):
         self.mismatches = list(mismatches)
@@ -62,7 +59,7 @@ class ApplyError(Exception):
 
 
 class Firmware:
-    """Образ прошивки в памяти."""
+    """A firmware image in memory."""
 
     def __init__(self, data: bytes, path: Optional[str] = None):
         self.data = bytearray(data)
@@ -72,7 +69,7 @@ class Firmware:
         self._scalar_signature = None
         self.log: List[str] = []
 
-    # --- загрузка и сохранение ---
+    # --- Loading and saving ---
 
     @classmethod
     def load(cls, path: str) -> "Firmware":
@@ -80,14 +77,14 @@ class Firmware:
             return cls(f.read(), path)
 
     def copy(self) -> Firmware:
-        """Независимый снимок с теми же ограничениями профиля."""
+        """Make an independent snapshot with the same profile restrictions."""
         staged = Firmware(bytes(self.data), self.path)
         staged._csum = self._csum
         staged._scalar_signature = self._scalar_signature
         return staged
 
     def prepare_save(self, recalc: bool = True) -> tuple[Firmware, str | None]:
-        """Одинаковая подготовка для предпросмотра и атомарного сохранения."""
+        """Prepare the same bytes for preview and atomic save."""
         if not recalc and (isinstance(self._csum, checksum.PrototypeParams) or checksum.is_prototype(self.data)):
             raise checksum.UnsupportedECU(checksum.PrototypeParams.refusal)
         summary = None
@@ -108,12 +105,10 @@ class Firmware:
         return staged, summary
 
     def save(self, path: str, recalc: bool = True, *, expected: bytes | None = None) -> dict:
-        """
-        Пишет образ. По умолчанию пересчитывает КС.
+        """Write the image, recalculating the checksum by default.
 
-        recalc=False -- явный обход пересчёта только из кода. P0601 после
-        пропуска пересчёта измерен на проверенной сборке М74; перенос этого
-        аппаратного поведения на другие семейства не установлен.
+        Only the Python API exposes recalc=False. Skipping recalculation triggered
+        P0601 on the tested M74 build. Other families have no such hardware evidence.
         """
         staged, summary = self.prepare_save(recalc)
         if expected is not None and staged.data != expected:
@@ -157,11 +152,11 @@ class Firmware:
     def __len__(self) -> int:
         return len(self.data)
 
-    # --- опознание ---
+    # --- Identification ---
 
     @property
     def sw_id(self) -> Optional[str]:
-        """Опознанный ID ПО; разметка для профиля КС может отсутствовать."""
+        """Identified software ID. A checksum profile may lack editing definitions."""
         # An ID in an ignored/padding window cannot override the primary slot
         # whose code/table profile was actually validated.
         if len(self.data) in (0xD0000, 0x90000) and self.data[:2] == b"\xfa\x00":
@@ -185,14 +180,14 @@ class Firmware:
         return self._sw_id or None
 
     def candidates(self) -> List[str]:
-        """Все опознанные идентификаторы -- на случай неоднозначности."""
+        """List all candidate identifiers so callers can detect ambiguity."""
         return markup.identify(bytes(self.data))
 
-    # --- контрольная сумма ---
+    # --- Checksum ---
 
     def _csum_params(self) -> Union[checksum.Params, checksum.BlockParams, checksum.ReadOnlyCRCParams, checksum.PrototypeParams]:
-        # Параметры КС выводятся из кода самого образа, не из разметки:
-        # процедура, границы суммирования и адрес поля -- docs/CHECKSUM.md.
+        # Recover the algorithm, summation limits and field address from the
+        # machine code of this image as described in docs/CHECKSUM.md.
         # A raw edit can change the native summation limits or field address.
         # Reusing Params would validate the old algorithm against itself.
         current = checksum.find_params(bytes(self.data))
@@ -214,10 +209,10 @@ class Firmware:
         self.log.append(f"КС пересчитана: {lo:02X} {hi:02X}")
         return lo, hi
 
-    # --- правки ---
+    # --- Edits ---
 
     def check(self, edits: Iterable[Edit]) -> List[Mismatch]:
-        """Проверяет набор, ничего не меняя. Пустой список = можно применять."""
+        """Check an edit set without applying it. An empty list means it can proceed."""
         out = []
         targets = {}
         for e in edits:
@@ -236,12 +231,10 @@ class Firmware:
         return out
 
     def apply(self, edits: Iterable[Edit]) -> int:
-        """
-        Применяет набор целиком. При любом расхождении не меняет ничего
-        и бросает ApplyError.
+        """Apply the complete set or raise ApplyError on mismatched bytes.
 
-        Возвращает число фактически изменённых байт (правка, где значение
-        уже совпадает с целевым, засчитывается, но байт не меняет).
+        Return the number of bytes that actually changed. Edits whose old
+        and new values are identical leave that count unchanged.
         """
         edits = list(edits)
         bad = self.check(edits)
@@ -255,10 +248,10 @@ class Firmware:
         self.log.append(f"применено правок: {len(edits)}, изменено байт: {changed}")
         return changed
 
-    # --- функции из разметки ---
+    # --- Edit sets from definitions ---
 
     def plan(self, function: str) -> List[Edit]:
-        """Готовит набор правок для функции ('dk2', 'dk1', 'misfire', 'adsorber')."""
+        """Prepare the edit set for a function ('dk2', 'dk1', 'misfire', 'adsorber')."""
         if not self.sw_id:
             raise KeyError("ЭБУ не опознан")
         funcs = markup.functions(self.sw_id)
@@ -272,13 +265,13 @@ class Firmware:
             for e in f["edits"]
         ]
 
-    # --- скалярные параметры ---
+    # --- Scalar parameters ---
 
     def m74_thresholds(self):
         return m74.inspect(self.data)
 
     def params(self):
-        """Редактируемые величины (отсечка, вентилятор) с текущими значениями."""
+        """List editable parameters such as fuel cutoff and fan thresholds."""
         from . import params as _params
 
         sw_id = self.sw_id
@@ -288,7 +281,7 @@ class Firmware:
         return _params.for_m74_layout(profile[1]) if profile else []
 
     def read_param(self, key: str):
-        """(Param, [значения]) или KeyError."""
+        """Return (Param, current values) or raise KeyError."""
         from .params import resolve
 
         param = resolve(self.params(), key)
@@ -297,12 +290,10 @@ class Firmware:
         return param, param.read(bytes(self.data))
 
     def set_param(self, key: str, values) -> List[str]:
-        """
-        Записывает значения параметра. values -- список по числу слотов;
-        None означает «этот слот не трогать».
+        """Write one value per slot and return descriptions of the changes.
 
-        Возвращает список описаний изменений. Проверка диапазона -- в слоте:
-        параметр, не влезающий в поле, это ошибка ввода, а не повод обрезать.
+        None leaves a slot untouched. Each slot rejects values outside its
+        storage range to prevent silent truncation.
         """
         p, before = self.read_param(key)
         values = list(values)
@@ -310,7 +301,7 @@ class Firmware:
             raise ValueError(
                 f"{p.title}: ожидалось {len(p.slots)} значений, получено {len(values)}"
             )
-        # Ошибка следующего слота не должна оставлять первый уже записанным.
+        # A failure in a later slot must leave earlier slots untouched.
         pending = self.data.copy()
         changes = []
         for slot, old, new in zip(p.slots, before, values):
@@ -330,16 +321,16 @@ class Firmware:
         self.log.extend(changes)
         return changes
 
-    # --- карты ---
+    # --- Maps ---
 
     def map_catalog(self):
-        """Каталог карт этого ПО или None, если каталога нет."""
+        """Return the catalog for this software version or None if unavailable."""
         from . import maps as _maps
 
         return _maps.load(self.sw_id, image_sha256=self.sha256(), data=self.data)
 
     def map_notice(self) -> str:
-        """Объяснение для файлов без подходящего каталога."""
+        """Explain why the image has no matching catalog."""
         from . import m74grids
 
         primary = m74.inspection_profile(self.data)
@@ -349,7 +340,7 @@ class Firmware:
         return f"Для {self.sw_id} каталога карт нет" if self.sw_id else "ЭБУ не опознан"
 
     def find_map(self, key: str):
-        """Карта по адресу данных или названию; KeyError, если нет."""
+        """Look up a map by data address or name, raising KeyError if absent."""
         cat = self.map_catalog()
         if not cat:
             raise KeyError(f"для {self.sw_id or 'неопознанного ЭБУ'} каталога карт нет")
@@ -359,7 +350,7 @@ class Firmware:
         return m
 
     def map_problems(self, m) -> List[str]:
-        """Почему карту в этом образе править нельзя; пусто -- можно."""
+        """List reasons to block this map edit. An empty list permits editing."""
         catalog = self.map_catalog()
         if catalog is None:
             return ["каталог открытого образа не опознан; привязка карты недоступна"]
@@ -368,18 +359,17 @@ class Firmware:
         return m.problems(bytes(self.data), catalog.dpp)
 
     def set_map(self, m, changes: dict, expect: Optional[dict] = None) -> List[str]:
-        """
-        Записывает ячейки карты и точки её осей одним атомарным набором.
+        """Commit map cells and axis nodes as one atomic edit set.
 
-        changes -- {"data"|"x"|"y": {индекс: значение}}, expect -- то же для
-        значений, которые видел пользователь. Сначала готовятся все части,
-        затем apply() на копии и проверка затронутых структур каталога:
-        данные одной таблицы могут быть осью другой. Ошибка не оставит
-        ни частичных данных, ни журнала применения.
+        The changes mapping holds index-to-value pairs for each of data, x
+        and y. The optional expect mapping uses the same format for the
+        values shown to the user. Plan all parts and apply them to a copy.
+        A data array can double as another table's axis, so validate every
+        affected structure before committing any bytes or log entries.
 
-        Карта, которая в этом образе не сошлась с каталогом, не правится
-        вовсе: адреса из каталога здесь указывают неизвестно куда.
-        КС не трогается -- её пересчитает save().
+        Reject edits when the map fails to match its catalog definition.
+        The meaning of the addresses is uncertain in that case. The checksum
+        is recalculated by save().
         """
         staged, notes, _, _ = self._prepare_map(m, changes, expect)
         if staged is not None:
@@ -389,7 +379,7 @@ class Firmware:
         return notes
 
     def preview_map(self, m, changes: dict, expect: Optional[dict] = None):
-        """Проверяет тот же план, возвращает затронутые ячейки и оси по картам."""
+        """Validate the same plan and return affected cells and axis nodes by map."""
         _, _, catalog, touched = self._prepare_map(m, changes, expect)
         return catalog.affected_fields(touched, self.data) if touched else {}
 
@@ -428,29 +418,27 @@ class Firmware:
                                  + "; ".join(problems))
         return staged, notes, catalog, touched
 
-    # --- мониторы диагностики ---
+    # --- Diagnostic monitors ---
 
     def dtc_layout(self):
-        """Раскладка мониторов или None, если найти не удалось."""
+        """Return the monitor layout or None if it cannot be derived."""
         from . import dtc as _dtc
 
         return _dtc.find_layout(bytes(self.data), self.sw_id)
 
     def monitors(self):
-        """Список мониторов с кодами и состоянием."""
+        """List monitors with their codes and current state."""
         from . import dtc as _dtc
 
         lay = self.dtc_layout()
         return (lay, _dtc.read(bytes(self.data), lay)) if lay else (None, [])
 
     def default_monitor_value(self) -> int:
-        """
-        Типовое значение включённого монитора в этом образе.
+        """Estimate the typical enabled monitor value in this image.
 
-        Нужно для обратного включения: исходное значение позиции после
-        обнуления не восстановить, а классы обработки (3/4/5) в пределах
-        образа повторяются. Берём самое частое -- это предположение, и
-        команда о нём предупреждает.
+        Zeroing a slot loses its original processing class. Use the most
+        frequent active class (3, 4 or 5) as a guess when re-enabling it.
+        The command warns the user about this assumption.
         """
         _, mons = self.monitors()
         vals = [m.value for m in mons if m.value]
@@ -459,11 +447,10 @@ class Firmware:
         return max(set(vals), key=vals.count)
 
     def set_monitor(self, code: str, enable: bool, value: Optional[int] = None):
-        """
-        Включает или отключает мониторы, ловящие указанный код.
+        """Enable or disable the monitors associated with a diagnostic code.
 
-        Возвращает список (Monitor, старое, новое). КС здесь не трогается --
-        её пересчитает save().
+        Return a list of (Monitor, old value, new value) tuples.
+        The checksum is recalculated by save().
         """
         from . import dtc as _dtc
 
@@ -487,15 +474,14 @@ class Firmware:
             )
         return out
 
-    # --- сырые группы адресов ---
+    # --- Raw address groups ---
 
     def raw_groups(self) -> dict:
-        """
-        Группы адресов с неустановленным назначением.
+        """Return address groups with unknown functions.
 
-        Отдаём как есть: адрес и текущее значение. Ни формул, ни пары
-        «сток -> отключить» у них нет, поэтому и предложить осмысленную
-        правку нельзя -- только показать и дать поменять вручную.
+        Expose offsets and current bytes for manual inspection. These groups
+        have neither conversion formulas nor verified stock-to-disabled pairs,
+        so there is no basis for suggesting a replacement.
         """
         if not self.sw_id:
             return {}
@@ -524,7 +510,7 @@ class Firmware:
         return self.preview_raw(addr, value, expect).apply(self)
 
     def available(self) -> dict:
-        """Что доступно для этого ЭБУ."""
+        """List functions available for this ECU."""
         if not self.sw_id:
             return {}
         out = {}

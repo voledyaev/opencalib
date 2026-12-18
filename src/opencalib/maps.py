@@ -1,18 +1,16 @@
-"""Калибровочные карты: чтение и правка по каталогу data/maps/<ПО>.json.
+"""Read and edit calibration maps using data/maps/<software>.json.
 
-Каталог собирает tools/build_maps.py из площадок вызова интерполяторов:
-адрес, размерность, оси и разрядность каждой карты выведены из кода
-(docs/I444GI04.md, §3). Назначение у большинства карт не установлено --
-это поле purpose_trust, и по нему решается, нужен ли --force.
+For I444GI04, tools/build_maps.py derives addresses, dimensions, axes and
+field widths from interpolation call sites (docs/I444GI04.md, section 3).
+The physical purpose of most maps remains unknown. The purpose_trust
+field determines whether an edit requires --force.
 
-Каталог описывает заводской образ. Перед тем как показать или править
-карту в другом образе, её дескриптор перечитывается из этого образа и
-сверяется с каталогом: если указатели или размерность разошлись, каталог
-к образу не относится, и карта закрывается для правки. Без этой проверки
-«тот же идентификатор ПО» превращается в «те же адреса» -- а это ровно то
-допущение, ради которого правки здесь сверяются с ожидаемым.
+A catalog describes a factory image. When opening a map, check the actual
+descriptor against its definition. A matching software ID alone cannot
+establish that addresses stayed the same. A change in a pointer or in
+the dimensions therefore blocks editing.
 
-Раскладка 2D: значение[ix * nY + iy] -- строка по X, столбец по Y.
+For 2D values, ix * nY + iy indexes row X and column Y.
 """
 
 from __future__ import annotations
@@ -42,7 +40,7 @@ _I444_AUX_CALLS = {
     0x8A514: ("u8", "FUN_c1e272", (0xC176DA, 0xC3D376)),
 }
 
-# Проверены R12 и дескрипторы каждого вызова, включая вторую копию.
+# R12 and descriptors were checked at every call, including the second copy.
 _I444_CURVES = {
     0x86742: ("u8", "FUN_c1f9f4", 0x86736, (0xC20A02, 0xC40BB8), (0x82106, 0x8295C)),
     0x86748: ("u8", "FUN_c1f9f4", 0x86736, (0xC20A10, 0xC40BC8), (0x82100, 0x82956)),
@@ -65,7 +63,7 @@ def _catalog_dirs() -> List[str]:
 
 
 def catalog(sw_id: str) -> Optional[dict]:
-    """Каталог карт для ПО или None, если его нет."""
+    """Return the catalog for a software ID or None if unavailable."""
     sw_id = sw_id.upper()
     if sw_id not in _CACHE:
         _CACHE[sw_id] = None
@@ -185,7 +183,7 @@ _PID_PROJECTIONS = {"код BC02": ("PID 04, %", pid04_percent), "код BC36": 
 
 
 class Axis:
-    """Ось карты. Одна ось бывает общей для нескольких карт."""
+    """A map axis that may be shared by several maps."""
 
     __slots__ = ("name", "addr", "n", "dtype", "unit", "stock", "signed")
 
@@ -238,7 +236,7 @@ class Axis:
 
 
 class Map:
-    """Карта 1D или 2D из каталога."""
+    """A 1D or 2D map from the catalog."""
 
     def __init__(self, raw: dict):
         self.kind = raw["kind"]
@@ -270,7 +268,7 @@ class Map:
         self.coolant_x = False
         self.coolant_y = False
         self.y = Axis("y", raw["y"], signed) if "y" in raw else None
-        # Заполняется каталогом: какие ещё карты делят ось с этой.
+        # The catalog records which other maps share this axis.
         if self.descriptor_format in m74grids.FORMATS:
             self.note = raw.get("note", "")
             if self.descriptor_format == m74grids.RPM_FORMAT:
@@ -473,7 +471,7 @@ class Map:
         return self.x if which == "x" else self.y
 
     def read(self, data: bytes) -> List[int]:
-        """Значения подряд, как лежат в образе."""
+        """Return the flat sequence of values in image order."""
         bad = self.read_problems(data)
         if bad:
             raise ValueError("; ".join(bad))
@@ -552,7 +550,7 @@ class Map:
         for call, desc in zip(calls, self.caller_descriptors):
             pc = call - FLASH
             operand = struct.unpack_from("<H", data, pc - 18)[0]
-            # DPP1 указывает на дескриптор. Поля 16×16 лежат на DPP0, 8×8 на DPP2.
+            # DPP1 addresses the descriptor. The 16x16 fields use DPP0 and 8x8 fields use DPP2.
             if not 0x4000 <= operand < 0x8000 or desc != 0x80000 + (operand & 0x3fff):
                 return bad
             nx, x, ny, y, values = struct.unpack_from("<BxHBxHH", data, desc)
@@ -702,13 +700,13 @@ class Map:
         return spans
 
     def grid(self, data: bytes) -> List[List[int]]:
-        """2D -- строки по X, столбцы по Y; 1D -- одна строка."""
+        """Return rows by X and columns by Y for 2D, or a single row for 1D."""
         v = self.read(data)
         c = self.cols
         return [v[i:i + c] for i in range(0, len(v), c)]
 
     def diff_stock(self, data: bytes) -> int:
-        """Сколько ячеек и точек осей отличается от заводского образа."""
+        """Count cells and axis nodes that differ from the factory image."""
         n = sum(1 for a, b in zip(self.read(data), self.stock) if a != b)
         for ax in (self.x, self.y):
             if ax:
@@ -716,7 +714,7 @@ class Map:
         return n
 
     def problems(self, data: bytes, dpp: Dict[int, int]) -> List[str]:
-        """Почему эту карту в этом образе править нельзя."""
+        """List reasons to block editing this map in the current image."""
         if self.descriptor_format == "bosch_indexed_readonly":
             return self.read_problems(data) + ["только просмотр: запись таблиц М73 Bosch не поддержана"]
         if self.read_only:
@@ -724,7 +722,7 @@ class Map:
         return self.structure_problems(data, dpp)
 
     def structure_problems(self, data: bytes, dpp: Dict[int, int]) -> List[str]:
-        """Проверить структуру карты, в том числе после правки связанной оси."""
+        """Validate the structure, including after a linked axis changes."""
         out = []
 
         def ptr(off: int) -> int:
@@ -829,7 +827,7 @@ def _increasing(v: List[int]) -> bool:
 
 
 class Catalog:
-    """Карты одного ПО с проверкой против конкретного образа."""
+    """Maps for one software ID checked against a specific firmware image."""
 
     def __init__(self, sw_id: str, raw: dict, data: Optional[bytes] = None):
         self.sw_id = sw_id
@@ -929,7 +927,7 @@ class Catalog:
                 yield other, " · ".join(reasons)
 
     def find(self, key: str) -> Optional[Map]:
-        """По адресу данных (0x86FD6) или по части названия."""
+        """Find a map by data address (0x86FD6) or part of its name."""
         key = key.strip()
         if not key:
             return None
@@ -1030,15 +1028,13 @@ def load(sw_id: Optional[str], image_sha256: Optional[str] = None,
 
 def plan(m: Map, data: bytes, part: str, values: Dict[int, int],
          expect: Optional[Dict[int, int]] = None):
-    """
-    Готовит байтовые правки для карты.
+    """Plan byte edits for a map without modifying the image.
 
-    part   -- "data", "x" или "y"
-    values -- {индекс: новое значение}; индекс 2D-данных -- ix * nY + iy
-    expect -- {индекс: значение, которое видел пользователь}. Если задано,
-              расхождение с образом -- ApplyError: правят не то, что видели.
+    The part is "data", "x" or "y". Values map indices to replacements.
+    Use ix * nY + iy for 2D data. Optional expectations map indices to
+    the values shown to the user. A mismatch raises ApplyError.
 
-    Возвращает (правки, описания). Ничего не меняет.
+    Return the edits and their descriptions.
     """
     from .core import ApplyError, Edit, Mismatch
 
@@ -1065,7 +1061,7 @@ def plan(m: Map, data: bytes, part: str, values: Dict[int, int],
         if not isinstance(i, int) or not 0 <= i < n:
             raise ValueError(f"{label}: индекс ожидания {i!r} вне 0..{n - 1}")
         if current[i] != v:
-            # Сверка по значению, а не по байту: для u16 расходится слово целиком.
+            # Compare the whole value so a mismatch in either byte of a u16 is caught.
             a = addr + i * width
             bad.append(Mismatch(Edit(a, v & 0xFF, 0), data[a]))
     if bad:
@@ -1123,5 +1119,5 @@ def impact_lines(impact):
 
 
 def needs_confirm(m: Map) -> bool:
-    """Правка карты без установленного назначения -- вслепую."""
+    """Require confirmation when the map's purpose remains unverified."""
     return trust.needs_confirm(m.purpose_trust)

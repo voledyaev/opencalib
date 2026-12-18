@@ -1,5 +1,6 @@
-/* Неразобранные участки кодовой области: размер, начало, первые байты.
- * Аргументы: [начало_hex] [конец_hex] [мин_размер]
+/* Report size, start and first bytes of unparsed code regions.
+ *
+ * Pass [start_hex] [end_hex] [min_size].
  * @category opencalib
  */
 

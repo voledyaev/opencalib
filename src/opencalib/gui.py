@@ -1,11 +1,10 @@
-"""Интерфейс Tk.
+"""Tk interface for firmware editing.
 
-Правки применяются через core.Firmware. Сравнение снимков и предпросмотр
-сохранения используют общие с CLI модули compare и save_preview.
+Use core.Firmware for changes. File comparisons and save previews share
+the compare and save_preview modules with the CLI.
 
-Уровень доверия показывается цветом и пометкой у каждой позиции. Правка
-непроверенного требует снятия галочки-предохранителя -- экранный аналог
---force в CLI.
+Color and text identify the trust level of each item. Clearing the
+protection checkbox permits unverified edits, like --force in the CLI.
 """
 
 from __future__ import annotations
@@ -36,8 +35,8 @@ from .compare_gui import MapChanges
 from .curve import CurveWindow
 from .handover import Handover
 
-# Цвет по уровню доверия. Подобраны так, чтобы читаться и на светлой, и на
-# тёмной теме системы: насыщенность важнее оттенка.
+# Trust colors must remain legible on both light and dark system themes.
+# Saturation matters more than hue here.
 TRUST_COLOR = {
     trust.VERIFIED: "#1a7f37",
     trust.CHECKED: "#0969da",
@@ -60,7 +59,7 @@ def _range_text(prm) -> str:
 
 
 class ParameterDialog(simpledialog.Dialog):
-    """Все связанные пороги проходят проверку и применяются вместе."""
+    """Validate and apply all linked thresholds together."""
 
     def __init__(self, app, prm, current):
         self.app = app
@@ -217,7 +216,7 @@ class App(ttk.Frame):
         self.rowconfigure(2, weight=1)
 
         self.fw: core.Firmware | None = None
-        # Редактор карт: выбранная карта переживает перерисовку вкладок.
+        # Preserve the selected map when rebuilding the tabs.
         self._map_sel: str | None = None
         self._ed: dict | None = None
         self.path: str | None = None
@@ -234,7 +233,7 @@ class App(ttk.Frame):
         self.master.protocol("WM_DELETE_WINDOW", self._close)
         self._refresh()
 
-    # ---------- каркас ----------
+    # ---------- Window layout ----------
 
     def _build_head(self):
         bar = ttk.Frame(self)
@@ -281,7 +280,7 @@ class App(ttk.Frame):
     def _say(self, text: str):
         self.status.config(text=text)
 
-    # ---------- файл ----------
+    # ---------- Files ----------
 
     def _confirm_discard_image(self, action: str) -> bool:
         if not self.dirty and not self._has_draft():
@@ -323,8 +322,8 @@ class App(ttk.Frame):
         )
         if not path:
             return
-        # Снимок должен совпадать с SHA-256 на вкладке «Изменения», даже если
-        # файл на диске уже заменили или в памяти набрана новая карта.
+        # Keep the snapshot that matches the SHA-256 in the Changes tab even
+        # if the file was replaced on disk or the user started a new map draft.
         source = self._saved
         try:
             second = core.Firmware.load(path)
@@ -380,8 +379,8 @@ class App(ttk.Frame):
                         body.tag_bind(tag, "<Leave>", lambda _: body.configure(cursor=""))
                     yield row, tag
 
-        # При разном коде программы могут различаться десятки тысяч участков.
-        # Не блокируем окно вставкой всего списка в Tk за один вызов.
+        # Different program code can produce tens of thousands of changed ranges.
+        # Insert them into Tk in batches to keep the window responsive.
         remaining = lines()
         pending = next(remaining)
 
@@ -408,7 +407,7 @@ class App(ttk.Frame):
         if not path:
             return
         try:
-            # Окно сравнения может остаться открытым после смены прошивки.
+            # A comparison window can outlive the image that opened it.
             pair.export(path, protected=(self.path,) if self.path else ())
         except (OSError, ValueError, checksum.UnsupportedECU) as error:
             title = "Копия проверена, отчёт не сохранён" if pair.expected_sha256 else "Отчёт не сохранён"
@@ -547,7 +546,7 @@ class App(ttk.Frame):
             ttk.Label(row, text="Только последняя проверенная копия. Более поздние правки не входят.").pack(
                 side="left", padx=8)
 
-        # Отпечаток при открытии или сохранении, даже если в памяти уже есть правки.
+        # Use the digest at open or save time even if there are pending edits.
         digest = hashlib.sha256(self._saved).hexdigest().upper()
 
         def copy_digest():
@@ -595,7 +594,7 @@ class App(ttk.Frame):
         review.configure(state="disabled")
 
     def _guard(self, level: str) -> bool:
-        """True, если правку на этом уровне доверия делать можно."""
+        """Return whether the current protection settings allow this trust level."""
         if not trust.needs_confirm(level) or not self.safety.get():
             return True
         messagebox.showwarning(
@@ -605,7 +604,7 @@ class App(ttk.Frame):
         )
         return False
 
-    # ---------- перерисовка ----------
+    # ---------- Refresh ----------
 
     def _open_compared_cell(self, source, key, change):
         if self.fw is None or self._saved != source or self.fw.data != source:
@@ -897,7 +896,7 @@ class App(ttk.Frame):
         elif changes == []:
             self._say("Пороги уже имеют указанные значения. Изменений нет.")
 
-    # ---------- вкладки ----------
+    # ---------- Tabs ----------
 
     def _fill_functions(self):
         av = self.fw.available()
@@ -1268,7 +1267,7 @@ class App(ttk.Frame):
         self._touch(f"0x{plan.addr:05X}: {old:02X} -> {plan.value:02X}", "Ручная правка по адресу")
         self._refresh()
 
-    # ---------- карты ----------
+    # ---------- Maps ----------
 
     def _fill_maps(self):
         cat = self.fw.map_catalog()
@@ -1653,7 +1652,7 @@ class App(ttk.Frame):
         return True
 
     def _drop_pending(self) -> bool:
-        """True, если неподтверждённых правок карты нет или их можно выбросить."""
+        """Return whether the map has no pending edits or they may be discarded."""
         if not self._has_draft():
             return True
         return messagebox.askyesno(
@@ -1746,7 +1745,7 @@ class App(ttk.Frame):
 
         head.bind("<Configure>", wrap_header)
 
-        # Оси и крайние ячейки больших таблиц доступны через обе полосы прокрутки.
+        # Both scrollbars keep axes and edge cells accessible in large tables.
         outer = ttk.Frame(box)
         outer.pack(fill="both", expand=True, pady=(6, 0))
         # Reserve room for actions below the scrollable grid on laptop screens.
@@ -2009,7 +2008,7 @@ class App(ttk.Frame):
 
     @staticmethod
     def _heat(v, rng) -> str:
-        """Подложка по величине: синее -- меньше, красное -- больше."""
+        """Use blue backgrounds for lower values and red for higher values."""
         lo, hi = rng
         t = 0.5 if hi == lo else max(0, min(1, (v - lo) / (hi - lo)))
         cold, warm, mid = (205, 225, 255), (255, 205, 195), (250, 250, 250)
@@ -2095,7 +2094,7 @@ class App(ttk.Frame):
         new = {i: ed["pending"]["data"].get(i, v) + d for i, v in enumerate(ed["shown"]["data"])}
         out = [i for i, v in new.items() if not lo <= v <= hi]
         if out:
-            # Не обрезаем: насыщение в 255 исказило бы форму карты молча.
+            # Clipping at 255 would silently distort the map.
             messagebox.showerror(
                 "Вне разрядности",
                 f"{len(out)} ячеек вышли бы за {lo}..{hi}. Ничего не изменено.")

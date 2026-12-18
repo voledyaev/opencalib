@@ -1,16 +1,11 @@
-/* Разбор механизма адресации данных: EXTP/EXTS против DPP.
+/* Analyze data addressing through EXTP/EXTS and DPP.
  *
- * Модуль C166 при декодировании EXTP/EXTS выставляет контекстные регистры
- * (ExtpEn/Extp/ExtsEn/Exts). Спрашиваем их у Ghidra, а не декодируем опкоды
- * вручную -- так исключаем свои ошибки в разборе кодировки.
+ * The C166 module sets ExtpEn/Extp/ExtsEn/Exts context registers when decoding
+ * EXTP/EXTS. Query Ghidra directly to avoid manual decoding errors.
  *
- * Считает:
- *   - сколько инструкций выполняются под активным EXTP / EXTS
- *   - какие страницы/сегменты при этом заданы
- *   - куда попадают эффективные адреса (гистограмма по сегментам)
- *   - все записи в DPP0..DPP3 с НЕПОСРЕДСТВЕННЫМ значением (важно: если DPP
- *     задаётся константой, страницу можно узнать статически)
- *
+ * Count instructions under active EXTP/EXTS, identify pages and segments, group
+ * effective addresses by segment and list all immediate writes to DPP0..DPP3. A
+ * constant assignment determines the page statically.
  * @category opencalib
  */
 
@@ -49,9 +44,9 @@ public class AnalyzeAddressing extends GhidraScript {
         Map<Long, Integer> extpPages = new TreeMap<>();
         Map<Long, Integer> extsSegs  = new TreeMap<>();
         Map<Long, Integer> effSeg    = new TreeMap<>();
-        // записи в DPP с непосредственным значением
+        // Immediate writes to DPP.
         List<String> dppImm = new ArrayList<>();
-        // инструкции под EXTP, попавшие в зону калибровок
+        // Instructions under EXTP in the calibration area.
         List<String> calibHits = new ArrayList<>();
 
         InstructionIterator it = currentProgram.getListing().getInstructions(true);
@@ -61,7 +56,7 @@ public class AnalyzeAddressing extends GhidraScript {
             Address a = ins.getAddress();
             total++;
 
-            // --- DPP с непосредственным значением ---
+            // --- Immediate DPP assignments ---
             String txt = ins.toString();
             if (txt.startsWith("mov") && txt.contains("#")) {
                 for (int i = 0; i < ins.getNumOperands(); i++) {
@@ -81,7 +76,7 @@ public class AnalyzeAddressing extends GhidraScript {
             if (!pOn && !sOn) continue;
 
             long eff = -1;
-            // 16-битный операнд-адрес
+            // 16-bit address operand
             long off16 = -1;
             for (int i = 0; i < ins.getNumOperands(); i++) {
                 Address oa = ins.getAddress(i);

@@ -1,30 +1,24 @@
-"""
-Проверка разметки на реальных стоковых прошивках.
+"""Check markup against real factory firmware.
 
-Три независимых критерия:
+Apply three independent checks.
 
-1. СВЕРКА СТОКОВЫХ ЗНАЧЕНИЙ. В базе для каждой функции есть пара
-   «Index_X» (адреса) и «X_Stok» (что должно там лежать в стоке).
-   Если разметка составлена под эту прошивку, значения обязаны совпасть
-   с фактическими байтами файла. На I444GI04 это дало 256/256.
+1. Stock values. For each function Index_X holds addresses and X_Stok the expected
+bytes. Check them against the image. I444GI04 matched 256/256.
 
-2. КОНТРОЛЬНАЯ СУММА. Алгоритм из opencalib.checksum; параметры
-   выводятся из кода самого образа, как при сохранении редактором.
+2. Checksum. Use opencalib.checksum with parameters derived from image code as the
+editor does when saving.
 
-3. ИДЕНТИЧНОСТЬ ПО. Имя проверяемой записи сверяется с известными ID
-   внутри образа и каноническим software нативного профиля КС, если он есть.
-   Совпавшие байты и КС чужого ПО не подтверждают разметку ожидаемого ID.
+3. Software identity. Compare the entry name with IDs inside the image and the native
+checksum profile's canonical software value where available. Matching bytes and
+checksums for another version cannot confirm the expected ID.
 
-Сами стоковые образы в репозитории не хранятся. Чтобы повторная сверка была привязана к конкретным
-файлам, в результат пишется SHA-256 каждого образа.
+Factory images remain outside the repository. Store SHA-256 for each image so repeat
+runs identify the exact files.
+    uv run python tools/verify_markup.py <bin_dir> [--json result.json]
+    uv run python tools/verify_markup.py <bin_dir> --merge
 
-Использование:
-    uv run python tools/verify_markup.py <папка_с_bin> [--json результат.json]
-    uv run python tools/verify_markup.py <папка_с_bin> --merge
-
---merge записывает результат в поле verified исходника
-data/source/markup_source.json; после этого базу пересобирает
-tools/build_db.py.
+--merge writes the result into the verified field in data/source/markup_source.json.
+Then tools/build_db.py rebuilds the database.
 """
 
 import hashlib
@@ -38,13 +32,13 @@ from opencalib import checksum, markup
 
 DB = "data/source/markup_source.json"
 
-# Пары «адреса -> ожидаемые стоковые значения».
-# stride -- сколько адресов из Index_* приходится на одно значение:
-#   1 -- побайтово, адрес к значению один к одному
-#   2 -- значение u16 занимает два соседних адреса (младший, старший)
-# fmt -- как хранятся ожидаемые значения в самой базе:
-#   "raw"    -- как есть (числа)
-#   "double" -- массив байт, который надо читать как float64
+# Pair addresses with expected stock values.
+# stride counts Index_* addresses per value.
+# 1 maps each byte address to one value.
+# 2 maps adjacent addresses to the low and high bytes of a u16.
+# fmt describes how the database stores expected values.
+# "raw" stores numbers directly.
+# "double" stores a byte array to decode as float64.
 PAIRS = [
     ("Index_DK1", "DK1_stok", 1, "raw"),
     ("Index_DK2", "DK2_Stok", 1, "raw"),
@@ -56,7 +50,7 @@ PAIRS = [
 
 
 def val(entry, field):
-    """Достаёт данные из формата ['тип', значение]."""
+    """Unwrap ['type', value] pairs."""
     v = entry.get(field)
     if not isinstance(v, list) or len(v) != 2:
         return None
@@ -64,7 +58,7 @@ def val(entry, field):
 
 
 def ident(data):
-    """ASCII-строки идентификационного блока."""
+    """Extract ASCII strings from the identification block."""
     out, cur, start = [], bytearray(), None
     lo = 0x8A000 if len(data) > 0x8A100 else max(0, len(data) - 0x6000)
     for i in range(lo, min(lo + 0x400, len(data))):
@@ -81,7 +75,7 @@ def ident(data):
 
 
 def _identity(data, path, expected, known_ids, canonical):
-    """Только известные ID ПО: произвольные строки паспорта не являются доказательством."""
+    """Accept only known software IDs. Arbitrary identification strings prove nothing."""
     known = markup.load().keys() if known_ids is None else known_ids
     known = sorted({s.upper() for s in known if isinstance(s, str)
                     and s and s.isascii() and not s.startswith("_")},
@@ -115,7 +109,7 @@ def _identity(data, path, expected, known_ids, canonical):
 
 
 def verify_one(path, entry, expected_software=None, known_ids=None):
-    """Без expected_software сохраняет прежний контракт изолированной сверки байтов."""
+    """Omitting expected_software retains the original byte-only check."""
     data = open(path, "rb").read()
     res = {"file": os.path.basename(path), "size": len(data),
            "sha256": hashlib.sha256(data).hexdigest(),
@@ -161,8 +155,8 @@ def verify_one(path, entry, expected_software=None, known_ids=None):
         res["total"] += c["ok"] + c["bad"]
         res["oob"] += c["oob"]
 
-    # Используем текущий алгоритм и параметры из кода самого образа:
-    # старые cnt/CRC_offset не описывают современный Params.
+    # Use the current algorithm with parameters derived from the image code.
+    # Legacy cnt/CRC_offset fields cannot describe the current Params.
     canonical = None
     try:
         cs = checksum.find_params(data)

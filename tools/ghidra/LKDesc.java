@@ -1,8 +1,7 @@
-/* Поиск кода, использующего конкретные дескрипторы карт.
+/* Find consumers of specific map descriptors.
  *
- * Дескриптор передаётся интерполятору в r12. Ищем инструкции, загружающие
- * 16-битный адрес дескриптора, и функции, где это происходит.
- *
+ * The interpolator receives the descriptor in r12. Find instructions loading its
+ * 16-bit address and identify their containing functions.
  * @category opencalib
  */
 
@@ -16,12 +15,12 @@ public class LKDesc extends GhidraScript {
 
     @Override
     public void run() throws Exception {
-        // 16-битные адреса искомых дескрипторов (окно DPP1: file-0x80000+0x4000)
+        // Target 16-bit descriptor addresses (DPP1 window, file-0x80000+0x4000).
         Map<Long, String> want = new LinkedHashMap<>();
         want.put(0x5EBAL, "деск A -> data 0x8A2F8 (обороты 500-4000)");
         want.put(0x65E4L, "деск B -> data 0x8ACB3 (обороты 1000-3000, сдвиг -15)");
         want.put(0x657EL, "деск C -> data 0x8AE75 (обороты 1000-3000, в ноль)");
-        // также сами адреса данных на случай прямой адресации
+        // Include data addresses for direct access.
         want.put(0xA2F8L, "data A");
         want.put(0xACB3L, "data B");
         want.put(0xAE75L, "data C");

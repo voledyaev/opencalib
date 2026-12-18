@@ -1,29 +1,23 @@
-"""Адреса набора dk1 («Передняя лямбда (ДК1)»), выведенные из кода прошивки.
+"""Derive upstream oxygen sensor (dk1) addresses from firmware code.
 
-Разметка даёт для каждого ЭБУ список «адрес -> сток -> отключение»,
-происхождение которого неизвестно. Здесь те же адреса выводятся из машинного
-кода каждого образа: находится код-потребитель калибровки (байтовая сигнатура
-с маской, снятая с I444GI04 скриптом tools/ghidra/DK1Sig.java), из его
-операнда берётся 16-битный адрес, через раскладку DPP этого же образа он
-переводится в смещение файла. Затем вывод сверяется с разметкой.
+The origin of the per-ECU address, stock and disabled values in the markup is unknown.
+Match calibration consumers in each image using masked byte signatures from
+tools/ghidra/DK1Sig.java on I444GI04. Translate the 16-bit operands to file offsets via
+that image's DPP layout and compare with markup.
 
-Что за потребители и почему именно они -- docs/re/dk1.md. Кратко:
+Consumer evidence is in docs/re/dk1.md.
+  FUN_c29d0a  Closed-loop λ enable conditions (flag 0xFD56.12)
+  FUN_c2ab6a  Mixture adaptation learning conditions (flag 0xFD3E.8)
+  FUN_c2da1e  Overtemperature protection (component enrichment)
+  FUN_c30808  Probe presence (bit 0 at 0x8022C)
+  FUN_c2d246  Oxygen sensor heater diagnostic windows
+  FUN_c24328  Catalyst monitor enable condition
+  FUN_c3147e/FUN_c31b9e  Monitor mask and indexed DTC tables
 
-  FUN_c29d0a  условия включения замкнутого контура λ (флаг 0xFD56.12)
-  FUN_c2ab6a  условия обучения адаптации смеси (флаг 0xFD3E.8)
-  FUN_c2da1e  защита от перегрева (компонентное обогащение)
-  FUN_c30808  конфигурация «зонды есть» (бит 0 байта 0x8022C)
-  FUN_c2d246  диагностика нагревателей ДК (окна)
-  FUN_c24328  монитор катализатора (условие допуска)
-  FUN_c3147e/FUN_c31b9e  маска мониторов и таблицы DTC по индексу
-
-Маска мониторов выводится по кодам: индекс монитора -- тот, у которого в
-таблицах DTC стоит нужный код, адрес -- база маски + индекс.
-
-Сигнатура должна найтись ровно один раз; иначе -- «не найдено» /
-«неоднозначно», а не угадывание.
-
-    python3 -I tools/derive_dk1.py [папка_с_bin] [data/markup.json]
+Locate each monitor by the desired code in the DTC tables. Its mask byte is at mask
+base + index. Require exactly one signature match and report missing or ambiguous
+matches explicitly.
+    python3 -I tools/derive_dk1.py [bin_dir] [data/markup.json]
 """
 
 from __future__ import annotations
@@ -34,41 +28,41 @@ import re
 import struct
 import sys
 
-# Сигнатуры: шаблон в hex, '..' -- любой байт, '?' -- любой полубайт.
-# Сняты DK1Sig.java с I444GI04 и ослаблены по сверке со 120 образами: в
-# других версиях тот же код, но компилятор берёт другие регистры (F2 Fn mem
-# = mov Rn,mem -- номер n меняется), поэтому полубайт регистра открыт там,
-# где без этого шаблон не находится. Адреса RAM/калибровок/флагов/функций и
-# смещения переходов замаскированы, опкоды и литералы оставлены.
+# In a hex signature '..' matches a byte and '?' a nibble.
+# DK1Sig.java extracted the I444GI04 patterns. Checks against 120 images
+# revealed equivalent code with different register allocations (F2 Fn mem
+# = mov Rn,mem with variable n). Wildcard the register nibble only where
+# needed. Mask RAM, calibration, flag and function addresses and branch
+# offsets while retaining opcodes and literals.
 W_29D6A = ("9a......d740....f2f6....42f6....fd..d740....f2f6....42f6....ed.."
            "e6fc....d740....c2fd....da......d740....42f4....9d..")
 W_29DB2 = ("f3f2....03f2....43f2....9d..e7f2ff00f3fe....03fe....43fe....9d.."
            "e7feff00f3fc....03fc....43fc....9d..e7fcff00d740....f3f4....43f4....fd..9a......")
-# FUN_c2ab6a: два порога температуры допуска адаптации, затем окно по оборотам
+# FUN_c2ab6a checks two adaptation temperature thresholds then the RPM window.
 W_2ABC0 = ("9a......d740....f3f?....43f?....8d..6f..0d..6e..4a......0d..d740....f3f?...."
            "43f?....8d..6f..0d..6e..4a......")
 W_2ABF8 = ("9a......8a......8a......8a......0d..e6fc....d740....f2f?....da......"
            "d740....43f?....8d..")
-# FUN_c30808: movb RLx,[0x8022C]; bmov rY.f,rX.0 -- выбор «сигнал с АЦП / 0»
+# FUN_c30808 uses movb RLx,[0x8022C], bmov rY.f,rX.0 to select ADC input or zero.
 W_3095A = "3a......f3f?....4a......9a......9a......"
-# FUN_c2d246, участок ДК1: окно температуры для диагностики нагревателя
+# FUN_c2d246 checks the heater diagnostic temperature window in its DK1 section.
 W_2D5EE = "42f?....ed..42f?....8d..8a......0d..8a......0d.."
 W_2D24E = "9a......8a......0d..d740....f2f8....42f8....ed..d740....f2f8....42f8....8d..6f.."
-# FUN_c24328: movb RLx,[0x1400]; cmpb RLx,[0x804FE]; jmpr cc_C -> запрет
+# FUN_c24328 uses movb RLx,[0x1400], cmpb RLx,[0x804FE], jmpr cc_C to inhibit.
 W_243EC = "d740....f3f?....43f?....8d..f3f?....2d.."
 W_MON = "88708860f06cc0cef4ee....d740....f42e....3d.."
 W_DTC = ("f01cc02cd740....f44c....9a......c02d5c1dd44d....0d..9a......c02d5c1dd44d....0d.."
          "9a......c02d5c1dd44d....0d..c02d5c1dd44d....db00")
-# FUN_c2da1e: четыре компаратора с гистерезисом подряд
+# FUN_c2da1e contains four consecutive comparators with hysteresis.
 #   mov Rx,[T]; cmp Rx,[H]; jmpr cc_NC; mov Rc,#0; jmpr; mov Rc,[T]; sub Rc,[H]
-# первый -- 0x80204/0x80206, далее 0x80208, 0x8020C, 0x80202 с общим H=0x8020E.
-# Шаблон компаратора по образу встречается ровно 4 раза -- это и есть они.
+# First 0x80204/0x80206, then 0x80208, 0x8020C, 0x80202 sharing H=0x8020E.
+# These account for exactly four matches of the comparator pattern in the image.
 W_CMPH = "42f?....8d..?f..0d..f2f?....42f?....9d..e0??0d..f2f?....22f?...."
 
-# поле: (сигнатура, смещение цели, вид, размер поля в байтах, что это)
-#   вид 'mem'  -- операнд = адрес поля;
-#   вид 'desc' -- операнд = адрес дескриптора 1D (u8 n | u16 ось | u16 данные),
-#                 поле = данные таблицы, размер = n * (размер элемента)
+# Field tuple (signature, target offset, kind, field size in bytes, purpose).
+# 'mem' uses the field address as operand.
+# 'desc' addresses a 1D descriptor (u8 n, u16 axis, u16 data).
+# The field is the table data of length n * element size.
 FIELDS = {
     "rpm_e0":    (W_29D6A, 12, "mem", 2, "порог оборотов ветки 0xFD44.6, контур λ (u16)"),
     "tbl_85978": (W_29D6A, 32, "desc", 2, "потолок нагрузки контура λ по температуре (u16[n])"),
@@ -89,8 +83,8 @@ FIELDS = {
 }
 CP_NAMES = ["cp_80204", "cp_80206", "cp_80208", "cp_8020c", "cp_8020e"]
 
-# группы DTC, мониторы которых гасит набор dk1 у I444GI04 (индексы 12, 17,
-# 18, 27, 32, 46); вывод -- по коду, а не по индексу
+# DTC groups disabled by the I444GI04 dk1 set (indices 12, 17, 18, 27, 32, 46).
+# Derive targets from codes independently of their indices.
 MON_CODES = {
     "mon_P0171": 0x0171, "mon_P0135": 0x0135, "mon_P0030": 0x0030,
     "mon_P0133": 0x0133, "mon_P0130": 0x0130, "mon_P2187": 0x2187,
@@ -112,7 +106,7 @@ def rx(pat: str) -> re.Pattern:
 
 
 def dpp_layout(d: bytes):
-    """DPP0..2 из кода инициализации: MOV DPPn,#page = E6 0n lo hi."""
+    """Extract DPP0..2 from initialization MOV DPPn,#page = E6 0n lo hi."""
     out = {}
     for n in range(3):
         for m in re.finditer(bytes([0xE6, n]) + rb"(..)", d[:0x80000], re.S):
@@ -123,7 +117,7 @@ def dpp_layout(d: bytes):
 
 
 def a16_to_file(a16: int, dpp) -> int | None:
-    # загрузочный код ставит DPP0=0x300 -- рабочая страница калибровок 0x320..0x323
+    # Boot sets DPP0=0x300. Runtime calibrations use pages 0x320..0x323.
     n = a16 >> 14
     pages = [p for p in dpp.get(n, []) if 0x320 <= p <= 0x323] if n <= 2 else []
     if len(pages) != 1:
@@ -156,7 +150,7 @@ def derive(d: bytes):
             res[name] = ("ok", (da, n * size)) if da is not None else ("DPP?", None)
         else:
             res[name] = ("ok", (f, size))
-    # компараторы перегрева: ровно четыре, у 2-4 общий гистерезис
+    # Exactly four overtemperature comparators, with shared hysteresis for 2–4.
     ch = find_one(d, W_CMPH)
     if len(ch) == 4:
         t = [struct.unpack_from("<H", d, h + 2)[0] for h in ch]
@@ -173,12 +167,12 @@ def derive(d: bytes):
     else:
         for k in CP_NAMES:
             res[k] = ("нет" if not ch else f"компар.{len(ch)}", None)
-    # маска мониторов и таблицы кодов
+    # Monitor mask and code tables.
     mh, th = find_one(d, W_MON), find_one(d, W_DTC)
     if len(mh) == 1 and len(th) == 1:
         base = a16_to_file(struct.unpack_from("<H", d, mh[0] + 10)[0], dpp)
         tabs = [a16_to_file(struct.unpack_from("<H", d, th[0] + o + 2)[0], dpp) for o in (20, 34, 48, 58)]
-        # число мониторов -- шаг между параллельными таблицами кодов
+        # The spacing of parallel code tables gives the monitor count.
         nmon = (tabs[1] - tabs[0]) // 2 if None not in tabs[:2] else 0
         for name, code in MON_CODES.items():
             idx = sorted({i for i in range(nmon) for t in tabs
@@ -198,7 +192,7 @@ def main() -> int:
     tot_img = with_mk = mk_ok = 0
     mk_addr_total = mk_addr_cov = 0
     problems = []
-    partial = {}  # поле -> {(смещения байт поля, не входящие в разметку)} по образам
+    partial = {}  # Field -> sets of byte offsets missing from markup across images.
     for fn in sorted(os.listdir(folder)):
         if not fn.endswith(".bin"):
             continue

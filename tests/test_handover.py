@@ -1,4 +1,4 @@
-"""Экспорт фиксирует снимки, не раскрывает пути и не перезаписывает образы."""
+"""Export fixed snapshots without disclosing paths or overwriting images."""
 from pathlib import Path
 
 import pytest

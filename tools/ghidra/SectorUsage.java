@@ -1,10 +1,9 @@
-/* Использование флеша по секторам 4 КБ.
+/* Report flash usage per 4 KiB sector.
  *
- * Для каждого сектора считает: инструкции, функции, входящие ссылки.
- * Сектор без инструкций и без входящих ссылок -- кандидат в неиспользуемые.
+ * Count instructions, functions and incoming references. A sector lacking both
+ * instructions and incoming references may be unused.
  *
- * Пишет data/re/I444GI04/sector_usage.csv
- *
+ * Write data/re/I444GI04/sector_usage.csv.
  * @category opencalib
  */
 
@@ -18,8 +17,8 @@ import java.util.*;
 public class SectorUsage extends GhidraScript {
 
     static final long FLASH_BASE = 0xC00000L;
-    static final int  SECTOR = 0x1000;      // 4 КБ
-    static final int  COUNT  = 832 / 4;     // 208 секторов
+    static final int  SECTOR = 0x1000;      // 4 KiB
+    static final int  COUNT  = 832 / 4;     // 208 sectors
 
     @Override
     public void run() throws Exception {
@@ -29,7 +28,7 @@ public class SectorUsage extends GhidraScript {
 
         Listing l = currentProgram.getListing();
 
-        // инструкции по секторам
+        // Instructions by sector
         InstructionIterator it = l.getInstructions(true);
         while (it.hasNext()) {
             if (monitor.isCancelled()) break;
@@ -38,13 +37,13 @@ public class SectorUsage extends GhidraScript {
             if (s >= 0 && s < COUNT) instr[s]++;
         }
 
-        // функции
+        // Functions
         for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
             int s = sectorOf(f.getEntryPoint().getOffset());
             if (s >= 0 && s < COUNT) funcs[s]++;
         }
 
-        // входящие ссылки: перебираем все ссылки из всех инструкций
+        // Count incoming references by walking all references from each instruction.
         it = l.getInstructions(true);
         while (it.hasNext()) {
             if (monitor.isCancelled()) break;

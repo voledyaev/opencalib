@@ -1,4 +1,4 @@
-"""Исходный узел BC02 и байтовая проекция PID 04 различаются после переполнения."""
+"""The BC02 node and its PID 04 byte projection diverge after overflow."""
 import re
 from pathlib import Path
 

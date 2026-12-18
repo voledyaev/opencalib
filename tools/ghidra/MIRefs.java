@@ -1,12 +1,8 @@
-/* Ищет код, работающий с массивом мониторов и таблицей DTC.
+/* Find code using the monitor array and DTC table.
  *
- * 16-битные адреса в окне DPP2 (file 0x88000-0x8BFFF -> 0x8000-0xBFFF):
- *   массив мониторов 0x894EF -> 0x94EF  (48 байт)
- *   таблица DTC      0x89572 -> 0x9572  (455 x u16)
- *
- * Цель: найти функции, которые касаются ОБОИХ регионов -- они и связывают
- * индекс монитора с кодом неисправности.
- *
+ * DPP2 maps file 0x88000-0x8BFFF to 0x8000-0xBFFF. The 48-byte monitor array at
+ * 0x894EF maps to 0x94EF, and the 455 x u16 DTC table at 0x89572 maps to 0x9572. Look
+ * for functions touching both to link monitor indices to fault codes.
  * @category opencalib
  */
 
@@ -38,7 +34,7 @@ public class MIRefs extends GhidraScript {
                 long v = -1;
                 Scalar s = ins.getScalar(i);
                 if (s != null) v = s.getUnsignedValue();
-                // операнды вида [rX + #imm]
+                // Operands of the form [rX + #imm]
                 if (v < 0) {
                     for (Object rep : ins.getDefaultOperandRepresentationList(i)) {
                         if (rep instanceof Scalar) {

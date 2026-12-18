@@ -1,29 +1,24 @@
-"""Каталог калибровочных карт из площадок вызова интерполяторов.
+"""Build the calibration map catalog from interpolator call sites.
 
-Собирает data/maps/<ПО>.json: адрес, размерность, оси и разрядность каждой
-карты, которую код прошивки передаёт в функцию интерполяции. Ничего не
-угадывается по виду байтов -- всё выводится из кода:
+For every map passed to an interpolator, data/maps/<SW>.json records its address,
+dimensions, axes and data widths. The evidence comes from code.
+  - Initialization at 0xC0221E-0xC02398 sets up the DPP layout with MOV DPPn,#data16 =
+    E6 0n lo hi.
+  - Disassembly identifies interpolators and their data widths (movb -> u8, mov ->
+    u16).
+  - The factory image and tools/ghidra/AuditI444InterpolatorCalls.java verify R12
+    argument passing. The export data/re/<SW>/callsites.csv includes extraneous
+    pointers.
 
-  - раскладка DPP найдена в коде инициализации (0xC0221E-0xC02398),
-    шаблон MOV DPPn,#data16 = E6 0n lo hi;
-  - функции интерполяции и разрядность их данных -- по дизассемблеру
-    (movb -> u8, mov -> u16);
-  - передача R12 проверена на заводском образе и в Ghidra
-    (tools/ghidra/AuditI444InterpolatorCalls.java). Выгрузка
-    data/re/<ПО>/callsites.csv содержит и лишние указатели.
+The layout also passes a consistency check. Incorrect DPP settings would send
+descriptor pointers outside the calibration region.
 
-Метод самопроверяющийся: при неверной раскладке DPP указатели дескрипторов
-уходили бы за калибровочную зону и не проходили бы проверку. Проходят.
+The code confirms addresses, axes, dimensions and types. Most map purposes remain
+unknown, as recorded in purpose_trust. Coverage excludes maps read by unanalyzed code
+or interpolators missing from INTERP.
+    uv run python tools/build_maps.py [image.bin] [callsites.csv] [output.json]
 
-Чего каталог НЕ даёт: назначения карт. Структура (адрес, оси, размерность,
-тип) подтверждена кодом; что именно карта значит -- в большинстве случаев не
-установлено, и в JSON это отражено полем purpose_trust. Каталог неполон:
-карты, которые читает неразобранный код или интерполятор, не попавший в
-INTERP, сюда не попадают.
-
-    uv run python tools/build_maps.py [образ.bin] [callsites.csv] [выход.json]
-
-По умолчанию: images/I444GI04_stock.bin, data/re/I444GI04/callsites.csv,
+Defaults are images/I444GI04_stock.bin, data/re/I444GI04/callsites.csv and
 data/maps/I444GI04.json.
 """
 
@@ -46,12 +41,12 @@ from audit_i444gi04_warm_gains import warm_grid
 FLASH = 0xC00000
 CAL_LO, CAL_HI = 0xC80000, 0xC8C000
 
-# 16-битный адрес данных -> страница. Рабочая конфигурация из кода
-# инициализации. Есть и загрузочная (DPP0=0x300, DPP1=1, DPP2=2), но карты
-# читаются в рабочей.
+# Translate a 16-bit data address to a page using the runtime configuration
+# from initialization code. The boot configuration (DPP0=0x300, DPP1=1, DPP2=2)
+# does not apply when reading maps.
 DPP = {0: 0x321, 1: 0x320, 2: 0x322, 3: 0x003}
 
-# Функция -> (вид, байт на точку оси, байт на значение, примечание).
+# Function -> (kind, bytes per axis node, bytes per value, note).
 INTERP = {
     "FUN_c16142": ("1D", 2, 1, "ось u16, данные u8"),
     "FUN_c16552": ("1D", 2, 2, "ось u16, данные u16"),
@@ -61,13 +56,13 @@ INTERP = {
     "FUN_c1642c": ("2D", 2, 1, "оси u16, данные u8"),
 }
 
-# Назначения, которые удалось обосновать. Только то, что записано в
-# docs/I444GI04.md с доводами; всё остальное остаётся без имени. Ключ --
-# файловый адрес данных.
+# Only assign purposes supported by evidence in docs/I444GI04.md.
+# Keep the rest unnamed. The key is the offset of the data
+# in the image file.
 #
-# Уровни -- из src/opencalib/trust.py: experimental = форма и единицы
-# говорят в пользу назначения, но код потребителя не разобран и с логом
-# не сопоставлено.
+# Confidence levels follow src/opencalib/trust.py. For experimental entries,
+# shape and units suggest the purpose. The consumer code and correlation
+# with logs still need investigation.
 PURPOSE = {
     "I444GI04": {
         0x8505E: ("Целевые обороты ХХ от температуры ОЖ, вариант 1", "об/мин", "experimental"),
@@ -76,7 +71,7 @@ PURPOSE = {
     },
 }
 
-# Температурный вход определяется ниже по всем вызовам каждой карты.
+# Determine the temperature input below from every call to each map.
 AXIS_UNIT = {
     "I444GI04": {
         0x84730: "об/мин",
@@ -85,7 +80,7 @@ AXIS_UNIT = {
 
 
 def m16(a16: int) -> int:
-    """16-битный адрес из кода -> физический."""
+    """Translate a 16-bit address from code to a physical address."""
     return (DPP[(a16 >> 14) & 3] << 14) | (a16 & 0x3FFF)
 
 
@@ -107,10 +102,9 @@ def rd(d: bytes, phys: int, width: int, n: int):
 
 
 def looks_rpm(v) -> bool:
-    """
-    Ось похожа на обороты: монотонна, начинается не выше ХХ, доходит до
-    рабочих оборотов. Это подсказка, а не вывод: ось нагрузки 180..2700
-    проходила более мягкий вариант этой проверки и подписывалась оборотами.
+    """An RPM candidate axis increases monotonically, starts at or below idle and reaches
+    operating speeds. Treat this as a hint. A looser check mislabeled a 180..2700 load
+    axis as RPM.
     """
     return (bool(v) and len(v) >= 5 and v == sorted(v)
             and min(v) <= 1000 and 4500 <= max(v) <= 8500)
@@ -128,7 +122,7 @@ def axis(d, phys, width, n, units):
 def parse(d, desc_phys, kind, aw, dw, units):
     o = fo(desc_phys)
     if kind == "1D":
-        # +0 u8 число точек | +2 u16 указатель оси | +4 u16 указатель данных
+        # +0 u8 node count | +2 u16 axis pointer | +4 u16 data pointer
         if o < 0 or o + 6 > len(d):
             return None
         n = d[o]
@@ -139,7 +133,7 @@ def parse(d, desc_phys, kind, aw, dw, units):
         return {"kind": "1D", "desc": o, "data": fo(da), "dtype": f"u{dw * 8}",
                 "shape": [n], "x": axis(d, ax, aw, n, units),
                 "stock": rd(d, da, dw, n)}
-    # 2D: +0 u8 nX | +2 u16 ось X | +4 u8 шаг строки = nY | +6 u16 ось Y | +8 u16 данные
+    # 2D +0 u8 nX | +2 u16 X axis | +4 u8 row stride = nY | +6 u16 Y axis | +8 u16 data
     if o < 0 or o + 10 > len(d):
         return None
     nx, ny = d[o], d[o + 4]
@@ -233,8 +227,8 @@ def main() -> int:
         name, unit, ptrust = names.get(m["data"], (None, "", "unknown"))
         m["name"] = name
         m["unit"] = unit
-        # Структура -- из дескриптора, на который ссылается код, и сверена с
-        # заводским образом: это уровень verified. Назначение -- отдельно.
+        # Code refers to a descriptor checked against the factory image, so the
+        # structure is verified. Assess purpose separately.
         m["trust"] = "verified"
         m["purpose_trust"] = ptrust
         maps[key] = m
@@ -288,14 +282,14 @@ def main() -> int:
                 "desc": sites[0]["descriptor"], "interp": "FUN_c16022",
                 "callers": [f"0x{site['call']:06X}" for site in sites],
                 "caller_descriptors": [site["descriptor"] for site in sites],
-                # docs/re/i444gi04_four_grids.md: установлен путь до четырёх
-                # аппаратных событий. Привязка к искре остаётся гипотезой.
+                # docs/re/i444gi04_four_grids.md traces the path to four hardware
+                # events. Their connection to ignition remains hypothetical.
                 "name": f"Расчёт фазы события · 0x{row['data']:05X}",
                 "unit": "", "trust": "verified", "purpose_trust": "experimental",
             })
         factor, term = derive_correction_grids(d)
-        # Множитель 0x8A370 уже описан основным каталогом. Не создаём второй
-        # экземпляр с другим режимом доступа к тем же данным.
+        # The main catalog already describes multiplier 0x8A370. Avoid a second
+        # entry that would grant different access to the same data.
         if not any(m["data"] == factor["data"] and m["stock"] == factor["stock"] for m in out):
             raise ValueError("не найден множитель поправки фазы")
         sites = term.pop("sites")

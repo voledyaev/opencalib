@@ -1,4 +1,4 @@
-"""Проверка одной экспертной правки до показа и применения."""
+"""Validate a single expert byte edit for preview and application."""
 from dataclasses import dataclass
 
 from . import checksum, m74, maps, markup, params, passport, trust
@@ -29,7 +29,7 @@ class RawPlan:
 def _bindings(fw, addr):
     binding = m74.inspection_profile(fw.data)
     editable = fw.params()
-    # Профиль чтения порогов сохраняется и после потери допуска к правке.
+    # Thresholds remain readable even after edit eligibility is lost.
     fields_to_show = editable or (params.for_m74_layout(binding[1]) if binding else [])
     for param in fields_to_show:
         for slot in param.slots:

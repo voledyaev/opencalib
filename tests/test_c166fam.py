@@ -1,8 +1,8 @@
-"""КС и мониторы родственных семейств (М74к, М73 итэлмовской линии).
+"""Checksums and monitors in related families (M74K and Itelma M73).
 
-Образы в git не хранятся; без них тесты пропускаются. ID -- 17 образов
-итэлмовской линии и М74к (docs/re/m74k_m73.md); «бошевская» линия М73 сюда
-не входит: для неё отдельно доступна проверка application CRC32 без сохранения.
+The tests skip missing images because Git excludes them. The IDs cover 17 Itelma and
+M74K images (docs/re/m74k_m73.md). Bosch M73 has a separate application CRC32 check
+with saving disabled.
 """
 
 from __future__ import annotations
@@ -30,11 +30,11 @@ def _present():
 @pytest.mark.parametrize("sw", _present())
 def test_c166_checksum_and_monitors(sw):
     d = open(os.path.join(C166_DIR, sw + ".bin"), "rb").read()
-    # КС выводится из кода и сходится с полем образа
+    # The checksum derived from code matches the stored field.
     p = checksum.find_params(d)
     assert p.page_base == 0x000, sw
     assert checksum.verify(d, p), sw
-    # Мониторы: раскладка выводится, P0601 на индексе 49
+    # The derived monitor layout places P0601 at index 49.
     lay = dtc.find_layout(d)
     assert lay is not None, sw
     assert lay.count == 62, sw
@@ -55,5 +55,5 @@ def test_bosch_line_m73_is_readonly_checksum_scope():
             with pytest.raises(checksum.UnsupportedECU, match="только проверка"):
                 checksum.fix(staged, p)
             assert staged == d
-            return  # одного достаточно для проверки поведения
+            return  # One sample suffices to exercise this behavior.
     pytest.skip("нет образов M73 с application CRC32")

@@ -1,4 +1,4 @@
-"""Сравнение двух снимков файлов. Данные и журнал открытого редактора не меняются."""
+"""Compare file snapshots without changing the open image or its edit history."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ class CellChange:
 
 @dataclass
 class MapComparison:
-    """Оба снимка остаются доступны после закрытия или замены исходного файла."""
+    """Keep both snapshots available even after a source file is closed or replaced."""
 
     table: maps.Map
     before: dict[str, list[int]]
@@ -55,8 +55,8 @@ class MapComparison:
                 else:
                     position = f"Строка {i + 1}"
                 changes.append(CellChange(part, i, start + i * width, position, old, new, unit))
-        # Не переносим градусы или назначение на второй файл при потере
-        # привязки датчика или дополнительного дескриптора в любом из них.
+        # Show degrees and field roles only when both snapshots retain
+        # the sensor binding and any extra descriptor required by the label.
         table = n if (m.coolant_x and not n.coolant_x) or (m.group and not n.group) else m
         return cls(table, before, after, changes)
 
@@ -111,8 +111,8 @@ class Report:
         if link:
             self.links[title, len(rows)] = link
         rows.append(text)
-        # Один адрес может относиться к оси, карте и нескольким наборам.
-        # В сводке учитываем физические байты, в группах сохраняем все привязки.
+        # A byte may belong to an axis, a table and several edit sets.
+        # Count each physical byte once in the summary and keep every link in the groups.
         for pos in addresses:
             self.remaining[pos] = 0
 
@@ -187,8 +187,8 @@ def _parameters(a, b, report):
 
 
 def _m74_fields(a, b, fields, report):
-    # Право просмотра порогов не зависит от допуска к записи. В том числе
-    # видны изменения второго канала, которые исключают профиль двух правок.
+    # Read access to thresholds is independent of write eligibility. Changes to
+    # the second channel remain visible even when they rule out the two-parameter profile.
     old, new = a.m74_thresholds(), b.m74_thresholds()
 
     def add(title, addr, width, x, y, unit):
@@ -238,8 +238,8 @@ def _functions(a, b, report):
 
 
 def _service_data(a, b, report):
-    # Только расположение областей. Содержимое идентификаторов и записей
-    # из двух файлов в отчёт не попадает (docs/I444GI04.md, §7а).
+    # Report only the locations of identifier and record areas. Keep their
+    # contents out of the report for both files (docs/I444GI04.md, section 7a).
     if a.sw_id != "I444GI04":
         return
     title = "Служебные области"
@@ -295,7 +295,7 @@ def _maps(a, b, report):
     left, right = a.map_catalog(), b.map_catalog()
     if not left or not right:
         return
-    # Сравнение не расширяет заводской просмотр на второй файл.
+    # Check factory-only access separately for each file.
     if any(m.read_only for m in left.maps + right.maps) or (
             left.factory_only_missing or right.factory_only_missing):
         report.notes.append("Карты только для заводского просмотра исключены из сравнения.")
@@ -343,7 +343,7 @@ def _maps(a, b, report):
 
 
 def compare(a: core.Firmware, b: core.Firmware) -> Report:
-    """А → Б. Неподтверждённая разметка не мешает сравнению самих байтов."""
+    """Compare A to B byte by byte even when definitions are unverified."""
     report = Report()
     report.remaining = bytearray(x != y for x, y in zip(a.data, b.data))
     report.changed = report.unassigned

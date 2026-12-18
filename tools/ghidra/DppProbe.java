@@ -1,16 +1,9 @@
-/* Две вещи сразу:
+/* Identify writers to RAM 0xC052 / 0xC054, which supply DPP0/DPP2 to interrupt
+ * handlers. A constant write determines the page statically.
  *
- * 1) Кто пишет в RAM-переменные 0xC052 / 0xC054, из которых ISR грузят DPP0/DPP2.
- *    Если найдём запись константы -- узнаем номер страницы статически.
- *
- * 2) Распределение НЕРАЗРЕШЁННЫХ 16-битных адресов по DPP-квадрантам:
- *       0x0000-0x3FFF -> DPP0
- *       0x4000-0x7FFF -> DPP1
- *       0x8000-0xBFFF -> DPP2
- *       0xC000-0xFFFF -> DPP3
- *    Плотный кластер в квадранте DPP0/DPP2 -- косвенное подтверждение, что
- *    именно они указывают на страницы калибровок.
- *
+ * Group unresolved 16-bit addresses by quadrant. DPP0 covers 0x0000-0x3FFF, DPP1
+ * 0x4000-0x7FFF, DPP2 0x8000-0xBFFF and DPP3 0xC000-0xFFFF. Dense clusters in
+ * DPP0/DPP2 suggest calibration pages.
  * @category opencalib
  */
 
@@ -29,7 +22,7 @@ public class DppProbe extends GhidraScript {
         List<String> touch52 = new ArrayList<>();
         List<String> touch54 = new ArrayList<>();
         int[] quad = new int[4];
-        // гистограмма по 1К-блокам внутри каждого квадранта
+        // Histogram by 1 KiB block within each quadrant.
         Map<Long, Integer> fine = new TreeMap<>();
         long unresolved = 0;
 
@@ -39,7 +32,7 @@ public class DppProbe extends GhidraScript {
             Instruction ins = it.next();
             String txt = ins.toString();
 
-            // --- (1) обращения к 0xC052 / 0xC054 ---
+            // --- (1) References to 0xC052 / 0xC054 ---
             for (int i = 0; i < ins.getNumOperands(); i++) {
                 Address oa = ins.getAddress(i);
                 Scalar s = ins.getScalar(i);
@@ -50,12 +43,12 @@ public class DppProbe extends GhidraScript {
                 if (v == 0xC054 || v == 0x00C054) touch54.add(ins.getAddress() + "  " + txt);
             }
 
-            // --- (2) неразрешённые ссылки (сегмент 0x00) ---
+            // --- (2) Unresolved references (segment 0x00) ---
             for (Reference r : ins.getReferencesFrom()) {
                 Address ta = r.getToAddress();
                 if (ta == null) continue;
                 long t = ta.getOffset();
-                if (t > 0xFFFF) continue;          // уже разрешённые -- пропуск
+                if (t > 0xFFFF) continue;          // Skip resolved references.
                 unresolved++;
                 quad[(int) (t >>> 14) & 3]++;
                 fine.merge(t & ~0x3FFL, 1, Integer::sum);

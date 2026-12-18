@@ -1,5 +1,6 @@
-/* Ищет обращения к заданным RAM-адресам (16-битный операнд).
- * Аргументы: -postScript CERamRefs.java 0x1ccf 0x1f5c ...
+/* Find references to RAM addresses given as 16-bit operands.
+ *
+ * -postScript CERamRefs.java 0x1ccf 0x1f5c ...
  * @category opencalib
  */
 

@@ -1,17 +1,12 @@
-"""Скалярные параметры: чтение и правка величин, которые крутят руками.
+"""Read and edit scalar parameters such as fuel cutoff and fan temperature.
 
-В отличие от функций (отключить ДК2 целиком), здесь пользователь задаёт
-конкретное число: обороты отсечки, температуру включения вентилятора.
-Поэтому нужна формула пересчёта между тем, что вводит человек, и тем, что
-лежит в образе.
+The conversion formula determines both the storage width and the
+relationship between user input and the value stored in firmware.
+The raw formula stores a u16 directly. The minus40 formula encodes
+temperature as a byte equal to degrees Celsius plus 40. The u8 formula
+preserves an unsigned byte without assigning a physical scale.
 
-Формулы:
-    raw       значение u16 как есть (обороты пишутся напрямую)
-    minus40   байт = °C + 40 (температура со смещением)
-
-Разрядность выводится из формулы, а не задаётся отдельно: minus40 -- всегда
-байт, raw -- всегда u16. Если появится параметр с другой комбинацией, это
-станет отдельной формулой, а не флагом.
+Use a separate formula for each new encoding so its width stays explicit.
 """
 
 from __future__ import annotations
@@ -22,15 +17,15 @@ from typing import List, Optional
 
 from . import markup
 
-# Эти интервалы нужны для предупреждений при вводе значений с известными
-# единицами. Допуск определяют разрядность, профиль и связи между слотами.
+# Use these ranges for warnings when the units are known. Storage width,
+# profile and relationships between slots determine edit eligibility.
 SAFE_RANGE = {
     "Ind_Vent": (85, 110),
     "Ind_FuelOff": (3000, 8000),
 }
 
-# Подписи по умолчанию для М74. Для остальных семейств ниже учитывается
-# разбор потребителей конкретной версии ПО.
+# Default labels describe M74. For other families, use the code that
+# reads each field in the specific software version.
 NOTES = {
     "Ind_FuelOff": "Первый порог задаёт отсечку впрыска. Второй задаёт предел для регулятора "
                    "оборотов. Если второй порог ниже, регулятор сработает раньше отсечки.",
@@ -39,7 +34,7 @@ NOTES = {
 
 
 class Slot:
-    """Одна редактируемая величина внутри параметра."""
+    """One editable value within a parameter."""
 
     __slots__ = ("addr", "width", "formula", "label")
 
@@ -59,7 +54,7 @@ class Slot:
         return raw - 40 if self.formula == "minus40" else raw
 
     def limits(self):
-        """Технический предел поля в единицах пользователя."""
+        """Return the storage limits in user-facing units."""
         top = 0xFF if self.width == 1 else 0xFFFF
         return (-40, top - 40) if self.formula == "minus40" else (0, top)
 
@@ -82,7 +77,7 @@ class Slot:
 
 
 class Param:
-    """Параметр целиком: заголовок, единицы, набор слотов, коридор значений."""
+    """A parameter with a title, units, slots and a suggested range."""
 
     __slots__ = ("key", "title", "unit", "slots", "trust", "note", "raw_units", "ordered_pairs", "code_guards")
 
@@ -110,16 +105,16 @@ class Param:
 
     @property
     def limits(self):
-        """Технический предел (общий для слотов параметра)."""
+        """Return the storage limits shared by all slots."""
         return self.slots[0].limits() if self.slots else (0, 0)
 
     @property
     def safe(self):
-        """Рекомендуемый коридор или None, если рекомендации нет."""
+        """Return the suggested range or None if unavailable."""
         return None if self.raw_units else SAFE_RANGE.get(self.key)
 
     def outside_safe(self, values) -> List[str]:
-        """Какие из значений вышли за рекомендуемый коридор."""
+        """List values outside the suggested range."""
         rng = self.safe
         if not rng:
             return []
@@ -143,14 +138,12 @@ class Param:
 
 
 def _slots_for(formula: str, addrs: List[int]) -> List[Slot]:
-    """
-    Раскладывает список адресов байтов в слоты значений.
+    """Group byte addresses into value slots.
 
-    minus40 / u8 -- по байту на значение, порядок адресов сохраняется;
-                   u8 не вводит неподтверждённого физического масштаба.
-    raw     -- u16, два байта на значение. В разметке адреса идут по
-               убыванию (старший первым), поэтому берём минимальный адрес
-               каждой пары как начало little-endian слова.
+    minus40 and u8 preserve address order with one byte per value. The
+    u8 encoding assumes no physical scale. The raw formula uses u16
+    pairs listed high byte first. Each little-endian word starts at
+    the lower of its two addresses.
     """
     if formula not in ("raw", "minus40", "u8"):
         raise ValueError(f"неподдержанная формула параметра {formula!r}")
@@ -182,7 +175,7 @@ def for_m74_layout(fields):
 
 
 def for_ecu(sw_id: str) -> List[Param]:
-    """Список редактируемых параметров ЭБУ."""
+    """List editable parameters for this ECU."""
     out = []
     m73 = sw_id in {p + "303" + s for p in "IA" for s in ("CD04", "CE05", "CF06")}
     for key, meta in markup.params(sw_id).items():
@@ -194,14 +187,14 @@ def for_ecu(sw_id: str) -> List[Param]:
             raise ValueError(f"{sw_id}/{key}: {error}") from error
         if not slots:
             continue
-        # Подписи слотов -- по смыслу, установленному разбором кода
-        # (docs/re/misfire_params.md), а не «порог 1/2».
+        # Label slots by their roles in the firmware code as established
+        # in docs/re/misfire_params.md.
         if key == "Ind_Vent" and len(slots) == 2:
             slots[0].label = "отключение"
             slots[1].label = "включение"
         elif key == "Ind_FuelOff" and len(slots) == 2:
-            # slots отсортированы по адресу: 0x804CA (отсечка впрыска),
-            # затем 0x804CC (уставка регулятора оборотов).
+            # Address order puts fuel cutoff (0x804CA) first, followed by
+            # the speed controller setpoint (0x804CC).
             slots[0].label = "отсечка впрыска"
             slots[1].label = "регулятор оборотов"
             # These two ST10 images set/clear one cutoff bit, rather than
@@ -259,7 +252,7 @@ def for_ecu(sw_id: str) -> List[Param]:
 
 
 def resolve(parameters, key: str) -> Optional[Param]:
-    """Точный ключ имеет приоритет. Часть названия должна определять одно поле."""
+    """Prefer an exact key match. A partial title must identify a single field."""
     query = key.strip().casefold()
     if not query:
         return None

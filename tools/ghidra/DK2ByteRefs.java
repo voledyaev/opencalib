@@ -1,10 +1,10 @@
-/* Все вхождения 16-битных значений в банке кода (0xC00000-0xC7FFFF) байтовым
- * поиском, с пометкой: внутри какой инструкции (и функции) или вне кода.
- * Зачем: ссылки Ghidra не видят смещений [rX+#off] и обращений из
- * недоразобранного кода. Байтовый поиск ловит все места, где адрес вообще
- * записан в коде; вхождение вне инструкции надо дизассемблировать
- * (DK2Dis.java), прежде чем считать его данными.
- * Аргументы: <a16_hex> [<a16_hex> ...]   (16-битный адрес, как в операнде)
+/* Search code bank 0xC00000-0xC7FFFF for 16-bit values by byte pattern. Show the
+ * containing instruction and function or mark a match outside known code.
+ *
+ * Ghidra omits [rX+#off] and incomplete code. Disassemble unmatched regions with
+ * DK2Dis.java before classifying them as data.
+ *
+ * Pass <a16_hex> [<a16_hex> ...] in operand form.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;
@@ -25,7 +25,7 @@ public class DK2ByteRefs extends GhidraScript {
                 if (h == null) break;
                 Instruction ins = l.getInstructionContaining(h);
                 if (ins != null && !ins.contains(h.add(1))) {
-                    // два байта в разных инструкциях — совпадение, не операнд
+                    // Bytes in separate instructions form an accidental match.
                     println(String.format("%04x %s SPLIT @%s", v, h, ins.getAddress()));
                 } else if (ins != null) {
                     Function f = getFunctionContaining(h);

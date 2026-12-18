@@ -1,4 +1,4 @@
-"""Тесты скалярных параметров."""
+"""Scalar parameter tests."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def test_slot_formula_raw_is_le16():
 def test_slot_rejects_out_of_range():
     byte_slot = params.Slot(0, 1, "minus40")
     with pytest.raises(ValueError):
-        byte_slot.write(bytearray(1), 250)  # 250+40 не влезает в байт
+        byte_slot.write(bytearray(1), 250)  # 250+40 exceeds one byte.
 
     word_slot = params.Slot(0, 2, "raw")
     with pytest.raises(ValueError):
@@ -55,7 +55,7 @@ def test_set_roundtrip_and_checksum():
     _, after = fw.read_param("Ind_Vent")
     assert after == [88, 93]
 
-    # КС ломается правкой и восстанавливается пересчётом
+    # Editing invalidates the checksum. Recalculation restores it.
     assert not fw.verify_checksum()
     fw.fix_checksum()
     assert fw.verify_checksum()
@@ -64,7 +64,7 @@ def test_set_roundtrip_and_checksum():
 @need_stock
 def test_set_skips_none_and_unchanged():
     fw = core.Firmware.load(STOCK)
-    # первый слот не трогаем, второй ставим в текущее же значение
+    # Leave the first slot alone and set the second to its current value.
     assert fw.set_param("Ind_Vent", [None, 102]) == []
     _, vals = fw.read_param("Ind_Vent")
     assert vals == [98, 102]

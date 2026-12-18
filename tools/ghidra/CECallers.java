@@ -1,5 +1,6 @@
-/* Находит вызывающих заданную функцию и показывает контекст вызова.
- * Аргументы: -postScript CECallers.java 0xC3905E [строк_контекста]
+/* Find callers of a function and show call context.
+ *
+ * -postScript CECallers.java 0xC3905E [context_lines]
  * @category opencalib
  */
 
@@ -33,7 +34,7 @@ public class CECallers extends GhidraScript {
             println(String.format("%n--- вызов из %s  (функция %s) ---",
                     from, f == null ? "?" : f.getName()));
 
-            // контекст: несколько инструкций до вызова
+            // Show several instructions preceding the call.
             Instruction ins = l.getInstructionAt(from);
             java.util.List<Instruction> before = new java.util.ArrayList<>();
             Instruction cur = ins;

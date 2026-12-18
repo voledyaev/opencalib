@@ -1,4 +1,4 @@
-"""Заводские матрицы М74. Индекс не даёт ни разметки для записи, ни выбора КС."""
+"""Factory M74 grids. The index grants no write access or checksum selection."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ PROTOTYPE = checksum.PROTOTYPE_SHA
 PROTOTYPE_NOTE = "Предсерийный М74 · I414DA01 по описи SHA-256. Шкала оборотов определена по коду."
 HELPER = "1d8eb613f52ba5251c0c91e7eb338ac5ea1b86d4294f40f585ae770b4a041fb0"
 DPP = bytes.fromhex("e6002103 e6012003 e6022203")
-# Проверка трёх вариантов в Ghidra — docs/re/m74_u8_grid_call_sites.md.
+# See docs/re/m74_u8_grid_call_sites.md for Ghidra checks of all three variants.
 ARGS = re.compile(rb"(?:\xf0\xd8|\xd7\x40\x80\x03\xf2\xfd..)"
                   rb"\xd7\x40\x80\x03\xf2\xfe(..)(?:\xf2[\xf6\xf7]\x0e\xfe)?", re.DOTALL)
 

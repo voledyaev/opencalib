@@ -1,4 +1,4 @@
-"""Заводской просмотр не должен переносить разметку на изменённые файлы."""
+"""Factory inspection must never transfer markup to modified files."""
 
 from pathlib import Path
 

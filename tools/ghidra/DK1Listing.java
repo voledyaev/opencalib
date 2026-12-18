@@ -1,8 +1,10 @@
-/* Полный листинг разобранного кода в текстовый файл: адрес, функция,
- * инструкция. Нужен затем, чтобы искать потребителей битов-флагов
- * (0xfd4c.0x1 и т. п.) и переменных RAM обычным grep, а не новым запуском
- * Ghidra на каждый вопрос: битовые операнды Ghidra ссылками не оформляет.
- * Аргумент: путь выходного файла.
+/* Export all disassembled addresses, functions and instructions to a text file.
+ *
+ * Ghidra omits references for bit operands. Use grep on this listing to find
+ * consumers of flag bits (0xfd4c.0x1 etc.) and RAM variables without restarting
+ * Ghidra.
+ *
+ * Pass the output path.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

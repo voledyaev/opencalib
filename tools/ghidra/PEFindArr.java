@@ -1,9 +1,7 @@
-/* Ищет все обращения к массиву мониторов 0x894EF и к таблице классов
- * (страница 0x31C, т.е. файловое смещение 0x70000).
+/* Find references to monitor array 0x894EF and the class table (page 0x31C, file
+ * offset 0x70000).
  *
- * Цель: найти место, где значение класса (3/4/5) используется как индекс,
- * а не просто проверяется на ноль.
- *
+ * Look for use of class 3/4/5 as an index beyond a zero check.
  * @category opencalib
  */
 
@@ -17,7 +15,7 @@ public class PEFindArr extends GhidraScript {
 
     @Override
     public void run() throws Exception {
-        // 16-битные смещения, по которым код адресует эти области
+        // 16-bit offsets used to address these regions.
         int[] wanted = {0x94EF, 0x94F0, 0x24EC, 0x25E4, 0x0054, 0x3054};
 
         Listing l = currentProgram.getListing();

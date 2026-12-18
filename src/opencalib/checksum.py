@@ -1,38 +1,30 @@
-"""Контрольная сумма ПЗУ -- так, как её считает сама прошивка.
+"""Compute ROM checksums using the algorithms found in firmware.
 
-Поддержаны М74 / М74 CAN (Infineon XC2765X) и родственные ST10F27x (М74к,
-М73 итэлмовской линии): семейство опознаётся по образу, расчёт для ST10F27x --
-в find_params/_find_routine_c166 (база страниц 0, адресация через EXTP). Ниже
-описана основная, М74-схема; отличия ST10F27x -- в docs/re/m74k_m73.md.
-Для B120EQ16 используется отдельный проверяемый блочный профиль
-checksum_b120.py; прочие 797 не принимаются по этому алгоритму.
+For M74 and M74 CAN (Infineon XC2765X), derive the page layout, summation
+limits and checksum address from the machine code. Related ST10F27x units
+(M74K and Itelma M73) use page base zero and EXTP addressing. See
+find_params, _find_routine_c166 and docs/re/m74k_m73.md for the differences.
+The 797 block algorithm in checksum_b120.py requires a verified profile.
+Bosch M73 application CRC verification is read-only.
 
-Всё для расчёта берётся из машинного кода самого образа, а не из таблиц.
-Разбор и проверка на 120 заводских образах М74 -- docs/CHECKSUM.md.
+The M74 procedure and the 120-image survey are described in docs/CHECKSUM.md.
+Startup MOV DPPn,#page (E6 0n lo hi) sets the data page pointers. Each loop
+(E6 FD pp 03 ... 46 FC limit) sums bytes on one of pages 0x300..0x322 up
+to its own limit. On page 0x303 the usual limit of 0x2FFF excludes sector
+0x0F000. The P0601 check loads the sum under EXTP 0x380 and compares it
+with a field addressed through the DPPs. The four field bytes hold the
+little-endian sum and the two inverted bytes. A valid field contributes
+a total of 510 regardless of the sum, so normalization removes any dependency on
+the previous contents.
 
-    раскладка DPP      из кода инициализации: MOV DPPn,#page (E6 0n lo hi)
-    что суммируется    процедура КС -- цепочка циклов по страницам флеша
-                       (E6 FD pp 03 ... 46 FC предел): сумма байт страниц
-                       0x300..0x322 до своего предела. У всех версий, кроме
-                       двух самых ранних, в странице 0x303 предел 0x2FFF --
-                       сектор 0x0F000 в сумму НЕ входит
-    где поле           проверка P0601: «mov Rn,[сумма]; cmp Rn,[поле]» под
-                       EXTP 0x380; адрес поля 16-битный, в файл по DPP
-    формат поля        4 байта: слово суммы (младший, старший) и их инверсии.
-                       Поле лежит в суммируемой области, но инверсия делает
-                       его вклад постоянным (510), поэтому пересчёт не зависит
-                       от того, что в поле лежит сейчас
+The production routine occurs in 119 of 120 factory images. Preproduction
+I414DA01 has a separate read-only check. With the reserved sector zeroed
+as in the published VAZ table, 107 of 109 entries match. The other two
+differ by one digit. Ghidra emulation of the routine agrees with the calculation.
 
-ИЗМЕРЕНО: серийная процедура найдена у 119 из 120 заводских образов.
-У досерийного I414DA01 отдельная проверка без исправления. Серийный расчёт = официальная КС ВАЗ у 107 из 109, оба расхождения --
-опечатки таблицы на одну цифру. Машинный код процедуры, исполненный в
-эмуляторе Ghidra, даёт то же значение.
-
-Так как сектор 0x0F000 в сумму не входит, дамп, снятый с блока (где этот
-сектор читается как повтор 9b 1e), у поздних версий проходит проверку как
-есть -- занулять его не нужно. Исключение -- две ранние версии (I414DB02,
-I444CB02), у которых предел страницы 0x303 равен 0x3FFF и сектор суммируется;
-их дамп с блока надо считать с содержимым 9b 1e, иначе сумма не сойдётся.
+Later firmware excludes sector 0x0F000, so a dump can retain its repeated
+9B 1E pattern. I414DB02 and I444CB02 use limit 0x3FFF on page 0x303 and
+include that sector. Their runtime checksum uses the bytes read by the chip.
 """
 
 from __future__ import annotations
@@ -47,31 +39,31 @@ from . import checksum_b120, checksum_m73_crc
 
 CODE_END = 0x80000
 PAGE = 0x4000
-# Зарезервированный сектор: на чипе читается повтором 9b 1e независимо от того,
-# что записано в файле. Если процедура его суммирует (ранние версии), сумма
-# должна считаться по тому, что видит чип, иначе поле не сойдётся на блоке.
+# The chip reads this reserved sector as repeated 9B 1E regardless of
+# the file contents. Early firmware sums it, so only the chip-visible
+# pattern gives the value the ECU expects.
 RESERVED = (0xF000, 0x10000)
 RESERVED_BYTE = (0x9B, 0x1E)
 
-# Цикл суммирования одной страницы: mov r13,#0x3pp (E6 FD pp 03), дальше
-# несколько инструкций тела, затем cmp r12,#предел (46 FC lo hi).
+# A page loop starts with mov r13,#0x3pp (E6 FD pp 03) and ends
+# a few instructions later with cmp r12,#limit (46 FC lo hi).
 _RE_LOOP = re.compile(rb"\xe6\xfd(.)\x03(.{0,12}?)\x46\xfc(..)", re.S)
-# Вызов процедуры: calls seg,addr (DA seg lo hi), сегмент кода 0xC0..0xCC.
+# The routine call uses calls seg,addr (DA seg lo hi) in code segments 0xC0..0xCC.
 _RE_CALL = re.compile(rb"\xda([\xc0-\xcc])(..)", re.S)
-# После вызова сумму кладут в RAM: extp 0x380,#1 ; mov [var],r4 (D7 40 .. F6 F4 ..).
+# The caller stores the sum in RAM with extp 0x380,#1 then mov [var],r4 (D7 40 .. F6 F4 ..).
 _RE_STORE = re.compile(rb"\xd7\x40(..)\xf6\xf4(..)", re.S)
 
-# Семейство ST10F27x (М73 итэлмовской линии, М74К): флеш с физического нуля,
-# калибровки адресуются через EXTP-страницы (0x1A->0x68000, М74К 0x1D->0x74000),
-# сумма 16-битная. Процедура та же по форме, но база страниц 0 и опкоды иные:
-# mov r13,#стр (E0 короткая / E6 FD pp 00), тело DC 4D 99 2C C0 2F 00 EF,
-# cmp r12,#предел (46 FC lo hi). Опознаётся по длине 0x90000 и JMPS (0xFA) в 0.
+# ST10F27x (Itelma M73 and M74K) flash starts at physical zero. Calibrations
+# use EXTP pages (0x1A -> 0x68000, M74K 0x1D -> 0x74000). The 16-bit sum uses
+# page base zero and a different encoding. Each loop starts with mov r13,#page
+# (short E0 or E6 FD pp 00), runs DC 4D 99 2C C0 2F 00 EF and ends with
+# cmp r12,#limit (46 FC lo hi). Expect size 0x90000 and JMPS (0xFA) at zero.
 _C166_SHORT = b"".join(re.escape(bytes([(p << 4) | 0xD])) for p in range(16))
 _RE_LOOP_C166 = re.compile(
     rb"(?:\xe0([" + _C166_SHORT + rb"])|\xe6\xfd(.)\x00)"
     rb"\xdc\x4d\x99\x2c\xc0\x2f\x00\xef\x46\xfc(..)", re.S)
 _RE_CALL_C166 = re.compile(rb"\xda(.)(..)", re.S)
-_C166_RAM_PAGES = (0x3C, 0x3D)          # XRAM 0xF0000-0xF7FFF, не флеш
+_C166_RAM_PAGES = (0x3C, 0x3D)          # XRAM at 0xF0000-0xF7FFF lies outside flash.
 
 
 def _is_c166(data: bytes) -> bool:
@@ -79,7 +71,7 @@ def _is_c166(data: bytes) -> bool:
 
 
 class UnsupportedECU(Exception):
-    """Схема или точный профиль КС этого образа не подтверждены."""
+    """The checksum algorithm or exact image profile could not be confirmed."""
 
 
 PROTOTYPE_SHA = "dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce"
@@ -91,7 +83,7 @@ def is_prototype(data):
 
 @dataclass(frozen=True)
 class PrototypeParams:
-    """Только заводской I414DA01. ROM сравнивается с одним словом RAM 0xBC2A."""
+    """Factory I414DA01 only. The ROM reference is compared with RAM word 0xBC2A."""
 
     software = "I414DA01"
     field = 0x8BD58
@@ -124,10 +116,10 @@ class PrototypeParams:
 
 
 class Params:
-    """Параметры расчёта, выведенные из кода конкретного образа.
+    """Checksum parameters derived from the machine code of one image.
 
-    routine -- список (page, limit): какие страницы флеша и до какого
-    смещения суммируются. field -- файловый адрес 4-байтного поля КС.
+    The routine lists (page, limit) pairs for each flash page included.
+    The field is the file offset of the four checksum bytes.
     """
 
     __slots__ = ("routine", "field", "page_base")
@@ -136,7 +128,7 @@ class Params:
                  page_base: int = 0x300):
         self.routine = routine
         self.field = int(field)
-        # База номеров страниц: 0x300 у М74 (физ. 0xC00000), 0x000 у ST10F27x.
+        # M74 pages start at 0x300 (physical 0xC00000), ST10F27x at 0x000.
         self.page_base = page_base
 
     def validate(self, data: bytes) -> None:
@@ -159,7 +151,7 @@ class Params:
 
     @property
     def pos(self) -> Tuple[int, int, int, int]:
-        """Четыре адреса байт поля -- сумма (мл., ст.) и их инверсии."""
+        """Return offsets of the low and high checksum bytes and their complements."""
         return (self.field, self.field + 1, self.field + 2, self.field + 3)
 
     def __repr__(self) -> str:
@@ -226,7 +218,7 @@ def _block_profile(data, software=None):
 
 
 def _dpp_layout(d: bytes) -> dict:
-    """Рабочие DPP0..2: номера страниц калибровок (0x320..0x33F) из кода."""
+    """Extract the active DPP0..2 calibration pages (0x320..0x33F) from code."""
     out: dict = {}
     for n in range(3):
         for m in re.finditer(bytes([0xE6, n]) + rb"(..)", d[:CODE_END], re.S):
@@ -237,7 +229,7 @@ def _dpp_layout(d: bytes) -> dict:
 
 
 def _find_routine(d: bytes) -> List[Tuple[int, int, int]]:
-    """Самая длинная цепочка циклов по подряд идущим страницам -- процедура КС."""
+    """Find the longest chain of checksum loops over consecutive pages."""
     loops = [(m.start(), m.group(1)[0] | 0x300, struct.unpack("<H", m.group(3))[0])
              for m in _RE_LOOP.finditer(d[:CODE_END])]
     best: List = []
@@ -251,18 +243,18 @@ def _find_routine(d: bytes) -> List[Tuple[int, int, int]]:
 
 
 def _find_field(d: bytes, routine, dpp) -> int:
-    """Файловый адрес поля КС -- из инструкции сравнения в проверке P0601."""
+    """Recover the checksum field offset from the comparison in the P0601 check."""
     first = 0xC00000 + routine[0][0]
     calls = []
     for m in _RE_CALL.finditer(d[:CODE_END]):
         tgt = (m.group(1)[0] << 16) | struct.unpack("<H", m.group(2))[0]
-        if 0 <= first - tgt <= 0x20:          # вызов ведёт в начало процедуры
+        if 0 <= first - tgt <= 0x20:          # The call targets the start of the routine.
             calls.append(m)
     for c in calls:
         for s in _RE_STORE.finditer(d[c.end():c.end() + 0x30]):
             var = s.group(2)
-            # Переменная суммы читается под тем же EXTP 0x380, что и пишется;
-            # без префикса те же байты -- обращение к другой памяти через DPP.
+            # Reading the sum requires the same EXTP 0x380 as storing it.
+            # Without that prefix, the DPPs direct the same bytes to different memory.
             for chk in re.finditer(rb"\xd7\x40\x80\x03\xf2([\xf0-\xff])" + re.escape(var)
                                    + rb"\x42(.)(..)", d[:CODE_END], re.S):
                 if chk.group(2) != chk.group(1):
@@ -275,7 +267,7 @@ def _find_field(d: bytes, routine, dpp) -> int:
 
 
 def _find_routine_c166(d: bytes):
-    """Цепочка циклов суммы у ST10F27x (база страниц 0, опкоды иные)."""
+    """Find the ST10F27x checksum loops using page base zero and C166 opcodes."""
     loops = []
     for m in _RE_LOOP_C166.finditer(d):
         page = (m.group(1)[0] >> 4) if m.group(1) is not None else m.group(2)[0]
@@ -291,21 +283,21 @@ def _find_routine_c166(d: bytes):
 
 
 def _find_field_c166(d: bytes, routine) -> int:
-    """Поле КС (абсолютное смещение в файле) из проверки P0601 у ST10F27x."""
+    """Derive the absolute ST10F27x file offset of the field from the P0601 check."""
     var = None
     first = routine[0][0]
-    for m in _RE_CALL_C166.finditer(d):          # вход процедуры (calls)
+    for m in _RE_CALL_C166.finditer(d):          # Entry point targeted by calls.
         tgt = (m.group(1)[0] << 16) | struct.unpack("<H", m.group(2))[0]
         if 0 <= first - tgt <= 0x10:
             s = re.match(rb"\xe6\x00(.)\x00(?:..)?\xf6\xf4(..)", d[m.end():m.end() + 12], re.S)
             if s:
                 var = (s.group(1)[0] << 14) | (struct.unpack("<H", s.group(2))[0] & 0x3FFF)
             break
-    end = routine[-1][0] + 18                     # вариант 1: cmp r14,[поле] за циклом
+    end = routine[-1][0] + 18                     # Variant 1 uses cmp r14,[field] after the loop.
     m = re.match(rb"\xd7\x40(.)\x00\x42\xfe(..)", d[end:end + 8], re.S)
     if m:
         return (m.group(1)[0] << 14) | (struct.unpack("<H", m.group(2))[0] & 0x3FFF)
-    if var is not None:                           # вариант 2 (I428/I429): отдельная проверка
+    if var is not None:                           # Variant 2 (I428/I429) performs a separate check.
         pat = (rb"\xd7\x40" + bytes([var >> 14]) + rb"\x00\xf2([\xf0-\xff])"
                + re.escape(struct.pack("<H", var & 0x3FFF)) + rb"\xd7\x40(.)\x00\x42")
         for c in re.finditer(pat, d, re.S):
@@ -318,7 +310,7 @@ def _find_field_c166(d: bytes, routine) -> int:
 
 
 def find_params(data: bytes):
-    """Параметры расчёта КС из кода образа. UnsupportedECU, если не выводится."""
+    """Infer checksum parameters from code or raise UnsupportedECU."""
     if len(data) == checksum_b120.SIZE and data[:2] == b"\xfa\x00":
         profile = _block_profile(data)
         return BlockParams(profile.software)
@@ -356,11 +348,10 @@ def find_params(data: bytes):
 
 
 def calc(data: bytes, p: Params) -> Tuple[int, int]:
-    """16-битная сумма как (младший, старший) байт.
+    """Return the 16-bit sum as (low byte, high byte).
 
-    Четыре байта поля нормализуются (сумма -> 0, инверсия -> 0xFF, вместе
-    510), поэтому результат не зависит от текущего содержимого поля -- как и
-    у самой прошивки.
+    Normalize the field to two zero bytes and two 0xFF bytes. Their total
+    of 510 makes the calculation independent of the current field contents.
     """
     if isinstance(p, PrototypeParams):
         total = p.calculate(data)
@@ -374,9 +365,9 @@ def calc(data: bytes, p: Params) -> Tuple[int, int]:
         base = (page - p.page_base) * PAGE
         end = base + limit + 1
         s += sum(data[base:end])
-        # Зарезервированный сектор 0x0F000 суммируют только ранние М74; у них
-        # его вклад берётся как видит чип (9b 1e), а не из файла. У ST10F27x
-        # (page_base=0) этого сектора в сумме нет.
+        # Only early M74 images include reserved sector 0x0F000. Sum its
+        # chip-visible 9B 1E pattern in those images. ST10F27x (page_base=0)
+        # excludes this sector.
         if p.page_base == 0x300:
             a, b = max(base, rlo), min(end, rhi)
             if a < b:
@@ -390,7 +381,7 @@ def calc(data: bytes, p: Params) -> Tuple[int, int]:
 
 
 def expected(data: bytes, p: Params) -> bytes:
-    """Расчётные байты для сравнения. У I414DA01 сравнивается одно слово."""
+    """Compute the comparison bytes. I414DA01 compares a single word."""
     if isinstance(p, PrototypeParams):
         return p.calculate(data).to_bytes(2, "little")
     if isinstance(p, ReadOnlyCRCParams):
@@ -426,7 +417,7 @@ def verify(data: bytes, p: Params) -> bool:
 
 
 def fix(data: bytearray, p) -> Union[Tuple[int, int], BlockResult]:
-    """Пересчитывает КС; результат — байты M74/ST10 либо отчёт блочного профиля."""
+    """Update the checksum and return M74/ST10 bytes or a block profile report."""
     if isinstance(p, PrototypeParams):
         p.validate(data)
         raise UnsupportedECU(p.refusal)

@@ -1,4 +1,4 @@
-"""Предпросмотр именно тех байтов, которые получит пользователь после пересчёта КС."""
+"""Preview the exact output bytes after checksum recalculation."""
 from __future__ import annotations
 
 import os
@@ -17,7 +17,7 @@ class Preview:
 
 def prepare(fw: core.Firmware, original: bytes, *, protected=True, detailed=False) -> Preview:
     staged, _ = fw.prepare_save()
-    # Повторно определяем профиль без кэша, как при открытии файла с диска.
+    # Resolve the profile from scratch as when reopening the file from disk.
     candidate = core.Firmware(bytes(staged.data))
     source = core.Firmware(original)
     after = capabilities.inspect(candidate, protected=protected)
@@ -58,9 +58,9 @@ def prepare(fw: core.Firmware, original: bytes, *, protected=True, detailed=Fals
 
 
 def check_copy(source: str, destination: str, original: bytes):
-    """Выбор ссылки на исходник не должен превращать «Сохранить как» в его замену."""
-    # Firmware.save разрешает путь до проверки существования. В частности,
-    # missing/../source.bin может не существовать, хотя целью станет source.bin.
+    """Prevent Save As from overwriting the source through a link."""
+    # Firmware.save resolves the path before checking existence. For example,
+    # missing/../source.bin may resolve to source.bin despite a missing component.
     target = os.path.realpath(destination)
     if os.path.exists(target) and os.path.samefile(source, target):
         raise ValueError("Выбран исходный файл. Укажите другое имя для копии.")

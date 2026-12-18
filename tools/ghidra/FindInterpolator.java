@@ -1,13 +1,10 @@
-/* Поиск общей функции интерполяции (просмотр карт).
+/* Find the shared interpolation function used by maps.
  *
- * Идея: вызывающий код загружает указатель на таблицу непосредственным
- * значением (MOV Rw,#imm16, где imm попадает в квадрант калибровок) и затем
- * вызывает интерполятор. Собираем пары (вызываемая функция; указатели,
- * загруженные непосредственно перед вызовом). Функция, которую чаще всего
- * вызывают после загрузки указателей на калибровки, и есть интерполятор.
+ * Callers load an immediate table pointer using MOV Rw,#imm16 in the calibration
+ * quadrant. Pair each callee with the pointers loaded just before its call. Identify
+ * the most frequent callee following calibration pointer loads.
  *
- * Исключаем 0x7FFF/0x8000 -- это константы насыщения int16, а не указатели.
- *
+ * Exclude int16 saturation constants 0x7FFF/0x8000.
  * @category opencalib
  */
 
@@ -22,7 +19,7 @@ import java.util.*;
 public class FindInterpolator extends GhidraScript {
 
     static final long CAL_LO = 0xC80000L, CAL_HI = 0xC8C000L;
-    static final int WINDOW = 8;   // сколько инструкций назад смотрим
+    static final int WINDOW = 8;   // Number of preceding instructions to inspect.
 
     static long map16(long a16) {
         long page;
@@ -61,7 +58,7 @@ public class FindInterpolator extends GhidraScript {
             String mn = ins.getMnemonicString().toLowerCase();
 
             if (mn.startsWith("call")) {
-                // куда зовём
+                // Call destination.
                 String callee = null;
                 for (Reference r : ins.getReferencesFrom()) {
                     if (r.getReferenceType().isCall() && r.getToAddress() != null) {
@@ -118,7 +115,7 @@ public class FindInterpolator extends GhidraScript {
             if (++n >= 20) break;
         }
 
-        // выгрузка всех площадок вызова
+        // Export all call sites.
         PrintWriter w = new PrintWriter(new FileWriter(out + "/callsites.csv"));
         w.println("callee,from,ptr_phys,ptr_a16");
         for (Site s : sites) {

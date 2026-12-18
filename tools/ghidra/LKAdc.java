@@ -1,8 +1,7 @@
-/* Поиск обращений к АЦП и трассировка сигналов лямбда-зондов.
+/* Find ADC accesses and trace oxygen sensor signals.
  *
- * ST10 ADC: ADCON 0xFFA0, ADDAT 0xFEA0, ADDAT2 0xF0A0.
- * Ищем чтение результатов АЦП и функции, которые их потребляют.
- *
+ * ST10 ADC registers are ADCON 0xFFA0, ADDAT 0xFEA0 and ADDAT2 0xF0A0. Find ADC
+ * result reads and consuming functions.
  * @category opencalib
  */
 
@@ -18,7 +17,7 @@ public class LKAdc extends GhidraScript {
     public void run() throws Exception {
         Listing l = currentProgram.getListing();
 
-        // интересующие SFR
+        // SFRs of interest
         Map<Long, String> sfr = new LinkedHashMap<>();
         sfr.put(0xFFA0L, "ADCON");
         sfr.put(0xFEA0L, "ADDAT");

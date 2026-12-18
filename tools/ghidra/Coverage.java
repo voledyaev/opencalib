@@ -1,19 +1,14 @@
-/* Доводит покрытие кода: дизассемблирует цели вызовов, до которых анализ
- * не дошёл, и печатает, сколько кода разобрано до и после.
+/* Disassemble missed call targets and report code coverage before and after.
  *
- * Анализ идёт от векторов прерываний; всё, что вызывается только из
- * неразобранного кода, остаётся данными. Так пропускалась процедура КС ПЗУ.
+ * Analysis starts at interrupt vectors. Routines reached only from unanalyzed code
+ * remain data, as happened to the ROM checksum routine.
  *
- * Два источника целей, по очереди, до неподвижной точки:
- *   1. ссылки call из уже разобранных инструкций;
- *   2. байтовый поиск CALLS seg,addr (DA ss lo hi) в неразобранных
- *      участках кодовой области;
- *   3. когда 1 и 2 исчерпаны -- начала неразобранных кусков, если там
- *      типичная для этого кода первая инструкция. Цель принимается, только если там уже есть
- *      разобранный код по соседству или она декодируется без ошибок, -- байты
- *      данных, похожие на CALLS, иначе наплодили бы мусорных функций.
+ * Follow call references from known instructions and search unparsed code for CALLS
+ * seg,addr (DA ss lo hi) until no new targets appear. Then try typical initial
+ * instructions at the start of each gap. Require adjacent code or clean decoding to
+ * avoid false functions from data resembling CALLS.
  *
- * Аргументы: [конец_кода_hex] (по умолчанию 0xC80000 -- начало калибровок)
+ * Optional hex end of code defaults to 0xC80000, the start of calibrations.
  * @category opencalib
  */
 
@@ -41,7 +36,7 @@ public class Coverage extends GhidraScript {
 
         for (int pass = 1; pass <= 20; pass++) {
             Set<Address> targets = new TreeSet<>();
-            // 1. ссылки call из разобранного кода
+            // 1. Follow calls from disassembled code.
             for (Instruction ins : l.getInstructions(code, true)) {
                 for (Reference r : ins.getReferencesFrom()) {
                     if (r.getReferenceType().isCall() && code.contains(r.getToAddress())
@@ -50,7 +45,7 @@ public class Coverage extends GhidraScript {
                     }
                 }
             }
-            // 2. CALLS в неразобранных участках
+            // 2. Find CALLS in unparsed regions.
             byte[] buf = new byte[(int) (end - 0xC00000L)];
             mem.getBytes(lo, buf);
             for (int i = 0; i + 4 <= buf.length; i += 2) {
@@ -74,10 +69,10 @@ public class Coverage extends GhidraScript {
                 }
                 added++;
             }
-            // 3. Начала неразобранных кусков внутри кодовой области, если
-            // первая инструкция -- типичная для этого кода (jmpa, extp, mov
-            // с памятью/регистром, calls). Это продолжения функций, куда
-            // анализ не прошёл: переходы по таблицам, ветки после jmpa.
+            // 3. Inspect gaps in the code region that begin with a typical
+            // instruction (jmpa, extp, memory/register mov, calls).
+            // These can be missed continuations of functions reached through
+            // jump tables or branches after jmpa.
             if (added == 0) {
                 AddressSet gaps = new AddressSet(lo, hi);
                 for (Instruction ins : l.getInstructions(code, true)) {

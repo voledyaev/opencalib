@@ -1,34 +1,26 @@
-"""Проверка КС ПЗУ и раскладки мониторов М73 / М74К (ST10F27x) по коду прошивки.
+"""Verify M73 / M74K (ST10F27x) ROM checksums and monitors from code.
 
-Отдельно от tools/verify_checksum.py (М74, XC2765X): у этих блоков флеш с
-физического нуля, а не с 0xC00000, сумма 16-битная, адресация калибровок
-через EXTP со страницей 0x1A/0x1D, а не через DPP. Метод тот же -- всё
-выводится из машинного кода каждого образа, разметка не используется.
+The M74 XC2765X implementation in tools/verify_checksum.py uses base 0xC00000 and DPP.
+Here flash starts at physical zero, sums are 16-bit and EXTP selects calibration page
+0x1A/0x1D. Both tools derive everything from each image without markup.
+  - JMPS vectors (FA seg lo hi) at 0x000000 reset into segment 0. Reset code sets boot
+    DPP (E6 0n lo hi).
+  - Recover pages and bounds from loops using mov r13,#page, extp r13,#1, movb
+    RL1,[r12+], movbz r15,RL1, add r14,r15, cmp r12,#limit (E0 nD or E6 FD pp 00, DC 4D
+    99 2C C0 2F 00 EF 46 FC ll hh). The 16-bit sum uses add without addc.
+  - Locate the sum after calls via mov DPP0,#page, nop, mov [addr],r4 (E6 00 pp 00 CC
+    00 F6 F4 aa aa).
+  - P0601 uses extp #field_page,#1, cmp Rn,[field] (D7 40 pp 00 42 Fn ..). On mismatch
+    or [0x400+2*idx],#0x203 under extp 0x3C gives the monitor index.
+  - The dispatcher uses extp, movbz r12,[counter], extp page, movb RL1,[r12+#mask],
+    cmpb RL1,#0. Find the loop end via subb [counter],ONES ... cmpb RL1,#N-1 and
+    extract four tables from the index-to-code translator.
 
-Для каждого образа:
-
-  - векторы: JMPS (FA seg lo hi) с 0x000000, сброс в сегмент 0 -> база 0;
-    DPP загрузчика -- из кода сброса (E6 0n lo hi);
-  - процедура КС -- цепочка циклов
-        mov r13,#стр ; extp r13,#1 ; movb RL1,[r12+] ; movbz r15,RL1 ;
-        add r14,r15 ; cmp r12,#предел
-    (E0 nD | E6 FD pp 00, DC 4D 99 2C C0 2F 00 EF 46 FC ll hh);
-    отсюда страницы и границы. Сумма 16-битная (add без addc);
-  - куда кладётся сумма -- после calls процедуры: mov DPP0,#стр; nop;
-    mov [адр],r4 (E6 00 pp 00 CC 00 F6 F4 aa aa);
-  - проверка P0601 -- extp #стр_поля,#1; cmp Rn,[поле] (D7 40 pp 00 42 Fn ..);
-    при несовпадении or [0x400+2*idx],#0x203 под extp 0x3C -> номер монитора;
-  - мониторы -- диспетчер (extp; movbz r12,[счётчик]; extp стр; movb RL1,
-    [r12+#маска]; cmpb RL1,#0), конец цикла (subb [счётчик],ONES ...
-    cmpb RL1,#N-1) и функция трансляции индекс -> код (4 таблицы).
-
-Схема выведена на I303CE05 (процедура 0x01C3C8, проверка 0x01C632) и
-I428RF09 (проверка 0x004138) листингом Ghidra (tools/ghidra/ListAt.java,
-проект ghidra_work/C166FAM). «Бошевская» линия М73 (строка 0261204999,
-I308/I317/I373/A308/A317/A373/A3028) устроена иначе; если шаблоны не
-находятся -- это печатается, а не угадывается.
-
-    python3 -I tools/verify_checksum_c166fam.py <папка_с_bin> [official_checksums.csv]
+See the Ghidra listing (tools/ghidra/ListAt.java, project ghidra_work/C166FAM) on
+I303CE05 (routine 0x01C3C8, check 0x01C632) and I428RF09 (check 0x004138). Bosch M73
+(string 0261204999, I308/I317/I373/A308/A317/A373/A3028) has a different layout. Report
+missing patterns explicitly.
+    python3 -I tools/verify_checksum_c166fam.py <bin_dir> [official_checksums.csv]
 """
 
 from __future__ import annotations
@@ -39,7 +31,7 @@ import re
 import struct
 import sys
 
-# mov r13,#стр: короткая форма E0 (стр<<4 | 0xD) для страниц 0..15, длинная E6 FD pp 00
+# mov r13,#page uses short E0 (page<<4 OR 0xD) for pages 0..15 or long E6 FD pp 00.
 _SHORT = b"".join(re.escape(bytes([(p << 4) | 0xD])) for p in range(16))
 RE_LOOP = re.compile(rb"(?:\xe0([" + _SHORT + rb"])|\xe6\xfd(.)\x00)"
                      rb"\xdc\x4d\x99\x2c\xc0\x2f\x00\xef\x46\xfc(..)", re.S)
@@ -63,12 +55,12 @@ def phys(page: int, a16: int) -> int:
 
 
 def vectors(d: bytes):
-    """База флеша по векторам: число JMPS в таблице 0 и цель сброса."""
+    """Infer flash base from JMPS count in vector table 0 and the reset target."""
     n = sum(1 for i in range(0, 0x200, 4) if d[i] == 0xFA)
     if d[0] != 0xFA:
         return n, None, None
     reset = (d[1] << 16) | u16(d[2:4])
-    # DPP загрузчика -- первые записи DPP0..3 в коде сброса
+    # Boot DPP comes from the first DPP0..3 writes in reset code.
     dpp = {}
     for m in re.finditer(rb"\xe6([\x00-\x03])(..)", d[reset:reset + 0x80], re.S):
         dpp.setdefault(m.group(1)[0], u16(m.group(2)))
@@ -76,7 +68,7 @@ def vectors(d: bytes):
 
 
 def find_routine(d: bytes):
-    """Самая длинная цепочка циклов по возрастающим страницам (дыры допустимы)."""
+    """Find the longest ascending chain of page loops, allowing gaps."""
     loops = []
     for m in RE_LOOP.finditer(d):
         page = (m.group(1)[0] >> 4) if m.group(1) is not None else m.group(2)[0]
@@ -91,7 +83,7 @@ def find_routine(d: bytes):
 
 
 def find_store(d: bytes, routine):
-    """Вход процедуры (calls) и RAM-переменная, куда кладётся r4."""
+    """Return the routine entry (calls) and RAM variable receiving r4."""
     first = routine[0][0]
     for m in re.finditer(rb"\xda(.)(..)", d, re.S):
         tgt = (m.group(1)[0] << 16) | u16(m.group(2))
@@ -104,13 +96,11 @@ def find_store(d: bytes, routine):
 
 
 def find_check(d: bytes, routine, var):
+    """Find P0601 cmp Rn,[field] under calibration page EXTP. I303/I327 compare r14 just
+    after the final loop. I428/I429 separately load mov Rn,[variable] under RAM EXTP,
+    then cmp Rn,[field]. Return (address, field, monitor index or None).
     """
-    Проверка P0601: cmp Rn,[поле] под EXTP страницы калибровок. Вариант 1
-    (I303/I327) -- сразу за последним циклом, сравнивается r14. Вариант 2
-    (I428/I429) -- отдельный код: mov Rn,[переменная] под EXTP RAM, затем
-    cmp Rn,[поле]. Возвращает (адрес, поле, idx монитора | None).
-    """
-    end = routine[-1][0] + 18  # 16 байт цикла + jmpr cc_ULE назад
+    end = routine[-1][0] + 18  # 16 loop bytes plus a backward jmpr cc_ULE.
     cands = []
     m = re.match(rb"\xd7\x40(.)\x00\x42\xfe(..)", d[end:end + 8], re.S)
     if m:
@@ -131,7 +121,7 @@ def find_check(d: bytes, routine, var):
 
 
 def monitors(d: bytes):
-    """Маска, число мониторов, база массива состояний, таблицы кодов."""
+    """Return the mask, monitor count, state array base and code tables."""
     out = {}
     disp = list(RE_DISP.finditer(d))
     if disp:

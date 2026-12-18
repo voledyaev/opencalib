@@ -1,4 +1,4 @@
-"""GUI и CLI находят одни и те же карты, включая строгие адресные совпадения."""
+"""GUI and CLI find the same maps, including exact address matches."""
 import re
 from pathlib import Path
 

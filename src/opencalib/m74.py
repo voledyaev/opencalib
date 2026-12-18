@@ -1,4 +1,4 @@
-"""Пороги М74 по коду программы и ID. Для правки отдельно сверяется образ."""
+"""Identify M74 thresholds by code and ID. Editing requires a separate image check."""
 
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def primary_id(data: bytes, record: dict) -> str:
 
 
 def inspection_profile(data: bytes):
-    """Поля для чтения. Для записи требуется отдельная проверка scalar_profile."""
+    """Return fields for inspection. Writing requires a separate scalar_profile check."""
     record = profile(data)
     if not record:
         return None
@@ -167,7 +167,7 @@ def _rpm_order(cutoff, regulator):
 
 
 def rpm_inspection(data) -> str | None:
-    """Разбор текущих слов только при подтверждённой привязке профиля чтения."""
+    """Decode the current words only after confirming the inspection profile."""
     prototype = prototype_rpm_summary(data)
     if prototype:
         regulator, cutoff = _prototype_rpm_words(data)

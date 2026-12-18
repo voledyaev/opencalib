@@ -1,4 +1,4 @@
-"""Сравнение не должно удваивать различия или переносить адреса чужой версии."""
+"""Count differences once and keep addresses specific to each software version."""
 from pathlib import Path
 
 import pytest

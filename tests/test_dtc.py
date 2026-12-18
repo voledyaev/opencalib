@@ -1,4 +1,4 @@
-"""Тесты мониторов диагностики."""
+"""Diagnostic monitor tests."""
 
 from __future__ import annotations
 
@@ -16,18 +16,18 @@ need_stock = pytest.mark.skipif(not os.path.exists(STOCK), reason="нет зав
 def test_layout_derived_from_code():
     fw = core.Firmware.load(STOCK)
     lay = fw.dtc_layout()
-    assert lay.trust == trust.VERIFIED           # P0601 нашёлся -> выверено кодом
+    assert lay.trust == trust.VERIFIED           # P0601 found and confirmed by code.
     assert lay.mask == 0x894EF
     assert lay.tables[0] == 0x89572
-    assert lay.count == 81                        # 81 монитор, не 82
-    # P0601 -- независимый якорь: индекс 49 на всех 119 образах
+    assert lay.count == 81                        # 81 monitors rather than 82.
+    # P0601 independently anchors index 49 in all 119 images.
     p0601 = dtc.by_code(bytes(fw.data), lay, "P0601")
     assert p0601 and p0601[0].index == 49
 
 
 @need_stock
 def test_known_codes_map_to_known_indexes():
-    """Соответствие, установленное разбором прошивки, должно воспроизводиться."""
+    """Reproduce the mapping established from firmware analysis."""
     fw = core.Firmware.load(STOCK)
     lay = fw.dtc_layout()
     data = bytes(fw.data)
@@ -40,7 +40,7 @@ def test_known_codes_map_to_known_indexes():
 
 @need_stock
 def test_front_lambda_enabled_in_stock():
-    """ДК1 в заводском образе активна -- её мониторы не гасим."""
+    """DK1 is active in the factory image. Keep its monitors enabled."""
     fw = core.Firmware.load(STOCK)
     lay = fw.dtc_layout()
     for code in ("P0135", "P0133", "P0130"):
@@ -76,20 +76,20 @@ def test_unknown_code_raises():
 
 @need_stock
 def test_production_build_has_expected_monitors_off():
-    """В сборке, которая стоит в машине, погашены ровно наши четыре."""
+    """The installed build disables exactly these four monitors."""
     if not os.path.exists(PROD):
         pytest.skip("нет боевого образа")
     fw = core.Firmware.load(PROD)
     lay, mons = fw.monitors()
     off = {m.index for m in mons if not m.enabled}
     assert {15, 16, 19, 31} <= off, "целевые мониторы должны быть отключены"
-    # ДК1 обязана остаться активной
+    # The upstream oxygen sensor (DK1) must remain active.
     for code in ("P0135", "P0133", "P0130"):
         for m in dtc.by_code(bytes(fw.data), lay, code):
             assert m.enabled
 
 
 def test_find_layout_refuses_non_m74():
-    """На не-M74 данных раскладка не выводится -- None, а не выдумка."""
+    """Return None when non-M74 data provides no known layout."""
     assert dtc.find_layout(bytes(0x90000)) is None
     assert dtc.find_layout(bytes(range(256)) * 8) is None

@@ -1,4 +1,6 @@
-"""Готовит локальные копии для docs/USABILITY.md. База и исходники остаются на месте."""
+"""Prepare local copies for docs/USABILITY.md while keeping the database and originals in
+place.
+"""
 
 import argparse
 import csv

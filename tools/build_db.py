@@ -1,18 +1,12 @@
-"""Сборка data/markup.json из сырой выгрузки разметки.
+"""Build data/markup.json from a raw markup export.
 
-Приводит выгрузку к формату, который читает opencalib: разворачивает пары
-["тип", значение], проставляет каждому ЭБУ статус доверия и приводит
-функции к единому виду «адрес -> сток -> значение для отключения».
+Unwrap ["type", value] pairs, assign confidence to each ECU and normalize functions
+into address, stock value and disabled value. Confidence distinguishes byte-checked
+factory markup from unverified entries.
+    uv run python tools/build_db.py [raw_export.json] [data/markup.json]
 
-Статус доверия здесь ключевой: он отделяет разметку, сверенную с заводским
-образом побайтово, от той, что пока принята на веру.
-
-    uv run python tools/build_db.py [сырая_выгрузка.json] [data/markup.json]
-
-Исходник по умолчанию -- data/source/markup_source.json с результатами
-сверки tools/verify_markup.py. Других копий исходника нет, поэтому база
-воспроизводится только из него. Пересборка из него даёт
-data/markup.json байт в байт.
+The default input data/source/markup_source.json includes the results of
+tools/verify_markup.py. This sole source reproduces data/markup.json byte for byte.
 """
 
 from __future__ import annotations
@@ -23,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 from opencalib.checksum_b120 import PROFILES as WORD_PROFILES
 
-# Функции: как поле называется в выгрузке -> (адреса, сток, отключить, подпись)
+# Functions map the export field to (addresses, stock, disabled, label).
 FUNCTIONS = {
     "dk2": ("Index_DK2", "DK2_Stok", "DK2_Off", "Задняя лямбда (ДК2) и катализатор"),
     "dk1": ("Index_DK1", "DK1_stok", "DK1_Off", "Передняя лямбда (ДК1)"),
@@ -31,31 +25,31 @@ FUNCTIONS = {
     "adsorber": ("index_ADS", "ADS_On", "ADS_Off", "Адсорбер"),
 }
 
-# Одиночные параметры: поле -> (подпись, единицы, формула)
+# Scalar parameters map a field to (label, units, formula).
 SCALARS = {
     "Ind_FuelOff": ("Отсечка топливоподачи", "об/мин", "raw"),
     "Ind_Vent": ("Вентилятор охлаждения", "°C", "minus40"),
 }
 
-# Что подтверждено НЕЗАВИСИМО -- собственным разбором прошивки, а не только
-# сверкой значений с образом. Ключ: (идентификатор ПО, функция или параметр).
+# The key (software ID, function or parameter) identifies entries confirmed
+# independently by firmware analysis in addition to stock byte checks.
 #
-# Разница существенная. Сверка со стоком говорит «эти байты действительно
-# лежат по этим адресам»; независимое подтверждение говорит «мы сами нашли,
-# что этот адрес делает». Для I444GI04 разбор прошивки дал те же адреса
-# окна оборотов ДК2, маски мониторов и отсечки, что и разметка.
+# Matching a stock value shows which bytes reside at those addresses.
+# Independent analysis also establishes their purpose. For I444GI04
+# we recovered the same addresses for the DK2 RPM window,
+# monitor masks and RPM cutoff as the original markup.
 INDEPENDENTLY_CONFIRMED = {
     ("I444GI04", "dk2"),
     ("I444GI04", "Ind_FuelOff"),
 }
 
 
-# Группы адресов, назначение которых мы НЕ установили.
+# Address groups of unknown purpose.
 #
-# В исходной разметке они привязаны к галочкам чужого интерфейса, но пары
-# «сток -> отключить» у них нет, и разбором прошивки мы их не подтверждали.
-# Кладём как сырые адреса с уровнем unknown: посмотреть значения можно,
-# править -- только осознанно и с --force.
+# The original markup links these to checkboxes in another interface but
+# provides no stock-to-disabled pairs. Firmware analysis has yet to confirm them.
+# Keep them as raw addresses with unknown confidence. Inspection is allowed,
+# while editing requires an explicit --force.
 RAW_GROUPS = {
     "immo": ("Index_Immo", "Иммобилайзер"),
     "brake": ("Ind_Break", "Датчик тормоза"),
@@ -155,7 +149,7 @@ def scalar_contract(sw, field, addresses):
 
 
 def unwrap(v):
-    """Разворачивает ["тип", значение] в значение."""
+    """Unwrap a ["type", value] pair."""
     if isinstance(v, list) and len(v) == 2 and isinstance(v[0], str):
         return v[1]
     return v
@@ -168,8 +162,8 @@ def build_ecu(name: str, src: dict) -> dict:
     ecu_type = unwrap(src.get("ECU_Type")) or ""
     out["type"] = ecu_type
 
-    # Параметры КС из исходной разметки не переносим: расчёт выводится из кода
-    # образа (opencalib.checksum.find_params), поле больше ничем не читается.
+    # Omit the original checksum parameters. opencalib.checksum.find_params derives
+    # them from image code and nothing else reads that field.
 
     # The legacy label does not establish ME17.9.7 or a TriCore processor.
     # Several IDs are catalogued as M7.9.7(+); use audited checksum profiles.
@@ -231,8 +225,8 @@ def build_ecu(name: str, src: dict) -> dict:
         offv = unwrap(src.get(o_field))
         if not idx or not stok or not offv:
             continue
-        # Длины обязаны совпадать: иначе пара «адрес -> значение» не выстраивается
-        # и правку строить нельзя. Молча подрезать нельзя -- это чужой мотор.
+        # Lengths must match to pair every address with its value. Silent truncation
+        # would apply a partial edit to a vehicle's engine controller.
         if not (len(idx) == len(stok) == len(offv)):
             funcs[key] = {"title": title, "trust": "unverified",
                           "error": f"длины не совпадают: "
@@ -330,8 +324,8 @@ def main() -> int:
         return 1
     src_path = sys.argv[1] if len(sys.argv) > 1 else "data/source/markup_source.json"
     src = json.load(open(src_path, encoding="utf-8"))
-    # Две копии базы: data/ (репозиторий) и src/opencalib/data/ (пакет грузит
-    # именно её). Пишем в обе, иначе они расходятся, а пакет читает устаревшую.
+    # Keep the repository copy in data/ and the package copy in src/opencalib/data/
+    # in sync. Otherwise the installed package reads a stale database.
     dst = [sys.argv[2]] if len(sys.argv) > 2 else [
         "data/markup.json", "src/opencalib/data/markup.json"]
 

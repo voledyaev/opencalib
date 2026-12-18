@@ -1,4 +1,4 @@
-"""Отчёт для передачи по двум снимкам без путей, журнала и содержимого паспорта."""
+"""Export a two-snapshot report without paths, edit history or ECU identity data."""
 from __future__ import annotations
 
 import os
@@ -24,8 +24,8 @@ def _identity(fw):
 
 @dataclass(frozen=True)
 class Handover:
-    # Сохраняем именно снимки. Пользователь может заменить любой из файлов
-    # между сравнением и экспортом или продолжить работу с другой прошивкой.
+    # Keep the original snapshots. Between comparison and export the user
+    # may replace either file or switch to a different firmware image.
     first: bytes
     second: bytes
     paths: tuple[str, str]
@@ -69,8 +69,8 @@ class Handover:
             begin = min(len(a), len(b))
             yield f"Дополнительный участок в {'Б' if report.tail > 0 else 'А'}: 0x{begin:05X}–0x{max(len(a), len(b))-1:05X}"
         yield from report.notes
-        # Не включать report.files (локальные пути) или текст истории редактора
-        # (в нём встречаются байты, введённые напрямую по адресу).
+        # Exclude report.files (local paths) and the editor history, which
+        # may contain bytes entered directly at a file offset.
         for title, rows in report.groups.items():
             yield ""
             yield title
@@ -89,7 +89,7 @@ class Handover:
             if target.resolve() == source.resolve() or (
                     source.exists() and target.exists() and source.samefile(target)):
                 raise ValueError("Путь отчёта совпадает с прошивкой. Выберите другой файл.")
-        # Длинный список диапазонов пишем построчно, не собирая второй отчёт в памяти.
+        # Stream long range lists to avoid building another report in memory.
         temporary = None
         try:
             with tempfile.NamedTemporaryFile(

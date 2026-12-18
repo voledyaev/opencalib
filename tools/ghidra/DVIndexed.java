@@ -1,10 +1,8 @@
-/* Поиск ИНДЕКСИРОВАННЫХ обращений к кандидатам.
+/* Find indexed accesses to candidates.
  *
- * Открытие: калибровки читаются как массивы -- movb RL1,[r12+#0x94ef].
- * Прямой ссылки на элемент нет, есть база массива. Значит для кандидата C
- * надо искать инструкции с непосредственным смещением base, таким что
- * base <= C < base + WINDOW.
- *
+ * Calibrations can be read as arrays via movb RL1,[r12+#0x94ef]. Only the base is
+ * explicit. For candidate C, look for immediate offsets satisfying base <= C < base +
+ * WINDOW.
  * @category opencalib
  */
 
@@ -16,7 +14,7 @@ import java.util.*;
 
 public class DVIndexed extends GhidraScript {
 
-    // 16-битные адреса кандидатов, для которых прямых ссылок нет
+    // Candidate 16-bit addresses without direct references.
     static final long[][] CANDS = {
         {0x4238L, 0x80238L},
         {0x425EL, 0x8025EL},
@@ -26,19 +24,19 @@ public class DVIndexed extends GhidraScript {
         {0x94FEL, 0x894FEL},
         {0x950EL, 0x8950EL},
     };
-    static final long WINDOW = 320;   // насколько далеко база может отстоять
+    static final long WINDOW = 320;   // Maximum distance to the base.
 
     @Override
     public void run() throws Exception {
         Listing l = currentProgram.getListing();
 
-        // собираем все непосредственные значения, похожие на базы массивов
+        // Collect immediate values resembling array bases.
         Map<Long, List<String>> bases = new TreeMap<>();
         InstructionIterator it = l.getInstructions(true);
         while (it.hasNext()) {
             Instruction ins = it.next();
             String txt = ins.toString();
-            // интересны только обращения с индексом: [rX+#imm]
+            // Only indexed [rX+#imm] accesses matter.
             if (!txt.contains("[") || !txt.contains("+#")) continue;
 
             for (int i = 0; i < ins.getNumOperands(); i++) {

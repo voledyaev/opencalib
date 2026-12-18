@@ -1,14 +1,10 @@
-/* Ищет потребителей RAM-переменных, которые выставляет обработчик неисправности.
+/* Find consumers of RAM variables set by the fault handler.
  *
- * При подтверждении ошибки класса 4 (P0601) код пишет:
- *   [0x2540+idx] -- декремент счётчика
- *   [0x24ec+idx] -- сброс бита 3
- *   [0x2f2c+idx] := 5
- *   [0x2875+idx] := 40
+ * Confirming a class 4 fault (P0601) decrements [0x2540+idx], clears bit 3 of
+ * [0x24ec+idx], sets [0x2f2c+idx] to 5 and [0x2875+idx] to 40.
  *
- * Вопрос: читает ли кто-то эти переменные и накладывает ли ограничения на
- * работу двигателя. Разделяем обращения на запись и чтение.
- *
+ * Separate reads from writes to investigate whether readers restrict engine
+ * operation.
  * @category opencalib
  */
 
@@ -39,7 +35,7 @@ public class PEConsumers extends GhidraScript {
                 for (int w : wanted) {
                     if (v != w) continue;
                     Function f = getFunctionContaining(ins.getAddress());
-                    // грубо определяем направление: [reg] слева = запись
+                    // Approximate direction by treating [reg] on the left as a write.
                     String dir = txt.matches(".*\\[[^\\]]+\\],.*") ? "ЗАПИСЬ" : "чтение?";
                     hits.computeIfAbsent(w, k -> new ArrayList<>()).add(
                             String.format("%s  %-38s %-8s [%s]",

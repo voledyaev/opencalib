@@ -1,4 +1,4 @@
-"""Паспорт блока в области EEPROM: суммы записей и смена VIN."""
+"""ECU identification in EEPROM, record checksums and VIN changes."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from _images import DIR, STOCK
 
 need_stock = pytest.mark.skipif(not os.path.exists(STOCK), reason="нет заводского образа")
 
-# Синтетический: формат VIN (17 знаков, без I, O, Q), ни одной машине не принадлежит.
+# Synthetic VIN in the 17-character format without I, O, Q. No real vehicle.
 VIN = "TST00000000000001"
 
 
@@ -30,10 +30,10 @@ def _with_eep():
 
 @need_stock
 def test_record_sum_on_every_image():
-    """Сумма записи = сумма 32-битных слов кроме поля суммы -- на всех образах.
+    """On all images, sum the 32-bit words excluding the checksum field itself.
 
-    Исключение -- сорванное чтение m74_5dbc585a (шум вместо данных, см.
-    images/README.md): в нём заголовков записей быть не должно вовсе.
+    The failed read m74_5dbc585a contains noise (see images/README.md) and should have
+    no record headers at all.
     """
     total = 0
     for p in _with_eep():
@@ -51,7 +51,7 @@ def test_set_vin_touches_only_vin_and_sums():
     data = bytearray(open(STOCK, "rb").read())
     before = bytes(data)
     n = passport.set_vin(data, VIN)
-    assert n == 128  # 64 записи в каждом из двух блоков
+    assert n == 128  # 64 records in each of two blocks.
     for block, info in passport.read(bytes(data)).items():
         assert not info["bad"]
         assert info["fields"][0][1] == VIN.encode()
@@ -70,7 +70,7 @@ def test_set_vin_touches_only_vin_and_sums():
 def test_refuses_bad_vin_and_broken_record():
     data = bytearray(open(STOCK, "rb").read())
     with pytest.raises(passport.PassportError):
-        passport.set_vin(data, "TST0000000000000O")  # буква O
+        passport.set_vin(data, "TST0000000000000O")  # Letter O.
     off = passport.records(bytes(data), 0x22)[0][0]
     data[off + 40] ^= 1
     snapshot = bytes(data)
@@ -86,9 +86,9 @@ def test_refuses_unknown_layout():
 
 @need_stock
 def test_flash_vin_is_factory_placeholder():
-    """Строка по 0x70000 -- заглушка, одинаковая у заводских образов разных версий.
+    """The string at 0x70000 is a placeholder shared by different factory versions.
 
-    Кодом она не читается (см. passport.py), поэтому VIN блока не задаёт.
+    The code never reads it (see passport.py), so it cannot set the ECU VIN.
     """
     seen = set()
     for p in glob.glob(os.path.join(DIR, "stock_public", "*.bin")):
@@ -115,10 +115,11 @@ def test_date_and_counters():
 
 @need_stock
 def test_counters_default_is_ones():
-    """FUN_c12e00 (ветка пустого паспорта в загрузчике) пишет счётчики из ONES, не ZEROS.
+    """FUN_c12e00 initializes counters from ONES on the empty identification branch in the
+    bootloader.
 
-    `F6 8F mem` -- mov mem,ONES (19 слов), `F7 8F mem` -- movb (2 байта:
-    0x11EE и флаг запрета 0x21BA); ссылок на ZEROS (`8E`) нет.
+    `F6 8F mem` encodes mov mem,ONES (19 words). `F7 8F mem` encodes movb for two bytes
+    at 0x11EE and inhibit flag 0x21BA. No references to ZEROS (`8E`) occur.
     """
     body = open(STOCK, "rb").read()[0x12E72:0x12F0E]
     assert body.count(b"\xf6\x8f") == 19

@@ -1,30 +1,28 @@
-"""Мониторы диагностики: включение и отключение по коду неисправности.
+"""Enable or disable diagnostic monitors by trouble code.
 
-В прошивке есть маска мониторов -- байтовый массив, где ноль означает «этот
-обработчик не вызывать». Рядом лежат четыре параллельные таблицы кодов DTC:
-один индекс маски может отвечать за несколько близких кодов (обрыв, замыкание
-на массу, замыкание на плюс).
+The monitor mask is a byte array. A zero tells the dispatcher to skip
+that handler. Four parallel DTC tables let one mask index cover related
+faults such as an open circuit or a short to ground or supply.
 
-Раскладка выводится из машинного кода самого образа, а не угадывается по виду
-байтов (прежний структурный поиск был неверен на всех версиях -- см.
-docs/re/monitors.md). Из кода берутся:
+Derive the layout from machine code. A previous search based on byte
+patterns in the data gave incorrect results on every version tested
+(see docs/re/monitors.md).
 
-    маска и счётчик   из диспетчера мониторов: movb RL1,[cnt]; movb RL1,
-                      [r12+#маска]; jmpr cc_EQ (C2 FC cc cc  F4 2C mm mm  2D).
-                      Шаблон встречается в образе дважды с одной маской.
-    число мониторов   из конца цикла диспетчера (cmp Rn,#N / cmpb RL,#N):
-                      счётчик идёт 0..N, мониторов N+1. У поздних версий 81,
-                      у ранних 62 -- не 82, как считалось.
-    четыре таблицы    из функции трансляции индекс->код (mov r4,[r13+#табл]).
-                      Таблицы на одну запись длиннее числа мониторов.
+The dispatcher loads the counter with movbz r12,[cnt], reads the mask
+with movb RL1,[r12+#mask] and branches on equality (C2 FC cc cc F4 2C
+mm mm 2D). The pattern occurs twice with the same mask. The final
+cmp Rn,#N or cmpb RL,#N checks an inclusive upper bound, giving N+1
+monitors. Later versions have 81 and early versions have 62. The
+index-to-code function uses mov r4,[r13+#table] for four tables.
+Each table has one extra entry beyond the monitor count.
 
-16-битные адреса переводятся в файл по раскладке DPP из кода инициализации:
-маска не обязательно в окне DPP2 (у I464GJ06_NFR она в окне DPP1).
+Use startup DPP settings to convert 16-bit addresses to file offsets.
+I464GJ06_NFR puts the mask in the DPP1 window instead of the usual DPP2.
 
-ИЗМЕРЕНО на 120 заводских образах: раскладка выводится у 119 (нет у
-досерийного I414DA01), индекс P0601 -- 49 на всех. Соответствие idx->DTC на
-I444GI04: idx 15 -> P0141, 16 -> P0036/37/38, 19 -> P0422, 31 -> P0136/37/38/40.
-Ноль в маске -- штатное значение (в стоке нули на нескольких индексах).
+Of 120 factory M74 images, 119 yield this layout. The exception is
+preproduction I414DA01. P0601 has index 49 in all 119. On I444GI04,
+index 15 maps to P0141, 16 to P0036/37/38, 19 to P0422 and 31 to
+P0136/37/38/40. Several stock mask entries are already zero.
 """
 
 from __future__ import annotations
@@ -39,9 +37,9 @@ CODE_END = 0x80000
 NO_CODE = 0xFFFF
 P0601 = 0x0601
 
-# Диспетчер мониторов: movbz r12,[cnt]; ... movb RL1,[r12+#mask]; jmpr cc_EQ.
+# Dispatcher sequence ends with movb RL1,[r12+#mask] and jmpr cc_EQ.
 _RE_DISP = re.compile(rb"\xc2\xfc(..)\xf4\x2c(..)\x2d", re.S)
-# Функция трансляции индекс->код: селектор под EXTP, затем четыре таблицы.
+# The index-to-code function selects under EXTP and reads four tables.
 _RE_TRANS = re.compile(
     rb"\xf0\x1c\xc0\x2c\xd7\x40(..)\xf4\x4c(..)"
     rb"\x9a\xf2.\x00\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d."
@@ -51,7 +49,7 @@ _RE_TRANS = re.compile(
 
 
 class Monitor:
-    """Один монитор: позиция в маске, её значение и коды, которые он ловит."""
+    """A monitor's mask position, current byte and associated trouble codes."""
 
     __slots__ = ("index", "addr", "value", "codes")
 
@@ -75,7 +73,7 @@ class Monitor:
 
 
 class Layout:
-    """Раскладка мониторов в конкретном образе."""
+    """Monitor layout for one firmware image."""
 
     __slots__ = ("mask", "tables", "count", "trust")
 
@@ -102,7 +100,7 @@ def _u16(b: bytes) -> int:
 
 
 def _dpp(data: bytes) -> Dict[int, int]:
-    """Рабочие DPP0..2 -- страницы калибровок (0x320..0x33F) из кода."""
+    """Extract active DPP0..2 calibration pages (0x320..0x33F) from code."""
     out: Dict[int, set] = {}
     for n in range(3):
         for m in re.finditer(bytes([0xE6, n]) + rb"(..)", data[:CODE_END], re.S):
@@ -120,7 +118,7 @@ def _to_file(a16: int, dpp: Dict[int, int]) -> Optional[int]:
 
 
 def _count(code: bytes, cnt: bytes, start: int) -> Optional[int]:
-    """Число мониторов из конца цикла диспетчера (два варианта компиляции)."""
+    """Infer the count from either compiled form of the dispatcher loop tail."""
     c = re.escape(cnt)
     m = re.compile(
         rb"\x25\x8f" + c
@@ -132,9 +130,9 @@ def _count(code: bytes, cnt: bytes, start: int) -> Optional[int]:
     return (_u16(m.group(1)) if m.group(1) else m.group(2)[0]) + 1
 
 
-# Семейство ST10F27x (М73 итэлмовской линии, М74К): флеш с нуля, калибровки
-# через EXTP-страницы. Та же схема мониторов, но с явным EXTP перед каждым
-# обращением и адресом страницы в самом коде. Опознание как в checksum.
+# ST10F27x (Itelma M73, M74K) uses flash at zero and EXTP for calibrations.
+# Each monitor access has an explicit EXTP with its page encoded in the
+# instruction. Use the same family identification as the checksum module.
 def _is_c166(data: bytes) -> bool:
     return len(data) == 0x90000 and data[:1] == b"\xfa"
 
@@ -143,10 +141,10 @@ def _phys(page: int, a16: int) -> int:
     return (page << 14) | (a16 & 0x3FFF)
 
 
-# Диспетчер: extp #0x3C; movbz r12,[cnt]; extp #стр; movb RL1,[r12+#маска]; jmpr.
+# Dispatcher uses extp #0x3C, movbz r12,[cnt], extp #page, movb RL1,[r12+#mask], jmpr.
 _RE_DISP_C166 = re.compile(
     rb"\xd7\x40(.)\x00\xc2\xfc(..)\xd7\x40(.)\x00\xf4\x2c(..)\x49\x20", re.S)
-# Функция трансляции индекс->код (EXTP #стр перед каждой из четырёх таблиц).
+# Each of the four index-to-code table reads has its own EXTP #page.
 _RE_TRANS_C166 = re.compile(
     rb"\xf0\x1c\xc0\x2c\xd7\x40(.)\x00\xf4\x4c(..)"
     rb"\x9a\xf2.\x00\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\x0d."
@@ -181,10 +179,10 @@ def _find_layout_c166(data: bytes) -> Optional[Layout]:
 
 
 def find_layout(data: bytes, sw_id: Optional[str] = None) -> Optional[Layout]:
-    """Раскладка мониторов из кода образа, или None, если не выводится.
+    """Derive the layout from firmware code, returning None if unavailable.
 
-    sw_id не используется -- оставлен для совместимости вызова. Раскладка
-    одинаково выводится из кода у всех версий М74/М74 CAN и ST10F27x.
+    Keep sw_id for compatibility. M74, M74 CAN and ST10F27x detection
+    uses the code in the image and ignores this argument.
     """
     if _is_c166(data):
         return _find_layout_c166(data)
@@ -207,9 +205,9 @@ def find_layout(data: bytes, sw_id: Optional[str] = None) -> Optional[Layout]:
     if any(t is None for t in tables):
         return None
 
-    # Независимый якорь: код P0601 обязан встретиться в таблицах, и ровно на
-    # одном индексе в пределах числа мониторов. Если да -- раскладка выверена
-    # кодом и подтверждена; если структура нашлась, а якоря нет -- гипотеза.
+    # As an independent check, require P0601 at exactly one index within
+    # the active monitor count. A structural match without this evidence
+    # remains provisional.
     lay = Layout(mask, tables, count, trust.VERIFIED)
     if lay.problems(data):
         return None
@@ -247,7 +245,7 @@ def read(data: bytes, layout: Layout) -> List[Monitor]:
 
 
 def by_code(data: bytes, layout: Layout, code: str) -> List[Monitor]:
-    """Мониторы, ловящие указанный код ('P0422' или '0422')."""
+    """Find monitors for a code such as 'P0422' or '0422'."""
     want = code.upper().lstrip("P")
     try:
         num = int(want, 16)

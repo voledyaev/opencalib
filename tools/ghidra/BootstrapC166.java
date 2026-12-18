@@ -1,10 +1,8 @@
-/* Точки входа для raw-дампа M74 (ST10F276).
+/* Find entry points in raw M74 dumps (ST10F276).
  *
- * Ghidra не знает, где в сыром бинарнике код. Векторная таблица лежит в начале
- * флеша: 128 записей по 4 байта, каждая -- JMPS (opcode 0xFA) в сегмент 0xC0.
- * Декодируем их, дизассемблируем цели и создаём там функции. Дальше
- * авто-анализ раскрутит остальное по вызовам.
- *
+ * Ghidra needs code locations in a raw binary. Flash starts with 128 four-byte JMPS
+ * vectors (opcode 0xFA) to segment 0xC0. Decode them, disassemble the targets and
+ * create functions so automatic analysis can follow calls.
  * @category opencalib
  */
 
@@ -19,7 +17,7 @@ import java.util.TreeSet;
 public class BootstrapC166 extends GhidraScript {
 
     static final long FLASH_BASE = 0xC00000L;
-    static final int  VECTORS    = 128;   // 0x200 байт таблицы
+    static final int  VECTORS    = 128;   // 0x200 bytes of vectors
 
     @Override
     public void run() throws Exception {
@@ -35,7 +33,7 @@ public class BootstrapC166 extends GhidraScript {
             if (!mem.contains(a)) continue;
 
             int b0 = mem.getByte(a) & 0xFF;
-            if (b0 != 0xFA) continue;               // не JMPS -- пропускаем
+            if (b0 != 0xFA) continue;               // Skip non-JMPS entries.
 
             int seg = mem.getByte(a.add(1)) & 0xFF;
             int lo  = mem.getByte(a.add(2)) & 0xFF;
@@ -46,7 +44,7 @@ public class BootstrapC166 extends GhidraScript {
             if (tgt >= FLASH_BASE && tgt < FLASH_BASE + 0xD0000L) {
                 targets.add(tgt);
             }
-            // сам вектор тоже сделаем кодом
+            // Mark the vector itself as code.
             disassemble(a);
         }
 

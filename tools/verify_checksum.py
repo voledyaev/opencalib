@@ -1,24 +1,19 @@
-"""Проверка КС ПЗУ М74 по коду самой прошивки, без разметки.
+"""Verify M74 ROM checksums directly from firmware code without markup.
 
-Для каждого серийного образа из его собственного машинного кода выводится:
+Derive these parameters from each production image.
+  - Initialization MOV DPPn,#imm = E6 0n lo hi sets the DPP layout.
+  - Loops mov r13,#page ... cmp r12,#limit (E6 FD pp 03 ... 46 FC ll hh) establish the
+    checksum pages and bounds.
+  - The EXTP write of r4 to RAM after the call (DA C0 lo hi ... D7 40 pp pp F6 F4 aa
+    aa) locates the result.
+  - The P0601 check mov Rn,[variable], cmp Rn,[field] (F2 Fn aa aa 42 Fn ff ff) gives a
+    16-bit field address. Translate it through DPP.
 
-  - раскладка DPP -- из кода инициализации (MOV DPPn,#imm = E6 0n lo hi);
-  - процедура КС -- цепочка циклов «mov r13,#страница ... cmp r12,#предел»
-    (E6 FD pp 03 ... 46 FC ll hh), отсюда страницы и границы суммирования;
-  - куда кладётся результат -- запись r4 в RAM под EXTP сразу после вызова
-    процедуры (DA C0 lo hi ... D7 40 pp pp F6 F4 aa aa);
-  - с чем его сравнивает проверка P0601 -- «mov Rn,[переменная]; cmp
-    Rn,[поле]» (F2 Fn aa aa 42 Fn ff ff); поле -- 16-битный адрес, в файл
-    переводится по DPP.
-
-Затем считается сумма так, как её считает ЭБУ, и сверяется с полем образа
-и с официальной таблицей КС ВАЗ.
-
-Схема выведена разбором I444GI04 (процедура 0xC0CB32, проверка 0xC03F82) и
-подтверждена прогоном машинного кода в эмуляторе (tools/ghidra/EmuChecksum.java).
-Если в образе шаблоны не находятся -- это печатается, а не угадывается.
-
-    uv run python tools/verify_checksum.py <папка_с_bin> [official_checksums.csv]
+Compute the sum as the ECU does and check against the field and the official VAZ
+checksum table. Analysis of I444GI04 (routine 0xC0CB32, check 0xC03F82) and machine
+code emulation via tools/ghidra/EmuChecksum.java established this layout. Report
+missing patterns explicitly.
+    uv run python tools/verify_checksum.py <bin_dir> [official_checksums.csv]
 """
 
 from __future__ import annotations
@@ -37,7 +32,7 @@ RE_LOOP = re.compile(rb"\xe6\xfd(.)\x03(.{0,12}?)\x46\xfc(..)", re.S)
 
 
 def dpp_layout(d: bytes):
-    """Рабочие значения DPP0..2 из кода инициализации (страницы 0x3xx)."""
+    """Extract runtime DPP0..2 values from initialization (pages 0x3xx)."""
     out = {}
     for n in range(3):
         for m in re.finditer(bytes([0xE6, n]) + rb"(..)", d[:0x80000], re.S):
@@ -48,7 +43,7 @@ def dpp_layout(d: bytes):
 
 
 def find_routine(d: bytes):
-    """Самая длинная цепочка циклов суммирования по подряд идущим страницам."""
+    """Find the longest chain of checksum loops over consecutive pages."""
     loops = [(m.start(), m.group(1)[0] | 0x300, struct.unpack("<H", m.group(3))[0])
              for m in RE_LOOP.finditer(d[:0x80000])]
     best, cur = [], []
@@ -62,10 +57,10 @@ def find_routine(d: bytes):
 
 
 def find_store_and_field(d: bytes, routine, dpp):
-    """Куда кладётся сумма и с каким полем во флеше её сравнивает проверка."""
+    """Locate the sum variable and the flash field used for comparison."""
     first = 0xC00000 + routine[0][0]
-    # вход процедуры -- ближайший calls в окрестность начала цепочки. Сегмент
-    # у вызова свой: у части версий процедура лежит в 0xC1xxxx.
+    # Use the nearest calls targeting the start of the loop chain. Extract
+    # the segment from the call because some versions use 0xC1xxxx.
     calls = []
     for m in re.finditer(rb"\xda([\xc0-\xcc])(..)", d[:0x80000], re.S):
         tgt = (m.group(1)[0] << 16) | struct.unpack("<H", m.group(2))[0]
@@ -78,15 +73,15 @@ def find_store_and_field(d: bytes, routine, dpp):
         tail = d[c.end():c.end() + 0x30]
         for s in re.finditer(rb"\xd7\x40(..)\xf6\xf4(..)", tail, re.S):
             var = s.group(2)
-            # Переменная в RAM читается под тем же EXTP 0x380, что и пишется;
-            # без префикса те же байты -- обращение к другой памяти через DPP.
+            # RAM reads and writes use the same EXTP 0x380 prefix. Without it,
+            # DPP maps the same bytes to a different location.
             for chk in re.finditer(rb"\xd7\x40\x80\x03\xf2([\xf0-\xff])" + re.escape(var)
                                    + rb"\x42(.)(..)", d[:0x80000], re.S):
                 if chk.group(2) != chk.group(1):
                     continue
                 a16 = struct.unpack("<H", chk.group(3))[0]
-                # В коде есть и загрузочная раскладка DPP; поле КС лежит в
-                # калибровках, а это страницы 0x320-0x323.
+                # The code also sets up a boot DPP layout. The checksum field belongs
+                # to calibration pages 0x320-0x323.
                 page = [p for p in dpp.get(a16 >> 14, []) if 0x320 <= p <= 0x323]
                 if len(page) != 1:
                     return entry, var, chk.start(), f"DPP{a16 >> 14} неоднозначен: {page}"
@@ -96,10 +91,9 @@ def find_store_and_field(d: bytes, routine, dpp):
 
 
 def p0601_monitor(d: bytes, chk: int, dpp):
-    """
-    Состояние монитора P0601 по коду: номер монитора -- из записи результата
-    в самой проверке (or [0x3000 + 2*idx],r13), маска -- из диспетчера
-    мониторов (movb RL1,[r12+#маска]). Возвращает (idx, байт маски) или None.
+    """Derive P0601 state from code. Use or [0x3000 + 2*idx],r13 in the check for the
+    index and movb RL1,[r12+#mask] in the dispatcher for the mask. Return (idx, mask
+    byte) or None.
     """
     m = re.search(rb"\xd7\x40\x80\x03\x74[\xf0-\xff](..)", d[chk:chk + 0x30], re.S)
     if not m:
@@ -113,19 +107,17 @@ def p0601_monitor(d: bytes, chk: int, dpp):
         page = [p for p in dpp.get(a16 >> 14, []) if 0x320 <= p <= 0x323]
         if len(page) == 1:
             mask = ((page[0] - 0x300) << 14) | (a16 & 0x3FFF)
-            # Маска лежит в калибровках, но не обязательно в окне DPP2: у
-            # I464GJ06_NFR она в 0x8135C (DPP1). Шаблон диспетчера встречается
-            # дважды с одной маской -- первого совпадения достаточно.
+            # The calibration mask can lie outside DPP2, e.g. I464GJ06_NFR uses
+            # 0x8135C (DPP1). The dispatcher pattern occurs twice with the same
+            # mask, so the first match suffices.
             if 0x80000 <= mask < 0x8C000:
                 return idx, d[mask + idx]
     return None
 
 
 def ecu_sum(d: bytes, routine, as_on_block: bool = False) -> int:
-    """
-    Сумма, как её считает ЭБУ. as_on_block: сектор 0x0F000 читается блоком
-    как повтор 9b 1e, а не как нули файла -- важно для ранних версий ПО,
-    процедура которых этот сектор не пропускает.
+    """Compute the ECU sum. With as_on_block, sector 0x0F000 contains repeating 9b 1e in
+    place of file zeros. Early versions include this sector.
     """
     if as_on_block:
         d = d[:0xF000] + b"\x9b\x1e" * 0x800 + d[0x10000:]
@@ -161,8 +153,8 @@ def main() -> int:
     if len(sys.argv) > 2:
         with open(sys.argv[2], encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                # Регистр -- нет: в таблице «I464GJ06_nfr», файл «I464GJ06_NFR.bin».
-                # С учётом регистра две строки таблицы терялись молча.
+                # Match case-insensitively. The table lists I464GJ06_nfr while the file
+                # is I464GJ06_NFR.bin. Case-sensitive matching silently dropped two rows.
                 official[r["sw_id"].upper()] = int(r["checksum"], 16)
 
     stats = {"ok": 0, "bad": 0, "nocode": 0, "off_ok": 0, "off_bad": 0, "off_none": 0}

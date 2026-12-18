@@ -1,8 +1,9 @@
-/* Полный листинг программы в текстовый файл: адрес, функция, байты, инструкция.
- * Зачем: прямые ссылки Ghidra не видят смещений в [rX+#off] и обращений через
- * базу в регистре; по полному листингу их можно искать текстом (grep), а
- * блоки, до которых анализ не дошёл, видны как разрывы.
- * Аргумент: путь выходного файла.
+/* Export addresses, functions, bytes and instructions to a text file.
+ *
+ * Ghidra references miss [rX+#off] and register base accesses. The listing supports
+ * grep searches and exposes gaps in coverage.
+ *
+ * Pass the output path.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

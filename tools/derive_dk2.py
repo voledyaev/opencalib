@@ -1,36 +1,26 @@
-"""Адреса набора «ДК2 и катализатор» М74, выведенные из кода каждой прошивки.
+"""Derive M74 downstream sensor and catalyst (dk2) addresses for each image.
 
-Разметка для набора `dk2` даёт адреса без объяснений. Здесь те же
-адреса находятся по коду потребителей, разобранных на I444GI04
-(docs/re/dk2.md), и сверяются с разметкой.
+The markup gives addresses without explanations. Recover them from consumers analyzed
+on I444GI04 (docs/re/dk2.md) and cross-check the markup.
 
-Почему по коду, а не по значениям: адреса калибровок и RAM от версии к
-версии разные, а форма кода потребителя (порядок инструкций, регистры) у
-семейства одна. Поэтому сигнатура держит коды операций и регистры, а
-16-битные адреса — подстановочные; найденные адреса затем переводятся в
-файл по раскладке DPP самого образа.
-
-Что выводится и почему это то самое место:
-
-  gate     байт, бит 0 которого разрешает вызов диагностики сигнала ДК2.
-           Сигнатура «movb RL1,cal; bmov r12.15,r1.0; ...; calls f» есть в
-           образе дважды (ДК1 и ДК2). Какой из них ДК2, решает не порядок,
-           а код: вызывающая обёртка пишет слово неисправности монитора
-           (`or W,r13`), индекс монитора = (W - база)/2, и по таблицам кодов
-           этого же образа у монитора должны быть P0136/P0137/P0138/P0140.
-  win      окно второго контура ДК2 (FUN_c352ee у I444GI04): обороты в
-           [lo, hi] и нагрузка между двумя кривыми по оборотам; нижняя
-           (по смыслу — верхняя граница нагрузки) — таблица, в разметке
-           0x87FDC. Таблица берётся из дескриптора, на который указывает код.
-  temp     порог модели температуры (RAM 0x1AB2 у I444GI04) для того же
-           контура; ищется в той же функции прямо перед окном.
-  temp2    тот же порог для диагностики ДК2 (FUN_c34d02); переменная RAM
-           обязана совпасть с найденной в temp — это и есть проверка.
-  cat      байт разрешения теста катализатора: «movb Rx,cal; jmpr cc_EQ»
-           перед чтением слова неисправности монитора с кодом P0422/P0420.
-  mon      байты маски мониторов ДК2 и катализатора: по таблицам кодов
-           (разбор маски — отдельный документ, здесь только для сверки).
-
+Calibration and RAM addresses vary across versions while instruction order and
+registers remain stable. Match opcodes and registers, wildcard 16-bit addresses and
+convert matches to file offsets via each image's DPP layout.
+  gate  Bit 0 enables DK2 signal diagnostics. Both DK1 and DK2 match movb RL1,cal, bmov
+    r12.15,r1.0, ..., calls f. Identify DK2 by the wrapper writing the monitor fault
+    word (or W,r13). Index (W - base)/2 must map to P0136/P0137/P0138/P0140 in this
+    image.
+  win   The secondary loop (FUN_c352ee on I444GI04) requires RPM in [lo, hi] and load
+    between two RPM curves. The lower curve represents the upper load limit (markup
+    0x87FDC). Follow the descriptor referenced by code.
+  temp  Model temperature threshold (RAM 0x1AB2 on I444GI04) just before the window in
+    the same function.
+  temp2 Corresponding DK2 diagnostic threshold (FUN_c34d02). Its RAM variable must
+    match temp.
+  cat   Test enable byte in movb Rx,cal, jmpr cc_EQ before reading the P0422/P0420
+    fault word.
+  mon   Cross-check DK2 and catalyst mask bytes via the code tables. Mask analysis is
+    documented separately.
     uv run python tools/derive_dk2.py images/stock_public [data/markup.json]
 """
 
@@ -43,7 +33,7 @@ import struct
 import sys
 
 CODE_END = 0x80000
-X = rb"\xd7\x40.."  # extp #pag,#1 — страница RAM у версий одинаковая не всегда
+X = rb"\xd7\x40.."  # extp #pag,#1 uses different RAM pages across versions.
 
 RE_GATE = re.compile(
     rb"\xf3\xf2(..)\x4a\xf1\xfc\x0f\x4a\xfc..\x9a\xfc..\x88\xc0\xda(.)(..)", re.S)
@@ -53,12 +43,12 @@ RE_WIN = re.compile(
     rb"\xe6\xfc(..)" + X + rb"\xf2\xfd\1\xda..." + X + rb"\x42\xf4(..)\xed."
     rb"\xe6\xfc(..)" + X + rb"\xf2\xfd\1\xda..." + X + rb"\x42\xf4\5\x8d.", re.S)
 RE_TEMP = re.compile(X + rb"\xf2\xfc(..)\x42\xfc(..)\x8d.\x8a", re.S)
-# Тест катализатора: «cmpb RL6,cal; jmpr cc_C; movb RL6,РАЗРЕШЕНИЕ; jmpr cc_EQ;
-# mov rX,ОБОРОТЫ» — переменная оборотов обязана совпасть с той, что в окне
-# второго контура: так отсекаются похожие байтовые проверки в других местах.
+# Catalyst test sequence: cmpb RL6,cal, jmpr cc_C, movb RL6,ENABLE, jmpr cc_EQ,
+# mov rX,RPM. Require the same RPM variable as the secondary loop window
+# to exclude similar byte checks elsewhere.
 RE_CAT = re.compile(rb"\x43([\xf0-\xff])..\x8d.\xf3\1(..)\x2d." + X + rb"\xf2[\xf0-\xff](..)", re.S)
-# Счётчики готовности (FUN_c4eb10, есть не во всех версиях): тот же байт перед
-# чтением слова неисправности монитора P0422 — независимая перекрёстная проверка.
+# Readiness counters (FUN_c4eb10, missing in some versions) independently
+# confirm the same byte before reading the P0422 monitor fault word.
 RE_CAT2 = re.compile(rb"\xf3\xf2(..)\x2d." + X + rb"\xf2[\xf0-\xff](..)\x68", re.S)
 RE_TABLES = re.compile(
     rb"\xf4\x4c..(?:.{0,12}?)\xd4\x4d(..).{0,12}?\xd4\x4d(..).{0,12}?\xd4\x4d(..)"
@@ -80,10 +70,10 @@ def le(b):
 
 
 def dpp_layout(d):
-    """Рабочие DPP0..2: MOV DPPn,#page (E6 0n lo hi), страницы калибровок 0x320+.
+    """Find runtime DPP0..2 via MOV DPPn,#page (E6 0n lo hi), pages 0x320+.
 
-    Загрузочная раскладка (DPP0=0x300 и т. п.) отбрасывается порогом 0x320:
-    калибровки лежат с файла 0x80000 = страница 0x320.
+    Calibrations begin at file offset 0x80000 (page 0x320). This cutoff excludes the
+    boot layout (DPP0=0x300, etc.).
     """
     out = {}
     for n in range(3):
@@ -102,8 +92,9 @@ def to_file(a16, dpp):
 
 
 def dtc_layout(d, dpp):
-    """Таблицы кодов и база слова неисправности/маски — из кода трансляции
-    (FUN_c31b9e) и диспетчера мониторов (FUN_c32918) самого образа."""
+    """Get code tables and fault word/mask bases from the image translator (FUN_c31b9e)
+    and monitor dispatcher (FUN_c32918).
+    """
     t = RE_TABLES.search(d[:CODE_END])
     m = RE_DISPATCH.search(d[:CODE_END])
     if not t or not m:
@@ -130,7 +121,7 @@ def derive(d):
     by_idx = {i: codes(d, lay, i) for i in range(nmon)}
     code = d[:CODE_END]
 
-    # gate: из двух обёрток берётся та, чей монитор — сигнал ДК2.
+    # Choose the gate wrapper for the DK2 signal monitor.
     for m in RE_GATE.finditer(code):
         w = RE_OR_W.search(code, m.end(), m.end() + 0x60)
         if not w:
@@ -157,7 +148,7 @@ def derive(d):
         if len(temps) == 1:
             tvar = le(temps[0].group(1))
             res["temp"] = to_file(le(temps[0].group(2)), dpp)
-            # регистр у версий разный (r12/r13) — держим только «тот же в обеих»
+            # Versions use r12 or r13. Only require the same register in both instructions.
             pat = re.compile(X + rb"\xf2([\xf0-\xff])" + re.escape(temps[0].group(1))
                              + rb"\x42\1(..)\x8d.\x9a", re.S)
             t2 = list(pat.finditer(code))
@@ -192,7 +183,7 @@ def derive(d):
 
 
 def address_set(r):
-    """Адреса в той форме, в какой их даёт разметка: u16 — двумя байтами."""
+    """Return addresses in markup format, splitting u16 into two bytes."""
     out = {}
     for k in ("win_lo", "win_hi", "temp", "temp2"):
         if k in r:

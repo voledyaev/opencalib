@@ -1,4 +1,4 @@
-/* Диагностика состояния программы: сколько кода, функций, ссылок и куда они ведут.
+/* Report code size, function counts, references and their destinations.
  * @category opencalib
  */
 
@@ -32,7 +32,7 @@ public class Stats extends GhidraScript {
         println("диапазон    : " + firstIns + " .. " + lastIns);
         println("функций     : " + fns);
 
-        // распределение целей всех ссылок по старшему байту адреса
+        // Group reference targets by the high byte of the address.
         Map<Long, Integer> buckets = new TreeMap<>();
         int totalRefs = 0;
         it = l.getInstructions(true);

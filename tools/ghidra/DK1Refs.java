@@ -1,12 +1,10 @@
-/* Все инструкции, упоминающие калибровки набора dk1 — любым способом.
+/* Find all instructions mentioning dk1 calibrations.
  *
- * Почему не E2CalibXrefs: тот видит только ссылки Ghidra, а смещение в
- * операнде [rX+#off] и непосредственную константу-базу (mov rX,#0x5978 —
- * загрузка указателя на таблицу) Ghidra ссылкой не оформляет. Здесь
- * разбирается текст каждой инструкции: любое hex-число в операнде, попадающее
- * в 16-битное окно DPP целевого диапазона, считается упоминанием.
+ * E2CalibXrefs sees only Ghidra references, which omit [rX+#off] and immediate bases
+ * such as mov rX,#0x5978 loading a table pointer. Count any hex operand in the 16-bit
+ * DPP window of a target range.
  *
- * Аргументы: пары <file_lo> <file_hi> (смещения в образе), сколько угодно.
+ * Pass any number of <file_lo> <file_hi> offset pairs.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

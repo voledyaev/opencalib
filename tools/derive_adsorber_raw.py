@@ -1,18 +1,13 @@
-"""Адсорбер и «сырые» группы разметки (иммобилайзер, тормоз, сцепление, дроссель,
-давление масла) -- вывод адресов из машинного кода каждого образа и сверка
-с разметкой.
+"""Derive canister and raw group addresses from each image and check the markup.
 
-Почему так, а не по разметке: разметка даёт для всех 53 ЭБУ М74 почти одни и те
-же адреса (0x85FAC..., 0x804B7, 0x89526...), т. е. адреса у него шаблонные.
-Совпадение стоковых байт этого не опровергает (байт 0/1/3 совпадёт случайно),
-поэтому адрес надо брать из кода-потребителя самого образа.
+Raw groups cover immobilizer, brake, clutch, throttle and oil pressure. Markup repeats
+virtually the same template addresses across 53 M74 ECUs (0x85FAC..., 0x804B7,
+0x89526...). Stock bytes such as 0/1/3 can match by chance. Recover addresses from the
+code that reads them.
 
-Сигнатуры сняты с I444GI04 (разбор -- docs/re/adsorber_raw.md); в них
-подставлены джокеры там, где от версии к версии меняются RAM, биты флагов и
-адреса вызовов. Константа страницы EXTP (0x380) тоже под джокером.
-Если сигнатура в образе не найдена или найдена неоднозначно -- так и
-печатается, адрес не угадывается.
-
+Signatures come from I444GI04 (docs/re/adsorber_raw.md). Wildcards cover RAM, flag bits
+and call addresses that vary by version, plus the EXTP page constant (0x380). Report
+missing or ambiguous matches without guessing an address.
     uv run python -I tools/derive_adsorber_raw.py images/stock_public [--verbose]
 """
 
@@ -26,10 +21,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from verify_checksum import dpp_layout  # noqa: E402  раскладка DPP из кода инициализации
+from verify_checksum import dpp_layout  # noqa: E402  DPP layout from initialization code
 
 S = re.S
-X = rb"\xd7\x40.."                     # extp #page,#1 -- страница под джокером
+X = rb"\xd7\x40.."                     # extp #page,#1 with a wildcard page
 RAM_OR_CAL = rb"(..)"
 
 
@@ -41,9 +36,9 @@ class Img:
     def __init__(self, d: bytes):
         self.d = d
         lay = dpp_layout(d)
-        # В коде есть и загрузочная раскладка DPP (0x300, 0x301, 0x30E);
-        # калибровки -- это страницы 0x320-0x323, их и берём (как
-        # verify_checksum.py). Неоднозначность -- адреса не переводим.
+        # Boot code also sets up DPP (0x300, 0x301, 0x30E).
+        # Use calibration pages 0x320-0x323 as in verify_checksum.py.
+        # Skip translation when the layout is ambiguous.
         self.dpp = {}
         for n, v in lay.items():
             cal = [p for p in v if 0x320 <= p <= 0x323]
@@ -52,7 +47,7 @@ class Img:
         self.ok = all(n in self.dpp for n in (0, 1, 2))
 
     def f(self, a16: int) -> int:
-        """16-битный адрес данных -> смещение в файле по DPP."""
+        """Translate a 16-bit data address to a file offset via DPP."""
         page = self.dpp[a16 >> 14]
         return page * 0x4000 + (a16 & 0x3FFF) - 0xC00000
 
@@ -72,18 +67,18 @@ def uniq(vals):
     return s[0] if len(s) == 1 else (None if not s else s)
 
 
-# --- адсорбер -------------------------------------------------------------
+# --- Evaporative emissions canister ---
 
-# FUN_c1de1c @0xC1DE2C: карта скважности клапана продувки, вход -- нагрузка
-# и обороты; дальше результат <<7 (shl r1,#7) идёт в ограничитель скорости.
+# FUN_c1de1c @0xC1DE2C looks up purge valve duty by load and RPM.
+# The rate limiter receives the result shifted left by 7 (shl r1,#7).
 RE_PURGE_MAP = re.compile(
     rb"\xe6\xfc(..)" + X + rb"\xf2\xfd..\xd7\x40..\xf2\xfe..\xda(.)(..)"
     rb"\xf1\xc8\x0d\x01\xe1\x0c\xc0([\xc0-\xcf])\x5c([\x70-\x7f])", S)
-# (регистр под movbz/shl в ранних версиях другой: r9 вместо r1 -- джокер,
-#  но один и тот же в обеих инструкциях, это проверяется ниже)
-# Там же @0xC1DFC0: movb RL6,[разрешение]; jmpr cc_EQ -> снять разрешение.
+# Early versions use r9 instead of r1. Match a wildcard register for
+# movbz and shl and check that both instructions use the same one.
+# At 0xC1DFC0 in the same function, movb RL6,[enable] and jmpr cc_EQ clear enable.
 RE_PURGE_EN = re.compile(rb"\xf3\xfc(..)\x2d.\x9a", S)
-# FUN_c29d0a @0xC29E96: «если X > [EB] и Y > [EA] -- ждать выдержку»
+# FUN_c29d0a @0xC29E96 waits for a delay if X > [EB] and Y > [EA].
 RE_PURGE_EAEB = re.compile(
     X + rb"\xf3[\xf0-\xff]..\x43[\xf0-\xff](..)\xfd." +
     X + rb"\xf3[\xf0-\xff]..\x43[\xf0-\xff](..)\xfd.\x4a", S)
@@ -104,8 +99,8 @@ def derive_purge(im: Img):
     out["shape"] = (nx, ny)
     out["xaxis"] = im.f(u16(d, desc + 2))
     out["yaxis"] = im.f(u16(d, desc + 6))
-    # Разрешение ищем в той же функции, после вызова карты: первое movb из
-    # калибровки без EXTP перед ним, за которым jmpr cc_EQ.
+    # Find enable after the map call in the same function. Look for the first
+    # calibration movb without a preceding EXTP and followed by jmpr cc_EQ.
     seg = im.code()[m.end(): m.end() + 0x300]
     en = [im.f(u16(x.group(1), 0)) for x in RE_PURGE_EN.finditer(seg)
           if im.is_cal(u16(x.group(1), 0))]
@@ -117,14 +112,14 @@ def derive_purge(im: Img):
     return out
 
 
-# --- мониторы ---------------------------------------------------------------
+# --- Monitors ---
 
-# FUN_c31b9e: четыре параллельные таблицы кодов u16 по индексу монитора.
+# FUN_c31b9e reads four parallel tables of u16 codes by monitor index.
 RE_DTC_TABLES = re.compile(
     rb"\xd4\x4d(..)\x0d.\x9a\xf2\x05\x10\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d."
     rb"\x9a\xf2\x05\x20\xc0\x2d\x5c\x1d\xd4\x4d(..)\x0d.\xc0\x2d\x5c\x1d"
     rb"\xd4\x4d(..)", S)
-# FUN_c32918: movbz r12,[номер]; movb RL1,[r12+#маска]; jmpr cc_EQ мимо вызова
+# FUN_c32918 uses movbz r12,[index], movb RL1,[r12+#mask], jmpr cc_EQ past the call.
 RE_MASK = re.compile(rb"\xc2\xfc..\xf4\x2c(..)\x2d", S)
 
 
@@ -147,7 +142,7 @@ def derive_monitors(im: Img):
 
 
 def mask_addr(mon, *pcodes):
-    """Адрес байта маски монитора, у которого есть хотя бы один из кодов."""
+    """Return the monitor mask byte address for any of the supplied codes."""
     idx = set()
     for p in pcodes:
         idx |= mon["codes"].get(p, set())
@@ -156,17 +151,17 @@ def mask_addr(mon, *pcodes):
     return mon["mask"] + idx.pop()
 
 
-# --- иммобилайзер -----------------------------------------------------------
+# --- Immobilizer ---
 
-# FUN_c4c9ec и ещё 6 мест: «movb RL1,[флаг]; jmpr cc_EQ/NE ...; bset <разрешение>».
-# Бит разрешения пуска от версии к версии свой (fd6a.8, fd6a.3, fd78.2 ...):
-# bset bitoff.n = <n<<4|0xF> <bitoff>, оба байта под джокером.
+# FUN_c4c9ec and six more sites use movb RL1,[flag], jmpr cc_EQ/NE ..., bset <enable>.
+# The start enable bit varies by version (fd6a.8, fd6a.3, fd78.2 ...).
+# Both bytes of bset bitoff.n = <n<<4|0xF> <bitoff> are wildcards.
 BSET = rb"([\x0f\x1f\x2f\x3f\x4f\x5f\x6f\x7f\x8f\x9f\xaf\xbf\xcf\xdf\xef\xff].)"
 RE_IMMO_A = re.compile(rb"\xf3\xf2(..)\x2d." + X + rb"\xf3\xf4..\x49\x45\x9d." + BSET, S)
 RE_IMMO_B = re.compile(rb"\xf3\xf2(..)\x3d." + BSET, S)
-# FUN_c1ac48: movb RL1,[x]; cmpb RL1,#1; jmpr cc_NE; bmovn r8.15,<разрешение>.
-# bmovn r8.15,bitoff.n = 3A <bitoff> F8 <n<<4|0xF> -- последние байты те же,
-# что у bset того же бита, по ним и привязываемся к флагу разрешения.
+# FUN_c1ac48 uses movb RL1,[x], cmpb RL1,#1, jmpr cc_NE, bmovn r8.15,<enable>.
+# bmovn r8.15,bitoff.n = 3A <bitoff> F8 <n<<4|0xF>. Match the bit fields
+# against bset for the same bit to identify the enable flag.
 RE_IMMO_C = re.compile(rb"\xf3\xf2(..)\x49\x21\x3d\x03\x3a(.)\xf8(.)\x0d\x01\xfe\xf8", S)
 
 
@@ -181,30 +176,30 @@ def derive_immo(im: Img):
     allreads = a + [(x, bit) for x in b]
     flag_all = uniq(x for x, _ in allreads)
     c = [u16(x.group(1), 0) for x in RE_IMMO_C.finditer(im.code())
-         if x.group(2)[0] == bit[1] and x.group(3)[0] == bit[0]]  # тот же бит
+         if x.group(2)[0] == bit[1] and x.group(3)[0] == bit[0]]  # Same bit.
     return {"flag": im.f(flag_all) if isinstance(flag_all, int) else flag_all,
             "reads": len(allreads),
             "lamp": im.f(c[0]) if len(c) == 1 else None}
 
 
-# --- тормоз / сцепление -----------------------------------------------------
+# --- Brake / clutch ---
 
-# FUN_c3f164 @0xC3FCC0: movb RLn,[x]; cmpb RLn,#0; jmpr cc_ULE; jnb <тормоз>;
-# [jnb r8.k;] mov r12,#0 -- обнуление педали при нажатом тормозе. Регистр,
-# бит тормоза и проверка r8.k от версии к версии разные (в ранних её нет).
+# FUN_c3f164 @0xC3FCC0 uses movb RLn,[x], cmpb RLn,#0, jmpr cc_ULE, jnb <brake>,
+# [jnb r8.k,] mov r12,#0 to clear the pedal request under braking. Register,
+# brake bit and r8.k check vary by version. Early versions omit that check.
 RE_BRAKE = re.compile(rb"\xf3([\xf0-\xff])(..)\x49(.)\xfd.\x9a...(?:\x9a\xf8..)?\xe0\x0c\x0d\x01", S)
-# FUN_c3e868 @0xC3E874: первая инструкция после пролога -- bmovn r8.15,..;
-# затем movb RLn,[x]; cmpb RLn,#0; jmpr cc_ULE; bset/bclr PSW-копии;
-# bmov r8.k -- выбор источника сигнала сцепления. Без bmovn r8.15 впереди
-# шаблон «movb; cmpb #0; -> бит r8» в той же функции встречается ещё раз.
-# В части версий вместо bmovn перед чтением -- «bmov r6.k,..; movb [r0+#n],RL6».
+# FUN_c3e868 @0xC3E874 starts after the prologue with bmovn r8.15,..,
+# then movb RLn,[x], cmpb RLn,#0, jmpr cc_ULE, bset/bclr on the PSW copy
+# and bmov r8.k to select the clutch signal source. Without the initial bmovn
+# the same function has a second match for movb, cmpb #0, then the r8 bit.
+# Some versions precede the read with bmov r6.k,.. and movb [r0+#n],RL6.
 RE_CLUTCH_SRC = re.compile(rb"(?:\x3a.\xf8[\x0f-\xff]|\x4a.\xf6.\xe4\xc0.\x00)\xf3([\xf0-\xff])(..)\x49(.)\xfd\x02\x6f\x88\x0d\x01\x6e\x88\x4a\x88\xf8.", S)
-# там же @0xC3F094: movb RL6,[x]; jmpr cc_EQ -> bclr r12.15 (флаг сцепления = 0)
+# At 0xC3F094 movb RL6,[x], jmpr cc_EQ leads to bclr r12.15 (clutch flag = 0).
 RE_CLUTCH_EN = re.compile(rb"\xf3\xfc(..)\x2d\x04\xf0\x6c\x4a\xf6\xfc\xff\x0d\x01\xfe\xfc", S)
 
 
 def reg_ok(m):
-    """movb RLn,mem (F3 Fn) и cmpb RLn,#0 (49 n0) -- один и тот же регистр."""
+    """movb RLn,mem (F3 Fn) and cmpb RLn,#0 (49 n0) must use the same register."""
     return m.group(1)[0] & 15 == m.group(3)[0] >> 4 and m.group(3)[0] & 15 == 0
 
 
@@ -216,8 +211,9 @@ def derive_brake(im: Img):
 
 
 def derive_clutch_src(im: Img, en_pos):
-    """Чтение источника сцепления -- в той же функции, что и разрешение,
-    не далее 0x1000 байт до него (у I444GI04 0x81C)."""
+    """Find the clutch source read in the same function up to 0x1000 bytes before enable
+    (0x81C on I444GI04).
+    """
     if en_pos is None:
         return None
     v = [u16(m.group(2), 0) for m in RE_CLUTCH_SRC.finditer(im.code(), max(0, en_pos - 0x1000), en_pos)
@@ -232,18 +228,18 @@ def one(rx, im):
     return im.f(m) if isinstance(m, int) else m
 
 
-# --- дроссель ---------------------------------------------------------------
+# --- Throttle ---
 
-# FUN_c3879a @0xC389FC..0xC38A3E: ограничитель скорости заданного положения
-# дросселя. jmpr cc_N по знаку прироста, затем две одинаковые по форме ветки:
-# сохранить r14/r15, mov r12,#дескриптор; mov r13,[X]; mov r14,[обороты];
-# calls <2D i16>; mov r7,r4; восстановить. Первая ветка -- прирост >= 0.
+# FUN_c3879a @0xC389FC..0xC38A3E limits the rate of change of the throttle
+# setpoint. jmpr cc_N branches by increment sign. Each branch saves r14/r15,
+# executes mov r12,#descriptor, mov r13,[X], mov r14,[RPM],
+# calls <2D i16>, mov r7,r4 and restores them. The first branch handles >= 0.
 RE_LIMITER = re.compile(
     rb"\x6d.\x88.\x88.\xe6\xfc(..)" + X + rb"\xf2\xfd(..)" + X + rb"\xf2\xfe(..)\xda(...)"
     rb"\xf0.\x98.\x98.\x0d.\x88.\x88.\xe6\xfc(..)" + X + rb"\xf2\xfd\2" + X +
     rb"\xf2\xfe\3\xda\4", S)
-# Перед ним в той же функции: mov r12,#дескриптор; mov r13,[педаль];
-# calls <1D>; mov r9,r4 -- характеристика «педаль -> заданное положение».
+# Earlier in this function, mov r12,#descriptor, mov r13,[pedal], calls <1D>
+# and mov r9,r4 map pedal input to the throttle setpoint.
 RE_CALL1 = re.compile(rb"\xe6\xfc(..)" + X + rb"\xf2\xfd(..)\xda...\xf0[\x04-\xf4]", S)
 
 
@@ -256,7 +252,7 @@ def derive_throttle(im: Img):
     for name, g in (("rise", 1), ("fall", 5)):
         dsc = im.f(u16(m.group(g), 0))
         out[name] = (im.f(u16(im.d, dsc + 8)), im.d[dsc], im.d[dsc + 4])
-    # последний 1D-вызов не далее 0x200 байт до ограничителя
+    # Last 1D call within 0x200 bytes before the limiter.
     c1 = list(RE_CALL1.finditer(im.code(), m.start() - 0x200, m.start()))
     if c1:
         dsc = im.f(u16(c1[-1].group(1), 0))
@@ -264,7 +260,7 @@ def derive_throttle(im: Img):
     return out
 
 
-# --- сверка -------------------------------------------------------------------
+# --- Cross-check ---
 
 def main() -> int:
     folder = sys.argv[1]
@@ -279,7 +275,7 @@ def main() -> int:
                                     "без_кода": [], "адреса": set()})
         if derived is None or isinstance(derived, (list, str)):
             if claimed is not None:
-                # разметка адрес даёт, а потребителя в коде не нашли
+                # Markup gives an address but no consumer was found.
                 st["без_кода"].append((sw, claimed))
             return "—"
         st["нашли"] += 1
@@ -310,7 +306,7 @@ def main() -> int:
         ad = [e["addr"] for e in ads["edits"]] if ads else None
         raw = mk.get("raw", {}) if mk else {}
 
-        # карта: в разметке 56 байт; по коду -- данные 8x8, разметка = строки 1..7
+        # The markup covers 56 bytes, rows 1..7 of the 8x8 data array found in code.
         if "map" in pg:
             nx, ny = pg["shape"]
             der = (pg["map"] + ny, pg["map"] + nx * ny - 1)

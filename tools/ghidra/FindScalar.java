@@ -1,4 +1,5 @@
-/* Ищет инструкции со скалярным операндом из списка, печатает контекст.
+/* Find instructions with a listed scalar operand and show context.
+ *
  * -scriptArgs <before> <after> <hex>...
  * @category opencalib
  */

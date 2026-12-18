@@ -1,17 +1,14 @@
-/* Байтовые сигнатуры кода-потребителей калибровок набора dk1 — вход для
- * tools/derive_dk1.py.
+/* Extract dk1 consumer signatures for tools/derive_dk1.py.
  *
- * Почему маска такая: в других версиях ПО тот же код скомпилирован с
- * другими адресами RAM, калибровок, флагов и функций, а форма инструкций
- * и константы-литералы (#imm) те же. Поэтому у 4-байтной инструкции с
- * адресом памяти (mem, [rX+#off]) маскируются байты 2-3, у битовых — всё,
- * кроме опкода (bitoff у разных версий свой), у calls/jmpa — адрес, у jmpr
- * — смещение (блоки могут сдвигаться). Остаётся каркас: опкоды, регистры,
- * условия, литералы.
+ * RAM, calibration, flag and function addresses vary by version. Instruction forms
+ * and #imm literals remain stable. Mask bytes 2–3 of four-byte memory instructions
+ * (mem, [rX+#off]), all but the opcode in bit operations (variable bitoff),
+ * calls/jmpa addresses and jmpr offsets. Retain opcodes, registers, conditions and
+ * literals.
  *
- * Аргументы: name:start_hex:n_instr:target_hex ... ; target — инструкция,
- * из байтов 2-3 которой берётся 16-битный адрес калибровки.
- * Печатает строки SIG name off pattern (pattern — hex, '..' = любой байт).
+ * Pass name:start_hex:n_instr:target_hex ... where bytes 2–3 of the target
+ * instruction give the 16-bit calibration address. Output SIG name off pattern in hex
+ * with '..' matching any byte.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

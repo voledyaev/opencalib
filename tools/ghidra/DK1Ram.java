@@ -1,9 +1,11 @@
-/* Кто читает и пишет заданные переменные RAM (16-битные смещения под
- * extp 0x380 или прямые адреса 0xC000+). Текстовый поиск по операндам, а не
- * по ссылкам Ghidra: ссылки теряются на [rX+#off], а нам важен полный список
- * писателей — от него зависит, чей сигнал лежит в переменной.
- * Помечает W, если адрес — первый (целевой) операнд mov/movb/add/sub/... .
- * Аргументы: 16-битные адреса.
+/* Find readers and writers of RAM variables (16-bit offsets under extp 0x380 or
+ * direct addresses 0xC000+).
+ *
+ * Search operand text because Ghidra drops references to [rX+#off]. Identifying a
+ * signal needs the complete set of writers. W marks a first (destination) operand of
+ * mov/movb/add/sub/etc.
+ *
+ * Pass 16-bit addresses.
  * @category opencalib
  */
 import ghidra.app.script.GhidraScript;

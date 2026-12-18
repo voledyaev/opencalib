@@ -1,9 +1,10 @@
-/* Линейный листинг диапазона с принудительным дизассемблированием.
- * Зачем: часть кода (ветви switch, функции, вызываемые только из
- * недоразобранного кода) анализом не покрыта; здесь каждое место без
- * инструкции дизассемблируется по месту, без следования потоку, чтобы
- * увидеть ровно этот участок. Запускать с -readOnly: проект не меняется.
- * Аргументы: <start_hex> <число_инструкций> [<start_hex> <n> ...]
+/* Force linear disassembly over a given range.
+ *
+ * Analysis misses switch branches and functions called only from uncovered code.
+ * Decode gaps in place without following control flow. Run with -readOnly to preserve
+ * the project.
+ *
+ * Pass <start_hex> <instruction_count> [<start_hex> <n> ...].
  * @category opencalib
  */
 import ghidra.app.cmd.disassemble.DisassembleCommand;

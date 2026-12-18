@@ -1,20 +1,14 @@
-/* Разрешение ссылок код -> калибровки через известную раскладку DPP.
+/* Resolve code references to calibrations through the known DPP layout.
  *
- * Ghidra оставляет обращения к данным как 16-битные адреса в сегменте 0x00,
- * потому что DPP статически не вычисляются. Но инициализация DPP найдена
- * (константы в коде на 0xC02280-0xC023A0):
+ * Ghidra leaves unresolved 16-bit addresses in segment 0x00. Initialization at
+ * 0xC02280-0xC023A0 sets these constants.
+ *   DPP0 = 0x321 -> phys 0xC84000 => 0x0000-0x3FFF -> file 0x84000+off
+ *   DPP1 = 0x320 -> phys 0xC80000 => 0x4000-0x7FFF -> file 0x80000+off
+ *   DPP2 = 0x322 -> phys 0xC88000 => 0x8000-0xBFFF -> file 0x88000+off
+ *   DPP3 = 3 -> RAM/SFR => 0xC000-0xFFFF outside calibrations
  *
- *   DPP0 = 0x321 -> phys 0xC84000  => 16-bit 0x0000-0x3FFF -> file 0x84000+off
- *   DPP1 = 0x320 -> phys 0xC80000  => 16-bit 0x4000-0x7FFF -> file 0x80000+off
- *   DPP2 = 0x322 -> phys 0xC88000  => 16-bit 0x8000-0xBFFF -> file 0x88000+off
- *   DPP3 = 3     -> RAM/SFR        => 16-bit 0xC000-0xFFFF -- не калибровки
- *
- * Скрипт remap'ит все такие ссылки и выгружает,
- * какой код к какому месту калибровок обращается.
- *
- * Аргументы (-scriptArgs): [lo_file_off_hex] [hi_file_off_hex]
- *   если заданы -- печатает подробно только обращения в этот диапазон.
- *
+ * Remap references and export the code accessing each calibration. Restrict detailed
+ * output with -scriptArgs [lo_file_off_hex] [hi_file_off_hex].
  * @category opencalib
  */
 
@@ -57,7 +51,7 @@ public class E2CalibXrefs extends GhidraScript {
                 Address ta = r.getToAddress();
                 if (ta == null) continue;
                 long t = ta.getOffset();
-                if (t >= 0x10000L) continue;          // не 16-битный операнд данных
+                if (t >= 0x10000L) continue;          // Skip operands outside 16-bit data addresses.
                 long f = remap(t);
                 if (f < 0) continue;                   // RAM
 
@@ -97,7 +91,7 @@ public class E2CalibXrefs extends GhidraScript {
             }
             if (shown == 0) println("  (обращений не найдено)");
         } else {
-            // топ функций по числу разных калибровочных адресов
+            // Rank functions by distinct calibration addresses.
             println("");
             println("--- топ функций по числу разных калибровочных адресов ---");
             List<String> names = new ArrayList<>(byFunc.keySet());

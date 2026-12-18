@@ -1,4 +1,4 @@
-"""Сравнение узлов карты из каталога, образа в памяти и черновика."""
+"""Compare catalog, in-memory and draft map nodes."""
 
 import tkinter as tk
 from tkinter import ttk
@@ -15,7 +15,7 @@ class Series(NamedTuple):
 
 
 def _ticks(low, high, count):
-    """Целочисленные деления, включая оба края, без повторов на малом диапазоне."""
+    """Return integer ticks including both ends without duplicates on short ranges."""
     if isinstance(low, float) or isinstance(high, float):
         if low == high:
             return [low]
@@ -27,7 +27,7 @@ def _ticks(low, high, count):
 
 
 class CurveWindow(tk.Toplevel):
-    """Кривые текущей карты редактора или двух снимков из сравнения."""
+    """Plot the active map or the two snapshots in a comparison."""
 
     def __init__(self, parent, ed=None, peer_values=None, *, comparison=None):
         super().__init__(parent)
@@ -84,7 +84,7 @@ class CurveWindow(tk.Toplevel):
         super().destroy()
 
     def schedule(self):
-        # Сдвиг всей карты вызывает трассировку для каждой ячейки.
+        # Shifting an entire map triggers a trace for each cell.
         if self.job is None:
             self.job = self.after_idle(self._draw)
 
@@ -276,7 +276,7 @@ class CurveWindow(tk.Toplevel):
             self.points.append(points)
             if not self.by_index and len(points) > 1:
                 cv.create_line(points, fill=s.color, width=2, dash=s.dash)
-            # Совпавшие узлы видны как вложенные окружности.
+            # Concentric circles keep overlapping nodes visible.
             r = len(xs) - row + 1
             for x, y in points:
                 cv.create_oval(x - r, y - r, x + r, y + r, outline=s.color, width=2)

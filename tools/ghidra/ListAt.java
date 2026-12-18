@@ -1,8 +1,7 @@
-/* Принудительно дизассемблирует с адреса и печатает листинг: адрес, байты,
- * инструкция, функция, вызывающие функции. Для кода, до которого анализ не
- * дошёл (см. docs/REVERSE.md, «Анализ Ghidra покрывает не весь код»).
+/* Force disassembly starting at an address. Print addresses, bytes, instructions,
+ * functions and callers for code missed by analysis (see docs/REVERSE.md).
  *
- * Аргументы через -scriptArgs: <адрес_hex> <число_инструкций> [<адрес> <число> ...]
+ * -scriptArgs <hex_address> <instruction_count> [<address> <count> ...]
  * @category opencalib
  */
 

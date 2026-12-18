@@ -1,15 +1,12 @@
-"""База разметки: какие адреса что означают в конкретном ЭБУ.
+"""Definitions of addresses and their roles in each ECU.
 
-Данные получены реверс-инжинирингом и приведены к единому виду
-инструментом tools/build_db.py. У каждого ЭБУ есть статус доверия:
+tools/build_db.py normalizes reverse-engineered data. For each ECU,
+checked=True requires a byte-for-byte match against a factory image and
+a matching checksum. When checked=False, partial and the trust levels
+of individual fields describe the available evidence.
 
-    checked = True   разметка сверена с заводским образом побайтово
-                     и контрольная сумма сошлась
-    checked = False  полной сверки нет; partial и доверие отдельных полей
-                     показывают имеющееся частичное покрытие
-
-Различие существенное: без него вся разметка выглядит одинаково
-достоверной, и отличить проверенное от взятого на веру невозможно.
+Keep those distinctions visible so users can tell which definitions
+have been verified.
 """
 
 from __future__ import annotations
@@ -19,14 +16,14 @@ import os
 import re
 from typing import Dict, List, Optional
 
-# Типовой формат ПО (I444GI04), но не все имена исторической базы ему следуют.
+# Some legacy software IDs depart from the usual I444GI04 pattern.
 RE_SW_ID = re.compile(rb"[A-Z][0-9]{3}[A-Z]{2}[0-9]{2}")
 
 _DB_CACHE: Optional[dict] = None
 
 
 def db_path() -> str:
-    """Путь к базе: рядом с пакетом, иначе в data/ репозитория."""
+    """Locate the bundled database, falling back to the repository data directory."""
     here = os.path.dirname(os.path.abspath(__file__))
     for p in (
         os.path.join(here, "data", "markup.json"),
@@ -54,17 +51,15 @@ def meta() -> dict:
 
 
 def get(sw_id: str) -> Optional[dict]:
-    """Разметка по идентификатору ПО (I444GI04)."""
+    """Look up definitions by software ID, for example I444GI04."""
     return load().get(sw_id.upper())
 
 
 def identify(data: bytes) -> List[str]:
-    """
-    Ищет в образе идентификаторы ПО, для которых есть разметка.
+    """Find software IDs in the image for which definitions exist.
 
-    Сканируем весь образ, а не фиксированный адрес: у разных семейств блок
-    идентификации лежит по-разному, а промахнуться адресом здесь означает
-    предложить пользователю разметку от чужого ЭБУ.
+    Scan the whole image because identification blocks move across ECU
+    families. A fixed offset could select definitions for a different ECU.
     """
     known = [k for k in load() if not k.startswith("_") and k.isascii()]
     if not known:
@@ -82,7 +77,7 @@ def identify(data: bytes) -> List[str]:
 
 
 def trust_description(entry: dict) -> str:
-    """Общий статус не заменяет доверие к отдельному набору или параметру."""
+    """Check the trust level of each edit set or parameter separately."""
     t = entry.get("trust", {})
     if t.get("checked"):
         return f"сверено с {t.get('against')} ({t.get('markup')}, КС {t.get('checksum')})"
@@ -118,6 +113,6 @@ def params(sw_id: str) -> Dict[str, dict]:
     return (e or {}).get("params", {})
 
 
-# Параметры КС в разметке больше не используются: их выводит из кода образа
-# opencalib.checksum.find_params (docs/CHECKSUM.md). Поле checksum в базе
-# осталось как справочное, но расчёт на него не опирается.
+# opencalib.checksum.find_params derives checksum parameters from the
+# firmware code (docs/CHECKSUM.md). The database checksum field is
+# retained for reference only.

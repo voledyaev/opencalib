@@ -1,54 +1,43 @@
-"""Адреса отсечки, вентилятора и набора «пропуски» -- из кода каждого образа.
+"""Derive fuel cutoff, fan and misfire set addresses from each factory image.
 
-Для каждого заводского образа адреса калибровок выводятся из его
-собственного машинного кода, без разметки, и затем сверяются с разметкой
-(data/markup.json), если ЭБУ в ней есть.
+Analyze each image independently of markup, then compare with data/markup.json where an
+ECU entry exists. Patterns were analyzed on I444GI04 (docs/re/misfire_params.md).
 
-Схемы кода разобраны на I444GI04 (docs/re/misfire_params.md):
+Fuel cutoff (Ind_FuelOff). All four injector interrupts test a common bit (fd6e.5 on
+I444GI04) before opening.
+    jb BIT, extp 0x380, mov r12,[..], cmp r12,#20
+    8A bb rr q0 D7 40 80 03 F2 FC .. .. 46 FC 14 00
 
-  Отсечка (Ind_FuelOff). Четыре обработчика прерываний форсунок перед
-  открытием проверяют один и тот же бит «отсечка» (у I444GI04 fd6e.5):
-      jb БИТ ; extp 0x380 ; mov r12,[..] ; cmp r12,#20
-      8A bb rr q0 D7 40 80 03 F2 FC .. .. 46 FC 14 00
-  Бит, общий для всех четырёх, пишет функция ограничителя (FUN_c3976a):
-      bmov БИТ, ff10.6        4A 88 bb q6
-  Порог ЖЁСТКОЙ отсечки -- калибровка последнего сравнения с оборотами
-  перед этим bmov: прямо в операнде (I444GI04: cmp r9,0x44ca) или
-  загруженная в регистр, который потом сравнивается с оборотами (I474DD05:
-  r14 = 0x82370 | 0x804CA по условию; обе печатаются, основная -- последняя).
-  Уставка МЯГКОГО ограничителя -- калибровка-обороты той же функции,
-  идущая в min() (cmp rX,[кал] ... mov rY,[кал]) или в выбор из двух.
-  Почему по роли, а не по адресу: разметка для всех 52 ЭБУ М74 даёт
-  один и тот же адрес 0x804CA, и проверить это можно только по коду.
+The limiter (FUN_c3976a) writes the shared bit using bmov BIT, ff10.6 (4A 88 bb q6).
+Hard cutoff uses the calibration in the final RPM comparison before bmov, either
+directly (I444GI04 cmp r9,0x44ca) or preloaded (I474DD05 conditionally loads r14 from
+0x82370 or 0x804CA, print both with the main one last). The soft limiter uses an RPM
+calibration in min() (cmp rX,[cal] ... mov rY,[cal]) or selects between two. Check the
+roles directly because all 52 M74 markup entries specify 0x804CA.
 
-  Вентилятор (Ind_Vent). FUN_c1d2d8: из двух порогов вычитается поправка
-  с насыщением в 0, затем гистерезис по температуре ОЖ:
-      cmpb RL1,[ОТКЛ] ; jmpr ule ; movb RLa,#0 ; jmpr ; movb RLa,[ОТКЛ] ; subb RLa,RL1
-      cmpb RL1,[ВКЛ]  ; jmpr ule ; movb RL1,#0 ; jmpr ; movb RLb,[ВКЛ]  ; subb RLb,RL1
-      ...
-      cmpb Rвкл,[T]  ; jmpr ugt|ule  -- включение при T >= ВКЛ
-      cmpb Rоткл,[T] ; jmpr c|nc     -- отключение при T <= ОТКЛ
-  Роль порога (вкл/откл) берётся из того, каким условием сравнивается с
-  температурой регистр, в который попал порог; адреса не угадываются по
-  порядку.
+Fan (Ind_Vent). FUN_c1d2d8 subtracts a correction from both thresholds with saturation
+at zero, then applies coolant temperature hysteresis.
+    cmpb RL1,[OFF], jmpr ule, movb RLa,#0, jmpr, movb RLa,[OFF], subb RLa,RL1
+    cmpb RL1,[ON],  jmpr ule, movb RL1,#0, jmpr, movb RLb,[ON],  subb RLb,RL1
 
-  Пропуски. Окно оборотов детектора (FUN_c16792 / FUN_c3b8c6, бит fd46.2
-  «детектор приостановлен»):
-      extp ; mov rX,[обороты] ; cmp rX,[ВЕРХ] ; jmpr nc ; ... bmov
-      extp ; mov rY,[обороты] ; cmp rY,[НИЗ]  ; jmpr ule
-  Окна поправок в самом детекторе (FUN_c26c76 / продолжение 0xC26DEC):
-      cmp r9,[A] ; jmpr ule ; extp ; mov r9,[обороты] ; cmp r9,[ВЕРХ] ; jmpr nc
-      cmp r12,[НИЗ] ; jmpr ule ; cmp r12,[B] ; jmpr nc|c
-  При «jmpr c» (поздние версии) за ним второе окно [B2, B3] -- в наборе
-  разметки его нет, печатается как B2.
-  Байт разрешения поправок: movb RLx,[C] ; jnb rx.1 / jnb rx.0 рядом.
-  Маска мониторов -- из диспетчера (как в verify_checksum.py), номера
-  мониторов P0300..P0304 -- по таблицам кодов, адрес которых берётся из
-  функции трансляции (mov r4,[r13+#T1] ; ... ; mov r4,[r13+#T2], шаг
-  T2-T1 = 2 x число мониторов).
+Identify threshold roles independently of address order. The register comparison cmpb
+Ron,[T] with jmpr ugt/ule switches on at T >= ON. The comparison cmpb Roff,[T] with
+jmpr c/nc switches off at T <= OFF.
 
-Если шаблон в образе не найден -- это печатается, а не угадывается.
+Misfires. Detector RPM window in FUN_c16792 / FUN_c3b8c6, bit fd46.2 suspends
+detection.
+    extp, mov rX,[RPM], cmp rX,[HIGH], jmpr nc, ... bmov
+    extp, mov rY,[RPM], cmp rY,[LOW], jmpr ule
 
+Correction windows in FUN_c26c76 / continuation 0xC26DEC.
+    cmp r9,[A], jmpr ule, extp, mov r9,[RPM], cmp r9,[HIGH], jmpr nc
+    cmp r12,[LOW], jmpr ule, cmp r12,[B], jmpr nc/c
+
+Later jmpr c versions add window [B2, B3], absent from markup and reported as B2.
+Nearby movb RLx,[C], jnb rx.1 / jnb rx.0 identify the correction enable byte. Derive
+the mask from the dispatcher as in verify_checksum.py. Locate P0300..P0304 via the
+translator code tables (mov r4,[r13+#T1] ... mov r4,[r13+#T2], spacing T2-T1 = 2 x
+monitor count). Report missing patterns explicitly.
     uv run python -I tools/derive_misfire_params.py images/stock_public
 """
 
@@ -69,13 +58,13 @@ CODE_END = 0x80000
 
 RE_ISR_CUT = re.compile(rb"\x8a(.).([\x00-\xf0])\xd7\x40\x80\x03\xf2\xfc..\x46\xfc\x14\x00", re.S)
 RE_CAL_OP = re.compile(rb"([\x42\xf2])([\xf0-\xff])(..)", re.S)
-# Между половинами у части версий (I455A*, I465AH06, I475M*) вставлен
-# пересчёт поправки для порога ВКЛ -- допускаем до 16 байт.
+# Some versions (I455A*, I465AH06, I475M*) recompute the ON correction
+# between the two halves. Allow up to 16 bytes.
 RE_FAN = re.compile(
     rb"\x43[\xf0-\xff](..)\xfd\x02\xe1.\x0d[\x03\x04]\xf3(.)\1\x21.(\xf1.)?.{0,16}?"
     rb"\x43[\xf0-\xff](..)\xfd\x02\xe1.\x0d[\x03\x04]\xf3(.)\4\x21.(\xf1.)?",
     re.S)
-# cmpb Rb,[T] под extp и следующий за ним условный jmpr (cc в старшей тетраде).
+# cmpb Rb,[T] under extp followed by conditional jmpr (cc in high nibble).
 RE_CMPB_T = re.compile(rb"\xd7\x40\x80\x03\x43([\xf0-\xff])(..)([\x0d-\xfd])", re.S)
 RE_MFWIN = re.compile(
     rb"\xd7\x40\x80\x03\xf2(.)(..)\x42\1(..)\x9d\x02\x6f\x88\x0d\x01\x6e\x88\x4a\x88..\xd7\x40\x80\x03\xf2(.)\2\x42\4(..)\xfd\x02\x6f\x88",
@@ -94,22 +83,24 @@ class Img:
         self.dpp = dpp_layout(self.d)
 
     def cal(self, a16: int):
-        """16-битный адрес операнда -> файл, если он в калибровках (стр. 0x320-0x323)."""
+        """Translate a 16-bit operand on calibration pages 0x320-0x323 to a file offset."""
         page = [p for p in self.dpp.get(a16 >> 14, []) if 0x320 <= p <= 0x323]
         if len(page) != 1:
             return None
         return ((page[0] - 0x300) << 14) | (a16 & 0x3FFF)
 
 
-# ---------------------------------------------------------------- отсечка
+# --- Fuel cutoff ---
 
 EXTP_RAM = b"\xd7\x40\x80\x03"
 
 
 def cal_ops(im: Img, lo: int, hi: int):
-    """Операнды-калибровки 16 бит в mov/cmp Rw,mem (F2/42) на [lo, hi): (смещение, опкод, рег, файл).
+    """Find 16-bit calibration operands in mov/cmp Rw,mem (F2/42) over [lo, hi). Return
+    offset, opcode, register and file offset.
 
-    Операнд под extp 0x380 -- RAM (обороты, переменные), не калибровка."""
+    extp 0x380 selects RAM for RPM and variables.
+    """
     out = []
     for o in RE_CAL_OP.finditer(im.c, lo, hi):
         if im.c[o.start() - 4:o.start()] == EXTP_RAM:
@@ -121,10 +112,10 @@ def cal_ops(im: Img, lo: int, hi: int):
 
 
 def plausible_rpm(im: Img, f: int) -> bool:
-    # Отсекаем калибровки, которые идут в те же min()/сравнения, но оборотами
-    # отсечки не являются (у I444GI04 0x80930 = 2500 -- предел аварийного
-    # режима, 0x80AE2 = 300 -- гистерезис). Порог по значению стока -- не
-    # доказательство, а фильтр; что поле -- обороты, доказано на I444GI04.
+    # Exclude calibrations that enter the same min()/comparisons but serve
+    # other roles (on I444GI04, 0x80930 = 2500 is the emergency limit and
+    # 0x80AE2 = 300 is hysteresis). Stock values only filter candidates.
+    # The field's RPM role is established on I444GI04.
     return 3000 <= u16(im.d[f:f + 2]) <= 9000
 
 
@@ -133,19 +124,19 @@ def derive_fuel_off(im: Img):
     for m in RE_ISR_CUT.finditer(im.c):
         key = (m.group(1)[0], m.group(2)[0] >> 4)
         sites.setdefault(key, []).append(m.start())
-    # Бит отсечки -- тот, что проверяется во всех обработчиках форсунок
-    # (по одному на цилиндр). Общий для них и бит «двигатель не вращается»,
-    # поэтому бит отбирается по писателю: bmov БИТ,ff10.6 после сравнения
-    # оборотов с порогом.
+    # All injector handlers (one per cylinder) test the cutoff bit.
+    # They also share the engine stopped bit, so identify cutoff by its
+    # writer, bmov BIT,ff10.6 following the comparison
+    # between RPM and the threshold.
     cands = [k for k, v in sites.items() if len(v) >= 4]
     out = []
     for bo, bit in cands:
         for w in re.finditer(re.escape(bytes([0x4A, 0x88, bo, 0x60 | bit])), im.c):
             ws = w.start()
-            # Последнее сравнение перед записью бита:
-            #  а) cmp Rx,[порог] -- порог прямо в операнде (I444GI04: cmp r9,0x44ca);
-            #  б) cmp Rx,[обороты] под extp -- порог заранее загружен в Rx,
-            #     иногда одним из двух по условию (I474DD05: r14 = 0x82370 | 0x804CA).
+            # Last comparison before writing the bit.
+            # a) cmp Rx,[threshold] uses a direct operand (I444GI04 cmp r9,0x44ca).
+            # b) cmp Rx,[RPM] under extp uses a threshold preloaded into Rx,
+            # sometimes selected conditionally (I474DD05 r14 = 0x82370 or 0x804CA).
             last = None
             for o in re.finditer(rb"(\xd7\x40\x80\x03)?\x42([\xf0-\xff])(..)", im.c[ws - 0x30:ws], re.S):
                 last = o
@@ -160,9 +151,9 @@ def derive_fuel_off(im: Img):
             hard = [f for f in hard if plausible_rpm(im, f)]
             if not hard:
                 continue
-            # Уставка мягкого ограничителя: обороты-калибровки той же
-            # функции, участвующие в min() (cmp Rx,[кал] ... mov Ry,[кал]) или
-            # в выборе «mov Rx,[кал1] / mov Rx,[кал2]», кроме порогов отсечки.
+            # Find the soft limiter setpoint among RPM calibrations used in min()
+            # (cmp Rx,[cal] ... mov Ry,[cal]) or mov Rx,[cal1] / mov Rx,[cal2]
+            # selection in this function, excluding cutoff thresholds.
             ops = cal_ops(im, max(0, ws - 0x200), ws)
             soft = []
             for i, (at, op, r, f) in enumerate(ops):
@@ -173,8 +164,8 @@ def derive_fuel_off(im: Img):
                     soft.append(f)
                 elif op == 0xF2 and any(x[1] == 0xF2 and x[2] == r and x[3] not in hard for x in nxt + ops[max(0, i - 2):i]):
                     soft.append(f)
-            # Свидетельство, что мягкий ограничитель -- регулятор: есть
-            # «mov Rx,[уставка] ; sub Rx,[обороты]» (FUN_c4356a у I444GI04).
+            # The subtraction mov Rx,[setpoint], sub Rx,[RPM] in FUN_c4356a on
+            # I444GI04 indicates feedback control in the soft limiter.
             rpm = last.group(3) if last.group(1) else None
             if rpm is None:
                 mm = re.search(EXTP_RAM + rb"\xf2([\xf0-\xff])(..)$", im.c[ws - 0x30:last.start() + ws - 0x30])
@@ -188,7 +179,7 @@ def derive_fuel_off(im: Img):
     return out
 
 
-# ------------------------------------------------------------- вентилятор
+# --- Cooling fan ---
 
 def derive_fan(im: Img):
     out = []
@@ -196,19 +187,19 @@ def derive_fan(im: Img):
         off, on = im.cal(u16(m.group(1))), im.cal(u16(m.group(4)))
 
         def moved(reg, mv):
-            # movb Rdst,Rsrc (F1 ds) сразу после вычитания: порог уезжает в Rdst.
+            # movb Rdst,Rsrc (F1 ds) immediately after subtraction moves the threshold to Rdst.
             if mv and 0xF0 | (mv[1] & 0x0F) == reg:
                 return 0xF0 | (mv[1] >> 4)
             return reg
         r_off = moved(m.group(2)[0], m.group(3))
         r_on = moved(m.group(5)[0], m.group(6))
-        # Роли порогов -- по тому, как регистр с порогом сравнивается с
-        # температурой ОЖ: ВКЛ -- «cmpb Rвкл,[T] ; jmpr ugt/ule» (включение при
-        # T >= ВКЛ), ОТКЛ -- «cmpb Rоткл,[T] ; jmpr c/nc» (отключение при
-        # T <= ОТКЛ). Так у I444GI04 (0xC1D776) и у I474DD05 (другая форма).
+        # Identify each threshold by its comparison with coolant temperature.
+        # ON uses cmpb Ron,[T], jmpr ugt/ule (switch on when T >= ON).
+        # OFF uses cmpb Roff,[T], jmpr c/nc (switch off when T <= OFF).
+        # Observed on I444GI04 (0xC1D776) and I474DD05 (different form).
         cmps = [(c.group(1)[0], c.group(2), c.group(3)[0] & 0x0F, c.group(3)[0] >> 4)
                 for c in RE_CMPB_T.finditer(im.c, m.end(), m.end() + 0x200)]
-        cmps = [x for x in cmps if x[2] == 0x0D]  # только jmpr
+        cmps = [x for x in cmps if x[2] == 0x0D]  # jmpr only
         roles = None
         for t in {x[1] for x in cmps}:
             on_cc = {x[3] for x in cmps if x[1] == t and x[0] == r_on}
@@ -225,7 +216,7 @@ def derive_fan(im: Img):
     return out
 
 
-# ---------------------------------------------------------------- пропуски
+# --- Misfires ---
 
 def derive_misfire(im: Img):
     res = {"win": [], "a": [], "b": [], "b2": [], "c": [], "mask": None, "idx": []}
@@ -237,15 +228,15 @@ def derive_misfire(im: Img):
     los = {w[2] for w in res["win"]}
     for rv in rpm_vars:
         r = re.escape(struct.pack("<H", rv))
-        # Окно «A < обороты < ВЕРХ»: поправка с адаптацией.
+        # Adaptive correction window A < RPM < HIGH.
         for m in re.finditer(rb"\xf2(.)" + r + rb"\x42\1(..)\xfd.\xd7\x40\x80\x03\xf2(.)" + r
                              + rb"\x42\3(..)\x9d", im.c, re.S):
             if im.cal(u16(m.group(4))) in his:
                 res["a"].append((0xC00000 + m.start(), im.cal(u16(m.group(2)))))
-        # Окно «НИЗ < обороты < B»: вторая поправка.
-        # Поздние версии: «jmpr c» вместо «jmpr nc» и за ним второе окно
-        # [B2, B3] (у I444GL06 0x81300/0x81302, у I464GH04 0x81312/0x81314),
-        # которого в наборе разметки нет.
+        # Second correction window LOW < RPM < B.
+        # Later versions use jmpr c instead of jmpr nc, followed by a second window
+        # [B2, B3] (I444GL06 0x81300/0x81302, I464GH04 0x81312/0x81314)
+        # absent from the markup set.
         for m in re.finditer(rb"\xf2(.)" + r + rb"\x42\1(..)\xfd.\x42\1(..)([\x8d\x9d])", im.c, re.S):
             if im.cal(u16(m.group(2))) in los:
                 res["b"].append((0xC00000 + m.start(), im.cal(u16(m.group(3)))))
@@ -254,8 +245,8 @@ def derive_misfire(im: Img):
                                  im.c[m.end():m.end() + 0x20], re.S)
                     if x:
                         res["b2"].append((im.cal(u16(x.group(2))), im.cal(u16(x.group(3)))))
-    # Байт разрешения поправок: тестируются биты 1 и 0 одного байта
-    # (movb RLx,[C] ; jnb rx.1 / jnb rx.0), рядом с окном B.
+    # The correction enable tests use bits 1 and 0 of the same byte
+    # (movb RLx,[C], jnb rx.1 / jnb rx.0) near window B.
     for at, _ in res["b"]:
         o = at - 0xC00000
         win = im.c[max(0, o - 0x400):o]
@@ -269,7 +260,7 @@ def derive_misfire(im: Img):
         for a16, bs in bits.items():
             if {0, 1} <= bs:
                 res["c"].append(im.cal(a16))
-    # Маска мониторов и номера мониторов P0300..P0304.
+    # Mask and monitor indices for P0300..P0304.
     for md in re.finditer(rb"\xc2\xfc..\xf4\x2c(..)\x2d", im.c, re.S):
         mask = im.cal(u16(md.group(1)))
         if mask and 0x80000 <= mask < 0x8C000:
@@ -277,8 +268,8 @@ def derive_misfire(im: Img):
             break
     for m in re.finditer(rb"\xd4([\x40-\x4f])(..).{2,24}?\xd4\1(..)", im.c, re.S):
         t1, t2 = u16(m.group(2)), u16(m.group(3))
-        # Шаг между параллельными таблицами = 2 * число мониторов (у I444GI04
-        # 82 -> 0xA4); у ранних версий мониторов меньше.
+        # Parallel table spacing = 2 * monitor count (82 -> 0xA4 on I444GI04).
+        # Early versions have fewer monitors.
         stride = t2 - t1
         if not 0x60 <= stride <= 0xC0:
             continue
@@ -296,7 +287,7 @@ def derive_misfire(im: Img):
     return res
 
 
-# ------------------------------------------------------------------- сверка
+# --- Cross-check ---
 
 def markup_for(sw: str, mk: dict):
     e = mk.get(sw)
@@ -321,7 +312,7 @@ def main() -> int:
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "images", "stock_public")
     mk = json.load(open(os.path.join(ROOT, "data", "markup.json"), encoding="utf-8"))
     files = sorted(glob.glob(os.path.join(folder, "*.bin")))
-    tally = {k: [0, 0, 0, 0] for k in ("fuel", "vent", "misfire")}  # выведено, в разметке, совпало, расходится
+    tally = {k: [0, 0, 0, 0] for k in ("fuel", "vent", "misfire")}  # Derived, listed, matched, different.
     for f in files:
         sw = os.path.basename(f)[:-4]
         im = Img(f)
@@ -387,7 +378,7 @@ def main() -> int:
             tally["misfire"][1] += 1
             want_w = {x for x in mu["misfire"] if x < 0x89000}
             want_m = {x for x in mu["misfire"] if x >= 0x89000}
-            # u16-поля в разметке даны парами байт; сверяем по началам полей.
+            # Compare starting offsets because markup stores u16 fields as byte pairs.
             want_fields, used = set(), set()
             for x in sorted(want_w):
                 if x in used:

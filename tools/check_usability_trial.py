@@ -1,4 +1,4 @@
-"""Проверяет файлы участника по заданиям 1–5 из docs/USABILITY.md."""
+"""Check participant files for tasks 1–5 in docs/USABILITY.md."""
 import argparse
 import sys
 from pathlib import Path

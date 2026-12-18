@@ -1,4 +1,4 @@
-"""Каталог карт: data/maps/I444GI04.json обязан описывать заводской образ."""
+"""The data/maps/I444GI04.json catalog must describe the factory image."""
 
 from __future__ import annotations
 
@@ -20,10 +20,8 @@ def _read(d, addr, dtype, n):
 
 @pytest.mark.skipif(not os.path.exists(STOCK), reason="нет заводского образа")
 def test_catalog_matches_stock():
-    """
-    Каталог хранит стоковые значения осей и данных. Если они разошлись с
-    образом, каталог собран не с того файла или испорчен -- тогда любые
-    адреса из него под подозрением.
+    """The catalog stores stock axes and values. Any discrepancy means corruption or a
+    build from the wrong image and casts doubt on all its addresses.
     """
     cat = json.load(open(CATALOG, encoding="utf-8"))
     d = open(STOCK, "rb").read()
@@ -41,13 +39,13 @@ def test_catalog_matches_stock():
 def test_catalog_counts():
     cat = json.load(open(CATALOG, encoding="utf-8"))
     assert (cat["_meta"]["count_2d"], cat["_meta"]["count_1d"]) == (25, 184)
-    # Назначение без уровня доверия хуже, чем никакого.
+    # An assigned purpose requires an explicit confidence level.
     for m in cat["maps"]:
         if m["name"]:
             assert m["purpose_trust"] != "unknown"
 
 
-# --- правка карт через движок ---
+# --- Map edits through the engine ---
 
 from opencalib import cli, core, maps  # noqa: E402
 
@@ -78,9 +76,7 @@ def test_temperature_input_needs_all_callers_and_adc_conversion(capsys):
 
 @needs_stock
 def test_descriptors_match_known_images():
-    """
-    Дескриптор каждой карты перечитывается из образа и сверяется с каталогом.
-    """
+    """Read each map descriptor from the image and check it against the catalog."""
     fw = core.Firmware.load(STOCK)
     closed = sorted(m.id for m in fw.map_catalog().maps if not m.read_only and fw.map_problems(m))
     assert closed == []
@@ -102,7 +98,7 @@ def test_set_map_writes_and_save_fixes_checksum(tmp_path):
 
 @needs_stock
 def test_set_map_is_atomic():
-    """Ось, не прошедшая проверку, не оставляет данные записанными."""
+    """A failed axis check must roll back data edits."""
     fw = core.Firmware.load(STOCK)
     before = bytes(fw.data)
     m = fw.find_map("0x87226")

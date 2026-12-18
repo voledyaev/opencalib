@@ -1,14 +1,13 @@
-/* Точки входа для образов М73 / М74К (ST10F27x, флеш с физического 0x000000).
+/* Find M73 / M74K entry points (ST10F27x, flash at physical 0x000000).
  *
- * У этих семейств, в отличие от М74 (XC2765X, база 0xC00000), флеш лежит с
- * нуля: векторы -- JMPS в сегмент 0 (сброс 0x000202), остальные ведут во
- * вторую таблицу 0x004000 приложения, а та -- JMPS в сегменты 1..7.
- * Окно 0x008000-0x017FFF флешем не является (IRAM/XRAM/SFR сегмента 0) и
- * в образе заполнено FF или 00.
+ * M74 (XC2765X) has base 0xC00000. Here flash starts at zero. JMPS vectors target
+ * segment 0 (reset 0x000202), with the others leading to the application vector table
+ * at 0x004000 and then segments 1..7. Segment 0 IRAM/XRAM/SFR occupies
+ * 0x008000-0x017FFF, represented by FF or 00 in the file.
  *
- * Аргументы через -scriptArgs: адреса таблиц векторов (hex), по умолчанию
- * 0x0 и 0x4000. У Автэл-вариантов «бошевской» линии вторая таблица своя
- * (вектор сброса JMPS 0x00,0x5002) -- её адрес передаётся явно.
+ * Pass hex vector table addresses via -scriptArgs, default 0x0 and 0x4000. For Avtel
+ * variants of Bosch M73, supply their second table explicitly (reset vector JMPS
+ * 0x00,0x5002).
  * @category opencalib
  */
 

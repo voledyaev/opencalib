@@ -1,23 +1,18 @@
-/* Исполняет процедуру КС ПЗУ самой прошивки в эмуляторе Ghidra и печатает
- * результат рядом с полем КС.
+/* Run the firmware ROM checksum routine in Ghidra and print the result beside the
+ * stored field.
  *
- * Это не пересказ алгоритма, а прогон машинного кода ЭБУ: если реализация
- * в src/opencalib/checksum.py и эмуляция дают одно и то же, алгоритм выведен
- * из прошивки, а не взят на веру.
+ * Compare actual ECU instructions with src/opencalib/checksum.py to check the
+ * algorithm independently.
  *
- * Две вещи модуль C166 эмулятору не даёт, и они доделаны здесь:
- *   - адрес под EXTP модуль выражает служебной операцией segment(), которую
- *     эмулятор не исполняет. Скрипт ведёт состояние EXTP сам (страница и
- *     число оставшихся инструкций) и вычисляет адрес как процессор:
- *     страница << 14 | смещение & 0x3FFF; без EXTP -- через DPP;
- *   - calls внутри процедуры ведут в сторожевой таймер; они перешагиваются.
+ * The emulator lacks the C166 segment() operation. Track EXTP page and duration and
+ * calculate (page << 14) or (offset & 0x3FFF) using bitwise OR. Use DPP outside EXTP.
+ * Step over watchdog calls in the routine.
  *
- * Аргументы через -scriptArgs: <адрес процедуры> <адрес поля КС> [9b1e]
- *   (для I444GI04: 0xC0CB32 0xC8A28A)
+ * -scriptArgs <routine_address> <checksum_address> [9b1e] (I444GI04 uses 0xC0CB32
+ * 0xC8A28A).
  *
- * С третьим аргументом сектор 0xC0F000 в памяти эмулятора заполняется
- * повтором 9b 1e -- так его видит настоящий ЭБУ. Нужно для ранних версий ПО,
- * которые этот сектор суммируют.
+ * The optional third argument fills sector 0xC0F000 in emulator memory with repeating
+ * 9b 1e, matching the ECU read. Early versions include this sector in their sums.
  * @category opencalib
  */
 
@@ -51,8 +46,8 @@ public class EmuChecksum extends GhidraScript {
 
         EmulatorHelper emu = new EmulatorHelper(currentProgram);
         try {
-            // segment(сегмент, смещение) и c166_reg_offset_addr(регистр, смещение):
-            // 16-битный адрес -> физический, как это делает процессор.
+            // segment(segment, offset) and c166_reg_offset_addr(register, offset)
+            // translate 16-bit addresses as the processor does.
             emu.registerCallOtherCallback("segment", new Translate(false));
             emu.registerCallOtherCallback("c166_reg_offset_addr", new Translate(true));
             if (a.length > 2 && a[2].equalsIgnoreCase("9b1e")) {
@@ -65,7 +60,7 @@ public class EmuChecksum extends GhidraScript {
                 println("сектор 0xC0F000 в эмуляторе = 9b 1e ... (как на блоке)");
             }
             emu.writeRegister(emu.getPCRegister(), entry.getOffset());
-            emu.writeRegister("r0", 0xFA00);  // пользовательский стек: пролог кладёт r8, r9
+            emu.writeRegister("r0", 0xFA00);  // User stack for the prologue saving r8 and r9.
 
             long steps = 0;
             long t0 = System.currentTimeMillis();
@@ -76,14 +71,14 @@ public class EmuChecksum extends GhidraScript {
                 }
                 Instruction ins = getInstructionAt(pc);
                 String m = ins.getMnemonicString().toLowerCase();
-                if (m.equals("calls")) {          // сторожевой таймер -- перешагнуть
+                if (m.equals("calls")) {          // Step over the watchdog.
                     emu.writeRegister(emu.getPCRegister(), ins.getNext().getAddress().getOffset());
                     continue;
                 }
                 boolean isExtp = m.equals("extp");
                 if (isExtp) {
-                    // "extp r13, #0x1" или "extp 0x380, #0x1": страница (регистр или
-                    // число) и сколько следующих инструкций она действует.
+                    // "extp r13, #0x1" or "extp 0x380, #0x1" specifies the page
+                    // (register or literal) and number of following instructions affected.
                     java.util.regex.Matcher mt = java.util.regex.Pattern
                             .compile("extp\\s+(\\S+),\\s*#?(0x[0-9a-fA-F]+|\\d+)")
                             .matcher(ins.toString().toLowerCase());
@@ -107,8 +102,8 @@ public class EmuChecksum extends GhidraScript {
                 steps++;
             }
             long ms = System.currentTimeMillis() - t0;
-            // результат -- r4 (младшее слово), r5 (старшее); r8/r9 к rets уже
-            // восстановлены из стека
+            // Result in r4 (low word) and r5 (high word). By rets the stack
+            // has already restored r8/r9.
             long lo = emu.readRegister("r4").longValue() & 0xFFFF;
             long hi = emu.readRegister("r5").longValue() & 0xFFFF;
             byte[] fb = getBytes(field, 4);
@@ -123,7 +118,7 @@ public class EmuChecksum extends GhidraScript {
         }
     }
 
-    /** Перевод 16-битного адреса в физический под EXTP или через DPP. */
+    /** Translate a 16-bit address via EXTP or DPP. */
     private class Translate extends BreakCallBack {
         private final boolean sum;
 
