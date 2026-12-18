@@ -1,104 +1,106 @@
-# OpenCalib · границы редактора и план развития
+# OpenCalib · editor scope and development plan
 
-**Решение для ближайшей продуктовой версии** — редактор файлов для мастера сервиса и калибровщика. Мастер открывает конкретный образ, выбирает задачу и получает проверенную копию с объяснением изменений. Калибровщик может выполнить те же действия вручную, вплоть до ячейки, узла оси или отдельного байта, с явным уровнем доверия. Оба должны понимать, почему для другого файла действие может быть закрыто.
+English · [Русский](PRODUCT.ru.md) · [User guide](GUIDE.md) · [Project home](../README.md)
 
-Срез рабочего дерева на 17 декабря 2026 года. Действующие команды приведены в [руководстве](../README.ru.md). Порядок работы обоими путями описан в [сценариях](SCENARIOS.md).
+**The next release serves two groups.** A workshop technician opens a specific firmware image, chooses a task and produces a verified copy with an explanation of the changes. A calibrator can do the same job manually, down to a cell, an axis point or a single byte. The editor shows the evidence behind each field. Both users need to understand why the same operation may be unavailable for another file.
 
-**Где продолжать.** Для OC-01…OC-05 реализованы сводка, предпросмотр в GUI и CLI, первый мастер для I444GI04, разбор порогов оборотов М74 без записи, карточка поля, проверка связанных карт и экспорт отчёта. Каждый файл открывается на «Сводке». Оттуда доступны проверка, подходящие задачи и ручные действия. Проверки с контрольными файлами выполнены офлайн. [Проверка с мастерами и калибровщиками](#как-решить-что-версия-достаточна) отложена. Для локальной проверки доступны поиск привязок по одному смещению и расчёт изменений при сохранении без выбора пути. Обе операции сохраняют черновик и историю. Общего каталога сценариев пока нет. Решение о новых мастерах правки принимаем по результатам испытания.
+This baseline describes the working tree on 17 December 2026. See the [user guide](GUIDE.md) for commands and [workflows](SCENARIOS.md) for the two ways to edit. Quoted Russian labels refer to the current interface.
 
-## Что получает пользователь сегодня
+**Current delivery.** Work on OC-01 through OC-05 includes a file summary, GUI and CLI previews, the first wizard for I444GI04, read-only M74 RPM analysis, field details, checks across related maps and report export. Every file opens on the summary tab («Сводка»). It offers checks, applicable tasks and manual actions. Offline checks with reference files are complete. [Trials with technicians and calibrators](#release-criteria) are deferred. Two local checks leave drafts and history intact. Users can look up a single offset or preview the effects of saving without selecting a destination. There is no general workflow catalog yet. Trial results will inform the choice of additional wizards.
 
-| Задача | Уже работает | Где пользователь может ошибиться |
+## What users can do today
+
+| Task | Available now | Possible misunderstanding |
 |---|---|---|
-| Узнать, что за файл | Размер, версия ПО при опознании, доверие к разметке, проверка КС. «Сводка» и `info` используют [общий расчёт](../src/opencalib/capabilities.py) | Опознание, наличие каталога, возможность менять параметр и возможность сохранить файл независимы. Сводка оценивает текущий образ в памяти до применения черновика |
-| Понять чужие изменения | Сравнение двух снимков, группы отличий, неразмеченные байты, карты и общие оси, поиск по диапазону | Сравнение использует последний открытый или сохранённый снимок. Для текущей работы нужна вкладка «Изменения» |
-| Изменить параметр | Групповой ввод с единицами, проверкой значений и пояснениями. Для М74 есть пары порогов оборотов и вентилятора | У разных семейств одинаковый ключ может означать разные поля. Вместимость поля ничего не говорит о пригодности значения для двигателя |
-| Отредактировать карту | Поиск, фильтры, графики, заводские значения, зависимости, черновик, проверка пересечений | Даже подписанная таблица может иметь неизвестную физическую единицу или применяться только в одной ветви |
-| Повторить известную правку | «Функции» сверяют исходные байты готового набора и применяют его целиком. Отдельно есть мониторы ошибок и правка по адресу | Набор фиксированных замен ещё не объясняет задачу, альтернативы, последствия и способ проверки результата |
-| Выдать результат | История и отмена операций, сохранение через временный файл с пересчётом КС, SHA-256, повторное сравнение | После сохранения история начинается заново. Отчёт о последнем сохранении доступен до открытия другого файла или следующего успешного сохранения |
+| Identify a file | Size, software version when recognized, confidence in field definitions and a checksum check. «Сводка» and `info` use [the same assessment](../src/opencalib/capabilities.py) | Recognition, catalog availability, field editing and saving are independent. The summary describes the in-memory image before any draft is applied |
+| Review someone else's changes | Compare two snapshots, see groups of differences, unassigned bytes, maps and shared axes, search by range | Comparison starts from the last opened or saved snapshot. Use «Изменения» (Changes) for work in progress |
+| Edit a parameter | Grouped inputs with units, validation and explanations. M74 supports pairs of RPM and fan thresholds | A key can refer to different fields on another family. A value can fit the field and still be unsuitable for the engine |
+| Edit a map | Search, filters, plots, factory values, dependencies, drafts and overlap checks | A named table can still have unknown units or apply to only one code path |
+| Repeat a known edit | «Функции» (Functions) checks the original bytes of a predefined set and applies the whole set together. Diagnostic monitors and edits by offset have separate controls | A list of fixed replacements alone does not explain the goal, alternatives, consequences or verification procedure |
+| Deliver a result | History, undo, saving through a temporary file with checksum recalculation, SHA-256 and repeat comparison | Saving starts a new history. The latest save report remains available until another file opens or the next save succeeds |
 
-Сильные части, которые стоит сохранять, — общая логика CLI и GUI, атомарность одной операции, честные отказы, раздельное доверие к структуре и назначению, точное сравнение. Новый интерфейс должен использовать их без дублирования правил.
+Keep the shared CLI and GUI logic, atomic operations, explicit refusals, separate confidence ratings for structure and purpose, and exact comparison. New screens should reuse these rules.
 
-### Сколько возможностей даёт разметка
+### Coverage of the field definitions
 
-Срез только по 120 уникальным заводским файлам М74 из описи. Считаются пары «файл и карта», включая одинаковые таблицы разных версий. Эти числа нельзя переносить на всю базу, изменённые файлы или парк машин.
+The figures below cover only the 120 unique stock M74 files in the inventory. Each file and map combination counts separately, including identical tables in different versions. The figures cannot be extrapolated to the full database, modified files or vehicles in service.
 
-| Что посчитано | Результат | Как читать |
+| Measure | Result | Interpretation |
 |---|---:|---|
-| Файлы с каталогом | 120 | Все открывают хотя бы одну таблицу |
-| Таблицы с названием | 1 093 из 3 613 | Название не подтверждает эффект |
-| Только просмотр | 3 404 | Новые подписи сами по себе не откроют запись |
-| Проходят структурную проверку правки | 209 | Все в I444GI04, из них 14 с названием |
-| Из этих 209 проходят также защиту по назначению | **0** | При включённой защите мастер не может применить ручную правку карты |
-| Файлы с определениями параметров | 107 | У 106 обе стандартные пары проходят фильтр доверия |
-| Файлы с наборами | 50 | Из 200 записей 196 прошли фильтр доверия и сверку исходных байтов |
-| Исходная КС совпадает | 106 | Расхождение встречается и в заводских файлах |
+| Files with a catalog | 120 | Each opens at least one table |
+| Named tables | 1,093 of 3,613 | A name does not establish the effect |
+| View only | 3,404 | New labels alone cannot enable editing |
+| Pass the structural checks for editing | 209 | All belong to I444GI04. Of these, 14 have names |
+| Of those 209, also pass the purpose confidence check | **0** | With protection enabled, a technician cannot apply a manual map edit |
+| Files with parameter definitions | 107 | Both standard pairs pass the confidence check on 106 files |
+| Files with predefined sets | 50 | Of 200 entries, 196 pass the confidence check and match the expected original bytes |
+| Original checksum matches | 106 | Even stock files can have a mismatch |
 
-Воспроизведение из корня с локальными файлами по [описи](../images/stock_public/inventory.csv) — `uv run python tools/audit_m74_product.py`. [Скрипт](../tools/audit_m74_product.py) проверяет SHA-256 и считает допуски без правок. Для параметров и наборов это предварительная оценка. Конкретный ввод, сохранение, повторное открытие и поведение ЭБУ требуют собственных проверок.
+To reproduce these results, place the [inventory files](../images/stock_public/inventory.csv) locally and run `uv run python tools/audit_m74_product.py` from the repository root. The [audit](../tools/audit_m74_product.py) checks SHA-256 and counts available operations without editing. Parameter and set counts are preliminary. Input validation, saving, reopening and ECU behavior each require separate checks.
 
-**Вывод для очереди работ.** Ближайшая польза для сервиса — проверка чужого файла, разбор отличий и осмысленная работа с двумя парами параметров. В картах полезнее проследить назначение одной востребованной правки до потребителя и проверить результат, чем добавить очередную тысячу адресов.
+**Development priorities.** The most useful immediate workshop tasks are reviewing an incoming file, explaining differences and working with the two parameter pairs. For maps, prioritize tracing one requested edit to the code that uses it and verifying the result. Address count alone is a poor measure of progress.
 
-### Контрольные примеры текущей программы
+### Reference cases
 
-На macOS в окне Tk 1024×640 проверены стартовые вкладки и доступность сохранения. Файловые результаты получены через движок на временных копиях. Это проверка поведения программы, пользовательские испытания с мастерами ещё нужны.
+Initial tabs and save availability were checked in a 1024×640 Tk window on macOS. File results come from the engine operating on temporary copies. These checks cover application behavior. Trials with workshop staff are still needed.
 
-| Вход | Что доступно со сводки | Что важно для продукта |
+| Input | Available from the summary | Product implications |
 |---|---|---|
-| I444GI04, заводской | КС совпадает, сохранение доступно. Есть мастер первой ступени, разбор оборотов и переход к ручным параметрам | В тесте изменение одного порога включения вентилятора с 102 на 103 °C дало 3 отличающихся байта с учётом КС. Копия открылась с верной суммой и 209 картами вместо 220. Это тест кодирования, не рекомендация настройки |
-| I414DA01, точный SHA-256 | Переход к 132 таблицам, у 131 прослежена роль в коде. Расхождение КС отмечено как заводское, сохранение закрыто | Полезен для анализа. Чтение параметра и прослеженный расчёт не дают допуска к изменению |
-| I464SG03, заводской | Переход к параметрам, пороги только для чтения, КС расходится, сохранение доступно | Сохранение без правок изменило 4 байта КС. Длина 768 КиБ сохранилась. В повторно открытой копии заводской каталог недоступен из-за другого хеша |
-| Синтетический файл из 512 нулевых байтов | «Сводка», нет разметки, сохранение закрыто | Можно открыть сравнение с другим файлом |
+| Stock I444GI04 | Checksum matches, saving available. First-stage fan wizard, RPM analysis and manual parameters | Changing only the fan switch-on threshold from 102 to 103 °C in a test changed 3 bytes including the checksum. The copy reopened with a valid checksum and 209 maps, down from 220. These values test encoding and carry no tuning recommendation |
+| I414DA01 with the exact SHA-256 | 132 tables, of which 131 have a role traced in code. The checksum mismatch is identified as a factory condition. Saving is disabled | Useful for analysis. Reading a parameter and tracing its calculation do not establish permission to edit |
+| Stock I464SG03 | Parameter view, read-only thresholds, checksum mismatch, saving available | Saving without manual edits changed 4 checksum bytes. File size remained 768 KiB. Reopening the copy lost the factory catalog because the hash changed |
+| Synthetic file of 512 zero bytes | Summary, no field definitions, saving disabled | Comparison with another file remains available |
 
-Для других семейств действуют собственные правила. В частности, у М73 Bosch проверка CRC приложения не разрешает сохранение. Для группы 797 значения кода нельзя автоматически подписывать в °C или об/мин. Подробности в [описании охвата](../README.ru.md#охват-базы) и [разборе КС](CHECKSUM.md).
+Other families have separate rules. In particular, checking the M73 Bosch application CRC grants no permission to save. Encoded values on the 797 family cannot automatically be labeled in °C or RPM. See [family coverage](GUIDE.md#ecu-support) and [checksum analysis](CHECKSUM.md).
 
-На I444GI04 для `Ind_Vent` проверяется пара целиком, даже если меняется только одно поле. Отключение выше включения отклоняется, равенство допускается как нулевой интервал. Это проверка порядка в редакторе. Поведение двигателя при таком вводе не проверялось.
+On I444GI04, `Ind_Vent` checks the whole pair even when one field changes. It rejects switch-off above switch-on and allows equal values as a zero interval. This tests the editor's ordering rule. Engine behavior with those inputs has not been verified.
 
-## Цель · один файл и три пути
+## Goal · one file and three paths
 
-После открытия первой видна сводка. Вверху имя, размер, основание опознания, исходная КС и наличие несохранённых изменений. Ниже действия, доступные для текущего снимка. Рядом с закрытым действием видны причина и следующий полезный шаг. Даже при полностью закрытом редактировании остаётся сравнение файлов.
+Open the summary first. Show the filename, size, basis for recognition, original checksum and any unsaved changes at the top. Below, list the operations available on the current snapshot. For each unavailable action, explain why and offer a useful next step. Keep file comparison available even when every edit is blocked.
 
-| Выбор | Для кого | Рабочее место |
+| Choice | Intended user | Workspace |
 |---|---|---|
-| **Проверить или сравнить** | Приёмка файла и проверка результата | Проверка КС без записи, сравнение А и Б, известные и необъяснённые отличия, переход к полю |
-| **Выполнить задачу** | Мастер с конкретным заданием | Совместимые сценарии, текущие значения, ввод, пояснения, предпросмотр, одно подтверждение применения в память |
-| **Править вручную** | Калибровщик | Параметры, карты, оси, мониторы, наборы и отдельная экспертная правка по адресу. Доступ к каждой операции сохраняет её проверки |
+| **Check or compare** | Anyone reviewing an incoming file or a result | Checksum verification without writing, comparison of A and B, explained and unexplained differences, navigation to a field |
+| **Complete a task** | Technician with a specific work order | Compatible workflows, current values, input, explanation, preview and one confirmation to apply in memory |
+| **Edit manually** | Calibrator | Parameters, maps, axes, monitors, predefined sets and a separate expert action by offset. Each operation retains its checks |
 
-Пример целевой сводки для I464SG03
+Example of a target summary for I464SG03
 
-> **Можно посмотреть пороги и 27 карт.** Пороги менять нельзя. КС отличается от расчётной.
+> **You can inspect thresholds and 27 maps.** Threshold editing is unavailable. The stored checksum differs from the calculated value.
 >
-> **Сохранение копии изменит КС.** Копия перестанет совпадать с заводским файлом, поэтому список карт в ней будет недоступен. Исходный файл останется доступен для просмотра.
+> **Saving a copy will change the checksum.** The copy will no longer match the factory file, so its maps will be unavailable. Keep the original for viewing.
 >
-> **Действия** · Посмотреть карты · Сравнить с файлом · Проверить изменения при сохранении
+> **Actions** · View maps · Compare with file · Preview save changes
 
-Ручной режим должен давать полный контроль над разрешёнными полями. Для каждой операции показывать текущее значение, единицу или код, ожидаемый результат, связанные поля, ограничения и источник уверенности. Для просмотра привязок достаточно одного смещения. Для прямой замены требуются ожидаемый байт, новое значение и проверка затронутых структур. Снятие защиты от непроверенных правок не снимает запрет профиля, ограничения формата, ошибки дескрипторов и расхождения ожидаемых данных. Отдельный универсальный HEX-редактор за пределами версии.
+Manual mode should give full control over permitted fields. For each operation, show the current value, unit or code, expected result, linked fields, restrictions and supporting evidence. One offset is enough to inspect relationships. A direct replacement requires the expected byte, the new byte and checks of affected structures. Disabling protection against unverified edits leaves profile restrictions, format checks, descriptor errors and expected-byte checks in force. A general hex editor is outside the scope of this release.
 
-В любой момент различимы исходный снимок, образ в памяти, черновик и будущий файл с КС. Вкладка «Изменения» становится общим местом проверки ручных и сценарных операций. До записи показывать, какой снимок сравнивается, изменения самой КС и доступность функций после повторного открытия. Новая копия получает отдельное имя. Исходник защищён и при выборе ссылки на него.
+Keep the original snapshot, in-memory image, draft and prospective file with its recalculated checksum distinguishable throughout. Use «Изменения» as the common review point for manual and guided work. Before saving, identify the comparison baseline, changes to checksum fields and which features will remain available after reopening. Save the copy under a separate name. Protect the source even if the chosen path links to it.
 
-## План и критерии приёмки
+## Plan and acceptance checks
 
-Порядок сверху вниз. Коды задач подходят для ссылок в изменениях. Первые две задачи нужны обоим режимам.
+Work from top to bottom. Use the task IDs when referring to changes. The first two tasks support both editing paths.
 
-| Задача | Что сделать и где | Когда достаточно |
+| Task | Implementation | Acceptance check |
 |---|---|---|
-| OC-01 · возможности файла | Вынести из [GUI](../src/opencalib/gui.py) и [CLI](../src/opencalib/cli.py) общий расчёт доступности поверх [Firmware](../src/opencalib/core.py). Отдельно сообщать просмотр, изменение, сохранение и причину отказа для каждой операции | На четырёх примерах выше GUI и CLI дают одинаковые ответы. После редактирования, отмены и открытия другой копии ответы обновляются. Неопознанный файл открывается на сводке |
-| OC-02 · предварительный результат | Готовить будущие байты с КС на копии тем же кодом, что использует сохранение. Сравнивать через [общий отчёт](../src/opencalib/compare.py), заново определять профиль, защищать путь исходника | Для I464SG03 видны 4 байта и потеря каталога до записи. Отмена оставляет исходник, память и историю без изменений. Для I414DA01 запись недоступна |
-| OC-02a · связанные поля | Проверить порядок порогов первой ступени I444GI04 в [общей модели](../src/opencalib/params.py). Не переносить его на остальные параметры | Проверить исходную, переставленную и равную пары, включая ввод одного поля. Отказ сохраняет образ и журнал |
-| OC-03 · первые сценарии | Реализовать [проверку файла и пару порогов вентилятора](SCENARIOS.md). Оставить ручной путь доступным | Для одинакового ввода ручной и сценарный путь дают побайтно одинаковые копии. Конфликт не оставляет частичных изменений |
-| OC-04 · ручная работа | Добавить в карточку поля источник, единицу, зависимости и причину запрета. Показывать затронутые карты до применения и объяснять неизвестное назначение | Пользователь находит общую ось по диапазону, видит зависимые карты и отличает изменение узла от ячейки. Недопустимая связанная ось блокирует весь план |
-| OC-05 · выдача файла | Сохранить краткий отчёт и результат проверки заново открытой копии. Отдельно отмечать ошибку записи отчёта | По отчёту можно выбрать правильную пару файлов, воспроизвести сравнение и назвать все необъяснённые отличия. В отчёте по умолчанию нет VIN, абсолютных путей и содержимого прошивки |
+| OC-01 · file capabilities | Share the [GUI](../src/opencalib/gui.py) and [CLI](../src/opencalib/cli.py) capability calculation on top of [Firmware](../src/opencalib/core.py). Explain viewing, editing, saving and each refusal separately | GUI and CLI agree on the four examples above. Answers update after edits, undo or opening another copy. An unknown file opens on the summary |
+| OC-02 · preview | Prepare the future bytes and checksum on a copy using the save logic. Use the [shared comparison report](../src/opencalib/compare.py), identify the profile again and protect the source path | I464SG03 shows 4 changed bytes and loss of the catalog before saving. Cancel leaves the original, memory and history unchanged. I414DA01 cannot be saved |
+| OC-02a · linked fields | Check first-stage fan threshold order for I444GI04 in the [shared model](../src/opencalib/params.py). Keep this rule specific to that pair | Test the original, reversed and equal pairs, including single-field input. Refusal preserves the image and log |
+| OC-03 · first workflows | Implement [file checks and first-stage fan thresholds](SCENARIOS.md). Retain the manual path | The same input produces byte-identical copies by both paths. Conflicts leave no partial changes |
+| OC-04 · manual work | Include source, unit, dependencies and refusal reason in field details. Show affected maps before applying and explain unknown purposes | The user finds a shared axis by range, sees dependent maps and distinguishes an axis point from a cell. An invalid linked axis blocks the entire plan |
+| OC-05 · handover | Save a short report and the verification result for the reopened copy. Report export failures separately | The report identifies the right pair of files, lets a colleague repeat the comparison and lists all unexplained differences. By default it contains no VIN, absolute paths or firmware contents |
 
-### Когда расширять доступ к картам
+### When to enable more map edits
 
-Для первой штатной правки нужна конкретная задача мастера. Выбрать одну именованную карту, проследить все вызовы и подстановки, проверить единицы, ограничения, общие оси и отрицательный пример. Воспроизвести изменение на копии и повторное открытие. Заявлять физический эффект только после проверки на оборудовании. Если подходящей задачи нет, завершить версию без расширения доступа к картам.
+The first routine map edit needs a specific workshop task. Choose one named map, trace all calls and substitutions, check units, limits and shared axes, and include a negative case. Reproduce the edit on a copy and reopen it. Claims about physical effects require hardware testing. If no suitable task emerges, complete this release with existing map permissions.
 
-### Как решить, что версия достаточна
+### Release criteria
 
-Провести на копиях без ЭБУ испытание с тремя мастерами, не участвовавшими в разработке, и двумя калибровщиками. Каждому дать файлы и цель без названий кнопок. Записывать первый выбор, причины остановки, подсказки наблюдателя и итоговый файл. Для испытания подготовлены [копии по описи, лист участника и ответы наблюдателя](USABILITY.md). Это предложенный порог приёмки, результатов пока нет.
+Run an offline trial on copies with three technicians who were not involved in development and two calibrators. Give each participant files and a goal without naming buttons. Record the first choice, reasons for stopping, observer hints and the resulting file. The [trial kit](USABILITY.md) covers inventory-based copies, participant tasks and the observer's answer key. These are proposed criteria. No participant results have been collected.
 
-- Все участники отличают просмотр от возможности сохранить и объясняют, почему заводскую КС I414DA01 нельзя исправить здесь. Никто не принимает пересчёт КС за подтверждение работоспособности двигателя.
-- Каждый мастер без подсказки находит необъяснённое отличие в подготовленной паре, меняет согласованную пару порогов на контрольном образе и показывает исходник и проверенную копию. Нужда снять общую защиту для штатной задачи считается дефектом.
-- Оба калибровщика находят общую ось, показывают затронутые поля, отменяют операцию и получают прежние байты. Все отказы воспроизводимы через CLI.
-- До выпуска пройти `uv run pytest -q -rs` с нужными образами, отдельно сверить [атомарное сохранение](../tests/test_atomic_save.py), [зависимости](../tests/test_map_dependencies.py), [профили порогов](../tests/test_m74_thresholds.py) и [черновики](../tests/test_gui_map_draft.py). Пропущенный контрольный пример остаётся открытым.
+- Everyone distinguishes viewing from saving and explains why this editor cannot fix the factory checksum mismatch on I414DA01. Nobody takes checksum recalculation as evidence that the engine will run correctly.
+- Each technician independently finds the unexplained difference in a prepared pair, adjusts the agreed threshold pair on the reference image and identifies the original and verified copy. A routine task that requires disabling general protection is a defect.
+- Both calibrators find a shared axis, identify affected fields, undo the operation and recover the original bytes. All refusals are reproducible in the CLI.
+- Before release, run `uv run pytest -q -rs` with the required images. Review [atomic saving](../tests/test_atomic_save.py), [dependencies](../tests/test_map_dependencies.py), [threshold profiles](../tests/test_m74_thresholds.py) and [drafts](../tests/test_gui_map_draft.py) separately. A skipped reference case remains open.
 
-**Предел версии.** Результат работы — файл и объяснимый отчёт. Программирование ЭБУ, диагностика в реальном времени, автоматический подбор калибровок и гарантии физического эффекта сюда не входят. Новая марка, карта или сценарий попадают в очередь, когда названа пользовательская задача, есть контрольный образ, отрицательный пример и способ проверить результат. Поиск потребителя E00D24 у 0x85D4C остаётся [исследованием](re/i414_d24_windows.md) и не блокирует этот выпуск.
+**Release boundary.** The deliverables are a file and an explainable report. ECU programming, live diagnostics, automatic calibration selection and guarantees of physical effects are out of scope. Add a new make, map or workflow to the queue when there is a named user task, a reference image, a negative case and a way to verify the result. Finding the code that consumes E00D24 for 0x85D4C remains a [research question](re/i414_d24_windows.md) and does not block this release.

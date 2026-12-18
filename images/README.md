@@ -1,85 +1,93 @@
-# Образы прошивок
+# Firmware reference images
 
-Сами `.bin` в git не попадают (`.gitignore`): это чужие файлы. Здесь лежит
-только их опись — по ней можно проверить, что на месте именно те образы, на
-которых держатся тесты и выводы в `docs/`.
+[Русский](README.ru.md)
 
-Тесты ищут образы в этой папке; переопределить — переменной
-`OPENCALIB_IMAGES`. Без образов тесты, которым они нужны, пропускаются.
+Git excludes third-party `.bin` files. The inventories and checksums let
+you verify that local copies match the images used by tests and research.
+Tests look in this directory by default. Set `OPENCALIB_IMAGES` to point
+them elsewhere. Tests that require missing images are skipped.
 
-Проверка описи:
+Check the [reference hashes](SHA256SUMS) from the repository root.
 
+```sh
+(cd images && shasum -a 256 -c SHA256SUMS)
 ```
-shasum -a 256 -c images/SHA256SUMS
-```
 
-## Эталоны I444GI04 (Granta 1.6 8V, блок 11183-1411020-62)
+Separate inventories cover [M74 and M74 CAN](stock_public/README.md),
+[M73 and M74K](stock_public_c166/README.md) and [797](stock_public_797/inventory.csv).
 
-| Файл | SHA-256 | Что это |
+## I444GI04 references (Granta 1.6 8V, ECU 11183-1411020-62)
+
+| File | SHA-256 | Description |
 |---|---|---|
-| `I444GI04_stock.bin` | `166bbdd4…bff59b` | **Заводской сток.** Отправная точка всех правок |
-| `I444GI04_EVRO2_track.bin` | `2cc77bc4…a15e572` | **Боевая сборка.** Сток + набор `dk2` из разметки (30 адресов) + VIN машины по `0x70000` (сканеру не виден, см. ниже), КС пересчитана. Отъездила сезон соревнований без ошибок; на ней же потом делались правки УОЗ, топлива и ХХ |
-| `I444GI04_EVRO2_min.bin` | `4eec2d78…7c483` | Страховочный вариант: только 8 адресов ДК2, подтверждённых собственным разбором, + VIN. В машину не ставился |
-| `I444GI04_donor_tune.bin` | `fc9531f8…e3e88a9` | Дамп живого блока с **чужим тюном**. Это наш блок до наших правок; паспорт в EEPROM у него стёрт (VIN не задан), по `0x70000` — заводская заглушка. Только референс для diff, не источник правок: УОЗ +2…+5 по полю, ХХ 840→850, отсечка 6000/6500→6600/6800 |
-| `I444GI04_civil.bin` | `447cad94…f150a383` | **Гражданский сток, черновик.** Код и калибровки побайтно = `I444GI04_stock.bin`; область EEPROM — из `dumps/m74_cdf66913.bin` (последний дамп блока, 2026-07); паспорт: VIN по ПТС, `$1A 98` — номер кузова (по ПТС совпадает с VIN, взята серийная часть), `$1A A2` — номер двигателя по ПТС, `$1A A3` — дата выдачи ПТС, `A1` не задано, счётчики `0xFF`, как у незаписанного паспорта, запрет записи = 1. Собран `opencalib passport images/I444GI04_stock.bin --eep-from images/dumps/m74_cdf66913.bin --vin <VIN> --clear-eol --body <кузов> --engine <двигатель> --date <ДД-ММ-ГГГГ> --default-counters`. Перед заливкой пересобрать с EEPROM из свежего дампа |
+| `I444GI04_stock.bin` | `166bbdd4…bff59b` | **Factory baseline** for comparisons and edits. |
+| `I444GI04_EVRO2_track.bin` | `2cc77bc4…a15e572` | **Track build.** Stock plus the `dk2` edit set (30 addresses), a VIN at `0x70000` invisible to the scanner and a recalculated checksum. It completed one competition season without reported faults. Later work on ignition timing, fueling and idle used this build. |
+| `I444GI04_EVRO2_min.bin` | `4eec2d78…7c483` | Fallback with only 8 independently confirmed downstream oxygen sensor addresses and a VIN. Never installed in a vehicle. |
+| `I444GI04_donor_tune.bin` | `fc9531f8…e3e88a9` | **Third-party tune** captured before project edits. The EEPROM identification area was blank and `0x70000` held the factory placeholder. Comparison only. Observed differences include ignition advance of +2…+5 across the map, idle 840→850 and cutoff thresholds 6000/6500→6600/6800. |
+| `I444GI04_civil.bin` | `447cad94…f150a383` | **Draft for road use.** Code and calibrations match `I444GI04_stock.bin` byte for byte. EEPROM came from `dumps/m74_cdf66913.bin` (2026-07). The build used vehicle documentation for the VIN, body serial (`$1A 98`), engine number (`$1A A2`) and document date (`$1A A3`). `A1` is unset, counters contain `0xFF` and the write lock is 1. The draft requires a fresh EEPROM capture before use. |
 
-**VIN.** Строка по `0x70000` — заводская заглушка, одинаковая у 90
-заводских образов; кодом в VIN не читается. В боевой сборке там VIN машины,
-но сканер его не видит: VIN блока лежит в паспорте области EEPROM
-(`docs/I444GI04.md` §7а). Сток в 832 КБ снят с живого блока и несёт его
-паспорт: VIN, заводские поля и счётчики чужой машины. Заливка полного образа переписала паспорт нашего блока этими данными.
+The command below uses placeholders for the private values supplied when
+building the draft. The roles assigned to `$1A 98` and `$1A A2` are hypotheses.
+Keep vehicle identifiers and firmware files private.
 
-## `dumps/` — всё, что снималось с этого блока
+```text
+opencalib passport images/I444GI04_stock.bin --eep-from images/dumps/m74_cdf66913.bin --vin <VIN> --clear-eol --body <body> --engine <engine> --date <DD-MM-YYYY> --default-counters
+```
 
-Собрано с флешки стенда и из рабочей папки проекта, дедуплицировано по
-SHA-256, имена — по хешу: исходным именам верить нельзя, под именем
-`I444GI04.bin` на флешке лежала правленая сборка.
+**VIN.** The factory placeholder at `0x70000` is identical across 90 factory
+images. The scanner reads the VIN from the emulated EEPROM identification
+records. See [I444GI04, section 7a](../docs/I444GI04.md). The 832 KiB stock
+image contains the source vehicle's identification fields and counters.
+Writing that complete image also transferred these fields to the target ECU.
 
-Образ делится на две части, и сравнивать их надо раздельно:
-`0x00000–0xBFFFF` — код и калибровки (`cal`), `0xC0000–0xCFFFF` — область,
-которую ЭБУ переписывает сам: адаптации, счётчики (`eep`). Два образа с
-одинаковым `cal` и разным `eep` — одна прошивка, снятая в разном состоянии
-обучения.
+## Captures in `dumps/`
 
-| файл | cal | eep | отличий от стока, cal / eep | что это |
+Files are deduplicated and named by SHA-256. Original names can be misleading.
+For example, one file named `I444GI04.bin` contained a modified build.
+
+Compare the regions separately. Code and calibrations (`cal`) occupy
+`0x00000–0xBFFFF`. The ECU updates adaptations, counters and identification
+data in `0xC0000–0xCFFFF` (`eep`). Matching `cal` and different `eep`
+indicate the same code and calibrations with differences in the writable area.
+
+| File | cal | eep | Bytes different from stock, cal / eep | Description |
 |---|---|---|---|---|
-| `m74_166bbdd4.bin` | `5e5db13ad7` | `15d024b1a0` | 0 / 0 | заводской сток |
-| `m74_e8d7579a.bin` | `125be17e63` | `15d024b1a0` | 8 / 0 | промежуточная сборка Евро-2 (8 адресов, без VIN) |
-| `m74_0bc878b6.bin` | `250845f750` | `15d024b1a0` | 12 / 0 | промежуточная сборка Евро-2 |
-| `m74_36c77974.bin` | `4bcc5a5946` | `15d024b1a0` | 22 / 0 | первая записанная Евро-2 (8 адресов + VIN, **КС не пересчитана** → P0601 через ~3 минуты) |
-| `m74_4eec2d78.bin` | `50e314d1d3` | `15d024b1a0` | 26 / 0 | = `I444GI04_EVRO2_min.bin` |
-| `m74_2cc77bc4.bin` | `6f61a4adb5` | `15d024b1a0` | 48 / 0 | = `I444GI04_EVRO2_track.bin`, боевая |
-| `m74_fc9531f8.bin` | `db8b440e46` | `4892e9393b` | 5943 / 21786 | = `I444GI04_donor_tune.bin` |
-| `m74_7b38e954.bin` | `db8b440e46` | `888dd336ef` | 5943 / 21795 | тот же чужой тюн, другое состояние адаптаций; 18 копий бэкапов стенда |
-| `m74_e4fa68fc.bin` | `db8b440e46` | `6d15a797fb` | 5943 / 23503 | тот же чужой тюн, третье состояние адаптаций |
-| `m74_8690df63.bin` | `586d2b02ec` | `15d024b1a0` | 4118 / 0 | `m74_36c77974`, прочитанная обратно с блока: отличается ровно сектором `0x0F000`, который читается как `9b1e…` — так читается зарезервированный сектор, см. ниже |
-| `m74_cdf66913.bin` | `586d2b02ec` | `4da0c23c6f` | 4118 / 3199 | она же после работы мотора, адаптации обученные |
-| `m74_8337e3e0.bin` | `1e0335d651` | `15d024b1a0` | 8017 / 0 | то же, плюс **сектор кода `0x1B000` стёрт** кроме первой страницы (`0x1B000–0x1B07F` цел, дальше нули). След прерванной записи на стенде, бэкап 2026-07-31 |
-| `m74_7fefd19e.bin` | `1e0335d651` | `4da0c23c6f` | 8017 / 3199 | тот же повреждённый сектор, но адаптации обученные: ЭБУ с ним работал |
-| `m74_5dbc585a.bin` | `f927d4b202` | `ab4d6a6529` | 779275 / 63517 | **сорванное чтение**: энтропия 7.98 бит/байт, ни одного маркера прошивки. Бэкап стенда от 2026-07-30 |
+| `m74_166bbdd4.bin` | `5e5db13ad7` | `15d024b1a0` | 0 / 0 | Factory baseline |
+| `m74_e8d7579a.bin` | `125be17e63` | `15d024b1a0` | 8 / 0 | Intermediate Euro 2 build with 8 addresses and no VIN edit |
+| `m74_0bc878b6.bin` | `250845f750` | `15d024b1a0` | 12 / 0 | Intermediate Euro 2 build |
+| `m74_36c77974.bin` | `4bcc5a5946` | `15d024b1a0` | 22 / 0 | First Euro 2 build written to the ECU (8 addresses plus VIN). **Checksum left unchanged.** P0601 appeared after about 3 minutes. |
+| `m74_4eec2d78.bin` | `50e314d1d3` | `15d024b1a0` | 26 / 0 | Same as `I444GI04_EVRO2_min.bin` |
+| `m74_2cc77bc4.bin` | `6f61a4adb5` | `15d024b1a0` | 48 / 0 | Same as the track build `I444GI04_EVRO2_track.bin` |
+| `m74_fc9531f8.bin` | `db8b440e46` | `4892e9393b` | 5943 / 21786 | Same as `I444GI04_donor_tune.bin` |
+| `m74_7b38e954.bin` | `db8b440e46` | `888dd336ef` | 5943 / 21795 | Same third-party tune with different adaptations. Found in 18 bench backup copies. |
+| `m74_e4fa68fc.bin` | `db8b440e46` | `6d15a797fb` | 5943 / 23503 | Same third-party tune in a third adaptation state |
+| `m74_8690df63.bin` | `586d2b02ec` | `15d024b1a0` | 4118 / 0 | Readback of `m74_36c77974`. Only reserved sector `0x0F000` differs, reading as `9b1e…`. |
+| `m74_cdf66913.bin` | `586d2b02ec` | `4da0c23c6f` | 4118 / 3199 | Same build after engine operation and adaptation learning |
+| `m74_8337e3e0.bin` | `1e0335d651` | `15d024b1a0` | 8017 / 0 | Same build with **code sector `0x1B000` cleared** except the first page. Bytes `0x1B000–0x1B07F` remain intact, followed by zeros. Bench backup after an interrupted write on 2026-07-31. |
+| `m74_7fefd19e.bin` | `1e0335d651` | `4da0c23c6f` | 8017 / 3199 | Same damaged sector with learned adaptations. The ECU ran in this state. |
+| `m74_5dbc585a.bin` | `f927d4b202` | `ab4d6a6529` | 779275 / 63517 | **Failed capture** with entropy 7.98 bits per byte and no firmware markers. Bench backup from 2026-07-30. |
 
-`cal`/`eep` — первые 10 знаков SHA-256 соответствующей части.
+The `cal` and `eep` columns give the first 10 hexadecimal digits of each
+region's SHA-256 digest.
 
-## Сектор `0x0F000` в дампах, снятых с блока
+## Reserved sector `0x0F000` in I444GI04 captures
 
-Дампы, прочитанные с блока по K-line, содержат в секторе `0x0F000–0x0FFFF`
-повтор `9b 1e` — так контроллер флеша отвечает на чтение зарезервированного
-сектора. В заводском файле там нули, и КС ПЗУ посчитана по нулям.
+K-line captures contain the repeating pattern `9b 1e` in `0x0F000–0x0FFFF`.
+The factory file contains zeros there. The I444GI04 ROM checksum routine
+skips this sector. Check the original bytes directly. Early M74 versions
+use different ranges, as explained in the [checksum notes](../docs/CHECKSUM.md).
 
-**Проверять КС такого дампа как есть нельзя — она не сойдётся у исправной
-прошивки.** ИЗМЕРЕНО на файлах выше: боевая сборка с `9b1e` в секторе 15
-даёт несовпадение КС; три дампа чужого тюна, снятые с блока, не проходят
-проверку как есть и проходят после замены сектора на нули.
+Each of the 14 files was checked as captured and in two in-memory copies
+with this sector filled with zeros or repeated `9b 1e`. All 13 recognized
+images retained the same result. No checksum profile matched `5dbc585a`.
 
-КС ПЗУ после такой нормализации:
-
-| сходится | не сходится |
+| Matching checksum | Checksum mismatch |
 |---|---|
-| `166bbdd4`, `0bc878b6`, `4eec2d78`, `2cc77bc4` — сток и сборки с пересчётом | `e8d7579a`, `36c77974` — ранние сборки проекта, КС не пересчитывалась |
-| `fc9531f8`, `7b38e954`, `e4fa68fc` — чужой тюн: его софт сумму **пересчитал** | `8690df63`, `cdf66913` — обратное чтение `36c77974`, сумма битая с самой записи |
-| | `8337e3e0`, `7fefd19e` — то же, плюс стёртый сектор `0x1B000` |
+| `166bbdd4`, `0bc878b6`, `4eec2d78`, `2cc77bc4` — stock and recalculated builds | `e8d7579a`, `36c77974` — early builds without recalculation |
+| `fc9531f8`, `7b38e954`, `e4fa68fc` — three captures of the same third-party tune | `8690df63`, `cdf66913` — readbacks of `36c77974` retaining its original checksum mismatch |
+| | `8337e3e0`, `7fefd19e` — the same build with damage in sector `0x1B000` |
 
-Сорванное чтение (`5dbc585a`) и стёртый сектор (`8337e3e0`) были сохранены
-как обычные бэкапы. Первое ловится уже опознанием (идентификатора ПО нет),
-второе — только сравнением с тем, что писали: КС у этого образа была битая и
-до повреждения, так что сама по себе она его здесь не выдаёт.
+The failed capture (`5dbc585a`) and the damaged image (`8337e3e0`) both
+appeared among ordinary backups. The first lacks a software ID. For the
+second, comparison with the file written to the ECU locates the damage.
+The original file already had a checksum mismatch.

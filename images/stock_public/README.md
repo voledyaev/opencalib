@@ -1,50 +1,86 @@
-# Стоковые прошивки М74 / М74 CAN (Infineon XC2765X): опись
+# M74 and M74 CAN firmware inventory (Infineon XC2765X)
 
-120 заводских образов ПЗУ. Сами `.bin` в git не попадают; здесь — опись,
-по которой можно проверить, что на месте именно те файлы, на которых держатся
-тесты и выводы в `docs/`.
+[Русский](README.ru.md)
 
-## Состав папки
+This inventory covers 120 factory ROM images. Git excludes the `.bin` files.
+Use the size and SHA-256 of each local file to check that it matches the
+image used by the tests and the research in `docs/`.
 
-- `<ID>.bin` — 120 образов ПЗУ, имя = Software ID (у NFR — с суффиксом `_NFR`).
-- `inventory.csv` — машиночитаемая опись: размер, sha256, поля блока
-  идентификации из образа, официальная КС.
-- `official_checksums.csv` — 112 строк раздела «M74» официальной таблицы КС
-  ВАЗ (колонки `sw_id,controller,vaz_number,engine,standard,checksum`). Тире в
-  номере ВАЗ нормализованы до ASCII, буквы КС — латиница в верхнем регистре.
+## Files
 
-## Блок идентификации
+- `<ID>.bin` usually takes its name from the software ID. NFR images have
+  the suffix `_NFR`. See the exceptions below.
+- [inventory.csv](inventory.csv) lists file sizes, SHA-256 digests, identification
+  fields read from each image and official checksums where available.
+- [official_checksums.csv](official_checksums.csv) contains 112 entries from
+  the M74 section of the VAZ checksum table. The columns are
+  `sw_id,controller,vaz_number,engine,standard,checksum`. Part numbers use
+  ASCII hyphens and checksum letters use uppercase Latin characters.
 
-У серийных образов строка-якорь `NOTSUPPORT\0NOTSUPPORT\0` лежит в окне 0x8A014–0x8A0A0. Перед ней — номер ВАЗ (`11183-1411020-62` или новый `845010xxxx`), после неё — модель(и) (`GRANTA-1.6L, 8V`, ...), `2850358`, дата, build ID (`I444GI04c3`), короткий номер калибровки (`1411020-62`), `1234567`, `7654321`, дата, повтор Software ID.
-Колонка «Калибр. (кор.)» — это короткий номер из блока. У ранних прошивок (2010–2012) там стоит `1411010-41`, а не номер блока.
-Второй Software ID в блоке (колонка `sw_id2_img` в inventory.csv) иногда не совпадает с первым: I484GW18→I445GBT2, I465AH01/I465GH01→I464GH04, I464SG03/SG04/L464AF06→L646AF06, I464SN02_NFR→I464GJ06. Похоже на ID базового ПО; это не ошибка извлечения.
+## Identification block
 
-## Размеры
+Production images contain the marker `NOTSUPPORT\0NOTSUPPORT\0` in the
+0x8A014–0x8A0A0 window. It follows the VAZ part number (`11183-1411020-62`
+or the newer `845010xxxx` format). The fields after the marker hold model
+names such as `GRANTA-1.6L, 8V`, `2850358`, a date, the build ID
+(`I444GI04c3`), the short calibration number (`1411020-62`), `1234567`,
+`7654321`, a date and a second software ID.
 
-- 786432 байт (768 КБ, 0x00000–0xBFFFF): 79 образов.
-- 851968 байт (832 КБ, есть 4-й банк 0xC0000–0xCFFFF): 41 образ. Содержимое последних 64 КБ разное. Учитывать при проверке, по какому диапазону считается КС.
+The short calibration number in early images (2010–2012) is `1411010-41`
+and may differ from the ECU part number. The second ID in `sw_id2_img` may
+identify the base software. The following differences appear in the images.
 
-## Сопоставление с официальной таблицей КС
+- I484GW18 → I445GBT2
+- I465AH01 and I465GH01 → I464GH04
+- I464SG03, I464SG04 and L464AF06 → L646AF06
+- I464SN02_NFR → I464GJ06
 
-- В разделе M74 112 строк. I475MD02 указан дважды (21127-1411020-54 и 8450104480, КС одна — D33F), так что уникальных ID 111. Из них I428RF09 и I429RF02 — М74K «Классика» на ST10F273: в таблице они числятся как «M74», но к XC2765X не относятся (их образы — в `../stock_public_c166/`).
-- 109 из 120 образов имеют строку с КС, то есть покрыты все XC2765X-строки таблицы.
-- 11 образов без официальной КС: I414DA01, I444GV13, I455AC04, I484DL05, I466AIK2, I465XX01, I475MA02, I474GE03, I475GCK5, I475MBK5, I475MCK7.
-- Расхождения в таблице КС: для I484DD01/DE06/DE07/DE08/DG01/DH01/DK05 и I445DA01 там указан номер `21126-...`, а в образе — `21116-...` (Приора 8V). Это опечатка таблицы. Номер ВАЗ в CSV оставлен как в таблице.
-- L464AF06 (832 КБ) в первых 768 КБ байт-в-байт совпадает с I464SG03, внутри у него ID I464SG03. Официальная КС у обоих одна — F5CE. Независимым образцом его считать нельзя.
-- M74M (другой МК) в official_checksums.csv не включены.
+## Sizes
 
-## Особые образы (оценивать с осторожностью)
+- 79 images contain 786432 bytes (768 KiB, 0x00000–0xBFFFF).
+- 41 images contain 851968 bytes (832 KiB). Their fourth bank at
+  0xC0000–0xCFFFF varies across images. Check the range covered by the
+  checksum before interpreting differences in these final 64 KiB.
 
-- **I414DA01** — досерийная версия, аппаратно отличается от серийных М74. Блок идентификации нестандартный (0x8B562): build `E4C44A22v3`, номер ВАЗ `11183-1411020-52`, дата 22-07-2010, Software ID в образе нет. КС в таблице нет. Не использовать как эталон без отдельной проверки платформы.
-- **L464AF06** — дубль I464SG03, см. выше.
-- **I464GJ06_NFR, I464SN02_NFR** — Калина-2 Sport NFR (21126-1411020-77). Заводские, но у GJ06_NFR блок идентификации сдвинут (0x8A014).
-- **I465XX01** — ID «XX», номер ВАЗ 8450106125, но короткая калибровка `1411020-06`. Происхождение неясно, КС в таблице нет.
-- **I484GS16, I484GW18** — прошивки блока-запчасти.
-- Предсерийные: I444GF01, I444GG02, I464AC03.
+## Coverage of the official checksum table
 
-## Опись образов
+- The 112 M74 rows represent 111 distinct IDs. I475MD02 appears twice
+  under 21127-1411020-54 and 8450104480 with the same checksum, D33F.
+  Two IDs, I428RF09 and I429RF02, belong to ST10F273-based M74K Classic
+  units listed in the [C166 inventory](../stock_public_c166/README.md).
+- 109 of the 120 images have an official checksum entry. This covers
+  every XC2765X entry in the table.
+- The 11 images without entries are I414DA01, I444GV13, I455AC04,
+  I484DL05, I466AIK2, I465XX01, I475MA02, I474GE03, I475GCK5, I475MBK5
+  and I475MCK7.
+- For I484DD01/DE06/DE07/DE08/DG01/DH01/DK05 and I445DA01 the table lists
+  `21126-...` while the image contains `21116-...` (Priora 8V). The reason
+  is unconfirmed. The CSV preserves the part number in the table.
+- The first 768 KiB of L464AF06 (832 KiB) match I464SG03 byte for byte.
+  Both have the embedded ID I464SG03 and the official checksum F5CE.
+  Count this as a single sample for comparisons of those 768 KiB.
+- `official_checksums.csv` excludes M74M units, which use another microcontroller.
 
-| Файл | Размер | sha256 | sw_id (образ) | build_id | Номер ВАЗ (образ) | Калибр. (кор.) | Модель (образ) | Дата (образ) | КС офиц. |
+## Images requiring special care
+
+- **I414DA01** is a preproduction version with a different hardware platform.
+  Its unusual identification block at 0x8B562 contains build `E4C44A22v3`,
+  VAZ part number `11183-1411020-52` and date 22-07-2010. The image lacks
+  a software ID and has no official checksum entry. Verify the platform
+  separately before using it as a reference.
+- **L464AF06** shares the first 768 KiB with I464SG03. The complete files
+  differ in size and digest.
+- **I464GJ06_NFR and I464SN02_NFR** are factory Kalina-2 Sport NFR images
+  (21126-1411020-77). The GJ06_NFR identification block starts at 0x8A014.
+- **I465XX01** has an XX identifier, part number 8450106125 and short
+  calibration number `1411020-06`. Its origin is unclear and it has no
+  official checksum entry.
+- **I484GS16 and I484GW18** are replacement ECU images.
+- **I444GF01, I444GG02 and I464AC03** are preproduction versions.
+
+## Image inventory
+
+| File | Bytes | SHA-256 | Image software ID | Build ID | Image VAZ part number | Short calibration number | Model in image | Date in image | Official checksum |
 |---|---|---|---|---|---|---|---|---|---|
 | I414DA01.bin | 851968 | `dcbe56fe371c777fb6523274244d5a3bb5badddaf471cde6fab28d13dbfe90ce` | — | E4C44A22v3 | 11183-1411020-52 | 1411010-41 | KALINA-1.6L, 8V | 22-07-2010 | — |
 | I414DB02.bin | 851968 | `5ade0ca25a6ddaacd127611bbb817c9183d082ecb68c512c3c67382b6dfb8e81` | I414DB02 | I414DB02c3 | 11183-1411020-02 | 1411010-41 | SAMARA-1.6L, 8V | 26-11-2010 | DD23 |

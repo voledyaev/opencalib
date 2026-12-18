@@ -1,8 +1,8 @@
 [project]
 name = "opencalib"
 version = "0.1.0"
-description = "Calibration editor for VAZ engine controllers: verified markup, safe edits, checksum recalculation"
-readme = "README.ru.md"
+description = "Offline firmware inspection, calibration editing and checksum verification for VAZ engine control units"
+readme = "README.md"
 requires-python = ">=3.9"
 keywords = ["ecu", "calibration", "m74", "me17", "vaz", "checksum", "automotive"]
 

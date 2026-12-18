@@ -1,45 +1,55 @@
-# Серийные прошивки М73 и М74К (ST10F27x): опись
+# M73 and M74K firmware inventory (ST10F27x)
 
-Сами `.bin` в git не попадают; здесь — опись, по которой можно проверить, что
-на месте именно те файлы, на которых держатся тесты и `docs/re/m74k_m73.md`.
-Все прошивки серийные (и одна предсерийная), тюнинга нет.
+[Русский](README.ru.md)
 
-## Состав папки
+This inventory identifies the images used by the tests and the
+[M73 and M74K analysis](../../docs/re/m74k_m73.md). The set covers
+production software and one preproduction version. It excludes tuned
+images. The `.bin` files stay outside Git.
 
-- `<ID>.bin` — 47 образов, имя = Software ID; варианты одного ID — с суффиксом (ниже).
-- `inventory.csv` — файл, линия, размер, sha256, официальная КС.
-- `SHA256SUMS` — `shasum -a 256 -c SHA256SUMS`.
-- `official_checksums.csv` — 33 строки раздела «M73» и 2 строки М74К (`I428RF09`,
-  `I429RF02`, в таблице числятся в разделе «M74») официальной таблицы КС ВАЗ;
-  колонки `sw_id,controller,vaz_number,engine,standard,checksum`, тире нормализованы.
+## Files
 
-## Состав
+- `<ID>.bin` names each of the 47 images by software ID. Additional
+  variants of the same ID carry suffixes listed below.
+- [inventory.csv](inventory.csv) gives the filename, family, size, SHA-256
+  and official checksum where available.
+- [SHA256SUMS](SHA256SUMS) can be checked from this directory with
+  `shasum -a 256 -c SHA256SUMS`.
+- [official_checksums.csv](official_checksums.csv) includes 33 rows from
+  the M73 section of the VAZ checksum table and 2 M74K rows listed under
+  M74 (`I428RF09` and `I429RF02`). The columns are
+  `sw_id,controller,vaz_number,engine,standard,checksum`. Hyphens are normalized.
 
-Все образы — 589 824 байт (0x90000, флеш ST10F27x с физического нуля; окно
-0x8000–0x17FFF флешем не является и заполнено FF или 00).
+## Coverage
 
-| Линия (по коду, см. docs/re/m74k_m73.md) | Образы | Кол-во |
+Each image contains 589824 bytes (0x90000) starting at physical address
+zero. The 0x8000–0x17FFF window lies outside flash and contains FF or 00.
+
+| Family identified from code | Images | Count |
 |---|---|---|
-| **М74К**, «Классика» 21067 | I428RF09, I429RF02 | 2 |
-| **М73, итэлмовская линия** (блок `NOTSUPPORT` как у М74) | I303CD04, I303CE05, I303CF06, A303CD04, A303CE05, A303CF06, I327RA01, I327RA02, I327RB06, I327RC07, I327RD08, A327RA02, A327RB06, A327RC07, A327RD08 | 15 |
-| **М73, «бошевская» линия** (строка `0261204999`, `M73A_Generic_n_MT`) | I308DA02, I308DB03, I308DB04, I317DA02, I317DA03, I317DB04, I373CA01, I373CA02, I373DA01, I373DA02 (+`_2`), I373DB03, I373DB04 (+`_alt`), A308DA01 (предсерийная), A308DA02, A308DB03, A308DB04, A317DA02, A317DA03, A317DB04, A373CA01, A373CA02, A373DA01, A373DA02 (+`_31`), A373DB03, A373DB04, A3028RA01 (+`_v2`) | 30 |
+| **M74K**, Classic 21067 | I428RF09, I429RF02 | 2 |
+| **M73, Itelma family** (same `NOTSUPPORT` block as M74) | I303CD04, I303CE05, I303CF06, A303CD04, A303CE05, A303CF06, I327RA01, I327RA02, I327RB06, I327RC07, I327RD08, A327RA02, A327RB06, A327RC07, A327RD08 | 15 |
+| **M73, Bosch family** (markers `0261204999`, `M73A_Generic_n_MT`) | I308DA02, I308DB03, I308DB04, I317DA02, I317DA03, I317DB04, I373CA01, I373CA02, I373DA01, I373DA02 (+`_2`), I373DB03, I373DB04 (+`_alt`), A308DA01 (preproduction), A308DA02, A308DB03, A308DB04, A317DA02, A317DA03, A317DB04, A373CA01, A373CA02, A373DA01, A373DA02 (+`_31`), A373DB03, A373DB04, A3028RA01 (+`_v2`) | 30 |
 
-Все шесть идентификаторов М73 и оба М74К, бывшие в базе разметки, есть.
+The inventory covers all six M73 IDs and both M74K IDs in the original
+definition database.
 
-### Варианты одного ID
+## Variants sharing an ID
 
-- `A3028RA01` / `A3028RA01_v2` — версии 1 и 2. Е2, ОПП.
-- `A373DA02` / `A373DA02_31` — комплектации с одним и двумя вентиляторами.
-- `I373DA02` / `I373DA02_2` — отличаются байтом 0x72962 и 4 байтами 0x8FBAC.
-- `I373DB04` / `I373DB04_alt` — отличаются 0x72952–0x72961 и 0x8E26C–F.
+- `A3028RA01` and `A3028RA01_v2` are versions 1 and 2 (E2, OPP).
+- `A373DA02` and `A373DA02_31` cover one-fan and two-fan configurations.
+- `I373DA02` and `I373DA02_2` differ at 0x72962 and in 4 bytes starting at 0x8FBAC.
+- `I373DB04` and `I373DB04_alt` differ within 0x72952–0x72961 and 0x8E26C–F.
+  In the first interval only 0x72952–0x72957 and 0x72960–0x72961 differ.
 
-Номер ВАЗ у этих вариантов один; официальная КС в `inventory.csv` проставлена
-только основному варианту.
+Both variants of each pair share a VAZ part number. Where an official
+checksum is available, `inventory.csv` assigns it to the primary variant only.
 
-## Чего нет
+## Gaps in the reference data
 
-- В таблице КС есть, образа нет: `A317DA01` (CEA7), `I317DB03` (C04A).
-- Образ есть, строки КС нет: A303CD04, A308DA01–DB04, A327RA02, A373CA01,
-  I317DA03, I373DB03, A3028RA01 (оба), варианты `_2`/`_31`/`_alt`.
-- В таблице КС у `A303CE05/CF06` и `I303CD04/CE05/CF06` в колонке «двигатель»
-  стоит `1119` (обрезано) — оставлено как в таблице.
+- The table lists `A317DA01` (CEA7) and `I317DB03` (C04A) without matching images.
+- Images without a checksum entry include A303CD04, A308DA01–DB04, A327RA02,
+  A373CA01, I317DA03, I373DB03, both A3028RA01 variants and the
+  `_2`, `_31` and `_alt` variants.
+- For `A303CE05/CF06` and `I303CD04/CE05/CF06`, the engine column retains
+  the truncated value `1119` from the table.

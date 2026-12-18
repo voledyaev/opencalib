@@ -1,4 +1,9 @@
-# Работа над opencalib
+# Working on OpenCalib
+
+Write repository descriptions, source comments, docstrings and primary documentation
+in English. Keep Russian translations in matching `*.ru.md` files. Link the two
+versions. Preserve literal interface labels and diagnostic output when documenting
+what users see. Communicate with the user in Russian.
 
 Этот инструмент готовит прошивку, которую зальют в двигатель чужой машины.
 Всё остальное следует из этого.

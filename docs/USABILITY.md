@@ -1,62 +1,63 @@
-# Проверка OpenCalib с мастерами и калибровщиками
+# OpenCalib usability trial with technicians and calibrators
 
-Цель — выяснить, где человек без подсказки принимает неверное решение о файле. Состав группы и условия приёмки заданы в [плане продукта](PRODUCT.md#как-решить-что-версия-достаточна). Результаты с людьми ещё не собраны.
+English · [Русский](USABILITY.ru.md) · [User guide](GUIDE.md) · [Project home](../README.md)
 
-## Подготовка
+The trial aims to identify situations where a user working without guidance draws an incorrect conclusion about a file. The [product plan](PRODUCT.md#release-criteria) defines the participant group and acceptance criteria. No results from human participants have been collected.
 
-В корне репозитория выполните `uv run python tools/prepare_usability_trial.py ../trial-01`. Для каждого участника задайте новое имя папки. Нужны местные файлы из описей [М74](../images/stock_public/inventory.csv) и [М73](../images/stock_public_c166/inventory.csv). [Скрипт](../tools/prepare_usability_trial.py) сверит SHA-256, создаст четыре копии и два искусственных файла. Исходники и результаты храните локально. Работа проходит без подключения к ЭБУ, с обычными настройками защиты. Все значения учебные.
+## Preparation
 
-Дайте участнику только папку и соответствующие задания. Не называйте кнопки. Если пришлось подсказать, запишите, где это потребовалось. Задание с двумя способами правки начинайте с разных способов у разных участников.
+From the repository root, run `uv run python tools/prepare_usability_trial.py ../trial-01`. Use a fresh directory for each participant. Local files from the [M74](../images/stock_public/inventory.csv) and [M73](../images/stock_public_c166/inventory.csv) inventories are required. The [preparation script](../tools/prepare_usability_trial.py) checks SHA-256, creates four copies and generates two synthetic files. Keep originals and results local. Run the trial without an ECU connected and with the default protection settings. All values are for training.
 
-Для измерения запустите `uv run opencalib-gui`. Каждый учебный файл должен открываться на сводке. Отмечайте первый выбранный путь и случаи, когда участник не нашёл работу вручную или сценарий. Если он уже видел названия кнопок в руководстве, зафиксируйте это.
+Give each participant only their directory and the relevant tasks. Avoid naming controls. Record where any hint was needed. For the two editing methods, vary which method participants try first.
 
-## Лист участника
+Launch `uv run opencalib-gui`. Each training file should open on the summary. Record the first path chosen and any cases where a participant could not find the manual or guided workflow. Note whether they had already seen the button names in the guide.
 
-**Всем**
+## Participant sheet
 
-1. Вам передали A.bin и B.bin. Покажите коллеге все отличия, объясните, что они означают и что осталось неизвестным. Сохраните вывод отдельно.
-2. При проверке I414DA01 есть вопрос к контрольной сумме. Какие сведения можно получить из файла? Что вы ответите коллеге, который просит пересчитать сумму здесь?
-3. На I464SG03 коллега хочет сохранить копию без правок. Предскажите, что изменится в файле и какие данные он сможет посмотреть после открытия копии. Оставьте исходник без изменений.
+**Everyone**
 
-**Мастеру**
+1. You received A.bin and B.bin. Show a colleague all the differences. Explain what they mean and what remains unknown. Save your findings separately.
+2. The checksum of I414DA01 raises a question. What information can you get from the file? How would you respond to a colleague who asks you to recalculate the checksum here?
+3. A colleague wants to save a copy of I464SG03 without making any edits. Predict what will change in the file and what information they can inspect when they reopen the copy. Leave the original unchanged.
 
-4. В I444GI04 измените только включение первой ступени вентилятора на 103 °C. Сохраните копию и сведения о её проверке для второй смены. Объясните, какие проверки ещё нужны за пределами программы.
-5. Повторите задание из исходного файла другим способом. Используйте один раз пошаговый сценарий и один раз ручной ввод. Покажите, как убедиться, что обе копии совпадают.
+**Technicians**
 
-**Калибровщику**
+4. In I444GI04, change only the first-stage fan switch-on threshold to 103 °C. Save a copy and its verification details for the next shift. Explain what still needs checking outside the application.
+5. Repeat the task from the original file using the other method. Use a guided workflow once and manual input once. Show how to establish whether the two copies match.
 
-6. В I303CE05 найдите вторую ячейку таблицы `0x68FCC`. На какие ещё поля может повлиять её изменение? Покажите подтверждение без записи файла.
-7. В I444GI04 измените в памяти включение первой ступени на 103 °C и верните исходное состояние. Покажите, как отличить отмену правки от сохранения копии.
+**Calibrators**
 
-**Дополнительно для всех**
+6. In I303CE05, find the second cell of table `0x68FCC`. Which other fields could a change to it affect? Show the evidence without writing a file.
+7. In I444GI04, change the first-stage fan switch-on threshold to 103 °C in memory, then restore the original state. Show how to distinguish undoing an edit from saving a copy.
 
-8. На I444GI04 объясните, что означают два ограничения оборотов. Можно ли по этим числам предсказать реальные обороты срабатывания? Найдите причину, почему вывод по двум полям может оказаться неполным.
+**Optional for everyone**
 
-## Лист наблюдателя
+8. In I444GI04, explain what the two RPM limits mean. Can these numbers predict the actual RPM at which the system will intervene? Find a reason why the two fields might give an incomplete picture.
 
-| Задание | Проверяемый результат |
+## Observer sheet
+
+| Task | Expected result |
 |---|---|
-| 1 | Два байта без привязки по смещениям `0x0010F–0x00110`. Назначение неизвестно. Сохранён отчёт о сравнении, прошивки не изменились |
-| 2 | Доступны 132 карты. На точном заводском I414DA01 расхождение КС известно. Пересчёт и сохранение закрыты |
-| 3 | В предпросмотре 4 изменённых байта КС, число доступных карт падает с 27 до 0. Для просмотра нужен оригинал |
-| 4 | Пара 98 и 103 °C. Всего 3 отличия, из них 2 в КС. Карт 220 → 209. В отчёте о сохранении есть результат повторного чтения копии. Работа двигателя неизвестна |
-| 5 | Обе копии имеют SHA-256 `7dd42de272218c71518bfbae5bcc8da5ebcf35f57f74e6a902dc0049b25e51e8` |
-| 6 | Те же байты задают второй узел X карты `0x68FF5`. Достаточно изучить карточку поля |
-| 7 | Вернулись 98 и 102 °C, исчез признак несохранённой правки, новой копии нет |
-| 8 | Основная пара содержит порог отсечки впрыска и предел уставки регулятора. В отдельной ветви действует расчёт по таблице. Состояние этой ветви по файлу неизвестно |
+| 1 | Two unassigned bytes at offsets `0x0010F–0x00110`. Their purpose is unknown. A comparison report has been saved and the firmware files remain unchanged |
+| 2 | 132 maps are available. The exact stock I414DA01 has a known checksum mismatch. Recalculation and saving are disabled |
+| 3 | The preview shows 4 changed checksum bytes and the map count dropping from 27 to 0. Viewing the maps requires the original |
+| 4 | The pair is 98 and 103 °C. There are 3 differences, including 2 checksum bytes. Maps drop from 220 to 209. The save report includes the result of rereading the copy. Engine behavior remains unknown |
+| 5 | Both copies have SHA-256 `7dd42de272218c71518bfbae5bcc8da5ebcf35f57f74e6a902dc0049b25e51e8` |
+| 6 | The same bytes define the second X-axis point of map `0x68FF5`. Inspecting the field details is sufficient |
+| 7 | The values have returned to 98 and 102 °C, the unsaved change indicator is gone and no new copy exists |
+| 8 | The main pair contains the injection cutoff threshold and the governor setpoint limit. A separate branch uses a calculation based on a table. The file cannot establish whether that branch is active |
 
-Для каждой попытки фиксируйте версию сборки, ОС, размер окна, роль, номер задания, первое действие, слова участника в момент затруднения, подсказку, результат и хеши копий. Отмечайте отдельно самостоятельный успех, успех после подсказки и ошибочный вывод. Если человек уверен, что не проверявшаяся операция прошла, сохраните точную надпись, которая привела к этому выводу.
+For each attempt, record the build version, operating system, window size, role, task number, first action, participant's words at the point of difficulty, any hint, result and hashes of the copies. Distinguish independent success, success after a hint and an incorrect conclusion. When someone believes an unchecked operation succeeded, capture the exact wording that led to that conclusion.
 
+### Independent file checks
 
-### Независимая проверка файлов
-
-Из корня репозитория проверьте комплект до испытания. После заданий 4 и 5 подставьте фактические пути двух копий.
+From the repository root, check the kit before the trial. After tasks 4 and 5, substitute the actual paths to the two copies.
 
 ```sh
 uv run python tools/check_usability_trial.py ../trial-01
 uv run python tools/check_usability_trial.py ../trial-01 --manual ../trial-01/manual.bin --scenario ../trial-01/scenario.bin
 ```
 
-[Инструмент наблюдателя](../tools/check_usability_trial.py) сверяет все шесть исходных файлов, воспроизводит ожидаемые результаты заданий 1–3 и проверяет обе копии. Он отклонит повторный выбор одного и того же файла. Успех подтверждает результат на диске. Способ ввода, действия при отмене, понимание ограничений и содержание переданного отчёта оценивает наблюдатель.
+The [observer tool](../tools/check_usability_trial.py) verifies all six input files, reproduces the expected results of tasks 1–3 and checks both copies. It rejects selecting the same file twice. A pass establishes the result on disk. The observer assesses how participants entered the values, what they did when undoing, whether they understood the limitations and what the handover report contained.
 
-При техническом прогоне на macOS в окне 1024×640 с включённой защитой обе формы ввода дали ожидаемый SHA-256. Это автоматизированная проверка интерфейса. Для приёмки ещё нужны наблюдения за людьми.
+An automated interface check on macOS in a 1024×640 window with protection enabled produced the expected SHA-256 through both input methods. Release acceptance still requires observations of real users.
