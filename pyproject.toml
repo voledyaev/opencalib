@@ -3,6 +3,8 @@ name = "opencalib"
 version = "0.1.0"
 description = "Offline firmware inspection, calibration editing and checksum verification for VAZ engine control units"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 keywords = ["ecu", "calibration", "m74", "me17", "vaz", "checksum", "automotive"]
 

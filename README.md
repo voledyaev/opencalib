@@ -73,3 +73,9 @@ Run `uv run pytest -rs` to see test results and the reasons for skipped tests.
 Some tests require locally supplied firmware images. In a checkout without
 images the checksum table comparison is skipped. With M74 files present,
 that comparison requires at least 100 matching file IDs to check coverage.
+
+## License
+
+OpenCalib's original code and documentation are available under the
+[MIT License](LICENSE). Third-party materials retain their own terms.
+The license does not cover ECU firmware supplied by users.
