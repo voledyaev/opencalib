@@ -1,6 +1,6 @@
 """Проверка КС ПЗУ М74 по коду самой прошивки, без разметки.
 
-Для каждого образа из его собственного машинного кода выводится:
+Для каждого серийного образа из его собственного машинного кода выводится:
 
   - раскладка DPP -- из кода инициализации (MOV DPPn,#imm = E6 0n lo hi);
   - процедура КС -- цепочка циклов «mov r13,#страница ... cmp r12,#предел»
@@ -28,6 +28,9 @@ import os
 import re
 import struct
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from opencalib import checksum  # noqa: E402
 
 RE_SW = re.compile(rb"[A-Z][0-9]{3}[A-Z]{2}[0-9A-Z]{2}")
 RE_LOOP = re.compile(rb"\xe6\xfd(.)\x03(.{0,12}?)\x46\xfc(..)", re.S)
@@ -133,6 +136,22 @@ def ecu_sum(d: bytes, routine, as_on_block: bool = False) -> int:
     return s & 0xFFFFFFFF
 
 
+def prototype_words(data):
+    """Check the independent BC2A store/compare and the two contiguous file ranges."""
+    if (data[0x16dc0:0x16dcc] != bytes.fromhex("dac4449d d7400200 f6f22a3c")
+            or data[0x515b8:0x515bc] != bytes.fromhex("e6022203")
+            or data[0x4e6ca:0x4e6d8] != bytes.fromhex("f2fd58bd d7400200 42fd2a3c 2d07")):
+        raise ValueError("не подтверждены запись или сравнение слова 0xBC2A")
+    field = (0x322 << 14) + (0xbd58 & 0x3fff) - 0xc00000
+    stored = struct.unpack_from("<H", data, field)[0]
+    computed = (sum(data[:0xf000]) + sum(data[0x10000:0x8c000])) & 0xffff
+    profile = checksum.find_params(data)
+    if (not isinstance(profile, checksum.PrototypeParams) or profile.field != field
+            or profile.calculate(data) != computed or (stored, computed) != (0x862b, 0x2af9)):
+        raise ValueError("расчёт КС I414DA01 не совпал с независимой проверкой")
+    return stored, computed
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
@@ -147,6 +166,7 @@ def main() -> int:
                 official[r["sw_id"].upper()] = int(r["checksum"], 16)
 
     stats = {"ok": 0, "bad": 0, "nocode": 0, "off_ok": 0, "off_bad": 0, "off_none": 0}
+    prototypes = 0
     shapes = {}
     reasons = {}
     print(f"{'файл':<14}{'разм':>8}  {'процедура':<9}{'страницы':<16}{'поле':<9}"
@@ -160,6 +180,12 @@ def main() -> int:
         dpp = dpp_layout(d)
         routine = find_routine(d)
         if len(routine) < 8:
+            if checksum.is_prototype(d):
+                stored, computed = prototype_words(d)
+                prototypes += 1
+                print(f"{fn:<14}{len(d):>8}  C49D44   {'сегменты C0–C8':<16}0x8BD58 "
+                      f"{computed:04X}    {stored:04X}     —   —     РАСХОЖДЕНИЕ В ЗАВОДСКОМ ОБРАЗЕ")
+                continue
             print(f"{fn:<14}{len(d):>8}  процедура КС не найдена")
             stats["nocode"] += 1
             continue
@@ -214,7 +240,8 @@ def main() -> int:
     for why, ids in reasons.items():
         print(f"{why}: {len(ids)} -- {', '.join(ids)}")
     print()
-    print(f"сумма ЭБУ = поле образа : {stats['ok']} да, {stats['bad']} нет, "
+    print(f"отдельно проверено предсерийных файлов I414DA01: {prototypes}")
+    print(f"серийные, сумма ЭБУ = поле образа : {stats['ok']} да, {stats['bad']} нет, "
           f"{stats['nocode']} без разбора")
     print(f"поле образа = таблица ВАЗ: {stats['off_ok']} да, {stats['off_bad']} нет, "
           f"{stats['off_none']} нет строки в таблице")

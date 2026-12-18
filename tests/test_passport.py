@@ -5,6 +5,7 @@ from __future__ import annotations
 import glob
 import os
 import struct
+from pathlib import Path
 
 import pytest
 
@@ -137,3 +138,70 @@ def test_body_and_engine():
     for bad in ("100000", "10000020", "100000й"):
         with pytest.raises(passport.PassportError):
             passport.set_text(data, passport.ENGINE_OFF, bad)
+
+
+@pytest.mark.parametrize("size", [passport.EEP_START, passport.EEP_START + 1, passport.EEP_END - 1])
+def test_record_scan_refuses_incomplete_eeprom(size):
+    with pytest.raises(passport.PassportError, match="нет полной области EEPROM"):
+        passport.all_records_ok(bytes(size))
+
+
+@need_stock
+@pytest.mark.parametrize("short_input,size,error", [
+    ("target", passport.EEP_START - 1, "до начала области EEPROM"),
+    ("source", passport.EEP_END - 1, "нет полной области EEPROM"),
+])
+def test_eeprom_transfer_refuses_short_image(short_input, size, error, tmp_path, capsys):
+    from opencalib.cli import main
+
+    stock = Path(STOCK)
+    short = tmp_path / "short.bin"
+    short.write_bytes(stock.read_bytes()[:size])
+    target, source = (short, stock) if short_input == "target" else (stock, short)
+    output = tmp_path / "out.bin"
+    output.write_bytes(b"existing output")
+    assert main(["passport", str(target), "--eep-from", str(source),
+                 "--date", "01-02-2003", "-o", str(output)]) == 1
+    assert error in capsys.readouterr().out
+    assert output.read_bytes() == b"existing output"
+
+
+@need_stock
+def test_eeprom_transfer_can_complete_768k_image(tmp_path):
+    from opencalib.cli import main
+
+    stock = Path(STOCK)
+    complete = stock.read_bytes()
+    target = tmp_path / "768k.bin"
+    target.write_bytes(complete[:passport.EEP_START])
+    output = tmp_path / "out.bin"
+    assert main(["passport", str(target), "--eep-from", str(stock),
+                 "--date", "01-02-2003", "-o", str(output)]) == 0
+    expected = bytearray(complete)
+    passport.set_date(expected, "01-02-2003")
+    assert output.read_bytes() == expected
+
+
+def test_display_requires_unambiguous_valid_payload():
+    data = bytearray(passport.EEP_END)
+    layout = [f[:3] for f in passport.FIELDS] + passport.COUNTERS + [passport.LOCK]
+    for i, (ptr, length, offset) in enumerate(layout):
+        struct.pack_into("<4H", data, passport.TABLE + 8 * i, ptr, 0x380, length, offset)
+    first, second = passport.BLOCKS[0x22]
+    for offset in (first, second):
+        data[offset:offset + 4] = bytes.fromhex("5a222256")
+        struct.pack_into("<I", data, offset + 4, 17)
+        struct.pack_into("<I", data, offset + 8,
+                         passport.record_sum(data[offset:offset + passport.RECORD]))
+    assert passport.read(data)[0x22]["latest"] == first
+    data[second + passport.HEADER] = 1
+    struct.pack_into("<I", data, second + 8,
+                     passport.record_sum(data[second:second + passport.RECORD]))
+    info = passport.read(data)[0x22]
+    assert info["conflicting"] == [first, second] and "fields" not in info
+    struct.pack_into("<I", data, second + 4, 18)
+    info = passport.read(data)[0x22]
+    assert info["bad"] == [hex(second)] and info["latest"] == first and info["seq"] == 17
+    data[first + passport.HEADER] ^= 1
+    info = passport.read(data)[0x22]
+    assert info["bad"] == [hex(first), hex(second)] and "fields" not in info

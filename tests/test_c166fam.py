@@ -2,7 +2,7 @@
 
 Образы в git не хранятся; без них тесты пропускаются. ID -- 17 образов
 итэлмовской линии и М74к (docs/re/m74k_m73.md); «бошевская» линия М73 сюда
-не входит и семейством не поддержана (find_params -> UnsupportedECU).
+не входит: для неё отдельно доступна проверка application CRC32 без сохранения.
 """
 
 from __future__ import annotations
@@ -43,11 +43,17 @@ def test_c166_checksum_and_monitors(sw):
 
 
 @pytest.mark.skipif(not os.path.isdir(C166_DIR), reason="нет каталога C166")
-def test_bosch_line_m73_unsupported():
-    """«Бошевская» линия М73 не поддержана -- КС честно не выводится."""
+def test_bosch_line_m73_is_readonly_checksum_scope():
+    """Application CRC is known; it must not enable an unimplemented save path."""
     for name in ("I308", "I317", "I373", "A308", "A317", "A373"):
         for f in sorted(__import__("glob").glob(os.path.join(C166_DIR, name + "*.bin"))):
             d = open(f, "rb").read()
-            with pytest.raises(checksum.UnsupportedECU):
-                checksum.find_params(d)
+            p = checksum.find_params(d)
+            assert isinstance(p, checksum.ReadOnlyCRCParams)
+            assert checksum.verify(d, p), f
+            staged = bytearray(d)
+            with pytest.raises(checksum.UnsupportedECU, match="только проверка"):
+                checksum.fix(staged, p)
+            assert staged == d
             return  # одного достаточно для проверки поведения
+    pytest.skip("нет образов M73 с application CRC32")

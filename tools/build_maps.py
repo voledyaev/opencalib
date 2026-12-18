@@ -8,8 +8,9 @@
     шаблон MOV DPPn,#data16 = E6 0n lo hi;
   - функции интерполяции и разрядность их данных -- по дизассемблеру
     (movb -> u8, mov -> u16);
-  - площадки вызова (какой дескриптор куда передаётся) -- выгрузка Ghidra,
-    data/re/<ПО>/callsites.csv, скрипт tools/ghidra/FindInterpolator.java.
+  - передача R12 проверена на заводском образе и в Ghidra
+    (tools/ghidra/AuditI444InterpolatorCalls.java). Выгрузка
+    data/re/<ПО>/callsites.csv содержит и лишние указатели.
 
 Метод самопроверяющийся: при неверной раскладке DPP указатели дескрипторов
 уходили бы за калибровочную зону и не проходили бы проверку. Проходят.
@@ -32,8 +33,15 @@ import csv
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
+
+import audit_i444gi04_coolant_axes as coolant
+import audit_i444gi04_signed_curves as signed
+from audit_i444gi04_four_grids import derive_four_grids
+from audit_i444gi04_grid_selection import check_catalog_overlaps, derive_correction_grids
+from audit_i444gi04_warm_gains import warm_grid
 
 FLASH = 0xC00000
 CAL_LO, CAL_HI = 0xC80000, 0xC8C000
@@ -53,11 +61,6 @@ INTERP = {
     "FUN_c1642c": ("2D", 2, 1, "оси u16, данные u8"),
 }
 
-# Значения, которые выглядят как указатель, но являются пределами насыщения
-# int16 или нулём. ИЗМЕРЕНО: единственный отказ при разборе 1D-дескрипторов
-# (15 из 16) -- константа 0x4000.
-BOGUS = {0x7FFF, 0x8000, 0x4000, 0xBFFF, 0x0000}
-
 # Назначения, которые удалось обосновать. Только то, что записано в
 # docs/I444GI04.md с доводами; всё остальное остаётся без имени. Ключ --
 # файловый адрес данных.
@@ -73,13 +76,10 @@ PURPOSE = {
     },
 }
 
-# Оси, единицы которых установлены. Обороты узнаются по виду ряда надёжно;
-# температура -- по смещению -40, совпавшему с формулой вентилятора из
-# разметки (байт = °C + 40).
+# Температурный вход определяется ниже по всем вызовам каждой карты.
 AXIS_UNIT = {
     "I444GI04": {
         0x84730: "об/мин",
-        0x85142: "°C+40",
     },
 }
 
@@ -103,7 +103,7 @@ def rd(d: bytes, phys: int, width: int, n: int):
         return None
     if width == 1:
         return list(d[o:o + n])
-    return list(struct.unpack_from("<%dH" % n, d, o))
+    return list(struct.unpack_from(f"<{n}H", d, o))
 
 
 def looks_rpm(v) -> bool:
@@ -134,7 +134,7 @@ def parse(d, desc_phys, kind, aw, dw, units):
         n = d[o]
         ax = m16(struct.unpack_from("<H", d, o + 2)[0])
         da = m16(struct.unpack_from("<H", d, o + 4)[0])
-        if not (2 <= n <= 48 and inzone(ax) and inzone(da)):
+        if not (2 <= n <= 70 and inzone(ax) and inzone(da)):
             return None
         return {"kind": "1D", "desc": o, "data": fo(da), "dtype": f"u{dw * 8}",
                 "shape": [n], "x": axis(d, ax, aw, n, units),
@@ -151,6 +151,50 @@ def parse(d, desc_phys, kind, aw, dw, units):
     return {"kind": "2D", "desc": o, "data": fo(da), "dtype": f"u{dw * 8}",
             "shape": [nx, ny], "x": axis(d, ax, aw, nx, units),
             "y": axis(d, ay, aw, ny, units), "stock": rd(d, da, dw, nx * ny)}
+
+
+def call_guard(d, start, pc):
+    return {"addr": start, "size": pc + 4 - start,
+            "sha256": hashlib.sha256(d[start:pc + 4]).hexdigest()}
+
+
+def binding(d, pc, op, callee):
+    if d[op:op + 2] != b"\xe6\xfc":
+        raise ValueError(f"нет загрузки R12 для {FLASH + pc:#x}")
+    desc = fo(m16(struct.unpack_from("<H", d, op + 2)[0]))
+    return pc, desc, callee, call_guard(d, op, pc)
+
+
+def bindings(d, sites):
+    # FindInterpolator retains nearby immediates, including arguments of
+    # previous calls. Only use decoded R12 loads on the reviewed program.
+    if hashlib.sha256(d).hexdigest() != coolant.FACTORY:
+        raise ValueError("для привязки вызовов требуется заводской I444GI04")
+    exported = {(int(r["from"], 16) - FLASH, r["callee"], fo(m16(int(r["ptr_a16"], 16))))
+                for r in sites if r["callee"] in INTERP}
+    calls = {}
+    for helper in INTERP:
+        target = int(helper[4:], 16)
+        pattern = bytes((0xda, target >> 16)) + struct.pack("<H", target & 65535)
+        for match in re.finditer(re.escape(pattern), d[:0x70000]):
+            if not match.start() % 2:
+                calls[match.start()] = helper
+    if len(calls) != 282:
+        raise ValueError("изменился набор прямых вызовов")
+    for pc, callee in sorted(calls.items()):
+        if pc == 0x34248:  # C010/C01C on DPP3, outside calibration flash.
+            continue
+        if pc == 0x15526:
+            # C1551C forwards R12. Protect both incoming CALLS and the wrapper.
+            for caller in (0x1550A, 0x1574C):
+                yield binding(d, caller, caller - 4, callee)
+            continue
+        op = (0x16ADE if pc == 0x16B04 else
+              next(o for o in range(pc - 4, pc - 26, -2) if d[o:o + 2] == b"\xe6\xfc"))
+        row = binding(d, pc, op, callee)
+        if pc not in (0x43B18, 0x16B04) and (pc, callee, row[1]) not in exported:
+            raise ValueError(f"в выгрузке нет аргумента R12 для {FLASH + pc:#x}")
+        yield row
 
 
 def main() -> int:
@@ -171,20 +215,18 @@ def main() -> int:
     calls = {}
     with open(sites_path, encoding="utf-8") as f:
         sites = list(csv.DictReader(f))
-    for r in sites:
-        callee = r["callee"]
-        if callee not in INTERP:
-            continue
-        a16 = int(r["ptr_a16"], 16)
-        if a16 in BOGUS:
-            continue
+    for pc, desc, callee, guard in bindings(d, sites):
         kind, aw, dw, note = INTERP[callee]
-        m = parse(d, m16(a16), kind, aw, dw, units)
+        m = parse(d, FLASH + desc, kind, aw, dw, units)
         if not m:
-            continue
-        key = (m["kind"], m["data"], tuple(m["shape"]))
-        calls.setdefault(key, set()).add(r["from"])
+            raise ValueError(f"не разобран дескриптор {desc:#x}")
+        key = m["data"]
+        calls.setdefault(key, []).append((pc, desc, guard))
         if key in maps:
+            prev = maps[key]
+            size = 10 if kind == "2D" else 6
+            if prev["interp"] != callee or d[desc:desc + size] != d[prev["desc"]:prev["desc"] + size]:
+                raise ValueError(f"разные привязки карты {key:#x}")
             continue
         m["interp"] = callee
         m["interp_note"] = note
@@ -198,7 +240,13 @@ def main() -> int:
         maps[key] = m
 
     for key, m in maps.items():
-        m["callers"] = sorted(calls[key])
+        m["callers"] = [f"0x{FLASH + pc:06X}" for pc, _, _ in calls[key]]
+        m["caller_descriptors"] = [desc for _, desc, _ in calls[key]]
+        m["code_guards"] = [guard for _, _, guard in calls[key]]
+        if key == 0x851F7:
+            m["code_guards"].append(call_guard(d, 0x1551C, 0x15526))
+
+    long_curve = maps.pop(0x899DA)
 
     def size(m):
         return m["shape"][0] * (m["shape"][1] if m["kind"] == "2D" else 1)
@@ -216,11 +264,73 @@ def main() -> int:
         "complete": False,
         "note": "структура подтверждена кодом; назначение -- purpose_trust",
     }
+    result = {"_meta": meta, "maps": out}
+    if meta["image_sha256"] == coolant.FACTORY:
+        curves = coolant.audit(d, {"_meta": meta, "maps": out})
+        by_data = {row["data"]: row["descriptors"] for row in curves}
+        for m in out:
+            if m["data"] in by_data:
+                m["coolant_descriptors"] = by_data[m["data"]]
+        # Code (including all callers), ADC descriptor, 33 u16 breakpoints and
+        # 33 u8 outputs. The vehicle-specific fields at 0x70000 are independent.
+        meta["coolant_guards"] = [
+            {"addr": start, "size": size, "sha256": hashlib.sha256(d[start:start + size]).hexdigest()}
+            for start, size in ((0, 0x70000), (0x824C8, 6), (0x852CE, 99))
+        ]
+        factory_maps = []
+        for row in derive_four_grids(d):
+            sites = row.pop("sites")
+            for axis_name, count in zip(("x", "y"), row["shape"]):
+                row[axis_name]["n"] = count
+            factory_maps.append({
+                **row, "kind": "2D", "descriptor_format": "factory_m74_signed_grid",
+                "read_only": True, "expected_image_sha256": coolant.FACTORY,
+                "desc": sites[0]["descriptor"], "interp": "FUN_c16022",
+                "callers": [f"0x{site['call']:06X}" for site in sites],
+                "caller_descriptors": [site["descriptor"] for site in sites],
+                # docs/re/i444gi04_four_grids.md: установлен путь до четырёх
+                # аппаратных событий. Привязка к искре остаётся гипотезой.
+                "name": f"Расчёт фазы события · 0x{row['data']:05X}",
+                "unit": "", "trust": "verified", "purpose_trust": "experimental",
+            })
+        factor, term = derive_correction_grids(d)
+        # Множитель 0x8A370 уже описан основным каталогом. Не создаём второй
+        # экземпляр с другим режимом доступа к тем же данным.
+        if not any(m["data"] == factor["data"] and m["stock"] == factor["stock"] for m in out):
+            raise ValueError("не найден множитель поправки фазы")
+        sites = term.pop("sites")
+        term["x"]["n"], term["y"]["n"] = term["shape"]
+        term.update(kind="2D", desc=sites[0]["descriptor"], interp="FUN_c162ce",
+                    callers=[f"0x{site['call']:06X}" for site in sites],
+                    caller_descriptors=[site["descriptor"] for site in sites])
+        result["factory_maps"] = factory_maps
+        for row in (term, warm_grid(d)):
+            check_catalog_overlaps([row], result)
+            if any(m["data"] == row["data"] for m in out + factory_maps):
+                raise ValueError("повторная привязка заводской таблицы")
+            factory_maps.append({
+                **row, "descriptor_format": "factory_m74_aux_grid",
+                "read_only": True, "expected_image_sha256": coolant.FACTORY,
+                "name": None, "unit": "", "trust": "verified", "purpose_trust": "experimental",
+            })
+        meta["count_factory_2d"] = len(factory_maps)
+        extra = signed.reviewed_curves(d)
+        extra[long_curve["data"]] = long_curve
+        signed.check_overlaps(extra, out + factory_maps)
+        for _, row in sorted(extra.items()):
+            factory_maps.append({
+                **row, "descriptor_format": "factory_m74_word_curve",
+                "read_only": True, "expected_image_sha256": coolant.FACTORY,
+                "name": None, "unit": "", "trust": "verified", "purpose_trust": "unknown",
+            })
+        meta["count_factory_1d"] = len(extra)
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump({"_meta": meta, "maps": out}, f, ensure_ascii=False, indent=1)
+        json.dump(result, f, ensure_ascii=False, indent=1)
     print(f"2D: {meta['count_2d']}   1D: {meta['count_1d']}   с назначением: "
           f"{sum(1 for m in out if m['name'])}")
+    if result.get("factory_maps"):
+        print(f"Дополнительно на точном заводском образе: {meta['count_factory_2d']} карт 2D, {meta['count_factory_1d']} кривых")
     print(f"записано: {dst}")
     return 0
 

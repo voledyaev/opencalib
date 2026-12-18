@@ -1,0 +1,4453 @@
+{
+ "_meta": {
+  "sw": "22YB072S",
+  "image_sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5",
+  "dpp": {},
+  "complete": false,
+  "count_1d": 68,
+  "count_2d": 1,
+  "count_factory_2d": 1,
+  "source": "full helper body equals native-tested B120EQ16; own argument-preserving callers",
+  "note": "byte/structure checks only; physical purpose and runtime reachability unestablished",
+  "omitted_candidates": [],
+  "reference_checksum_matches": true,
+  "reference_checksum_status": "matches",
+  "reference_checksum_differences": [],
+  "reference_checksum_scope": "original factory input; no normalized image used as native stock proof",
+  "checksum_profile": "22YB072S",
+  "helper_reference": {
+   "software": "B120EQ16",
+   "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+  }
+ },
+ "maps": [
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 720928,
+   "data": 720932,
+   "dtype": "u8",
+   "shape": [
+    3
+   ],
+   "x": {
+    "addr": 720929,
+    "n": 3,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     23,
+     64,
+     184
+    ]
+   },
+   "stock": [
+    10,
+    10,
+    10
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x27538"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 161080,
+     "size": 16,
+     "sha256": "c462754bb938a4a62ae0c725b18df18a57040acc9f6fbd900d6abf0743100273"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721241,
+   "data": 721253,
+   "dtype": "u8",
+   "shape": [
+    11
+   ],
+   "x": {
+    "addr": 721242,
+    "n": 11,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     24,
+     28,
+     45,
+     50,
+     63,
+     75,
+     88,
+     113,
+     138,
+     155
+    ]
+   },
+   "stock": [
+    98,
+    99,
+    98,
+    104,
+    110,
+    110,
+    106,
+    113,
+    115,
+    105,
+    90
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9c69e"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 640670,
+     "size": 16,
+     "sha256": "fc62c6b2c4f967a8cd57e6a06f6319d48c806bde7dfc9f84e173462aa5f37a54"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721264,
+   "data": 721276,
+   "dtype": "u8",
+   "shape": [
+    11
+   ],
+   "x": {
+    "addr": 721265,
+    "n": 11,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     24,
+     28,
+     45,
+     50,
+     63,
+     75,
+     88,
+     113,
+     138,
+     155
+    ]
+   },
+   "stock": [
+    98,
+    99,
+    98,
+    104,
+    110,
+    110,
+    106,
+    113,
+    115,
+    105,
+    90
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9c68c"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 640652,
+     "size": 16,
+     "sha256": "aaee0f5727d8a40278389c45ccb4ce9c01c9a3e3bde5ad347adfe514585f6e22"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721538,
+   "data": 721544,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 721539,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     64,
+     104,
+     144,
+     171
+    ]
+   },
+   "stock": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9d220"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 643616,
+     "size": 16,
+     "sha256": "d27b61ac45b3e50910639a6facae80b690aaf78cefd20d89ce76f51ea5d5758c"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721648,
+   "data": 721654,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 721649,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     64,
+     91,
+     144,
+     184,
+     200
+    ]
+   },
+   "stock": [
+    60,
+    40,
+    30,
+    20,
+    10
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9dd02"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 646402,
+     "size": 20,
+     "sha256": "18eb8cadc360bebfbfe353f4e00ad76e77fc821f94dbfe02f5b53daa21e0392e"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721661,
+   "data": 721670,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 721662,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     144,
+     157,
+     171,
+     184,
+     192,
+     197,
+     211,
+     224
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    5,
+    5,
+    5
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a202"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172546,
+     "size": 20,
+     "sha256": "dc9100c3f98d541f00887e7e5e0799e09482d1879c2897b14ec05eefd2e69000"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721678,
+   "data": 721685,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721679,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     51,
+     102,
+     153,
+     204,
+     255
+    ]
+   },
+   "stock": [
+    0,
+    2,
+    5,
+    5,
+    5,
+    5
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a360",
+    "0x2a3d6"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172896,
+     "size": 20,
+     "sha256": "d582416351b5c73b4463b8ec3b1330e1e0d68941c569545d274790ad9a60b92f"
+    },
+    {
+     "addr": 173014,
+     "size": 20,
+     "sha256": "d582416351b5c73b4463b8ec3b1330e1e0d68941c569545d274790ad9a60b92f"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721691,
+   "data": 721698,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721692,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     50,
+     100,
+     150,
+     200,
+     255
+    ]
+   },
+   "stock": [
+    0,
+    2,
+    5,
+    5,
+    5,
+    5
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a342",
+    "0x2a3ac"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172866,
+     "size": 20,
+     "sha256": "b421d205767b3c21a2b39e3bfee96b2c0955e4395c4f8a5de929800853adbdfc"
+    },
+    {
+     "addr": 172972,
+     "size": 20,
+     "sha256": "b421d205767b3c21a2b39e3bfee96b2c0955e4395c4f8a5de929800853adbdfc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721730,
+   "data": 721737,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721731,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     171,
+     184,
+     197,
+     211,
+     224,
+     237
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a1c6"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172486,
+     "size": 20,
+     "sha256": "b682881f44016362a6d6e16c91415ecc272654ac624ce11be9330a6932ac6f3b"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721743,
+   "data": 721750,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721744,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     171,
+     184,
+     197,
+     211,
+     224,
+     237
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a174"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172404,
+     "size": 20,
+     "sha256": "c371a6015b4291eafedd63571e696268e525f38df72d7669156303746ea3fe52"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721765,
+   "data": 721776,
+   "dtype": "u8",
+   "shape": [
+    10
+   ],
+   "x": {
+    "addr": 721766,
+    "n": 10,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     51,
+     88,
+     117,
+     144,
+     171,
+     200,
+     207,
+     217,
+     224
+    ]
+   },
+   "stock": [
+    150,
+    115,
+    115,
+    107,
+    93,
+    86,
+    86,
+    93,
+    103,
+    110
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a18c",
+    "0x2a1ae"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 172428,
+     "size": 16,
+     "sha256": "494e0867183c0f990cd07f8cf4bdf10c13324d4b59e459710e3f50b6d332d97d"
+    },
+    {
+     "addr": 172462,
+     "size": 16,
+     "sha256": "494e0867183c0f990cd07f8cf4bdf10c13324d4b59e459710e3f50b6d332d97d"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721786,
+   "data": 721791,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 721787,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     85,
+     170,
+     255
+    ]
+   },
+   "stock": [
+    0,
+    85,
+    170,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a434"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 173108,
+     "size": 16,
+     "sha256": "71be96b72e82dd33ffa7fdbd606d492b67232d45914735807e4b6f5c8ad4f983"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721795,
+   "data": 721800,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 721796,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     85,
+     170,
+     255
+    ]
+   },
+   "stock": [
+    0,
+    85,
+    170,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a488"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 173192,
+     "size": 16,
+     "sha256": "42a2b09b4c597bb3bf62932bb1736bdd0c8c3379d533683c1d1a830fdfb7c36e"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721804,
+   "data": 721813,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 721805,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     10,
+     12,
+     43,
+     85,
+     128,
+     171,
+     255
+    ]
+   },
+   "stock": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2a446"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 173126,
+     "size": 16,
+     "sha256": "6d81fe5741b1888380163bf49d8600a21b21e58c26ac33978062f9f5e2abacf6"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721855,
+   "data": 721862,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721856,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     19,
+     32,
+     48,
+     64,
+     128,
+     191
+    ]
+   },
+   "stock": [
+    55,
+    56,
+    58,
+    60,
+    74,
+    89
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b21c"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 176668,
+     "size": 20,
+     "sha256": "22fb142ae66aeccb6c0ee42e4373d18138084e9fe518dd86371121b8f53f418d"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721868,
+   "data": 721875,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721869,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b4a8",
+    "0x2b4be",
+    "0x2b4e6"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 177320,
+     "size": 16,
+     "sha256": "da44369433ded9ccaa2fbc423cbf5e8dcb11443903c2323fe9e68f7f5fb84987"
+    },
+    {
+     "addr": 177342,
+     "size": 16,
+     "sha256": "da44369433ded9ccaa2fbc423cbf5e8dcb11443903c2323fe9e68f7f5fb84987"
+    },
+    {
+     "addr": 177382,
+     "size": 16,
+     "sha256": "da44369433ded9ccaa2fbc423cbf5e8dcb11443903c2323fe9e68f7f5fb84987"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721981,
+   "data": 721986,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 721982,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     25,
+     30,
+     40
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b650"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 177744,
+     "size": 16,
+     "sha256": "0b412f9a1dc9a5e2f863ffbf51e604d5429aceb246b27e94134157e8d080cf00"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 721990,
+   "data": 721997,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 721991,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     40,
+     60,
+     80,
+     100,
+     120
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b664"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 177764,
+     "size": 16,
+     "sha256": "c49113b3e5e086b3a396b18b273ba8fb71deeacd8e1df2ef10fc3c1f65e97dce"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722007,
+   "data": 722016,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722008,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     28,
+     37,
+     55,
+     64,
+     88,
+     117,
+     157,
+     193
+    ]
+   },
+   "stock": [
+    64,
+    56,
+    39,
+    30,
+    22,
+    19,
+    17,
+    16
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b770"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 178032,
+     "size": 16,
+     "sha256": "8482775fc2a6dc7a0699d972faad0c8ee9276803284d5b945164bec99a444abc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722024,
+   "data": 722033,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722025,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     28,
+     37,
+     55,
+     64,
+     88,
+     117,
+     157,
+     193
+    ]
+   },
+   "stock": [
+    8,
+    10,
+    15,
+    18,
+    23,
+    25,
+    26,
+    26
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2b7c0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 178112,
+     "size": 16,
+     "sha256": "b1f72ede9f3a33583214903a7c67c06f01ffd3303be01c6b2d7fa1d0ac857f7e"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722083,
+   "data": 722092,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722084,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     25,
+     51,
+     76,
+     102,
+     127,
+     179,
+     255
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2e312"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 189202,
+     "size": 16,
+     "sha256": "a1ed633c4dce27c500ebd1173313e318ba70b9cfccced929c6fee786e321bdb7"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722565,
+   "data": 722574,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722566,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     26,
+     53,
+     64,
+     93,
+     106,
+     120,
+     160
+    ]
+   },
+   "stock": [
+    141,
+    135,
+    130,
+    128,
+    123,
+    121,
+    119,
+    114
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2e3e4"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 189412,
+     "size": 16,
+     "sha256": "6e81f8b75acb25bbf815f784c0923da1b43f687a9f154c5b71f980e073f6d84d"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722607,
+   "data": 722620,
+   "dtype": "u8",
+   "shape": [
+    12
+   ],
+   "x": {
+    "addr": 722608,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     11,
+     24,
+     37,
+     51,
+     64,
+     77,
+     91,
+     104,
+     117,
+     131,
+     144,
+     157
+    ]
+   },
+   "stock": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9ee9a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 650906,
+     "size": 20,
+     "sha256": "e88f57ab8ec656a8fd7106cc897ffde7ee4d0fdd779007af7a8734bd1a1b2ecd"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722632,
+   "data": 722641,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722633,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     11,
+     37,
+     64,
+     91,
+     104,
+     117,
+     131,
+     171
+    ]
+   },
+   "stock": [
+    139,
+    133,
+    128,
+    124,
+    121,
+    120,
+    118,
+    113
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9eda0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 650656,
+     "size": 16,
+     "sha256": "8cc18fe5bbb64bcc3ff4b080e8ac835cd81408b7a5dede6ddd5faab5ddb3e1dc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722649,
+   "data": 722664,
+   "dtype": "u8",
+   "shape": [
+    14
+   ],
+   "x": {
+    "addr": 722650,
+    "n": 14,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     11,
+     24,
+     37,
+     51,
+     64,
+     77,
+     91,
+     104,
+     117,
+     131,
+     144,
+     157,
+     171,
+     184
+    ]
+   },
+   "stock": [
+    118,
+    120,
+    123,
+    125,
+    128,
+    130,
+    132,
+    134,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9ef44",
+    "0x9ef6c"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 651076,
+     "size": 14,
+     "sha256": "958d88b0fd0427768c444640b9eb2b51aa557cf85ce596c7c4b500c7c2de3368"
+    },
+    {
+     "addr": 651116,
+     "size": 14,
+     "sha256": "958d88b0fd0427768c444640b9eb2b51aa557cf85ce596c7c4b500c7c2de3368"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722883,
+   "data": 722892,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 722884,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     40,
+     60,
+     80,
+     100,
+     130,
+     160,
+     200
+    ]
+   },
+   "stock": [
+    230,
+    176,
+    156,
+    147,
+    141,
+    133,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9f31c",
+    "0x9f660"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 652060,
+     "size": 20,
+     "sha256": "22da28f1f0e25009499a306765abf432a601d67c12ca2269a7680ab832eb3849"
+    },
+    {
+     "addr": 652896,
+     "size": 20,
+     "sha256": "22da28f1f0e25009499a306765abf432a601d67c12ca2269a7680ab832eb3849"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722907,
+   "data": 722914,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 722908,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     25,
+     50,
+     75,
+     100,
+     125,
+     150
+    ]
+   },
+   "stock": [
+    230,
+    230,
+    230,
+    230,
+    230,
+    230
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9f612"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 652818,
+     "size": 16,
+     "sha256": "377a388134f7278a54c0cb6e9c466de8c10ce0506c63093b00012300d36b041a"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722920,
+   "data": 722927,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 722921,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     36,
+     38,
+     50,
+     75,
+     100,
+     125
+    ]
+   },
+   "stock": [
+    253,
+    13,
+    13,
+    20,
+    26,
+    33
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9f630"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 652848,
+     "size": 16,
+     "sha256": "c038135191734b0a9c8fdc57a4dc45f8a978e87728a95abbcba463ec96fb2b04"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722933,
+   "data": 722946,
+   "dtype": "u8",
+   "shape": [
+    12
+   ],
+   "x": {
+    "addr": 722934,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     25,
+     36,
+     50,
+     63,
+     75,
+     88,
+     100,
+     113,
+     125,
+     138,
+     150
+    ]
+   },
+   "stock": [
+    33,
+    42,
+    53,
+    63,
+    73,
+    80,
+    88,
+    95,
+    99,
+    103,
+    105,
+    105
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9f29c",
+    "0x9f37a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 651932,
+     "size": 16,
+     "sha256": "293422902de6949a4d3384879f7e3282bf84f9071fc0e35b27d72b66481533c1"
+    },
+    {
+     "addr": 652154,
+     "size": 16,
+     "sha256": "293422902de6949a4d3384879f7e3282bf84f9071fc0e35b27d72b66481533c1"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 722958,
+   "data": 722971,
+   "dtype": "u8",
+   "shape": [
+    12
+   ],
+   "x": {
+    "addr": 722959,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     25,
+     36,
+     50,
+     63,
+     75,
+     88,
+     100,
+     113,
+     125,
+     138,
+     163
+    ]
+   },
+   "stock": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9f2b4",
+    "0x9f394"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 651956,
+     "size": 16,
+     "sha256": "fe8d5a2b37a5fddee7809f2f9425b6e0d06099198a25afe2a154797268a8f0e9"
+    },
+    {
+     "addr": 652180,
+     "size": 16,
+     "sha256": "fe8d5a2b37a5fddee7809f2f9425b6e0d06099198a25afe2a154797268a8f0e9"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 723093,
+   "data": 723100,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 723094,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x9fd96",
+    "0x9fdce"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 654742,
+     "size": 16,
+     "sha256": "ab201c0933d80f0ccea0745a1bfeda16a86ad098694a47c832dbf9a7eacc5976"
+    },
+    {
+     "addr": 654798,
+     "size": 16,
+     "sha256": "ab201c0933d80f0ccea0745a1bfeda16a86ad098694a47c832dbf9a7eacc5976"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 723617,
+   "data": 723622,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 723618,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     37,
+     64,
+     91,
+     144
+    ]
+   },
+   "stock": [
+    90,
+    90,
+    90,
+    192
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa0f9a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 659354,
+     "size": 20,
+     "sha256": "0fd77cd1045c86abf2cf82ef3104174fbe7d0320892179cfc5ec8a57f7f99dad"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 723883,
+   "data": 723892,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 723884,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     23,
+     44,
+     65,
+     91,
+     118,
+     144,
+     177,
+     196
+    ]
+   },
+   "stock": [
+    133,
+    133,
+    133,
+    133,
+    133,
+    133,
+    133,
+    133
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x359a6"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 219558,
+     "size": 16,
+     "sha256": "b2d52d8e71a3165db68cc7088a427face058b643ce8b6f0cc69a7666bb2df646"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 723900,
+   "data": 723909,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 723901,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     15,
+     20,
+     30,
+     50,
+     75,
+     100,
+     125,
+     150
+    ]
+   },
+   "stock": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x35c00"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 220160,
+     "size": 16,
+     "sha256": "8ffa6eb8f7afd27a9b672c66d9e3cdd34de6e6b8e8dfaa26343e399965319f9c"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724036,
+   "data": 724042,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 724037,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     51,
+     77,
+     154,
+     230
+    ]
+   },
+   "stock": [
+    255,
+    255,
+    154,
+    77,
+    26
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa2270"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 664176,
+     "size": 16,
+     "sha256": "ef37e882aafeb9017b45307ac69e5bc885307f9479dba40608a4191b36bfdfab"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724069,
+   "data": 724075,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 724070,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     64,
+     128,
+     192,
+     255
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x36790",
+    "0x367d0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 223120,
+     "size": 16,
+     "sha256": "26b36c257ca6cf468cbe4da7648ed6eda9c24f44fc6274a0e1f2c51bdc6466fe"
+    },
+    {
+     "addr": 223184,
+     "size": 16,
+     "sha256": "26b36c257ca6cf468cbe4da7648ed6eda9c24f44fc6274a0e1f2c51bdc6466fe"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724080,
+   "data": 724085,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 724081,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     64,
+     117,
+     171
+    ]
+   },
+   "stock": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x368b0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 223408,
+     "size": 16,
+     "sha256": "0e80901e0d5bfdb4449be009e30902f900d73d406fe43adb7e26abd5dc04bcf9"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724137,
+   "data": 724150,
+   "dtype": "u8",
+   "shape": [
+    12
+   ],
+   "x": {
+    "addr": 724138,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     23,
+     37,
+     49,
+     51,
+     64,
+     77,
+     88,
+     102,
+     117,
+     124,
+     144,
+     157
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    64,
+    64,
+    64,
+    66,
+    66,
+    66,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa2c9a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 666778,
+     "size": 20,
+     "sha256": "98df337ef5abc922f31e97492cf69025472bdd93f34b6bc7ffc4792c12822952"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724176,
+   "data": 724181,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 724177,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     48,
+     51,
+     58,
+     64
+    ]
+   },
+   "stock": [
+    0,
+    64,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa2ee8"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 667368,
+     "size": 16,
+     "sha256": "d4a6538a41b62e827dbe2f87b07e394ba6356259b5da7e67ebfec1e550ea72a6"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724185,
+   "data": 724194,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 724186,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     49,
+     51,
+     64,
+     77,
+     88,
+     117,
+     124,
+     144
+    ]
+   },
+   "stock": [
+    0,
+    77,
+    109,
+    128,
+    128,
+    128,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa2f00"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 667392,
+     "size": 16,
+     "sha256": "c09a08ad9e62916a799b0db8af09a6114fc65488d260a4491abab986c230b424"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724475,
+   "data": 724480,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 724476,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     30,
+     40,
+     60,
+     100
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa30b0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 667824,
+     "size": 16,
+     "sha256": "67b8f13c873635c346a3f1734c6e378ef6bba49958ed7ef4ebad0d1adaceb33a"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724484,
+   "data": 724489,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 724485,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     30,
+     40,
+     60,
+     100
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa3170"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 668016,
+     "size": 16,
+     "sha256": "ea502981dc78ea3632d5c7caa69493fdece61a1693de2aa3d4cab1d1230d2f55"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 724493,
+   "data": 724498,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 724494,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     30,
+     40,
+     60,
+     100
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa3132"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 667954,
+     "size": 16,
+     "sha256": "5c001d1254857015dfa3ff2bd4ddc509e294da87e9f6c75b1ea68a41bba31b95"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 725130,
+   "data": 725137,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 725131,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     35,
+     50,
+     75,
+     100,
+     125
+    ]
+   },
+   "stock": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3851e",
+    "0xa3e2a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 230686,
+     "size": 16,
+     "sha256": "c94d4f39f5cc1e202276ded6706a9601656a450c43fa4a69d4e9937c9bda4719"
+    },
+    {
+     "addr": 671274,
+     "size": 16,
+     "sha256": "c94d4f39f5cc1e202276ded6706a9601656a450c43fa4a69d4e9937c9bda4719"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 725143,
+   "data": 725150,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 725144,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     20,
+     80,
+     85,
+     100,
+     105,
+     138
+    ]
+   },
+   "stock": [
+    127,
+    127,
+    217,
+    217,
+    140,
+    140
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x384fe",
+    "0xa3e0a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 230654,
+     "size": 16,
+     "sha256": "17ed4835b15ee1705a03767821ffd5bcd8b62ca84ad1fd5c474f6af64dffd28c"
+    },
+    {
+     "addr": 671242,
+     "size": 16,
+     "sha256": "17ed4835b15ee1705a03767821ffd5bcd8b62ca84ad1fd5c474f6af64dffd28c"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 725158,
+   "data": 725163,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 725159,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     45,
+     51,
+     58,
+     64
+    ]
+   },
+   "stock": [
+    106,
+    113,
+    121,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x38f36"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 233270,
+     "size": 16,
+     "sha256": "9df56ed633fd1096c1771897e9503df5204f4d18aa8e9163471118d70dd77965"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 726289,
+   "data": 726294,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 726290,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     5,
+     8,
+     12,
+     20
+    ]
+   },
+   "stock": [
+    0,
+    20,
+    28,
+    5
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa4b64"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 674660,
+     "size": 16,
+     "sha256": "568340761d9ca2dff5e2f14b9f607adce5d4a0bcfc737f0afb04e0b61ed04671"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 726298,
+   "data": 726307,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 726299,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     25,
+     51,
+     77,
+     104,
+     130,
+     165,
+     200,
+     238
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa4a6a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 674410,
+     "size": 20,
+     "sha256": "7363030c8a227b5dc51a65f2413bd040b82b2b5a1b73eeb4614b46c5be0ea3dc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727290,
+   "data": 727297,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 727291,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     51,
+     102,
+     153,
+     204,
+     255
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x39944"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 235844,
+     "size": 16,
+     "sha256": "44362097e4222376aa242534ff32b11b838ae89153ddf50f60e45829af3dd871"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727303,
+   "data": 727313,
+   "dtype": "u8",
+   "shape": [
+    9
+   ],
+   "x": {
+    "addr": 727304,
+    "n": 9,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     37,
+     51,
+     64,
+     91,
+     116,
+     144,
+     171,
+     184
+    ]
+   },
+   "stock": [
+    235,
+    220,
+    202,
+    190,
+    148,
+    109,
+    69,
+    66,
+    64
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3992c"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 235820,
+     "size": 20,
+     "sha256": "2219594cabf47877e1a78dd41893fbec5e1e3db3d1c2060930e7174907f07eec"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727866,
+   "data": 727877,
+   "dtype": "u8",
+   "shape": [
+    10
+   ],
+   "x": {
+    "addr": 727867,
+    "n": 10,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     25,
+     38,
+     50,
+     63,
+     75,
+     88,
+     100,
+     113,
+     125,
+     150
+    ]
+   },
+   "stock": [
+    51,
+    51,
+    62,
+    77,
+    97,
+    128,
+    159,
+    159,
+    77,
+    77
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3a334"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 238388,
+     "size": 16,
+     "sha256": "fa6057d5ff55ea80dc1aa3a5c2fb34c7e637d5d9ce8aff1774f22ae7fb4b8635"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727888,
+   "data": 727893,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 727889,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     75,
+     100,
+     125,
+     150
+    ]
+   },
+   "stock": [
+    64,
+    64,
+    96,
+    160
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3a73a"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 239418,
+     "size": 16,
+     "sha256": "3a5a6087d66b24d0585515990317760a6146472d103d8cd8d0ec311ed1cdee5f"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727902,
+   "data": 727908,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 727903,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     1,
+     2,
+     3,
+     5,
+     8
+    ]
+   },
+   "stock": [
+    255,
+    255,
+    128,
+    0,
+    0
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3b128"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 241960,
+     "size": 20,
+     "sha256": "08341096bedf4b6907d7addcdb074194ccb63696a3477bd02962b0610c16920b"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 727943,
+   "data": 727950,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 727944,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     25,
+     80,
+     85,
+     100,
+     105,
+     150
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa5d32"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 679218,
+     "size": 16,
+     "sha256": "01aecdce37c3cdecad714913c84c32e544cca90a4ec432e512da5fa6f9536e7b"
+    }
+   ]
+  },
+  {
+   "kind": "2D",
+   "descriptor_format": "separate_u8_2d",
+   "desc": 721096,
+   "data": 728150,
+   "dtype": "u8",
+   "shape": [
+    12,
+    16
+   ],
+   "x": {
+    "addr": 721097,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     13,
+     27,
+     40,
+     53,
+     60,
+     67,
+     73,
+     80,
+     87,
+     93,
+     100,
+     107
+    ]
+   },
+   "y": {
+    "addr": 721041,
+    "n": 16,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     15,
+     20,
+     25,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     108,
+     113,
+     125,
+     138,
+     150,
+     155
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    122,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    122,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    124,
+    122,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    122,
+    117,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    124,
+    119,
+    117,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    119,
+    119,
+    116,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    119,
+    114,
+    113,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    126,
+    116,
+    109,
+    107,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    117,
+    112,
+    105,
+    104,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    125,
+    116,
+    110,
+    104,
+    103,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    122,
+    114,
+    109,
+    104,
+    103,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    125,
+    122,
+    118,
+    116,
+    111,
+    108,
+    104,
+    103
+   ],
+   "interp": "FUN_0235c2",
+   "interp_note": "native-tested Q8 axis indices and u8 bilinear lookup; x-major layout",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2799e",
+    "0x3c864"
+   ],
+   "code_guards": [
+    {
+     "addr": 0,
+     "size": 720896,
+     "sha256": "a8a9c168cd4047480237319d50c92f977aca37cbe5c4e3fce7e63708d71ea1ca"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728344,
+   "data": 728361,
+   "dtype": "u8",
+   "shape": [
+    16
+   ],
+   "x": {
+    "addr": 728345,
+    "n": 16,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50,
+     55,
+     60,
+     65,
+     70,
+     75,
+     90
+    ]
+   },
+   "stock": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xa5f2c"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 679724,
+     "size": 16,
+     "sha256": "e4cf8caa57a8a58fa594af5903fe6b8f478e5e611048d44832b33aff3bad22e3"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728454,
+   "data": 728463,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 728455,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     10,
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     200
+    ]
+   },
+   "stock": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3e3ee"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 254958,
+     "size": 16,
+     "sha256": "de2b4735d27e821f5667ceaed704abd385b804603cd4aa1efe4e1330589969cf"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728490,
+   "data": 728499,
+   "dtype": "u8",
+   "shape": [
+    8
+   ],
+   "x": {
+    "addr": 728491,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     10,
+     25,
+     50,
+     75,
+     100,
+     125,
+     150,
+     200
+    ]
+   },
+   "stock": [
+    10,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    200
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3cf6e"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 249710,
+     "size": 16,
+     "sha256": "8b38833faf99e1cb89f0a9b09e3d5b71ce96b8da683e95b5a0d46b1c54d1b721"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728535,
+   "data": 728542,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 728536,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     2,
+     5,
+     10,
+     20,
+     50,
+     100
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    26,
+    51,
+    128,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3fbd8"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 261080,
+     "size": 20,
+     "sha256": "70555669253bbfaca7beb722f4cb9f6402f210996e94917606dfb2d1cde15e99"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728548,
+   "data": 728555,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 728549,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     3,
+     5,
+     10,
+     26,
+     51
+    ]
+   },
+   "stock": [
+    0,
+    205,
+    243,
+    128,
+    51,
+    26
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3fbee"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 261102,
+     "size": 16,
+     "sha256": "a98e6a124afda7f73874e3a2b3e313cf0eec3049ca8a6a259834d9811bdc4525"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728572,
+   "data": 728578,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 728573,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     5,
+     10,
+     25,
+     51
+    ]
+   },
+   "stock": [
+    128,
+    128,
+    115,
+    115,
+    64
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3fb80"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 260992,
+     "size": 16,
+     "sha256": "070043cace84e51fca5fc6b4afec2b241769646b7f240f8e903d0f45dcf0c80c"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728583,
+   "data": 728590,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 728584,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     1,
+     3,
+     6,
+     10,
+     20,
+     51
+    ]
+   },
+   "stock": [
+    16,
+    32,
+    48,
+    64,
+    96,
+    128
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3f9c0"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 260544,
+     "size": 16,
+     "sha256": "f9a4f857803f591ae80d30c6016ff2afd9af333148f5b1982aac9271c5cc1efc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 728601,
+   "data": 728607,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 728602,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     5,
+     16,
+     28,
+     45
+    ]
+   },
+   "stock": [
+    3,
+    4,
+    8,
+    18,
+    51
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3fafc"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 260860,
+     "size": 14,
+     "sha256": "8f9d00c43a505e7cdb37818e3332b2eeca589d75a790ed09b24809b540166c65"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 729019,
+   "data": 729034,
+   "dtype": "u8",
+   "shape": [
+    14
+   ],
+   "x": {
+    "addr": 729020,
+    "n": 14,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     120,
+     180,
+     255
+    ]
+   },
+   "stock": [
+    0,
+    8,
+    10,
+    13,
+    26,
+    38,
+    64,
+    102,
+    166,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x409c2",
+    "0x40a84"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 264642,
+     "size": 20,
+     "sha256": "8bc38d58b10490d65e5401bb27a652bfe70842d7fe9ca54c7a133b99e8427707"
+    },
+    {
+     "addr": 264836,
+     "size": 14,
+     "sha256": "47d76c6ef06e2013c136889f5504483a4a7ff7d1a45e390766777bfe297dbfcc"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 729107,
+   "data": 729112,
+   "dtype": "u8",
+   "shape": [
+    4
+   ],
+   "x": {
+    "addr": 729108,
+    "n": 4,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     64,
+     91,
+     197
+    ]
+   },
+   "stock": [
+    144,
+    144,
+    144,
+    144
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x4555e",
+    "0xa8904"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 283998,
+     "size": 20,
+     "sha256": "4a80d86b334f661611cdba9368f64704b732362e715030847c6980946357ab6a"
+    },
+    {
+     "addr": 690436,
+     "size": 14,
+     "sha256": "23c97f3b735a81f9dfeee37f221524a88146929c707941374375cd389f70382a"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 729117,
+   "data": 729138,
+   "dtype": "u8",
+   "shape": [
+    20
+   ],
+   "x": {
+    "addr": 729118,
+    "n": 20,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     7,
+     11,
+     13,
+     15,
+     19,
+     26,
+     46,
+     61,
+     80,
+     104,
+     131,
+     186,
+     198,
+     208,
+     218,
+     226,
+     239,
+     242,
+     246,
+     251
+    ]
+   },
+   "stock": [
+    251,
+    224,
+    218,
+    211,
+    196,
+    184,
+    157,
+    144,
+    131,
+    118,
+    104,
+    77,
+    71,
+    64,
+    58,
+    51,
+    36,
+    32,
+    24,
+    11
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x45504",
+    "0xa8836"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 283908,
+     "size": 16,
+     "sha256": "81194d6b0e9262a04356f3eb4d0448b511188645448b42684127b56b3c895b46"
+    },
+    {
+     "addr": 690230,
+     "size": 16,
+     "sha256": "81194d6b0e9262a04356f3eb4d0448b511188645448b42684127b56b3c895b46"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 729168,
+   "data": 729189,
+   "dtype": "u8",
+   "shape": [
+    20
+   ],
+   "x": {
+    "addr": 729169,
+    "n": 20,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     24,
+     29,
+     35,
+     43,
+     48,
+     53,
+     65,
+     80,
+     97,
+     116,
+     138,
+     160,
+     171,
+     181,
+     199,
+     217,
+     229,
+     239,
+     245,
+     250
+    ]
+   },
+   "stock": [
+    237,
+    224,
+    211,
+    197,
+    191,
+    184,
+    171,
+    157,
+    144,
+    131,
+    117,
+    104,
+    97,
+    91,
+    77,
+    64,
+    51,
+    37,
+    24,
+    11
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x45cae",
+    "0xa8a88"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 285870,
+     "size": 16,
+     "sha256": "71f238cf605789314d97ab216a82aedd9ed4ed3a6ec5795d6e0c7b212700278e"
+    },
+    {
+     "addr": 690824,
+     "size": 16,
+     "sha256": "71f238cf605789314d97ab216a82aedd9ed4ed3a6ec5795d6e0c7b212700278e"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 734904,
+   "data": 734911,
+   "dtype": "u8",
+   "shape": [
+    6
+   ],
+   "x": {
+    "addr": 734905,
+    "n": 6,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     26,
+     38,
+     51,
+     58,
+     64,
+     70
+    ]
+   },
+   "stock": [
+    76,
+    98,
+    135,
+    179,
+    255,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x29d64"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 171364,
+     "size": 16,
+     "sha256": "ebedfd9f7da53936a37e6820160b939eb804988a98f574b0d0c608d3dc76b3a0"
+    }
+   ]
+  },
+  {
+   "kind": "1D",
+   "descriptor_format": "compact_u8_1d",
+   "desc": 742722,
+   "data": 742728,
+   "dtype": "u8",
+   "shape": [
+    5
+   ],
+   "x": {
+    "addr": 742723,
+    "n": 5,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     64,
+     70,
+     77,
+     96,
+     128
+    ]
+   },
+   "stock": [
+    0,
+    128,
+    255,
+    255,
+    255
+   ],
+   "interp": "FUN_022636",
+   "interp_note": "u8 count/axis/values; full helper body equals native-tested B120EQ16",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x3fa18"
+   ],
+   "code_guards": [
+    {
+     "addr": 140854,
+     "size": 116,
+     "sha256": "6a44da37090ea65ea48cf550eae11217c6e9cf94d2c6915641c3d24d2535241b"
+    },
+    {
+     "addr": 260632,
+     "size": 16,
+     "sha256": "9a509e9ada052ec49d4d17b8b83a43d0a46e63b7099e9a34ae7bc5fd9d10e27e"
+    }
+   ]
+  }
+ ],
+ "factory_maps": [
+  {
+   "kind": "2D",
+   "descriptor_format": "factory_797_separate_u8_2d",
+   "desc": 721096,
+   "data": 727958,
+   "dtype": "u8",
+   "shape": [
+    12,
+    16
+   ],
+   "x": {
+    "addr": 721097,
+    "n": 12,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     13,
+     27,
+     40,
+     53,
+     60,
+     67,
+     73,
+     80,
+     87,
+     93,
+     100,
+     107
+    ]
+   },
+   "y": {
+    "addr": 721041,
+    "n": 16,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     15,
+     20,
+     25,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     108,
+     113,
+     125,
+     138,
+     150,
+     155
+    ]
+   },
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    77,
+    115,
+    192,
+    230,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    90,
+    154,
+    230,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    77,
+    154,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    0,
+    0,
+    0,
+    0,
+    79,
+    120,
+    179,
+    255,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    44,
+    35,
+    0,
+    25,
+    26,
+    108,
+    179,
+    249,
+    232,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14,
+    48,
+    54,
+    26,
+    39,
+    141,
+    169,
+    214,
+    190,
+    205,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21,
+    52,
+    77,
+    52,
+    48,
+    144,
+    188,
+    169,
+    140,
+    255,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    26,
+    58,
+    77,
+    81,
+    111,
+    209,
+    208,
+    146,
+    124,
+    154,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    38,
+    67,
+    77,
+    96,
+    176,
+    187,
+    141,
+    126,
+    101,
+    141,
+    64,
+    64,
+    64,
+    64,
+    64,
+    128,
+    65,
+    80,
+    101,
+    113,
+    187,
+    187,
+    129,
+    89,
+    123,
+    154,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    154,
+    154,
+    187,
+    190,
+    190,
+    190,
+    190,
+    190,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    179,
+    179,
+    192,
+    192,
+    192,
+    192,
+    192,
+    192
+   ],
+   "interp": "FUN_0235c2",
+   "interp_note": "Shared Q8 axis writer, own lookup caller and u8 array; 12 rows, 16 bytes per row",
+   "name": null,
+   "unit": "",
+   "trust": "checked",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0x2799e",
+    "0x3c970"
+   ],
+   "code_guards": [
+    {
+     "addr": 162206,
+     "size": 64,
+     "sha256": "c75b30ba3df8485037e6311ee6798ee142eafa3f1209598e2904c2f8c28c8326"
+    },
+    {
+     "addr": 248176,
+     "size": 40,
+     "sha256": "9e0c3d1b24de4852f013361b686fff93f361e58328e65fe4f9ea8c0bc13708a1"
+    }
+   ],
+   "factory_only": true,
+   "read_only": true,
+   "expected_image_sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5"
+  }
+ ]
+}

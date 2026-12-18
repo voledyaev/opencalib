@@ -28533,9 +28533,66 @@
   "verified": {
    "file": "I464SG03.bin",
    "size": 786432,
+   "sha256": "33afe9cacdb0865e620575193ae3cd746085237e5f06189c7cdfd8959b9b0a49",
    "markup": "256/256",
-   "markup_full": true,
-   "checksum": "ok"
+   "markup_full": false,
+   "identity": {
+    "expected": "I464SG03",
+    "known_ids": [
+     "I464SG03",
+     "L646AF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "ambiguous_known_ids"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 71,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 30,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 14,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 64,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_ADC_DZ": {
+     "ok": 16,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUL646AF06": {
@@ -34871,9 +34928,65 @@
   "verified": {
    "file": "I484DH01.bin",
    "size": 851968,
+   "sha256": "e0b37075fd2afe6274eae74ff92c57a5c4f086b6973f36296ab0f9dd14587db1",
    "markup": "256/256",
    "markup_full": true,
-   "checksum": "ok"
+   "identity": {
+    "expected": "I484DH01",
+    "known_ids": [
+     "I484DH01"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 71,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 30,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 14,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 64,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_ADC_DZ": {
+     "ok": 16,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUI484DK05": {
@@ -56782,7 +56895,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "I303CF06.bin",
+   "size": 589824,
+   "sha256": "50721d153073dff681a85734768ecdfce9790b496e338269d5cf3f7a33a8c602",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "I303CF06",
+    "known_ids": [
+     "I303CF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUI303CE05": {
@@ -57388,7 +57556,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "I303CE05.bin",
+   "size": 589824,
+   "sha256": "fd78740a0ef67abd49572a239b22b07cbe7448dd4fd07cf0d8c8ba2391bf7f6c",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "I303CE05",
+    "known_ids": [
+     "I303CE05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUI303CD04": {
@@ -57994,7 +58217,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "I303CD04.bin",
+   "size": 589824,
+   "sha256": "e6a0b8ca0cca68dfc82f44ff91c86082508f2c5cdf04decc6ec6b89027304f49",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "I303CD04",
+    "known_ids": [
+     "I303CD04"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUA303CF06": {
@@ -58600,7 +58878,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "A303CF06.bin",
+   "size": 589824,
+   "sha256": "4812807b7076465608eea2c0cbeee8f2744a3987a25edc95afc9651a471f51c6",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "A303CF06",
+    "known_ids": [
+     "A303CF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUA303CE05": {
@@ -59206,7 +59539,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "A303CE05.bin",
+   "size": 589824,
+   "sha256": "3cd43f4cb44e36289e622219bcd040eb9d5263a7637c5ed0cdb49728f5832756",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "A303CE05",
+    "known_ids": [
+     "A303CE05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUA303CD04": {
@@ -59812,7 +60200,62 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "A303CD04.bin",
+   "size": 589824,
+   "sha256": "0e52bd113955c07759c30dc12a6395bcceb8bd99fd799308b62966ff0b0d8365",
+   "markup": "143/143",
+   "markup_full": false,
+   "identity": {
+    "expected": "A303CD04",
+    "known_ids": [
+     "A303CD04"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 60,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DK2": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_MS": {
+     "ok": 9,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "index_ADS": {
+     "ok": 61,
+     "bad": 0,
+     "oob": 0,
+     "complete": true
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok"
   }
  },
  "ECUB120EQ16": {
@@ -60446,7 +60889,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B120EQ16.bin",
+   "size": 851968,
+   "sha256": "ec6ccc8228bce456cba9ba2ff3c2bd916446f40c9b7e838abb57f9d90b9edb7b",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B120EQ16",
+    "known_ids": [
+     "B120EQ16"
+    ],
+    "canonical": "B120EQ16",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB174DT07": {
@@ -61080,7 +61585,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174DT07.bin",
+   "size": 851968,
+   "sha256": "7bf67dd6045524f941b19ebe7a99fcbf25431d0cfcb77f33c68f88c5c03cb8b0",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174DT07",
+    "known_ids": [
+     "B174DT07"
+    ],
+    "canonical": "B174DT07",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB103ER12": {
@@ -61714,7 +62281,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B103ER12.bin",
+   "size": 851968,
+   "sha256": "24bfc8c1d9f8a1b59100501574a7f3222b96d2258cc874ac2fffffc4b3eec581",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B103ER12",
+    "known_ids": [
+     "B103ER12"
+    ],
+    "canonical": "B103ER12",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB174DT06": {
@@ -62348,7 +62977,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174DT06.bin",
+   "size": 851968,
+   "sha256": "907ecaa3a25df15c22fc71d0cc11ce520f4ffdf504dea6232aa1e29e782ad55c",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174DT06",
+    "known_ids": [
+     "B174DT06"
+    ],
+    "canonical": "B174DT06",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB174DT05": {
@@ -62982,7 +63673,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174DT05.bin",
+   "size": 851968,
+   "sha256": "f0c9f7c9cdca3a44cf38858aa9cc1eba9918bca0bac704acc733475b3a2739cb",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174DT05",
+    "known_ids": [
+     "B174DT05"
+    ],
+    "canonical": "B174DT05",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB174DR04": {
@@ -63616,7 +64369,1149 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174DR04.bin",
+   "size": 267854,
+   "sha256": "54ba5db68e4e7aad9013adb62e04d38cbdc41f0c11bb3499c65eacaa798095e2",
+   "markup": "0/0",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174DR04",
+    "known_ids": [],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "no_known_ids"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 117,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760369,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760355,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760350,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760340,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760341,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760334,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760335,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 759882,
+       "expected": 180,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754533,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754509,
+       "expected": 1,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754510,
+       "expected": 1,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728216,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728217,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728218,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728219,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728220,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728221,
+       "expected": 106,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728222,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728223,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728224,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728225,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728226,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728227,
+       "expected": 125,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728228,
+       "expected": 121,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728229,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728230,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728231,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728232,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728233,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728234,
+       "expected": 106,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728235,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728236,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728237,
+       "expected": 105,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728238,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728239,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728240,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728241,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728242,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728243,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728244,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728245,
+       "expected": 117,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728246,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728247,
+       "expected": 113,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728248,
+       "expected": 110,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728249,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728250,
+       "expected": 104,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728251,
+       "expected": 105,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728252,
+       "expected": 105,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728253,
+       "expected": 103,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728201,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728202,
+       "expected": 110,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728203,
+       "expected": 109,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728204,
+       "expected": 109,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728205,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728185,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728186,
+       "expected": 113,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728187,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728188,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728189,
+       "expected": 110,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728169,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728170,
+       "expected": 117,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728171,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728172,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728173,
+       "expected": 113,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728154,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728155,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728156,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728157,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728138,
+       "expected": 121,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728139,
+       "expected": 119,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728140,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728141,
+       "expected": 117,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728122,
+       "expected": 125,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728123,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728124,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728125,
+       "expected": 119,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728106,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728107,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728108,
+       "expected": 126,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728109,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728090,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728091,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728092,
+       "expected": 126,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728093,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728074,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728075,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728076,
+       "expected": 126,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728077,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727789,
+       "expected": 130,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727790,
+       "expected": 130,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727791,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727792,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727793,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727794,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727795,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727796,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727797,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727798,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723834,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723835,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723804,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723805,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723806,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723807,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723808,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723809,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723810,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723811,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723821,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723822,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723823,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723824,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723825,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723826,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723827,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723828,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723830,
+       "expected": 61,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_DK2": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 22,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760338,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760339,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760342,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760354,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728381,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728384,
+       "expected": 60,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723919,
+       "expected": 67,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723920,
+       "expected": 73,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723921,
+       "expected": 87,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723922,
+       "expected": 87,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723923,
+       "expected": 96,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723924,
+       "expected": 96,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723925,
+       "expected": 53,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723926,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723927,
+       "expected": 67,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723928,
+       "expected": 33,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723929,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723930,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723931,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723932,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723933,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723934,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_MS": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 13,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 725062,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725063,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725064,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725065,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725066,
+       "expected": 127,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725067,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 729382,
+       "expected": 12,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 729383,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760358,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760359,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760360,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760361,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760362,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "index_ADS": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 2,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 728390,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760369,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "unsupported",
+   "checksum_error": "процедура КС не найдена в коде образа"
   }
  },
  "ECUB174DR03": {
@@ -64250,7 +66145,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174DR03.bin",
+   "size": 851968,
+   "sha256": "2faa3bb7a0c4bbaf195a84240d1d427702fdd670bacdfa5e3f2fde4f52e3ca6e",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174DR03",
+    "known_ids": [
+     "B174DR03"
+    ],
+    "canonical": "B174DR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB173CR03": {
@@ -64884,7 +66841,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B173CR03.bin",
+   "size": 851968,
+   "sha256": "1a57a69ba71703f3da42eccf65e3ee5fec5b8f14ddf414638ba90b8549c7f6d1",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B173CR03",
+    "known_ids": [
+     "B173CR03"
+    ],
+    "canonical": "B173CR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB114ER17": {
@@ -65518,7 +67537,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B114ER17.bin",
+   "size": 851968,
+   "sha256": "b935d64821d9668104fb6ca8d747da379a6c3a08a4dffdf83601b9479529a60d",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B114ER17",
+    "known_ids": [
+     "B114ER17"
+    ],
+    "canonical": "B114ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB174CT04": {
@@ -66152,7 +68233,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174CT04.bin",
+   "size": 851968,
+   "sha256": "4f3dec0b5704ed8b0deb7adf3c85e619218de1462c8813d277b64c78a465a8b1",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174CT04",
+    "known_ids": [
+     "B174CT04"
+    ],
+    "canonical": "B174CT04",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB174CR03": {
@@ -66786,7 +68929,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B174CR03.bin",
+   "size": 851968,
+   "sha256": "ae2e36f8a1b834b2f19dce4d6f3f7bd43b77c9166d1adf65ce91679db0b4e0c9",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B174CR03",
+    "known_ids": [
+     "B174CR03"
+    ],
+    "canonical": "B174CR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB173DR01": {
@@ -67420,7 +69625,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B173DR01.bin",
+   "size": 851968,
+   "sha256": "ebf30befc57b58a2bdfcaee791e473de03afcd8a6b918ff44e82c36a10aecbd8",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B173DR01",
+    "known_ids": [
+     "B173DR01"
+    ],
+    "canonical": "B173DR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB126ES01": {
@@ -67985,7 +70252,70 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B126ES01.bin",
+   "size": 851968,
+   "sha256": "218580fdb018574cf4b87fe98631281c810c25d4e2b727b7f048adaa5bc563cb",
+   "markup": "132/132",
+   "markup_full": false,
+   "identity": {
+    "expected": "B126ES01",
+    "known_ids": [
+     "B126ES01"
+    ],
+    "canonical": "B126ES01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "missing_values"
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB119DR02": {
@@ -68619,7 +70949,76 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B119DR02.bin",
+   "size": 851968,
+   "sha256": "44f638dd3a4342a147e11478b551e2539da711f3ad85866fd49522114be0a7e4",
+   "markup": "153/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B119DR02",
+    "known_ids": [
+     "B119DR02"
+    ],
+    "canonical": "B119DR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 1,
+     "bad": 1,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760369,
+       "expected": 0,
+       "actual": 3,
+       "width": 1
+      }
+     ]
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB103EQ12": {
@@ -69253,7 +71652,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B103EQ12.bin",
+   "size": 851968,
+   "sha256": "0d9539aec327d8e048f4c17beee7bbf5047fd0e3edb2760cb7007c77f29d6d2f",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B103EQ12",
+    "known_ids": [
+     "B103EQ12"
+    ],
+    "canonical": "B103EQ12",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB104DQ17": {
@@ -69887,7 +72348,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B104DQ17.bin",
+   "size": 851968,
+   "sha256": "b5d16ca26078d9198afa26c6f19747649fbe1af111ab357ec5dc33172014553f",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B104DQ17",
+    "known_ids": [
+     "B104DQ17"
+    ],
+    "canonical": "B104DQ17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB104DR17": {
@@ -70521,7 +73044,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B104DR17.bin",
+   "size": 851968,
+   "sha256": "5d8306d1b9f0a1b42689c1bed101e827f2674f2edcdac630bcd506eefdcecd8c",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B104DR17",
+    "known_ids": [
+     "B104DR17"
+    ],
+    "canonical": "B104DR17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB119DQ01": {
@@ -71155,7 +73740,76 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B119DQ01.bin",
+   "size": 851968,
+   "sha256": "880ebacacc9509b214ffeee8735a7e770654cd4e3e6ca7e1e3a9722a75f77888",
+   "markup": "153/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B119DQ01",
+    "known_ids": [
+     "B119DQ01"
+    ],
+    "canonical": "B119DQ01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 1,
+     "bad": 1,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760369,
+       "expected": 0,
+       "actual": 3,
+       "width": 1
+      }
+     ]
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB105DQ09": {
@@ -71789,7 +74443,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B105DQ09.bin",
+   "size": 851968,
+   "sha256": "a1ca3d954924cc2e2a5d77f03a806e8145c6809e52852d1b5a16730ee770da3f",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B105DQ09",
+    "known_ids": [
+     "B105DQ09"
+    ],
+    "canonical": "B105DQ09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB105DR09": {
@@ -72423,7 +75139,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B105DR09.bin",
+   "size": 851968,
+   "sha256": "ac978a95e030ed0cb80a7b81ee33d8350a0af76faa99adbf6d13e301eb06865e",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B105DR09",
+    "known_ids": [
+     "B105DR09"
+    ],
+    "canonical": "B105DR09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB105DR10": {
@@ -73057,7 +75835,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B105DR10.bin",
+   "size": 851968,
+   "sha256": "f4cd6e3edbb44fb833e7563b5b392e38e4075c79964c8c04c9f7bafd02232c36",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B105DR10",
+    "known_ids": [
+     "B105DR10"
+    ],
+    "canonical": "B105DR10",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB108DQ09": {
@@ -73691,7 +76531,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B108DQ09.bin",
+   "size": 851968,
+   "sha256": "2fc5f4561c45d3392ba6e835945aaef41795f84b29ab621103a9f12d7b823ee3",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B108DQ09",
+    "known_ids": [
+     "B108DQ09"
+    ],
+    "canonical": "B108DQ09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB108DR09": {
@@ -74325,7 +77227,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B108DR09.bin",
+   "size": 851968,
+   "sha256": "0cfbff13f8927d5fa7600754edc386cdc5593bf7df1645305646cea55f9f7e00",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B108DR09",
+    "known_ids": [
+     "B108DR09"
+    ],
+    "canonical": "B108DR09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB109DR02": {
@@ -74959,7 +77923,76 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B109DR02.bin",
+   "size": 851968,
+   "sha256": "75bcbdc0b9263e79842a6a033e5aee060d90705d9ad06b90a9c5e9059b5c2a6d",
+   "markup": "153/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B109DR02",
+    "known_ids": [
+     "B109DR02"
+    ],
+    "canonical": "B109DR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 1,
+     "bad": 1,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760369,
+       "expected": 0,
+       "actual": 3,
+       "width": 1
+      }
+     ]
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB120ER16": {
@@ -75593,7 +78626,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B120ER16.bin",
+   "size": 851968,
+   "sha256": "bcdbad206916ee6fef993f2763e3c6a77d77e7aed6bf0c4f1464ae9895c9a06c",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B120ER16",
+    "known_ids": [
+     "B120ER16"
+    ],
+    "canonical": "B120ER16",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB120ER19": {
@@ -76227,7 +79322,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B120ER19.bin",
+   "size": 851968,
+   "sha256": "d00e77162170c7b9039336cac195adcf77aa5714279c6091df5c755517da22cb",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B120ER19",
+    "known_ids": [
+     "B120ER19"
+    ],
+    "canonical": "B120ER19",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB122HR01": {
@@ -76861,7 +80018,70 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B122HR01.bin",
+   "size": 851968,
+   "sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B122HR01",
+    "known_ids": [
+     "B122HR01",
+     "22XC052S"
+    ],
+    "canonical": "B122HR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB122HR91": {
@@ -77495,7 +80715,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B122HR91.bin",
+   "size": 851968,
+   "sha256": "bbbcc954a568386e8412cda5b1be71de6bf3cfc136f03a359593ca2c40f8e426",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B122HR91",
+    "known_ids": [
+     "B122HR91"
+    ],
+    "canonical": "B122HR91",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECU22XC052S": {
@@ -78129,7 +81411,70 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "22XC052S.bin",
+   "size": 851968,
+   "sha256": "f9d65298e38d0cbd451691a07c8fc83895f3230cfc61babee3ca4440c8f18ca1",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "22XC052S",
+    "known_ids": [
+     "B122HR01",
+     "22XC052S"
+    ],
+    "canonical": "B122HR01",
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "canonical_mismatch"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECU22YC041S": {
@@ -78763,7 +82108,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "22YC041S.bin",
+   "size": 851968,
+   "sha256": "6865b8d246ed8debba6d413a87cac0049bf6b729e0d88a0d6a453e055a80af9e",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "22YC041S",
+    "known_ids": [
+     "22YC041S"
+    ],
+    "canonical": "22YC041S",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB114ER18": {
@@ -79397,7 +82804,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B114ER18.bin",
+   "size": 851968,
+   "sha256": "075a1d2695a66877af32029f315aa23a6ca504094a8da747fadc1b3104ee1644",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B114ER18",
+    "known_ids": [
+     "B114ER18"
+    ],
+    "canonical": "B114ER18",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB126ER02": {
@@ -79962,7 +83431,70 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B126ER02.bin",
+   "size": 851968,
+   "sha256": "b26b6b2f08382bafa0e13bff70d709df165407b86a91ec4e19c58559db6c0b81",
+   "markup": "132/132",
+   "markup_full": false,
+   "identity": {
+    "expected": "B126ER02",
+    "known_ids": [
+     "B126ER02"
+    ],
+    "canonical": "B126ER02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "missing_values"
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB1C02Q05": {
@@ -80596,7 +84128,1151 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B1C02Q05.bin",
+   "size": 524288,
+   "sha256": "7e5fadec726df8cc1164600cc3dcaa545dd2f383ec4a3f1b84efcbeb2268c831",
+   "markup": "0/0",
+   "markup_full": false,
+   "identity": {
+    "expected": "B1C02Q05",
+    "known_ids": [
+     "B1C02Q05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 117,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760364,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760350,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760345,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760335,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760336,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760329,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760330,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 759877,
+       "expected": 178,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754533,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754509,
+       "expected": 1,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 754510,
+       "expected": 1,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728216,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728217,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728218,
+       "expected": 113,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728219,
+       "expected": 110,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728220,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728221,
+       "expected": 106,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728222,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728223,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728224,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728225,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728226,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728227,
+       "expected": 126,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728228,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728229,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728230,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728231,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728232,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728233,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728234,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728235,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728236,
+       "expected": 106,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728237,
+       "expected": 105,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728238,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728239,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728240,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728241,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728242,
+       "expected": 128,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728243,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728244,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728245,
+       "expected": 121,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728246,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728247,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728248,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728249,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728250,
+       "expected": 109,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728251,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728252,
+       "expected": 105,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728253,
+       "expected": 104,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728201,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728202,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728203,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728204,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728205,
+       "expected": 107,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728185,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728186,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728187,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728188,
+       "expected": 109,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728189,
+       "expected": 108,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728169,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728170,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728171,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728172,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728173,
+       "expected": 110,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728154,
+       "expected": 119,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728155,
+       "expected": 117,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728156,
+       "expected": 112,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728157,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728138,
+       "expected": 121,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728139,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728140,
+       "expected": 114,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728141,
+       "expected": 113,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728122,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728123,
+       "expected": 120,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728124,
+       "expected": 116,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728125,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728106,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728107,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728108,
+       "expected": 119,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728109,
+       "expected": 118,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728090,
+       "expected": 125,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728091,
+       "expected": 125,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728092,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728093,
+       "expected": 122,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728074,
+       "expected": 126,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728075,
+       "expected": 127,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728076,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728077,
+       "expected": 123,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727789,
+       "expected": 130,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727790,
+       "expected": 130,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727791,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727792,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727793,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727794,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727795,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727796,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727797,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 727798,
+       "expected": 154,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723834,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723835,
+       "expected": 111,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723804,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723805,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723806,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723807,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723808,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723809,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723810,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723811,
+       "expected": 133,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723821,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723822,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723823,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723824,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723825,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723826,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723827,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723828,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723830,
+       "expected": 59,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_DK2": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 22,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 760333,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760334,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760337,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760349,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728381,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 728384,
+       "expected": 60,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723919,
+       "expected": 67,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723920,
+       "expected": 73,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723921,
+       "expected": 87,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723922,
+       "expected": 87,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723923,
+       "expected": 93,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723924,
+       "expected": 93,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723925,
+       "expected": 53,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723926,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723927,
+       "expected": 67,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723928,
+       "expected": 33,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723929,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723930,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723931,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723932,
+       "expected": 20,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723933,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 723934,
+       "expected": 27,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_MS": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 13,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 725062,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725063,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725064,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725065,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725066,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 725067,
+       "expected": 153,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 729382,
+       "expected": 12,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 729383,
+       "expected": 115,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760353,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760354,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760355,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760356,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760357,
+       "expected": 2,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "index_ADS": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 2,
+     "complete": false,
+     "mismatches": [
+      {
+       "address": 728390,
+       "expected": 124,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      },
+      {
+       "address": 760364,
+       "expected": 3,
+       "actual": null,
+       "width": 1,
+       "reason": "outside_or_noncontiguous"
+      }
+     ]
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "unsupported",
+   "checksum_error": "процедура КС не найдена в коде образа"
   }
  },
  "ECUB102CR06": {
@@ -81230,7 +85906,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B102CR06.bin",
+   "size": 851968,
+   "sha256": "00c47d3f8a369a768dd7f2397732554475c063cee5250f894b4038d09c6e6a8b",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B102CR06",
+    "known_ids": [
+     "B102CR06"
+    ],
+    "canonical": "B102CR06",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB101CR01": {
@@ -81864,7 +86602,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B101CR01.bin",
+   "size": 851968,
+   "sha256": "01957499c2f8189f68ef2fdfebddbf647ed54e21d46ad780bedc3f7597486b8d",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B101CR01",
+    "known_ids": [
+     "B101CR01"
+    ],
+    "canonical": "B101CR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB101CR02": {
@@ -82498,7 +87298,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B101CR02.bin",
+   "size": 851968,
+   "sha256": "43ba0cb583c6ce5422f23a3e6448ffb847096641389da0a45c06fb182717dd96",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B101CR02",
+    "known_ids": [
+     "B101CR02"
+    ],
+    "canonical": "B101CR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB104CR01": {
@@ -83132,7 +87994,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B104CR01.bin",
+   "size": 851968,
+   "sha256": "be170dca90008dbf6518c8ff817ffa14626b785c38758f59fbeaa549e38a7c56",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B104CR01",
+    "known_ids": [
+     "B104CR01"
+    ],
+    "canonical": "B104CR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB104CR02": {
@@ -83766,7 +88690,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B104CR02.bin",
+   "size": 851968,
+   "sha256": "395a349924daf460410d733822c1f14e1f83b40130d190c4891adc9bbf23b180",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B104CR02",
+    "known_ids": [
+     "B104CR02"
+    ],
+    "canonical": "B104CR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB103CU03": {
@@ -84400,7 +89386,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B103CU03.bin",
+   "size": 851968,
+   "sha256": "c00f0d7da71591817c0efe65b23fd0595f3c871133667ea83c03a808ef0e281a",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B103CU03",
+    "known_ids": [
+     "B103CU03"
+    ],
+    "canonical": "B103CU03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECU22YB072S": {
@@ -85034,7 +90082,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "22YB072S.bin",
+   "size": 851968,
+   "sha256": "2900ca2e3bc26236f29b5204b5018f0e9b20128a65c9cd434d793d1c4acb53c5",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "22YB072S",
+    "known_ids": [
+     "22YB072S"
+    ],
+    "canonical": "22YB072S",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB120ER17": {
@@ -85668,7 +90778,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B120ER17.bin",
+   "size": 851968,
+   "sha256": "4e9eb11dd146209eafa7cf9360e421b51a41fe0f9bdb336803eaea13e8019e34",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B120ER17",
+    "known_ids": [
+     "B120ER17"
+    ],
+    "canonical": "B120ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECU33XCO305": {
@@ -86302,7 +91474,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "33XCO305.bin",
+   "size": 851968,
+   "sha256": "4e9eb11dd146209eafa7cf9360e421b51a41fe0f9bdb336803eaea13e8019e34",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "33XCO305",
+    "known_ids": [
+     "B120ER17"
+    ],
+    "canonical": "B120ER17",
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "canonical_mismatch"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB133ER17": {
@@ -86936,7 +92170,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B133ER17.bin",
+   "size": 851968,
+   "sha256": "2c206af1b5e9baa4b97dde6082311b5d78fc0974aaafec22ca5afb9edace4753",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B133ER17",
+    "known_ids": [
+     "B133ER17"
+    ],
+    "canonical": "B133ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB121ER17": {
@@ -87570,7 +92866,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B121ER17.bin",
+   "size": 851968,
+   "sha256": "e5c34af0be6ceacb1a2656569f373bdc7aaf7de52fcfb1be00f65158fd5c41bc",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B121ER17",
+    "known_ids": [
+     "B121ER17"
+    ],
+    "canonical": "B121ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "mismatch",
+   "checksum_error": null
   }
  },
  "ECUB11KSS01": {
@@ -88204,7 +93562,69 @@
    "class name"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B11KSS01.bin",
+   "size": 851968,
+   "sha256": "95580b0242c75ac967144118fc506918873f9f8f615b7581c9039ad13e43e9ea",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B11KSS01",
+    "known_ids": [
+     "B11KSS01"
+    ],
+    "canonical": "B11KSS01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  },
  "ECUB13KSS02": {
@@ -88946,7 +94366,69 @@
    "\\\\key.ini"
   ],
   "verified": {
-   "status": "нет стоковой прошивки для проверки"
+   "file": "B13KSS02.bin",
+   "size": 851968,
+   "sha256": "0486dac80f4d1f1ef66cdc55134b109c8013b2d2b7f878c7f16c331ab2aba076",
+   "markup": "154/154",
+   "markup_full": false,
+   "identity": {
+    "expected": "B13KSS02",
+    "known_ids": [
+     "B13KSS02"
+    ],
+    "canonical": "B13KSS02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   },
+   "coverage": {
+    "Index_DK1": {
+     "ok": 117,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DK2": {
+     "ok": 22,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_MS": {
+     "ok": 13,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "index_ADS": {
+     "ok": 2,
+     "bad": 0,
+     "oob": 0,
+     "complete": true,
+     "mismatches": []
+    },
+    "Index_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "incomplete_pairs"
+    },
+    "Index_ADC_DZ": {
+     "ok": 0,
+     "bad": 0,
+     "oob": 0,
+     "complete": false,
+     "mismatches": [],
+     "reason": "invalid_float64"
+    }
+   },
+   "checksum": "ok",
+   "checksum_error": null
   }
  }
 }

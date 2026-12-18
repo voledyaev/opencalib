@@ -2,7 +2,8 @@
  "_meta": {
   "source": "реверс-инжиниринг, сверено с заводскими образами",
   "ecu_total": 106,
-  "ecu_checked": 53,
+  "ecu_checked": 51,
+  "ecu_partial": 40,
   "note": "checked = разметка сверена с заводским образом и КС сошлась"
  },
  "I414DB02": {
@@ -29883,16 +29884,30 @@
   "id": "I464SG03",
   "type": "М74",
   "trust": {
-   "checked": true,
+   "checked": false,
    "against": "I464SG03.bin",
    "markup": "256/256",
-   "checksum": "ok",
-   "source": "заводской образ"
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "I464SG03",
+    "known_ids": [
+     "I464SG03",
+     "L646AF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "ambiguous_known_ids"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 524894,
@@ -30048,7 +30063,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 524512,
@@ -30409,7 +30424,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 525912,
@@ -30485,7 +30500,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 548780,
@@ -30806,7 +30821,7 @@
      525515,
      525514
     ],
-    "trust": "checked"
+    "trust": "unverified"
    },
    "Ind_Vent": {
     "title": "Вентилятор охлаждения",
@@ -30816,7 +30831,7 @@
      524402,
      524403
     ],
-    "trust": "checked"
+    "trust": "unverified"
    }
   },
   "raw": {
@@ -36777,16 +36792,29 @@
   "id": "I484DH01",
   "type": "М74",
   "trust": {
-   "checked": true,
+   "checked": false,
    "against": "I484DH01.bin",
    "markup": "256/256",
-   "checksum": "ok",
-   "source": "заводской образ"
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "I484DH01",
+    "known_ids": [
+     "I484DH01"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 524894,
@@ -36942,7 +36970,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 524512,
@@ -37303,7 +37331,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 525912,
@@ -37379,7 +37407,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "checked",
+    "trust": "unverified",
     "edits": [
      {
       "addr": 548780,
@@ -37700,7 +37728,7 @@
      525515,
      525514
     ],
-    "trust": "checked"
+    "trust": "unverified"
    },
    "Ind_Vent": {
     "title": "Вентилятор охлаждения",
@@ -37710,7 +37738,7 @@
      524402,
      524403
     ],
-    "trust": "checked"
+    "trust": "unverified"
    }
   },
   "raw": {
@@ -59837,7 +59865,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "checked",
+    "trust": "experimental",
     "edits": [
      {
       "addr": 465272,
@@ -60139,7 +60167,8 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
    },
    "misfire": {
     "title": "Пропуски воспламенения",
@@ -60663,7 +60692,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "checked",
+    "trust": "experimental",
     "edits": [
      {
       "addr": 465272,
@@ -60965,7 +60994,8 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "error": "набор нарушает возрастание оси 0x7196F правкой 0x71971: 9,25,41 становится 9,25,0; требуется пересмотр набора"
    },
    "misfire": {
     "title": "Пропуски воспламенения",
@@ -61410,15 +61440,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "I303CF06.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "I303CF06",
+    "known_ids": [
+     "I303CF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -61489,7 +61537,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -61791,11 +61839,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -61846,7 +61895,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -62153,7 +62202,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -62241,15 +62291,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "I303CE05.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "I303CE05",
+    "known_ids": [
+     "I303CE05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -62320,7 +62388,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -62622,11 +62690,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -62677,7 +62746,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -62984,7 +63053,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -63072,15 +63142,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "I303CD04.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "I303CD04",
+    "known_ids": [
+     "I303CD04"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -63151,7 +63239,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -63453,11 +63541,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -63508,7 +63597,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -63815,7 +63904,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -63903,15 +63993,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "A303CF06.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "A303CF06",
+    "known_ids": [
+     "A303CF06"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -63982,7 +64090,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -64284,11 +64392,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -64339,7 +64448,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -64646,7 +64755,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -64734,15 +64844,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "A303CE05.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "A303CE05",
+    "known_ids": [
+     "A303CE05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -64813,7 +64941,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -65115,11 +65243,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -65170,7 +65299,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -65477,7 +65606,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -65565,15 +65695,33 @@
   "type": "М73",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "A303CD04.bin",
+   "markup": "143/143",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "A303CD04",
+    "known_ids": [
+     "A303CD04"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393913,
@@ -65644,7 +65792,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 416120,
@@ -65946,11 +66094,12 @@
       "stock": 1,
       "off": 0
      }
-    ]
+    ],
+    "note": "Полный набор подавляет проверенную функцию разрешения при стабильных входах. Полное отключение ДК1 на ЭБУ не подтверждено; побайтовая сверка и исполнение этой функции не заменяют стенд."
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 393700,
@@ -66001,7 +66150,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 417708,
@@ -66308,7 +66457,8 @@
       "stock": 130,
       "off": 255
      }
-    ]
+    ],
+    "note": "Таблица обнулена не полностью: 0x65FBC остаётся 21; назначение отдельной правки 0x85FBC не установлено. Найденный общий выключатель действует, полный эффект набора не подтверждён."
    }
   },
   "params": {
@@ -66394,18 +66544,36 @@
  "B120EQ16": {
   "id": "B120EQ16",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B120EQ16: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B120EQ16.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B120EQ16",
+    "known_ids": [
+     "B120EQ16"
+    ],
+    "canonical": "B120EQ16",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -66521,7 +66689,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -67112,7 +67280,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -67183,7 +67351,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -67200,8 +67368,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -67209,19 +67377,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "38c6a312da8626ad3c7f79bb293f61256a3500f5f169e1cc88791521d58f311a"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "38c6a312da8626ad3c7f79bb293f61256a3500f5f169e1cc88791521d58f311a"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -67279,18 +67485,36 @@
  "B174DT07": {
   "id": "B174DT07",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174DT07: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174DT07.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B174DT07",
+    "known_ids": [
+     "B174DT07"
+    ],
+    "canonical": "B174DT07",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -67406,7 +67630,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -67997,7 +68221,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -68068,7 +68292,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -68085,8 +68309,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -68094,19 +68318,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "a7c869d74f5598cab394c24821b02b7129682441b34c925765d7bcba74c3f963"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "a7c869d74f5598cab394c24821b02b7129682441b34c925765d7bcba74c3f963"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -68164,18 +68426,36 @@
  "B103ER12": {
   "id": "B103ER12",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B103ER12: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B103ER12.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B103ER12",
+    "known_ids": [
+     "B103ER12"
+    ],
+    "canonical": "B103ER12",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -68291,7 +68571,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -68882,7 +69162,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -68953,7 +69233,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -68970,8 +69250,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -68979,19 +69259,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d82c3b65bc077c2b06967f24d5fa1e1a1ce76ae9d8cbf25dd71748e978fd21ff"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d82c3b65bc077c2b06967f24d5fa1e1a1ce76ae9d8cbf25dd71748e978fd21ff"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -69049,18 +69367,36 @@
  "B174DT06": {
   "id": "B174DT06",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174DT06: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174DT06.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B174DT06",
+    "known_ids": [
+     "B174DT06"
+    ],
+    "canonical": "B174DT06",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -69176,7 +69512,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -69767,7 +70103,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -69838,7 +70174,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -69855,8 +70191,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -69864,19 +70200,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "56d981ef6ad61ece1d4c0b9cf856a4351199afc73cb30c585f07cacac8cad195"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "56d981ef6ad61ece1d4c0b9cf856a4351199afc73cb30c585f07cacac8cad195"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -69934,18 +70308,36 @@
  "B174DT05": {
   "id": "B174DT05",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174DT05: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174DT05.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B174DT05",
+    "known_ids": [
+     "B174DT05"
+    ],
+    "canonical": "B174DT05",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -70061,7 +70453,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -70652,7 +71044,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -70723,7 +71115,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -70740,8 +71132,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -70749,19 +71141,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "0658c9f7d3f81f85d1b65cbb7088ba0a72e1ac51acfb29ab900441a792c5c056"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "0658c9f7d3f81f85d1b65cbb7088ba0a72e1ac51acfb29ab900441a792c5c056"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -70819,13 +71249,24 @@
  "B174DR04": {
   "id": "B174DR04",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "unsupported": "797+: профиль КС этой версии не поддержан; точное семейство требует сверки по образу",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174DR04.bin",
+   "markup": "0/0",
+   "checksum": "unsupported",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B174DR04",
+    "known_ids": [],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "no_known_ids"
+   }
   },
   "functions": {
    "dk2": {
@@ -71625,8 +72066,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Словные пороги из разметки",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -71634,19 +72075,23 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Байтовые пороги из разметки",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    }
   },
   "raw": {
@@ -71704,13 +72149,26 @@
  "B174DR03": {
   "id": "B174DR03",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174DR03: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174DR03.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B174DR03",
+    "known_ids": [
+     "B174DR03"
+    ],
+    "canonical": "B174DR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -72510,8 +72968,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -72519,19 +72977,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3f5f00469d688e109394f2eb5c1a8e52c07f5fad757ab5a0c15b3a824a186ed1"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3f5f00469d688e109394f2eb5c1a8e52c07f5fad757ab5a0c15b3a824a186ed1"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -72589,13 +73085,26 @@
  "B173CR03": {
   "id": "B173CR03",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B173CR03: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B173CR03.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B173CR03",
+    "known_ids": [
+     "B173CR03"
+    ],
+    "canonical": "B173CR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -73395,8 +73904,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -73404,19 +73913,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -73474,13 +74021,26 @@
  "B114ER17": {
   "id": "B114ER17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B114ER17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B114ER17.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B114ER17",
+    "known_ids": [
+     "B114ER17"
+    ],
+    "canonical": "B114ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -74280,8 +74840,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -74289,19 +74849,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -74359,18 +74957,36 @@
  "B174CT04": {
   "id": "B174CT04",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174CT04: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174CT04.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B174CT04",
+    "known_ids": [
+     "B174CT04"
+    ],
+    "canonical": "B174CT04",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -74486,7 +75102,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -75077,7 +75693,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -75148,7 +75764,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -75165,8 +75781,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -75174,19 +75790,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "00266b4facbc440010055dd20c658f21eeee01ae12c9e5d19273f10c81ce1e07"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "00266b4facbc440010055dd20c658f21eeee01ae12c9e5d19273f10c81ce1e07"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -75244,18 +75898,36 @@
  "B174CR03": {
   "id": "B174CR03",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B174CR03: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B174CR03.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B174CR03",
+    "known_ids": [
+     "B174CR03"
+    ],
+    "canonical": "B174CR03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -75371,7 +76043,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -75962,7 +76634,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -76033,7 +76705,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -76050,8 +76722,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -76059,19 +76731,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "93b1541587ddce8301e32d7fdf2746697b4bf21045e2e66b105210b54cc1260e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "93b1541587ddce8301e32d7fdf2746697b4bf21045e2e66b105210b54cc1260e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -76129,18 +76839,36 @@
  "B173DR01": {
   "id": "B173DR01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B173DR01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B173DR01.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B173DR01",
+    "known_ids": [
+     "B173DR01"
+    ],
+    "canonical": "B173DR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -76256,7 +76984,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -76847,7 +77575,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -76918,7 +77646,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -76935,8 +77663,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -76944,19 +77672,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "896696ad83a897bcfc8199098385d4ee9528f630838ea7a318e2483c1fa7dd26"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "896696ad83a897bcfc8199098385d4ee9528f630838ea7a318e2483c1fa7dd26"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -77014,13 +77780,26 @@
  "B126ES01": {
   "id": "B126ES01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B126ES01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B126ES01.bin",
+   "markup": "132/132",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B126ES01",
+    "known_ids": [
+     "B126ES01"
+    ],
+    "canonical": "B126ES01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk1": {
@@ -77704,8 +78483,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      764985,
@@ -77713,19 +78492,57 @@
      764987,
      764986
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1d4fbddd30c5481972b9168bd9948d5614de7f07599ca1fe6ef029bcb41502e3"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      727160,
      727158,
      727161,
      727159
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1d4fbddd30c5481972b9168bd9948d5614de7f07599ca1fe6ef029bcb41502e3"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -77783,18 +78600,35 @@
  "B119DR02": {
   "id": "B119DR02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B119DR02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B119DR02.bin",
+   "markup": "153/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B119DR02",
+    "known_ids": [
+     "B119DR02"
+    ],
+    "canonical": "B119DR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -77910,7 +78744,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -78501,7 +79335,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -78584,13 +79418,14 @@
       "stock": 0,
       "off": 0
      }
-    ]
+    ],
+    "error": "исходная разметка не сошлась с проверенным эталоном: 0xB9A31: ожидается 0, в эталоне 3"
    }
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -78598,19 +79433,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1431987f4c17e0c20c65b97c1a2294346af7681a7f9aa8b2070216b23b2fb307"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1431987f4c17e0c20c65b97c1a2294346af7681a7f9aa8b2070216b23b2fb307"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -78668,18 +79541,36 @@
  "B103EQ12": {
   "id": "B103EQ12",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B103EQ12: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B103EQ12.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B103EQ12",
+    "known_ids": [
+     "B103EQ12"
+    ],
+    "canonical": "B103EQ12",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -78795,7 +79686,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -79386,7 +80277,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -79457,7 +80348,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -79474,8 +80365,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -79483,19 +80374,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "061531f1ce9be26461cb249add7f4972fd4ec5b31278b77ca5b5624c65a811bb"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "061531f1ce9be26461cb249add7f4972fd4ec5b31278b77ca5b5624c65a811bb"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -79553,18 +80482,36 @@
  "B104DQ17": {
   "id": "B104DQ17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B104DQ17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B104DQ17.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B104DQ17",
+    "known_ids": [
+     "B104DQ17"
+    ],
+    "canonical": "B104DQ17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -79680,7 +80627,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -80271,7 +81218,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -80342,7 +81289,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -80359,8 +81306,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -80368,19 +81315,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "58c5d91e4ee36a869b7963f08b0dcd1feb2b7ffeb346255741cf067fee55db6e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "58c5d91e4ee36a869b7963f08b0dcd1feb2b7ffeb346255741cf067fee55db6e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -80438,18 +81423,36 @@
  "B104DR17": {
   "id": "B104DR17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B104DR17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B104DR17.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B104DR17",
+    "known_ids": [
+     "B104DR17"
+    ],
+    "canonical": "B104DR17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -80565,7 +81568,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -81156,7 +82159,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -81227,7 +82230,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -81244,8 +82247,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -81253,19 +82256,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3845a113c49767174b0b3721ba3d86388923b115308bd25b22a8ddd1d89353ba"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3845a113c49767174b0b3721ba3d86388923b115308bd25b22a8ddd1d89353ba"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -81323,18 +82364,35 @@
  "B119DQ01": {
   "id": "B119DQ01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B119DQ01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B119DQ01.bin",
+   "markup": "153/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B119DQ01",
+    "known_ids": [
+     "B119DQ01"
+    ],
+    "canonical": "B119DQ01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -81450,7 +82508,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -82041,7 +83099,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -82124,13 +83182,14 @@
       "stock": 0,
       "off": 0
      }
-    ]
+    ],
+    "error": "исходная разметка не сошлась с проверенным эталоном: 0xB9A31: ожидается 0, в эталоне 3"
    }
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -82138,19 +83197,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "14dfcba571d3f5814b6a50a9ba244aa00c93869e842f3bb5de30fcd15e09ff68"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "14dfcba571d3f5814b6a50a9ba244aa00c93869e842f3bb5de30fcd15e09ff68"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -82208,18 +83305,36 @@
  "B105DQ09": {
   "id": "B105DQ09",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B105DQ09: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B105DQ09.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B105DQ09",
+    "known_ids": [
+     "B105DQ09"
+    ],
+    "canonical": "B105DQ09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -82335,7 +83450,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -82926,7 +84041,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -82997,7 +84112,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -83014,8 +84129,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -83023,19 +84138,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d17666e94b874cadc16311797b291ee431df89e86ef37b914403fe6185724e17"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d17666e94b874cadc16311797b291ee431df89e86ef37b914403fe6185724e17"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -83093,18 +84246,36 @@
  "B105DR09": {
   "id": "B105DR09",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B105DR09: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B105DR09.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B105DR09",
+    "known_ids": [
+     "B105DR09"
+    ],
+    "canonical": "B105DR09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -83220,7 +84391,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -83811,7 +84982,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -83882,7 +85053,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -83899,8 +85070,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -83908,19 +85079,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "11f4f5e130a044e9206d251f09dc45b48782cafc89c1ea0d20880bdc7c1a3c72"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "11f4f5e130a044e9206d251f09dc45b48782cafc89c1ea0d20880bdc7c1a3c72"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -83978,18 +85187,36 @@
  "B105DR10": {
   "id": "B105DR10",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B105DR10: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B105DR10.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B105DR10",
+    "known_ids": [
+     "B105DR10"
+    ],
+    "canonical": "B105DR10",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -84105,7 +85332,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -84696,7 +85923,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -84767,7 +85994,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -84784,8 +86011,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -84793,19 +86020,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3ed0276541bd641c8fb3526ffdcff651d15d21066f5e6ea4dbe27a9fb51be84c"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3ed0276541bd641c8fb3526ffdcff651d15d21066f5e6ea4dbe27a9fb51be84c"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -84863,18 +86128,36 @@
  "B108DQ09": {
   "id": "B108DQ09",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B108DQ09: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B108DQ09.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B108DQ09",
+    "known_ids": [
+     "B108DQ09"
+    ],
+    "canonical": "B108DQ09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -84990,7 +86273,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -85581,7 +86864,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -85652,7 +86935,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -85669,8 +86952,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -85678,19 +86961,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "56f6694bf3e71b03822ca46b8188c04447aa8a042eaa6f32a69eb9769aa32eaf"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "56f6694bf3e71b03822ca46b8188c04447aa8a042eaa6f32a69eb9769aa32eaf"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -85748,18 +87069,36 @@
  "B108DR09": {
   "id": "B108DR09",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B108DR09: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B108DR09.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B108DR09",
+    "known_ids": [
+     "B108DR09"
+    ],
+    "canonical": "B108DR09",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -85875,7 +87214,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -86466,7 +87805,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -86537,7 +87876,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -86554,8 +87893,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -86563,19 +87902,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "7f45c32a4590d59a193316401dd27c39b62e23c9cfe261e6094ef6c0ac80d5aa"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "7f45c32a4590d59a193316401dd27c39b62e23c9cfe261e6094ef6c0ac80d5aa"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -86633,18 +88010,35 @@
  "B109DR02": {
   "id": "B109DR02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B109DR02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B109DR02.bin",
+   "markup": "153/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B109DR02",
+    "known_ids": [
+     "B109DR02"
+    ],
+    "canonical": "B109DR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -86760,7 +88154,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -87351,7 +88745,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -87434,13 +88828,14 @@
       "stock": 0,
       "off": 0
      }
-    ]
+    ],
+    "error": "исходная разметка не сошлась с проверенным эталоном: 0xB9A31: ожидается 0, в эталоне 3"
    }
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -87448,19 +88843,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "3b9045c829fe5463bcc1ff7c41c24f1f57035f23a0ebcdd4138bcba74329e399"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -87518,18 +88951,36 @@
  "B120ER16": {
   "id": "B120ER16",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B120ER16: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B120ER16.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B120ER16",
+    "known_ids": [
+     "B120ER16"
+    ],
+    "canonical": "B120ER16",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760333,
@@ -87645,7 +89096,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760364,
@@ -88236,7 +89687,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -88307,7 +89758,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -88324,8 +89775,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -88333,19 +89784,57 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "c6a4141e1844efad0a6a3c792f7a62c3dbdc20022dff61f729494dc23863d00b"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "c6a4141e1844efad0a6a3c792f7a62c3dbdc20022dff61f729494dc23863d00b"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -88403,18 +89892,36 @@
  "B120ER19": {
   "id": "B120ER19",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B120ER19: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B120ER19.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B120ER19",
+    "known_ids": [
+     "B120ER19"
+    ],
+    "canonical": "B120ER19",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -88530,7 +90037,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -89121,7 +90628,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -89192,7 +90699,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -89209,8 +90716,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -89218,19 +90725,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d0bdd0f83835eb04d8ccdb853d66683ea3b807289af6b53649049418da261781"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "d0bdd0f83835eb04d8ccdb853d66683ea3b807289af6b53649049418da261781"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -89288,18 +90833,37 @@
  "B122HR01": {
   "id": "B122HR01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B122HR01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B122HR01.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B122HR01",
+    "known_ids": [
+     "B122HR01",
+     "22XC052S"
+    ],
+    "canonical": "B122HR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -89415,7 +90979,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -90006,7 +91570,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -90077,7 +91641,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -90094,8 +91658,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -90103,19 +91667,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "f6be32bec7b15657fe0b0fad448dcd142eca157454a4638d8329e888c854b672"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "f6be32bec7b15657fe0b0fad448dcd142eca157454a4638d8329e888c854b672"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -90173,18 +91775,36 @@
  "B122HR91": {
   "id": "B122HR91",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B122HR91: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B122HR91.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B122HR91",
+    "known_ids": [
+     "B122HR91"
+    ],
+    "canonical": "B122HR91",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760296,
@@ -90300,7 +91920,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760328,
@@ -90891,7 +92511,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725150,
@@ -90962,7 +92582,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728533,
@@ -90979,8 +92599,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765315,
@@ -90988,19 +92608,57 @@
      765317,
      765316
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9325db18af5e4ce7450e20a8ea879d0580d549425e32f8d68c2391c1eac80a43"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728516,
      728514,
      728517,
      728515
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9325db18af5e4ce7450e20a8ea879d0580d549425e32f8d68c2391c1eac80a43"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -91058,13 +92716,28 @@
  "22XC052S": {
   "id": "22XC052S",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "unsupported": "самостоятельный ID не подтверждён; образ опознаётся как B122HR01",
+  "alias_of": "B122HR01",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "22XC052S.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "22XC052S",
+    "known_ids": [
+     "B122HR01",
+     "22XC052S"
+    ],
+    "canonical": "B122HR01",
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "canonical_mismatch"
+   }
   },
   "functions": {
    "dk2": {
@@ -91864,8 +93537,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Словные пороги из разметки",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -91873,19 +93546,23 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Байтовые пороги из разметки",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    }
   },
   "raw": {
@@ -91943,18 +93620,36 @@
  "22YC041S": {
   "id": "22YC041S",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "22YC041S: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "22YC041S.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "22YC041S",
+    "known_ids": [
+     "22YC041S"
+    ],
+    "canonical": "22YC041S",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760153,
@@ -92070,7 +93765,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760185,
@@ -92661,7 +94356,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725151,
@@ -92732,7 +94427,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728534,
@@ -92749,8 +94444,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765171,
@@ -92758,19 +94453,57 @@
      765173,
      765172
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "dd8b4dd30d18c180d66a52d5b6efe9384c5a5c0887ac6eed37ad309c9ce6b0e2"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728517,
      728515,
      728518,
      728516
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "dd8b4dd30d18c180d66a52d5b6efe9384c5a5c0887ac6eed37ad309c9ce6b0e2"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -92828,18 +94561,36 @@
  "B114ER18": {
   "id": "B114ER18",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B114ER18: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B114ER18.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B114ER18",
+    "known_ids": [
+     "B114ER18"
+    ],
+    "canonical": "B114ER18",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -92955,7 +94706,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -93546,7 +95297,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -93617,7 +95368,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -93634,8 +95385,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -93643,19 +95394,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ecd5be3e924d9328ac9c1de896a45ab771a3b07dc58a78bdcad2c45dc13ae65e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ecd5be3e924d9328ac9c1de896a45ab771a3b07dc58a78bdcad2c45dc13ae65e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -93713,18 +95502,35 @@
  "B126ER02": {
   "id": "B126ER02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B126ER02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B126ER02.bin",
+   "markup": "132/132",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B126ER02",
+    "known_ids": [
+     "B126ER02"
+    ],
+    "canonical": "B126ER02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760357,
@@ -94315,7 +96121,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 724716,
@@ -94386,7 +96192,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 727171,
@@ -94403,8 +96209,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      764997,
@@ -94412,19 +96218,57 @@
      764999,
      764998
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1f64b12e2be7aad85334cf020486cc562e79245c3b56f98174be94829a298914"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      727160,
      727158,
      727161,
      727159
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "1f64b12e2be7aad85334cf020486cc562e79245c3b56f98174be94829a298914"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -94482,13 +96326,26 @@
  "B1C02Q05": {
   "id": "B1C02Q05",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "unsupported": "797+: профиль КС этой версии не поддержан; точное семейство требует сверки по образу",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B1C02Q05.bin",
+   "markup": "0/0",
+   "checksum": "unsupported",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B1C02Q05",
+    "known_ids": [
+     "B1C02Q05"
+    ],
+    "canonical": null,
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -95288,8 +97145,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Словные пороги из разметки",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765319,
@@ -95297,19 +97154,23 @@
      765321,
      765320
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Байтовые пороги из разметки",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    }
   },
   "raw": {
@@ -95367,18 +97228,36 @@
  "B102CR06": {
   "id": "B102CR06",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B102CR06: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B102CR06.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B102CR06",
+    "known_ids": [
+     "B102CR06"
+    ],
+    "canonical": "B102CR06",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -95494,7 +97373,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -96085,7 +97964,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -96156,7 +98035,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -96173,8 +98052,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -96182,19 +98061,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "145737a800a2a6c16b151324fc9001160ffb4f342d3bef0251ee4ced4ebb8082"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "145737a800a2a6c16b151324fc9001160ffb4f342d3bef0251ee4ced4ebb8082"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -96252,18 +98169,36 @@
  "B101CR01": {
   "id": "B101CR01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B101CR01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B101CR01.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B101CR01",
+    "known_ids": [
+     "B101CR01"
+    ],
+    "canonical": "B101CR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -96379,7 +98314,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -96970,7 +98905,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -97041,7 +98976,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -97058,8 +98993,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -97067,19 +99002,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "5cf63edbf6c75203905fd5ff2de078950c8a245b3919a83a33a1191fad15f579"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "5cf63edbf6c75203905fd5ff2de078950c8a245b3919a83a33a1191fad15f579"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -97137,18 +99110,36 @@
  "B101CR02": {
   "id": "B101CR02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B101CR02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B101CR02.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B101CR02",
+    "known_ids": [
+     "B101CR02"
+    ],
+    "canonical": "B101CR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -97264,7 +99255,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -97855,7 +99846,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -97926,7 +99917,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -97943,8 +99934,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -97952,19 +99943,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "abfc3fe1361258ab814bd3f19a8479437d6bcfa530651f2b1b2fc4cd8c09fa3e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "abfc3fe1361258ab814bd3f19a8479437d6bcfa530651f2b1b2fc4cd8c09fa3e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -98022,18 +100051,36 @@
  "B104CR01": {
   "id": "B104CR01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B104CR01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B104CR01.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B104CR01",
+    "known_ids": [
+     "B104CR01"
+    ],
+    "canonical": "B104CR01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -98149,7 +100196,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -98740,7 +100787,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -98811,7 +100858,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -98828,8 +100875,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -98837,19 +100884,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9658f26ed5240093c4b04175fac7425275ba3096715094f22dc279cc052755ed"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9658f26ed5240093c4b04175fac7425275ba3096715094f22dc279cc052755ed"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -98907,18 +100992,36 @@
  "B104CR02": {
   "id": "B104CR02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B104CR02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B104CR02.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B104CR02",
+    "known_ids": [
+     "B104CR02"
+    ],
+    "canonical": "B104CR02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -99034,7 +101137,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -99625,7 +101728,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -99696,7 +101799,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -99713,8 +101816,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -99722,19 +101825,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ae2a2c146f8503a5f3ef9196e4cf455508d3a162b112fb67cb8229dc5c8acbd3"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ae2a2c146f8503a5f3ef9196e4cf455508d3a162b112fb67cb8229dc5c8acbd3"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -99792,13 +101933,26 @@
  "B103CU03": {
   "id": "B103CU03",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B103CU03: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B103CU03.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B103CU03",
+    "known_ids": [
+     "B103CU03"
+    ],
+    "canonical": "B103CU03",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -100598,8 +102752,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -100607,19 +102761,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "fd4f361c7ae268c22a9766d158e1ed82fd96a98a32f64ccf5384a52067e94472"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "fd4f361c7ae268c22a9766d158e1ed82fd96a98a32f64ccf5384a52067e94472"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -100677,18 +102869,36 @@
  "22YB072S": {
   "id": "22YB072S",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "22YB072S: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "22YB072S.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "22YB072S",
+    "known_ids": [
+     "22YB072S"
+    ],
+    "canonical": "22YB072S",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760113,
@@ -100804,7 +103014,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760145,
@@ -101395,7 +103605,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725150,
@@ -101466,7 +103676,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728533,
@@ -101483,8 +103693,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765127,
@@ -101492,19 +103702,57 @@
      765129,
      765128
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "a8a9c168cd4047480237319d50c92f977aca37cbe5c4e3fce7e63708d71ea1ca"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728516,
      728514,
      728517,
      728515
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "a8a9c168cd4047480237319d50c92f977aca37cbe5c4e3fce7e63708d71ea1ca"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -101562,13 +103810,26 @@
  "B120ER17": {
   "id": "B120ER17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B120ER17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B120ER17.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B120ER17",
+    "known_ids": [
+     "B120ER17"
+    ],
+    "canonical": "B120ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -102368,8 +104629,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -102377,19 +104638,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -102447,13 +104746,27 @@
  "33XCO305": {
   "id": "33XCO305",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "unsupported": "самостоятельный ID не подтверждён; образ опознаётся как B120ER17",
+  "alias_of": "B120ER17",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "33XCO305.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "33XCO305",
+    "known_ids": [
+     "B120ER17"
+    ],
+    "canonical": "B120ER17",
+    "filename_matches_expected": true,
+    "matched": false,
+    "reason": "canonical_mismatch"
+   }
   },
   "functions": {
    "dk2": {
@@ -103253,8 +105566,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Словные пороги из разметки",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -103262,19 +105575,23 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Байтовые пороги из разметки",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "unverified",
+    "raw_units": true,
+    "note": "Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин."
    }
   },
   "raw": {
@@ -103332,13 +105649,26 @@
  "B133ER17": {
   "id": "B133ER17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B133ER17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B133ER17.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B133ER17",
+    "known_ids": [
+     "B133ER17"
+    ],
+    "canonical": "B133ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -104138,8 +106468,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -104147,19 +106477,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8b08350f1470b9d2dbe50582138162fcc57b47e5a310e8ecda58f7d19b5e1732"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -104217,13 +106585,26 @@
  "B121ER17": {
   "id": "B121ER17",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B121ER17: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B121ER17.bin",
+   "markup": "154/154",
+   "checksum": "mismatch",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [],
+   "partial": false,
+   "identity": {
+    "expected": "B121ER17",
+    "known_ids": [
+     "B121ER17"
+    ],
+    "canonical": "B121ER17",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
@@ -105023,8 +107404,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765325,
@@ -105032,19 +107413,57 @@
      765327,
      765326
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "8e31f8cf97f27d9084adf926c2bd73853fa4274b9630291bd847814fc8abb33e"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -105102,18 +107521,36 @@
  "B11KSS01": {
   "id": "B11KSS01",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B11KSS01: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B11KSS01.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B11KSS01",
+    "known_ids": [
+     "B11KSS01"
+    ],
+    "canonical": "B11KSS01",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -105229,7 +107666,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -105820,7 +108257,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -105891,7 +108328,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -105908,8 +108345,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -105917,19 +108354,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9182a6523c848c807e06c74930780b5f0d708bf30a2a180fd018ef151b4de2a5"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "9182a6523c848c807e06c74930780b5f0d708bf30a2a180fd018ef151b4de2a5"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {
@@ -105987,18 +108462,36 @@
  "B13KSS02": {
   "id": "B13KSS02",
   "type": "797+",
-  "unsupported": "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована",
+  "checksum_profile": "B13KSS02: 48 блоков, только при совпадении кода и границ",
   "trust": {
    "checked": false,
-   "against": null,
-   "markup": null,
-   "checksum": null,
-   "source": null
+   "against": "B13KSS02.bin",
+   "markup": "154/154",
+   "checksum": "ok",
+   "source": "заводской образ",
+   "scope": "field_coverage",
+   "checked_fields": [
+    "Index_DK2",
+    "Index_DK1",
+    "Index_MS",
+    "index_ADS"
+   ],
+   "partial": true,
+   "identity": {
+    "expected": "B13KSS02",
+    "known_ids": [
+     "B13KSS02"
+    ],
+    "canonical": "B13KSS02",
+    "filename_matches_expected": true,
+    "matched": true,
+    "reason": "matched"
+   }
   },
   "functions": {
    "dk2": {
     "title": "Задняя лямбда (ДК2) и катализатор",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760338,
@@ -106114,7 +108607,7 @@
    },
    "dk1": {
     "title": "Передняя лямбда (ДК1)",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 760369,
@@ -106705,7 +109198,7 @@
    },
    "misfire": {
     "title": "Пропуски воспламенения",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 725062,
@@ -106776,7 +109269,7 @@
    },
    "adsorber": {
     "title": "Адсорбер",
-    "trust": "unverified",
+    "trust": "checked",
     "edits": [
      {
       "addr": 728390,
@@ -106793,8 +109286,8 @@
   },
   "params": {
    "Ind_FuelOff": {
-    "title": "Отсечка топливоподачи",
-    "unit": "об/мин",
+    "title": "Выбираемые пороги",
+    "unit": "ед. кода",
     "formula": "raw",
     "addr": [
      765321,
@@ -106802,19 +109295,57 @@
      765323,
      765322
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ac2d52b6b9cfa55bd5ec4f22bad203895770ba9cc366c03ea0e15fa02b33de30"
+     }
+    ],
+    "slot_labels": [
+     "режим 0",
+     "режим 1"
+    ]
    },
    "Ind_Vent": {
-    "title": "Вентилятор охлаждения",
-    "unit": "°C",
-    "formula": "minus40",
+    "title": "Два гистерезиса",
+    "unit": "ед. кода",
+    "formula": "u8",
     "addr": [
      728379,
      728377,
      728380,
      728378
     ],
-    "trust": "unverified"
+    "trust": "experimental",
+    "raw_units": true,
+    "note": "Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.",
+    "code_guards": [
+     {
+      "addr": 0,
+      "size": 720896,
+      "sha256": "ac2d52b6b9cfa55bd5ec4f22bad203895770ba9cc366c03ea0e15fa02b33de30"
+     }
+    ],
+    "ordered_pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "slot_labels": [
+     "снятие флага 1",
+     "установка флага 1",
+     "снятие флага 2",
+     "установка флага 2"
+    ]
    }
   },
   "raw": {

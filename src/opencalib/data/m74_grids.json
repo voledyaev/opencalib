@@ -1,0 +1,5052 @@
+{
+ "08dd2d1a86f9e021463445c4f134098cf3e34f04cd4ec81b20eb57a228cda7c4": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I444GG02",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "0b7cb28b303b61fc55add5bb288f27e846264f19a67d00a97f71bad27358ffb3": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   88498
+  ],
+  "reference": [
+   8452,
+   81404,
+   81424
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7208,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AC03",
+  "unresolved": [
+   554054,
+   6025
+  ]
+ },
+ "0c18df08298a9bafd60ed578074295a5297d336f51e7d30e2585d1d7987c5474": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I465GH01",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "113725c2b4f253388e765180b932617e5807d4cdad46b101047265ce53aa433b": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92600
+  ],
+  "reference": [
+   8975,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7504,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     4
+    ],
+    [
+     64820,
+     12
+    ]
+   ]
+  },
+  "sw": "I484AC05",
+  "unresolved": [
+   553030,
+   6197
+  ]
+ },
+ "11a7136ff2b91fa7155090efd5e30c1d93bcd98383ea1d4db1fce497d18fa5d0": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484DG01",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "15d2c661cf5c837c3bd8b5723246de78162a02e3d04c1fe90e2213802cc235fc": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   122048
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455ADK2",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "17377722aa61f1fcbb780f181a280d709f7fe91ee4269ce2d00f4a68187e893a": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I444CE08",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "1de518ef6a2fec4cebefd2595abc6aded0178531792490c189ab98dd909fae8e": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8586,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7296,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I444GT12",
+  "unresolved": [
+   554054,
+   6081
+  ]
+ },
+ "1e3b932ad2bf2919bb81f8d6ff8a4832bfb6cfcba30064dc44b6390fdfd81671": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902
+  ],
+  "reference": [
+   8598,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GW18",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "21d1820a1b3cf33d232f1dec9e0a9b5a313f3f2af26f68f18678a1676e6a5db2": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GL09",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "225ab1181699c205ba4cb124256d6339773f439a988e7de86fe9028905eee6f0": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475GBK4",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "233705eab80f4acc8480c9b28e4286c72cafc24fbf8d759692a36be5fa0df934": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91180
+  ],
+  "reference": [
+   8468,
+   83794,
+   83814
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7220,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I485GJ06",
+  "unresolved": [
+   554054,
+   6039
+  ]
+ },
+ "265107acbb52bde309e185b36f93874c45c39c7463366049c2edb1de8a5a9df3": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92108,
+   122008
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455AC04",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "2bc445b73778d37c3d7390e53b9990677c5a80230d930b00bead72b6a76a4c16": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   90990
+  ],
+  "reference": [
+   8598,
+   83792,
+   83812
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GS16",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "2f392971fa76a5b38edab34b03cd219fefafd7446b5143bbabf2a560e78f14a7": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902,
+   122810
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474GE03",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "2f6f9dec75621a96f09594da8da4e49dcf12aace5d2435d9ecb54a9bcfaf8624": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AG08",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "3177f03c387583763ceef73c3d6704d629009dad1c9f3f0369f6a0f7d0a28f7c": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484GG03",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "33afe9cacdb0865e620575193ae3cd746085237e5f06189c7cdfd8959b9b0a49": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464SG03",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "344cbc64dd4be55cd9be09c8d76049ce90e8a7b16f860b5c6111dd14ea3e0cfc": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8488,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7230,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GL08",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "344dfd80be17a9d1e6b3ddbeda594eaa3f54fa1d88e8e3d33ce31298b4c59590": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   90890
+  ],
+  "reference": [
+   8496,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552916": "factor",
+   "553172": "selection",
+   "553508": "scale",
+   "553764": "four",
+   "554308": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544860,
+   "both_clear": 545104,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I466GIK2",
+  "unresolved": [
+   554052,
+   6051
+  ]
+ },
+ "3474c92eb41cfcd826124157b7363f009c224df38c1839826504bfe8de230ce5": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8496,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GKA1",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "3625b7b165a299dd9da0f0ea1dafbc49a55bd360932d04cc6d0315001eb772cd": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92646,
+   122636
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474GG05",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "392bded71cc219818d2cab976e746e32fe559b8daab03c3e619aa91365368e19": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86560
+  ],
+  "reference": [
+   8226,
+   80410
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7034,
+  "sw": "I444CD04",
+  "unresolved": [
+   554054,
+   5929
+  ]
+ },
+ "3ab118a16ff0123b1d8c8fec45aa1203b3d8f478979e4420310332b00a796d38": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475DC06",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "3cb267e50173020a5bb6e6809f758de3f29efd7da1bb8eb0407b361f3cd3287f": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91180
+  ],
+  "reference": [
+   8466,
+   83794,
+   83814
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7220,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GH05",
+  "unresolved": [
+   554054,
+   6039
+  ]
+ },
+ "3cc6aa47f0e4d703495af4277840d49692e687c55c8a9211a3f8bcbe397d909d": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8596,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GBA2",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "3cf4415339abd6d43d30c61842a6375813a3b151a4a9d3285adcfae3a6aa65c2": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I414DE06",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "3ead638caf554c44d7bbe477c99e9611e0133b596c5f20dc97c37a4bd3d0a2f0": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92716
+  ],
+  "reference": [
+   8975,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7504,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     4
+    ],
+    [
+     64820,
+     12
+    ]
+   ]
+  },
+  "sw": "I484AD06",
+  "unresolved": [
+   553030,
+   6197
+  ]
+ },
+ "4166772e7018b36177c426283cd99a3f39720dafa7883c0bee3c85522c542ffe": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   82242
+  ],
+  "reference": [
+   7980,
+   76428
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 6856,
+  "sw": "I444CB02",
+  "unresolved": [
+   554054,
+   5841
+  ]
+ },
+ "459b006d5c63193f73d76a656f849ab003f1c1cf16c02256f4217b50841dfc3a": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484DE08",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "4625dc5c6fff42ff3d57a8f82a257a22713633ccb0630910dd9fc920a9a1a76d": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484DL05",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "4800001e155cc66cb4e1b413ddd3c6e9f9f55a90f3a7481c9104c8b780daf251": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8496,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GM08",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "49cf0843757f09b0e0f93254ec8b53a73d77eb981a60c633ca8a7410441c1da2": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92906
+  ],
+  "reference": [
+   8594,
+   85520,
+   85540
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7300,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GCT2",
+  "unresolved": [
+   554054,
+   6081
+  ]
+ },
+ "4ba96fd1d168057caff7c648a59ea0d697424b6ca4fd9ab430bbc895a281379b": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902,
+   122798
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474DE06",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "4e0b58f98dfb1002a7b61c65170b24ef61a00ed1f9cb3ea8cd8d92819a5ed9ad": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I465AGK5",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "50567753867685971b5a31d0cd5a40f05424e3c4cd07d1eab6f98798d73df0b4": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8468,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7216,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AD04",
+  "unresolved": [
+   554054,
+   6031
+  ]
+ },
+ "542117046c92b68977356f2ad004bcba2a031ada5ab0078b080713dee9ab2fc8": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91416
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I444GS10",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "55cefa9e5b0feafc4c6867a98064a01d779e7ef740439a48c9c77b98956726df": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484DE07",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "59637ce499eb933c9770b46bfc3e37681746e995b2a35f82f33dfdf632c8b0b9": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92042,
+   121998
+  ],
+  "reference": [
+   9001,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7518,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475DK00",
+  "unresolved": [
+   553030,
+   6205
+  ]
+ },
+ "5ade0ca25a6ddaacd127611bbb817c9183d082ecb68c512c3c67382b6dfb8e81": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   82242
+  ],
+  "reference": [
+   7980,
+   76428
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 6856,
+  "sw": "I414DB02",
+  "unresolved": [
+   554054,
+   5841
+  ]
+ },
+ "5b672cf5346adf7c1c249045daaad7c5091c856cc718538b406c350b369f9a27": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91180
+  ],
+  "reference": [
+   8468,
+   83794,
+   83814
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7220,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I444CI07",
+  "unresolved": [
+   554054,
+   6039
+  ]
+ },
+ "5e43452dafdba6ec90e4c167a3e12040da2ca10dcf9922cffe792caaeb6d376d": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8596,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445DA01",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "5f3466bbc255b39ab5ce690c013d0ecd7bbe33740c4c1f0d2ea9b77f9e92d112": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902,
+   122608
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474MKA1",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "6275f79951e46b5cad28499192eb080b15abfdc0e621aee645d65eb1b4261d1b": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92948
+  ],
+  "reference": [
+   8628,
+   85540,
+   85560
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7324,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GDB1",
+  "unresolved": [
+   554054,
+   6097
+  ]
+ },
+ "645dda8533dcb7d0d7a01d62ffed7105964c32a7d1ddcec82c367416540123e2": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   122048
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455AE07",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "64ef900b181662704a5aecde07e09aa058b225dd57c82990f3930298e9632767": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8468,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7216,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AE05",
+  "unresolved": [
+   554054,
+   6031
+  ]
+ },
+ "6998a3dab36e9d959eb5d1f17f2ef287ee0ebae5d3b4bb51b29778e97efed82e": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8598,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455GCT3",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "6a43eef2a059987e5dbdb1cb9f6fa6bf7539b7abb3ce8f2705a53c42623bbb14": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91856
+  ],
+  "reference": [
+   8586,
+   85048,
+   85068
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7296,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I486GS09",
+  "unresolved": [
+   554054,
+   6081
+  ]
+ },
+ "6bf0ca4dc6a3ac8f7f2dac4c593ccf3e8549dda9cd460210229f3b0c9869623b": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484GF02",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "71a1908ee6739843795a7b7f1bf85c8033b47ca2d7b8967c47d3079d67434342": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8482,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7224,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AI09",
+  "unresolved": [
+   554054,
+   6037
+  ]
+ },
+ "728dc3642c006f87aad2bef3888e4e6dc07076422f86d47312d3bbeec022a65f": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484GF01",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "7301ebc2dc6684a1874da53de6ad9235cb88991f99d40ad02e103b6f68d58091": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484DK05",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "77c66c68b42f17a61e5031b91391de32a7b988a4511a26a67d4cc6c01a9aca2d": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8488,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7230,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GK07",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "7a221dc7604e4d642bfef576ac68e40ec3ac734d8b6963e44d24b30576a81be4": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464SG03",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "7b08c1fae8c816b8951497fac78232f4f5a4347853150f223702e6137d805968": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92752,
+   122770
+  ],
+  "reference": [
+   8987,
+   85088,
+   85108
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MA02",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "7c87404336b6abd31d3cb75a240542b026e24ef9277a4c6e16e4e6fbd87405ee": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GKB2",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "7c8c7d3b0f260b151b2922250cfc5b25604fcb6fd211d97762f094d799ef126b": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I444CE06",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "7d30db11d76e2763b394d842247b23f51cb3fffc0a1c73851befed5a7f846d8b": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GQ14",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "7dad2c50caa909cc5fe315937822d6d5a1462f267eb8e8596d375e2593ad2776": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8482,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7224,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GI05",
+  "unresolved": [
+   554054,
+   6037
+  ]
+ },
+ "7dd8a0cc7196feb95d6645a2dd8cad08795713c88dd1d5b39dea5fb69fec0f7e": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8496,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AJ10",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "7df47f369c9b71257cb631d091a14a60c725766466b29f05f5e083a32c23275c": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484DE06",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "7f4c3742690e3061d06fb2af2ee591e547f3cb6fa77f26568bde942691608f67": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8482,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7224,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GJ06",
+  "unresolved": [
+   554054,
+   6037
+  ]
+ },
+ "808ad0e9443be1987cddc087a1632296e4ac995d7d9e067f58d17fa400e2f434": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902,
+   122798
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474GF04",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "826ef3489e8f0fd500732fbf97ce0fd01a4260aa181bd41343d2c16cbbfc06dc": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121998
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MCK7",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "83a9b2b7c64a773cb7454914af4924cac204aadcfe63e8c3da8fe4393382b102": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8496,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AKA1",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "88504a3ec446e5018a88c035783b84bba3084ec6cc4a88ab4cca9c8971a4256e": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I465AGK4",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "8adc2b5822092d9c60d8590e5e3d07ec4bad38150941fff39cf9087de08dc5a7": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GG03",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "8da25a77b971be3bbadf3a0e3a8f3800d95d52cf1e6e95b70871ee1c710f77fc": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   121998
+  ],
+  "reference": [
+   9001,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7518,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I465AH06",
+  "unresolved": [
+   553030,
+   6205
+  ]
+ },
+ "8f21801c1b66229228e6ce5fa5cd483726fcae706a32127b7441df77440b4c5c": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91416
+  ],
+  "reference": [
+   8496,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GP12",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "922c804358e67eb0ece24ea3abd8a7df3e989b31be0f7aefe6b80cb34c51c7be": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I444GQ10",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "946c32793410cf7c4fc409cf87c39ceeb9895e09022f90e8df844892a555a429": {
+  "calls": 31,
+  "count": 27,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91018,
+   120948
+  ],
+  "reference": [
+   9005,
+   83898,
+   83918
+  ],
+  "roles": {
+   "551922": "factor",
+   "552178": "selection",
+   "552514": "scale",
+   "552770": "four",
+   "553314": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7520,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MD02",
+  "unresolved": [
+   553058,
+   6207
+  ]
+ },
+ "97bce19fef31dee6212612d1ff10ca570eb9504f57f1ec244daf8c150e4ee614": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GKA1",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "a68822946c34722acde849b7f9514640b729da78df3b60c95441cd7822615eb6": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91416
+  ],
+  "reference": [
+   8496,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GO11",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "a6ee6636083a045b93d2e2da76c8eadea4d72a84db51c8ec5efb0fecb7e2d718": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GR16",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "a81b3d427a028f4baed972fbbf1a946abc10a98a0e4903a584e9f97fae9d4a3c": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475GBK5",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "a83194926ed4625792a091e00f9c160a1d7f2e6a82c4a0c6079aae40583ccd8b": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MBK4",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "a837cf500c0fe5ccb3f87d63d1d2c673c12d62c25db9f42997b91adb214cb06f": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I465AH01",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "abd0b7d53a1bbfb7de35f578bcb623448761b9ebfbf3167599598b7497437357": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464SG04",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "b424967db68a3df006a26a54aee89273900095cf54bae98a433e22cdfbeb0faa": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8470,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7216,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AF07",
+  "unresolved": [
+   554054,
+   6031
+  ]
+ },
+ "b44981d449921fbd1c7fb5440fad2fc6e52fe5b0cd43167aa04b94a09fdc1b14": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91180
+  ],
+  "reference": [
+   8468,
+   83794,
+   83814
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7220,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GI06",
+  "unresolved": [
+   554054,
+   6039
+  ]
+ },
+ "b44b0324b0cc048994922f52e4fb6fc4bf19dc702fbcc3a6f8ee206af1b47f90": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GK07",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "b568a349278e8bcde9fa1f2da63273d72d31b15f1c29f1c8a1b5cb9e2d5489ea": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   90990
+  ],
+  "reference": [
+   8598,
+   83792,
+   83812
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GET2",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "b5a9bdc7143e666d63dca6b2936408aa0904ebcc888e92104b31ef634515553f": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902
+  ],
+  "reference": [
+   8598,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I444GV13",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "b756a27b6b942d96f279cbe82a5ad960be880567180922086c66825b125980a9": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8596,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455GB02",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "b844e38b3722d4872baac7e5760cdf725338c9f5942f691b5c53772f4d4b9c09": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   121526
+  ],
+  "reference": [
+   9001,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7518,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I465XX01",
+  "unresolved": [
+   553030,
+   6205
+  ]
+ },
+ "ba2b85ec2db5797645b952af8e7a7be4c30e7f2b854ad689b0688617fc5e5d1f": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I414DE07",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "ba65800a25e5445ce6777f12753f30f9e2fd926dbddc64a9b603a61737772faf": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8482,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7224,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464AI10",
+  "unresolved": [
+   554054,
+   6037
+  ]
+ },
+ "bcb787bcb09f634d891d0d63038afb356e0996bbcf7a2efd4415fc8e180d52af": {
+  "calls": 33,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91196
+  ],
+  "reference": [
+   8504,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7246,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464SN02",
+  "unresolved": [
+   554054,
+   6057
+  ]
+ },
+ "bcc72639345891c4d24c0c977f786ccd1f172fe019a60ee61d17016bc580e665": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   122010
+  ],
+  "reference": [
+   8997,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7516,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455AEK3",
+  "unresolved": [
+   553030,
+   6205
+  ]
+ },
+ "bf1c2551ad4c39e44909c976e783f40d3f228de908647822dd31b7d38060919f": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   84686
+  ],
+  "reference": [
+   8228,
+   77720
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7046,
+  "sw": "I484DD01",
+  "unresolved": [
+   554054,
+   5935
+  ]
+ },
+ "bf4c9c72278d42d40788bf17018a4c3b6433d26df46aecd82464174ee0319c5a": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902
+  ],
+  "reference": [
+   8606,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7308,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455GDT4",
+  "unresolved": [
+   554054,
+   6087
+  ]
+ },
+ "c022018132739a7e5db00587730640ea51679d34d57286bfcedb46d0a9d14c06": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86560
+  ],
+  "reference": [
+   8226,
+   80410
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7034,
+  "sw": "I414DD04",
+  "unresolved": [
+   554054,
+   5929
+  ]
+ },
+ "c0c65a486848f7baa7287464cbb1f0b2c36f2e0a8104eb81129bcc90729f26f6": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121998
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MCK6",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "c1af823a94aa93108a222fabde0480849bbdc517a47833133ef427d115c82e66": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92108,
+   122008
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455AC03",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "c44097d400cb9c6a8dc59aeac174c15174f8c3d06398b36ae332b88c1ddfeeca": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92902,
+   122600
+  ],
+  "reference": [
+   8987,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474GH05",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "c72729e205489e8429f1aa9632e976c615846b5afdba14872ec86b08c724aeb6": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   83074
+  ],
+  "reference": [
+   8124,
+   77112
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 6998,
+  "sw": "I414DC03",
+  "unresolved": [
+   554054,
+   5901
+  ]
+ },
+ "cdcc43ea9002cecca45191126cf4472cfb26f767052627310e41a74f0f666a4c": {
+  "calls": 28,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   83074
+  ],
+  "reference": [
+   8124,
+   77112
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 6998,
+  "sw": "I444CC03",
+  "unresolved": [
+   554054,
+   5901
+  ]
+ },
+ "d1c47c7d4f668dc217bc80bb1c246872f9455a534a5ec247344202b13486b708": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   86932
+  ],
+  "reference": [
+   8258,
+   79726,
+   79746
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7070,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I444CE07",
+  "unresolved": [
+   554054,
+   5953
+  ]
+ },
+ "d33d77f7c6c0a449d31efd9e2cedab824b90f32851330b1ae5bfca1a2a8a19a0": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 147,
+   "selection": 141
+  },
+  "helpers": [
+   92042,
+   122010
+  ],
+  "reference": [
+   8997,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7516,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I455AEK4",
+  "unresolved": [
+   553030,
+   6205
+  ]
+ },
+ "d9564c0352ca277778414bf7d669553cf8b9212ec83f0b32da47f002353d3090": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8596,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GBK2",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "dd50179805bfa8e9de471bc23dee66b65485cc19efd61c84dce075353c39ce3b": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8480,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7222,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GH04",
+  "unresolved": [
+   554054,
+   6035
+  ]
+ },
+ "dd97f488195d0b59f3f20ba5ef87779c1b18856eab7a1791de888d7a569ee1f7": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475MBK5",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "df7c8a83f6d159717608647a789de4403292b68ac24fb151128406e54e81cad7": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92830,
+   122752
+  ],
+  "reference": [
+   8985,
+   85122,
+   85142
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7510,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     5
+    ],
+    [
+     64820,
+     13
+    ]
+   ]
+  },
+  "sw": "I474DD05",
+  "unresolved": [
+   553030,
+   6201
+  ]
+ },
+ "e0b37075fd2afe6274eae74ff92c57a5c4f086b6973f36296ab0f9dd14587db1": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87136
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I484DH01",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "e1897036cf5f09460f3e508dca3a2b7cfa89c7547d093c8c1ce56ad453c63916": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92928
+  ],
+  "reference": [
+   8598,
+   85516,
+   85536
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7304,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GBT2",
+  "unresolved": [
+   554054,
+   6085
+  ]
+ },
+ "e4fa801f56afe31f1a5642120156894935ab9a92679f754e938646d1b93c61ea": {
+  "calls": 31,
+  "count": 25,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91042
+  ],
+  "reference": [
+   8470,
+   83764,
+   83784
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7216,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GF02",
+  "unresolved": [
+   554054,
+   6031
+  ]
+ },
+ "e800652d7cd0701466ad188b513d0a31556278b964fb9828188d96534b358aca": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92906
+  ],
+  "reference": [
+   8594,
+   85520,
+   85540
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7300,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I445GDT2",
+  "unresolved": [
+   554054,
+   6081
+  ]
+ },
+ "eaa9bb48fb58900f70a4c08a274ff6e1b46dc9009e591eddd96ffc6dc608b728": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   92108,
+   121964
+  ],
+  "reference": [
+   8989,
+   84314,
+   84334
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475DB04",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ },
+ "ebce8cd81d400647a3b9bc4f5203512dfbe936e44654741ba283cb18f603ee7c": {
+  "calls": 31,
+  "count": 25,
+  "gains": {},
+  "helpers": [
+   87064
+  ],
+  "reference": [
+   8282,
+   80186,
+   80206
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7088,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64812,
+     13
+    ],
+    [
+     64826,
+     13
+    ]
+   ]
+  },
+  "sw": "I444GF01",
+  "unresolved": [
+   554054,
+   5969
+  ]
+ },
+ "f45f49256b98f074f2f8eaca93db6727cc1adc69268b6790e0b1d7243b976787": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91212
+  ],
+  "reference": [
+   8496,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GU17",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "f489697e0c4429c1bd82356b331331df3bb8ff2c46f50899a314b9534dbb706d": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91350
+  ],
+  "reference": [
+   8490,
+   84256,
+   84276
+  ],
+  "roles": {
+   "552916": "factor",
+   "553172": "selection",
+   "553508": "scale",
+   "553764": "four",
+   "554308": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7232,
+  "selector": {
+   "any_set": 544860,
+   "both_clear": 545104,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I466AIK2",
+  "unresolved": [
+   554052,
+   6045
+  ]
+ },
+ "f818f1a50b1b9cabb6854c67d6ad396e546fd70f1352f0ecbbc005b7b07626ab": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I484GK08",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "f8d68d1042bcad8eb8ed9787bdc2ac04f49a356abe4f2d0f8a2fa14227ffb940": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 141,
+   "selection": 141
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8482,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7224,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I465AI01",
+  "unresolved": [
+   554054,
+   6037
+  ]
+ },
+ "f8f99820c69b0cd0ab6ecf010a2ceaf7bba916c6743b149790a556ec800eec38": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91672
+  ],
+  "reference": [
+   8578,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7288,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     7
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I484GR15",
+  "unresolved": [
+   554054,
+   6073
+  ]
+ },
+ "f910d49de438167c9aea47b7652468f1f5eddcd27c745f68913d776a806a5571": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91416
+  ],
+  "reference": [
+   8496,
+   84286,
+   84306
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7238,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I444GO09",
+  "unresolved": [
+   554054,
+   6051
+  ]
+ },
+ "f9c168a4aa0fd6fbe8b7e50d013bd8c78607e74e69276d1c509bb0460e35cafe": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91262
+  ],
+  "reference": [
+   8480,
+   83826,
+   83846
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     11
+    ]
+   ]
+  },
+  "sw": "I444GL06",
+  "unresolved": [
+   554054,
+   6043
+  ]
+ },
+ "fbe89677922ac988d838b8c0ae25f7888b36f9e7c56282193218e6e558f76f45": {
+  "calls": 32,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91146
+  ],
+  "reference": [
+   8484,
+   83796,
+   83816
+  ],
+  "roles": {
+   "552918": "factor",
+   "553174": "selection",
+   "553510": "scale",
+   "553766": "four",
+   "554310": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7226,
+  "selector": {
+   "any_set": 544862,
+   "both_clear": 545106,
+   "flags": [
+    [
+     64808,
+     0
+    ],
+    [
+     64820,
+     6
+    ]
+   ]
+  },
+  "sw": "I464GJ06",
+  "unresolved": [
+   554054,
+   6039
+  ]
+ },
+ "fc0f79b72e391febee88e2457ec32d91c04c8ec0861d31383b7c7afd02a87152": {
+  "calls": 30,
+  "count": 26,
+  "gains": {
+   "addition": 128,
+   "selection": 128
+  },
+  "helpers": [
+   91686,
+   121540
+  ],
+  "reference": [
+   8989,
+   83850,
+   83870
+  ],
+  "roles": {
+   "551894": "factor",
+   "552150": "selection",
+   "552486": "scale",
+   "552742": "four",
+   "553286": "addition",
+   "559092": "weight"
+  },
+  "rpm": 7512,
+  "selector": {
+   "any_set": 543838,
+   "both_clear": 544082,
+   "flags": [
+    [
+     64808,
+     6
+    ],
+    [
+     64820,
+     14
+    ]
+   ]
+  },
+  "sw": "I475GCK5",
+  "unresolved": [
+   553030,
+   6203
+  ]
+ }
+}

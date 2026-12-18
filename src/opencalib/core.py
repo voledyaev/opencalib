@@ -6,17 +6,20 @@
 чужого ЭБУ формально существует и в этом образе тоже -- и молча испортит
 соседнюю карту. Поэтому набор применяется целиком или не применяется вовсе.
 
-**Контрольная сумма пересчитывается всегда.** Штатные средства записи её не
-пересчитывают -- это остаётся на том, кто правит образ. ИЗМЕРЕНО: образ с 22
+**Перед сохранением пересчитываем и проверяем КС.** Если для профиля доступна
+только проверка, сохранение запрещено. ИЗМЕРЕНО: образ с 22
 изменёнными байтами и старой КС даёт P0601 через ~3 минуты работы двигателя.
 """
 
 from __future__ import annotations
 
 import hashlib
-from typing import Iterable, List, Optional, Sequence
+import os
+import stat
+import tempfile
+from typing import Iterable, List, Optional, Sequence, Union
 
-from . import checksum, markup
+from . import checksum, m74, markup
 
 
 class Edit:
@@ -65,7 +68,8 @@ class Firmware:
         self.data = bytearray(data)
         self.path = path
         self._sw_id: Optional[str] = None
-        self._csum: Optional[checksum.Params] = None
+        self._csum: Optional[Union[checksum.Params, checksum.BlockParams, checksum.ReadOnlyCRCParams, checksum.PrototypeParams]] = None
+        self._scalar_signature = None
         self.log: List[str] = []
 
     # --- загрузка и сохранение ---
@@ -75,19 +79,75 @@ class Firmware:
         with open(path, "rb") as f:
             return cls(f.read(), path)
 
-    def save(self, path: str, recalc: bool = True) -> dict:
+    def copy(self) -> Firmware:
+        """Независимый снимок с теми же ограничениями профиля."""
+        staged = Firmware(bytes(self.data), self.path)
+        staged._csum = self._csum
+        staged._scalar_signature = self._scalar_signature
+        return staged
+
+    def prepare_save(self, recalc: bool = True) -> tuple[Firmware, str | None]:
+        """Одинаковая подготовка для предпросмотра и атомарного сохранения."""
+        if not recalc and (isinstance(self._csum, checksum.PrototypeParams) or checksum.is_prototype(self.data)):
+            raise checksum.UnsupportedECU(checksum.PrototypeParams.refusal)
+        summary = None
+        if self._scalar_signature is not None:
+            profile, reason = m74.check_scalar_profile(self.data)
+            if not profile:
+                raise ValueError(f"Образ изменился после проверки профиля параметров М74. {reason}")
+            if profile[0] != self._scalar_signature:
+                raise ValueError("Образ изменился после проверки профиля параметров М74")
+        staged = self.copy()
+        if recalc:
+            repaired = staged.fix_checksum()
+            if isinstance(repaired, checksum.BlockResult):
+                summary = repaired.summary
+            else:
+                lo, hi = repaired
+                summary = f"{lo:02X} {hi:02X}"
+        return staged, summary
+
+    def save(self, path: str, recalc: bool = True, *, expected: bytes | None = None) -> dict:
         """
         Пишет образ. По умолчанию пересчитывает КС.
 
-        recalc=False -- только если вы точно знаете, зачем: без пересчёта
-        блок выставит P0601.
+        recalc=False -- явный обход пересчёта только из кода. P0601 после
+        пропуска пересчёта измерен на проверенной сборке М74; перенос этого
+        аппаратного поведения на другие семейства не установлен.
         """
-        result = {"path": path, "checksum": None}
-        if recalc:
-            lo, hi = self.fix_checksum()
-            result["checksum"] = f"{lo:02X} {hi:02X}"
-        with open(path, "wb") as f:
-            f.write(self.data)
+        staged, summary = self.prepare_save(recalc)
+        if expected is not None and staged.data != expected:
+            raise ValueError("Образ изменился после предпросмотра. Повторите проверку.")
+        result = {"path": path, "checksum": summary}
+        # A failed write must not truncate an existing firmware or publish a
+        # checksum/log update for a file that was never saved. Keep the temp
+        # beside the destination so replace stays on the same filesystem.
+        target = os.path.realpath(os.fspath(path))
+        try:
+            mode = os.stat(target).st_mode
+        except FileNotFoundError:
+            mode = None
+        if mode is not None:
+            if not stat.S_ISREG(mode):
+                raise OSError(f"для сохранения нужен обычный файл: {path}")
+            if not os.access(target, os.W_OK):
+                raise PermissionError(f"нет доступа к файлу для записи: {path}")
+        fd, temporary = tempfile.mkstemp(prefix=".opencalib-", dir=os.path.dirname(target))
+        try:
+            with os.fdopen(fd, "wb") as f:
+                if mode is not None:
+                    os.chmod(temporary, stat.S_IMODE(mode))
+                if f.write(staged.data) != len(staged.data):
+                    raise OSError("неполная запись образа прошивки")
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(temporary, target)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+        self.data[:] = staged.data
+        self._csum = staged._csum
+        self.log.extend(staged.log)
         result["sha256"] = self.sha256()
         return result
 
@@ -101,10 +161,27 @@ class Firmware:
 
     @property
     def sw_id(self) -> Optional[str]:
-        """Идентификатор ПО, если он есть в базе разметки."""
-        if self._sw_id is None:
-            found = markup.identify(bytes(self.data))
-            self._sw_id = found[0] if found else ""
+        """Опознанный ID ПО; разметка для профиля КС может отсутствовать."""
+        # An ID in an ignored/padding window cannot override the primary slot
+        # whose code/table profile was actually validated.
+        if len(self.data) in (0xD0000, 0x90000) and self.data[:2] == b"\xfa\x00":
+            try:
+                profile = self._csum_params()
+            except checksum.UnsupportedECU:
+                pass
+            else:
+                if isinstance(profile, (checksum.BlockParams, checksum.ReadOnlyCRCParams)):
+                    return profile.software
+        # data is public and mutable, so neither ID nor ambiguity can be cached.
+        found = markup.identify(bytes(self.data))
+        # Some M74 files contain the ID of a different calibration as a second
+        # string. A code fingerprint can rule it out, never grant new edits.
+        if len(found) == 1:
+            profile = m74.profile(self.data)
+            if profile and (m74.primary_id(self.data, profile) != found[0]
+                            or not profile["ids"].get(found[0])):
+                return None
+        self._sw_id = found[0] if len(found) == 1 else ""
         return self._sw_id or None
 
     def candidates(self) -> List[str]:
@@ -113,18 +190,27 @@ class Firmware:
 
     # --- контрольная сумма ---
 
-    def _csum_params(self) -> checksum.Params:
+    def _csum_params(self) -> Union[checksum.Params, checksum.BlockParams, checksum.ReadOnlyCRCParams, checksum.PrototypeParams]:
         # Параметры КС выводятся из кода самого образа, не из разметки:
         # процедура, границы суммирования и адрес поля -- docs/CHECKSUM.md.
-        if self._csum is None:
-            self._csum = checksum.find_params(bytes(self.data))
+        # A raw edit can change the native summation limits or field address.
+        # Reusing Params would validate the old algorithm against itself.
+        current = checksum.find_params(bytes(self.data))
+        if isinstance(self._csum, (checksum.BlockParams, checksum.ReadOnlyCRCParams, checksum.PrototypeParams)):
+            if type(current) is not type(self._csum) or current.software != self._csum.software:
+                raise checksum.UnsupportedECU("профиль КС сменился после опознания образа")
+        self._csum = current
         return self._csum
 
     def verify_checksum(self) -> bool:
         return checksum.verify(bytes(self.data), self._csum_params())
 
     def fix_checksum(self):
-        lo, hi = checksum.fix(self.data, self._csum_params())
+        repaired = checksum.fix(self.data, self._csum_params())
+        if isinstance(repaired, checksum.BlockResult):
+            self.log.append("КС: " + repaired.summary)
+            return repaired
+        lo, hi = repaired
         self.log.append(f"КС пересчитана: {lo:02X} {hi:02X}")
         return lo, hi
 
@@ -133,8 +219,18 @@ class Firmware:
     def check(self, edits: Iterable[Edit]) -> List[Mismatch]:
         """Проверяет набор, ничего не меняя. Пустой список = можно применять."""
         out = []
+        targets = {}
         for e in edits:
+            if not 0 <= e.addr < len(self.data):
+                raise ValueError(f"адрес правки {e.addr} вне образа размером {len(self.data)}")
+            if not (0 <= e.expect <= 0xFF and 0 <= e.value <= 0xFF):
+                raise ValueError(f"правка 0x{e.addr:05X}: ожидаемое и новое значения должны быть байтами")
             actual = self.data[e.addr]
+            if e.addr in targets and targets[e.addr] != e.value:
+                raise ValueError(f"конфликт правок 0x{e.addr:X}: цели "
+                                 f"0x{targets[e.addr]:02X} и 0x{e.value:02X}; "
+                                 f"в образе 0x{actual:02X}")
+            targets[e.addr] = e.value
             if actual != e.expect:
                 out.append(Mismatch(e, actual))
         return out
@@ -178,24 +274,27 @@ class Firmware:
 
     # --- скалярные параметры ---
 
+    def m74_thresholds(self):
+        return m74.inspect(self.data)
+
     def params(self):
         """Редактируемые величины (отсечка, вентилятор) с текущими значениями."""
         from . import params as _params
 
-        if not self.sw_id:
-            return []
-        return _params.for_ecu(self.sw_id)
+        sw_id = self.sw_id
+        if sw_id:
+            return _params.for_ecu(sw_id)
+        profile = m74.scalar_profile(self.data)
+        return _params.for_m74_layout(profile[1]) if profile else []
 
     def read_param(self, key: str):
         """(Param, [значения]) или KeyError."""
-        from . import params as _params
+        from .params import resolve
 
-        if not self.sw_id:
-            raise KeyError("ЭБУ не опознан")
-        p = _params.find(self.sw_id, key)
-        if not p:
-            raise KeyError(f"для {self.sw_id} нет параметра {key!r}")
-        return p, p.read(bytes(self.data))
+        param = resolve(self.params(), key)
+        if param is None:
+            raise KeyError(f"нет доступного параметра {key!r}")
+        return param, param.read(bytes(self.data))
 
     def set_param(self, key: str, values) -> List[str]:
         """
@@ -205,20 +304,29 @@ class Firmware:
         Возвращает список описаний изменений. Проверка диапазона -- в слоте:
         параметр, не влезающий в поле, это ошибка ввода, а не повод обрезать.
         """
-        from . import params as _params
-
         p, before = self.read_param(key)
         values = list(values)
         if len(values) != len(p.slots):
             raise ValueError(
                 f"{p.title}: ожидалось {len(p.slots)} значений, получено {len(values)}"
             )
+        # Ошибка следующего слота не должна оставлять первый уже записанным.
+        pending = self.data.copy()
         changes = []
         for slot, old, new in zip(p.slots, before, values):
             if new is None or int(new) == old:
                 continue
-            slot.write(self.data, int(new))
+            slot.write(pending, int(new))
             changes.append(f"{p.title} / {slot.label}: {old} -> {int(new)} {p.unit}")
+        p.validate(p.read(pending))
+        if changes and not self.sw_id:
+            profile, reason = m74.check_scalar_profile(self.data)
+            if not profile:
+                raise ValueError(f"Профиль параметров М74 изменился. {reason}")
+            # Keep subsequent edits/reopen subject to the same live checksum test.
+            checksum.fix(pending, profile[2])
+            self._scalar_signature = profile[0]
+        self.data[:] = pending
         self.log.extend(changes)
         return changes
 
@@ -228,7 +336,17 @@ class Firmware:
         """Каталог карт этого ПО или None, если каталога нет."""
         from . import maps as _maps
 
-        return _maps.load(self.sw_id)
+        return _maps.load(self.sw_id, image_sha256=self.sha256(), data=self.data)
+
+    def map_notice(self) -> str:
+        """Объяснение для файлов без подходящего каталога."""
+        from . import m74grids
+
+        primary = m74.inspection_profile(self.data)
+        if primary and any(p["sw"] == primary[0] for p in m74grids.index().values()):
+            return (f"Карты {primary[0]} доступны только для просмотра в точном заводском файле. "
+                    "Этот файл отличается от эталона. Откройте исходный файл, чтобы увидеть карты.")
+        return f"Для {self.sw_id} каталога карт нет" if self.sw_id else "ЭБУ не опознан"
 
     def find_map(self, key: str):
         """Карта по адресу данных или названию; KeyError, если нет."""
@@ -242,7 +360,12 @@ class Firmware:
 
     def map_problems(self, m) -> List[str]:
         """Почему карту в этом образе править нельзя; пусто -- можно."""
-        return m.problems(bytes(self.data), self.map_catalog().dpp)
+        catalog = self.map_catalog()
+        if catalog is None:
+            return ["каталог открытого образа не опознан; привязка карты недоступна"]
+        if catalog.meta.get("read_only") and not m.read_only:
+            return ["только просмотр: открытый каталог не допускает правок"]
+        return m.problems(bytes(self.data), catalog.dpp)
 
     def set_map(self, m, changes: dict, expect: Optional[dict] = None) -> List[str]:
         """
@@ -250,15 +373,32 @@ class Firmware:
 
         changes -- {"data"|"x"|"y": {индекс: значение}}, expect -- то же для
         значений, которые видел пользователь. Сначала готовятся все части,
-        потом один apply(): ось, не прошедшая проверку, не оставит данные
-        записанными наполовину.
+        затем apply() на копии и проверка затронутых структур каталога:
+        данные одной таблицы могут быть осью другой. Ошибка не оставит
+        ни частичных данных, ни журнала применения.
 
         Карта, которая в этом образе не сошлась с каталогом, не правится
         вовсе: адреса из каталога здесь указывают неизвестно куда.
         КС не трогается -- её пересчитает save().
         """
+        staged, notes, _, _ = self._prepare_map(m, changes, expect)
+        if staged is not None:
+            self.data[:] = staged.data
+            self.log.extend(staged.log)
+            self.log.extend(notes)
+        return notes
+
+    def preview_map(self, m, changes: dict, expect: Optional[dict] = None):
+        """Проверяет тот же план, возвращает затронутые ячейки и оси по картам."""
+        _, _, catalog, touched = self._prepare_map(m, changes, expect)
+        return catalog.affected_fields(touched, self.data) if touched else {}
+
+    def _prepare_map(self, m, changes, expect):
         from . import maps as _maps
 
+        unknown = set(changes) - {"data", "x", "y"}
+        if unknown:
+            raise ValueError(f"неизвестные части карты: {', '.join(sorted(unknown))}")
         bad = self.map_problems(m)
         if bad:
             raise ValueError(f"{m.title}: правка закрыта -- " + "; ".join(bad))
@@ -271,10 +411,22 @@ class Firmware:
             edits += e
             notes += n
         if not edits:
-            return []
-        self.apply(edits)
-        self.log.extend(notes)
-        return notes
+            return None, [], None, set()
+        staged = Firmware(data)
+        staged.apply(edits)
+        catalog = self.map_catalog()
+        touched = {edit.addr for edit in edits if edit.expect != edit.value}
+        # I303 data68FCC is axis68FCC of the inverse lookup68FF5 (and vice
+        # versa). A valid value edit must not invalidate another live axis.
+        for related in [m] + catalog.structure_maps:
+            if related is not m and not any(start <= address < end
+                    for start, end in related.structure_spans() for address in touched):
+                continue
+            problems = related.structure_problems(staged.data, catalog.dpp)
+            if problems:
+                raise ValueError(f"связанная карта {related.id} не проходит проверку: "
+                                 + "; ".join(problems))
+        return staged, notes, catalog, touched
 
     # --- мониторы диагностики ---
 
@@ -353,26 +505,23 @@ class Firmware:
             out[key] = {
                 "title": g["title"],
                 "trust": g.get("trust", "unknown"),
-                "values": [(a, self.data[a]) for a in g["addr"] if a < len(self.data)],
+                "values": [(a, self.data[a]) for a in g["addr"] if 0 <= a < len(self.data)],
+                "unavailable": [a for a in g["addr"] if not 0 <= a < len(self.data)],
             }
         return out
 
+    def inspect_raw(self, addr: int, *, original=None):
+        from . import raw_edit
+
+        return raw_edit.inspect(self, addr, original)
+
+    def preview_raw(self, addr: int, value: int, expect: int, *, original=None):
+        from . import raw_edit
+
+        return raw_edit.preview(self, addr, value, expect, original)
+
     def poke(self, addr: int, value: int, expect: Optional[int] = None) -> int:
-        """
-        Прямая запись байта. expect обязателен, если вызов не из кода,
-        который только что прочитал это место: без него теряется единственная
-        защита от правки не того образа.
-        """
-        if not 0 <= addr < len(self.data):
-            raise ValueError(f"адрес 0x{addr:05X} вне образа")
-        if not 0 <= value <= 0xFF:
-            raise ValueError(f"{value} не байт")
-        old = self.data[addr]
-        if expect is not None and old != expect:
-            raise ApplyError([Mismatch(Edit(addr, expect, value), old)])
-        self.data[addr] = value
-        self.log.append(f"0x{addr:05X}: {old:02X} -> {value:02X}")
-        return old
+        return self.preview_raw(addr, value, expect).apply(self)
 
     def available(self) -> dict:
         """Что доступно для этого ЭБУ."""

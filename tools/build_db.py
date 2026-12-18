@@ -19,6 +19,9 @@ from __future__ import annotations
 
 import json
 import sys
+from functools import lru_cache
+from pathlib import Path
+from opencalib.checksum_b120 import PROFILES as WORD_PROFILES
 
 # Функции: как поле называется в выгрузке -> (адреса, сток, отключить, подпись)
 FUNCTIONS = {
@@ -64,6 +67,93 @@ RAW_GROUPS = {
 }
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@lru_cache(maxsize=1)
+def scalar_contracts():
+    """Fail closed on absent/mixed per-profile native proof, not inferred ECU names."""
+    folder = ROOT / "data/re/797_scalar_groups"
+    manifest = json.loads((folder / "scalar_manifest.json").read_text())
+    checksum_manifest = json.loads((ROOT / "data/re/797_groups/guardmanifest_all.json").read_text())
+    canonical = {p["software"]: p for p in checksum_manifest["profiles"]}
+    profiles = {p["software"]: p for p in manifest["profiles"]}
+    def require(condition, why):
+        if not condition:
+            raise ValueError("797 scalar proof: " + why)
+    require(len(profiles) == len(manifest["profiles"]) == 42 and set(profiles) == set(WORD_PROFILES), "canonical scope differs")
+    require(len(manifest["groups"]) == 13, "native group scope differs")
+    grouped = [sw for group in manifest["groups"] for sw in group["members"]]
+    require(len(grouped) == len(set(grouped)) == 42 and set(grouped) == set(profiles), "group ownership differs")
+    total = 0
+    for group in manifest["groups"]:
+        representative = group["representative"]
+        require(representative in group["members"], "representative is not its group member")
+        rep = profiles[representative]
+        native = json.loads((folder / (representative + "_native.json")).read_text())
+        counts = native["case_counts"]
+        require(counts["counter"] == 48 and counts["aliases"] == 4 and counts["selected"] in (64, 68)
+                and counts["hysteresis"] > 0 and counts["total"] == sum(counts[k] for k in ("hysteresis", "counter", "selected", "aliases")), "native case counts differ")
+        total += counts["total"]
+        result = (f"RESULT cases={counts['total']} fan={counts['hysteresis']} counter={counts['counter']} "
+                  f"selected={counts['selected']} aliases={counts['aliases']} PASS")
+        require(result in native["observations"] and not native["hardware_verified"]
+                and not native["enclosing_caller_executed"] and not native["runtime_DPP_context_verified"], "native evidence scope differs")
+        require(native["software"] == representative and native["source_sha256"] == rep["source_sha256"], "native reference identity differs")
+        for sw in group["members"]:
+            row = profiles[sw]
+            require(row["source_sha256"] == canonical[sw]["source_sha256"]
+                    and row["stock_checksum_status"] == canonical[sw]["stock_checksum_status"], "factory reference differs: " + sw)
+            require(row["native_representative"] == representative and row["native_evidence"] == representative + "_native.json"
+                    and row["full_consumer_slice_bytes_equal_native_representative"] and not row["problems"], "unproven own group: " + sw)
+            require(row["code_guard"]["start"] == 0 and row["code_guard"]["end_exclusive"] == 0xB0000
+                    and len(row["code_guard"]["sha256"]) == 64, "own code guard differs: " + sw)
+            blocks = row["blocks"]
+            require(set(blocks) == {"hysteresis0", "hysteresis1", "counter", "selected"}, "consumer scope differs: " + sw)
+            for role, size in (("hysteresis0", 46), ("hysteresis1", 44), ("counter", 48), ("selected", 58)):
+                block, measured = blocks[role], native["measured"][role]
+                require(block["end_exclusive"] - block["entry"] == size
+                        and block["entry"] == measured["start"] and block["end_exclusive"] == measured["end_exclusive"]
+                        and block["sha256"] == measured["sha256"] == rep["blocks"][role]["sha256"]
+                        and block["decoded"] == rep["blocks"][role]["decoded"], "own complete consumer differs: " + sw + "/" + role)
+            h0, h1, c, selected = (blocks[k] for k in ("hysteresis0", "hysteresis1", "counter", "selected"))
+            a, b, cd, sd = (block["decoded"] for block in (h0, h1, c, selected))
+            helper = native["measured"]["helper"]
+            require(sd["helper"] == helper["start"] and sd["helper_end"] == helper["end_exclusive"]
+                    and sd["helper_end"] - sd["helper"] == 14 and sd["helper_sha256"] == helper["sha256"]
+                    and helper["returns"] == 2, "full arithmetic helper differs: " + sw)
+            invocation = [h0["entry"], h1["entry"], c["entry"], selected["entry"], sd["helper"], sd["mode0"], sd["mode1"], cd["limit"], sd["addend"], sd["source_logical"], a["source_logical"], a["output_logical"], b["output_logical"], cd["counter_logical"], sd["mode_logical"], sd["output_logical"], sd["reset_logical"], sd["flag_word"], sd["request_bit"], sd["also_set_bit"], sd["above_target"], a["off"], a["on"], b["off"], b["on"]]
+            require(invocation == native["invocation_parameters"], "native invocation parameters differ: " + sw)
+            require(a["source_logical"] == b["source_logical"] and cd["source_logical"] == sd["source_logical"]
+                    and cd["flags_logical"] == sd["mode_logical"] and cd["threshold"] == sd["mode1"], "own shared inputs differ: " + sw)
+            expected_fuel = [sd["mode0"], sd["mode1"]]
+            expected_vent = [a["off"], a["on"], b["off"], b["on"]]
+            require(row["fuel_words"] == expected_fuel and row["vent_slots"] == expected_vent, "decoded slot roles differ: " + sw)
+            require([r["slot"] for r in row["fuel_slot_roles"]] == [0, 1]
+                    and [r["role"] for r in row["fuel_slot_roles"]] == ["mode0", "mode1"]
+                    and [r["address"] for r in row["fuel_slot_roles"]] == expected_fuel
+                    and all(r["width"] == "u16le" for r in row["fuel_slot_roles"]), "word slot indices differ: " + sw)
+            require([r["slot"] for r in row["vent_slot_roles"]] == list(range(4))
+                    and [r["role"] for r in row["vent_slot_roles"]] == ["off1", "on1", "off2", "on2"]
+                    and [r["address"] for r in row["vent_slot_roles"]] == expected_vent
+                    and all(r["width"] == "u8" for r in row["vent_slot_roles"]), "byte slot indices differ: " + sw)
+            require(all(0xB0000 <= a < 0xD0000 for a in expected_vent) and all(0xB0000 <= a and a+2 <= 0xD0000 for a in expected_fuel), "scalar overlaps guarded code: " + sw)
+            require(row["source_vent_slot_order"] == expected_vent and len(row["source_fuel_byte_order"]) == 4
+                    and [min(row["source_fuel_byte_order"][i:i+2]) for i in (0, 2)] == expected_fuel
+                    and all(sorted(row["source_fuel_byte_order"][i:i+2]) == [address, address+1] for i, address in zip((0, 2), expected_fuel)), "source slot order differs: " + sw)
+            require(row["stock_hysteresis_ordered"] and all(row["vent_values"][i] <= row["vent_values"][i+1] for i in (0, 2)), "stock threshold order differs: " + sw)
+    require(total == manifest["native_case_count"] == 6268, "native totals differ")
+    return profiles
+
+
+def scalar_contract(sw, field, addresses):
+    row = scalar_contracts()[sw]
+    expected = row["source_fuel_byte_order"] if field == "Ind_FuelOff" else row["source_vent_slot_order"]
+    if addresses != expected:
+        raise ValueError("797 scalar proof: source addresses/order differ: " + sw + "/" + field)
+    return row
+
+
 def unwrap(v):
     """Разворачивает ["тип", значение] в значение."""
     if isinstance(v, list) and len(v) == 2 and isinstance(v[0], str):
@@ -81,14 +171,34 @@ def build_ecu(name: str, src: dict) -> dict:
     # Параметры КС из исходной разметки не переносим: расчёт выводится из кода
     # образа (opencalib.checksum.find_params), поле больше ничем не читается.
 
-    # 797+ (Bosch ME17.9.7) -- другая платформа (TriCore, не C166); расчёт КС
-    # не реализован. Помечаем явно, а не
-    # показываем наравне с проверенными.
-    if ecu_type == "797+":
-        out["unsupported"] = "797+ (ME17.9.7): другая платформа (TriCore), КС не реализована"
+    # The legacy label does not establish ME17.9.7 or a TriCore processor.
+    # Several IDs are catalogued as M7.9.7(+); use audited checksum profiles.
+    if ecu_type == "797+" and out["id"] not in WORD_PROFILES:
+        out["unsupported"] = "797+: профиль КС этой версии не поддержан; точное семейство требует сверки по образу"
+    elif out["id"] in WORD_PROFILES:
+        out["checksum_profile"] = out["id"] + ": 48 блоков, только при совпадении кода и границ"
 
     ver = src.get("verified") or {}
-    checked = bool(ver.get("markup_full")) and ver.get("checksum") == "ok"
+    identity = ver.get("identity") or {}
+    if identity.get("canonical") and identity.get("canonical") != out["id"]:
+        out["alias_of"] = identity["canonical"]
+        out["unsupported"] = ("самостоятельный ID не подтверждён; образ опознаётся как "
+                              + identity["canonical"])
+    coverage = ver.get("coverage")
+    legacy = coverage is None
+    checksum_ok = ver.get("checksum") == "ok"
+
+    def field_checked(field):
+        if legacy:
+            return bool(ver.get("markup_full")) and checksum_ok
+        proof = coverage.get(field, {}) if isinstance(coverage, dict) else {}
+        return (checksum_ok and ver.get("identity", {}).get("matched") is True
+                and proof.get("complete") is True)
+
+    exposed = [fields[0] for fields in FUNCTIONS.values() if unwrap(src.get(fields[0]))]
+    exposed += [field for field in SCALARS if unwrap(src.get(field))]
+    checked = (bool(ver.get("markup_full")) and checksum_ok if legacy else
+               bool(exposed) and all(field_checked(field) for field in exposed))
     out["trust"] = {
         "checked": checked,
         "against": ver.get("file"),
@@ -97,12 +207,22 @@ def build_ecu(name: str, src: dict) -> dict:
         "source": "заводской образ" if ver.get("file") else None,
     }
 
+    if not legacy:
+        out["trust"]["scope"] = "field_coverage"
+        out["trust"]["checked_fields"] = [field for field in exposed if field_checked(field)]
+        out["trust"]["partial"] = bool(out["trust"]["checked_fields"]) and not checked
+        out["trust"]["identity"] = ver.get("identity")
+
     sw = out["id"]
+    if sw in WORD_PROFILES:
+        for field in SCALARS:
+            scalar_contract(sw, field, unwrap(src.get(field)))
 
     def level(name: str) -> str:
         if (sw, name) in INDEPENDENTLY_CONFIRMED:
             return "verified"
-        return "checked" if checked else "unverified"
+        field = FUNCTIONS[name][0] if name in FUNCTIONS else name
+        return "checked" if field_checked(field) else "unverified"
 
     funcs = {}
     for key, (i_field, s_field, o_field, title) in FUNCTIONS.items():
@@ -126,6 +246,39 @@ def build_ecu(name: str, src: dict) -> dict:
                 for a, s, o in zip(idx, stok, offv)
             ],
         }
+        if (not legacy and ver.get("identity", {}).get("matched") is True
+                and ver.get("checksum") in ("ok", "mismatch")):
+            proof = coverage.get(i_field, {})
+            if proof.get("bad") or proof.get("oob"):
+                details = []
+                for mismatch in proof.get("mismatches", [])[:5]:
+                    a, expected, actual = mismatch["address"], mismatch["expected"], mismatch["actual"]
+                    details.append(f"0x{a:X}: ожидается {expected}, в эталоне {actual}")
+                funcs[key]["error"] = (
+                    "исходная разметка не сошлась с проверенным эталоном: "
+                    + ("; ".join(details) or f"несовпадений {proof.get('bad', 0)}, вне образа {proof.get('oob', 0)}")
+                )
+        if sw in {p + "303" + s for p in "IA" for s in ("CD04", "CE05", "CF06")} and key == "dk1":
+            funcs[key]["note"] = (
+                "Полный набор подавляет проверенную функцию разрешения при стабильных "
+                "входах. Полное отключение ДК1 на ЭБУ не подтверждено; "
+                "побайтовая сверка и исполнение этой функции не заменяют стенд."
+            )
+        if sw in {p + "303" + s for p in "IA" for s in ("CD04", "CE05", "CF06")} and key == "adsorber":
+            funcs[key]["note"] = (
+                "Таблица обнулена не полностью: 0x65FBC остаётся 21; "
+                "назначение отдельной правки 0x85FBC не установлено. "
+                "Найденный общий выключатель действует, полный эффект набора не подтверждён."
+            )
+        if sw in ("I428RF09", "I429RF02") and key == "dk1":
+            # Ghidra proves 0x71971 belongs to an interpolator axis, not its
+            # output table. The original recipe makes the axis nonmonotonic.
+            # Keep evidence intact, but do not offer a known-invalid recipe.
+            funcs[key]["trust"] = "experimental"
+            funcs[key]["error"] = (
+                "набор нарушает возрастание оси 0x7196F правкой 0x71971: "
+                "9,25,41 становится 9,25,0; требуется пересмотр набора"
+            )
     out["functions"] = funcs
 
     scal = {}
@@ -134,6 +287,26 @@ def build_ecu(name: str, src: dict) -> dict:
         if v:
             scal[field] = {"title": title, "unit": unit, "formula": formula,
                            "addr": v, "trust": level(field)}
+            if ecu_type == "797+":
+                scal[field].update(unit="ед. кода", raw_units=True,
+                                   formula="u8" if field == "Ind_Vent" else "raw",
+                                   title="Байтовые пороги из разметки" if field == "Ind_Vent" else "Словные пороги из разметки",
+                                   note="Физическое назначение и масштаб не установлены; показаны значения кода без преобразования в °C или об/мин.")
+                if sw in WORD_PROFILES:
+                    measured_scalar = scalar_contract(sw, field, v)
+                    scal[field]["code_guards"] = [{"addr": 0, "size": 0xB0000, "sha256": measured_scalar["code_guard"]["sha256"]}]
+                    scal[field]["trust"] = "experimental"
+                    if field == "Ind_Vent":
+                        scal[field].update(
+                            title="Два гистерезиса",
+                            ordered_pairs=[[0, 1], [2, 3]],
+                            slot_labels=["снятие флага 1", "установка флага 1", "снятие флага 2", "установка флага 2"],
+                            note="Подтверждены два гистерезиса одного входа: установка строго выше верхнего порога, снятие строго ниже нижнего. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.")
+                    else:
+                        scal[field].update(
+                            title="Выбираемые пороги",
+                            slot_labels=["режим 0", "режим 1"],
+                            note="Подтверждён выбор одного из двух порогов битом режима; это не доказанные включение/возобновление подачи. Физическое назначение и масштаб не установлены. Runtime-контекст DPP вызывающего кода не доказан; проверены собственные входы и выходы при заданных DPP.")
     out["params"] = scal
 
     raw = {}
@@ -175,6 +348,7 @@ def main() -> int:
             "source": "реверс-инжиниринг, сверено с заводскими образами",
             "ecu_total": len(db),
             "ecu_checked": checked,
+            "ecu_partial": sum(bool(e["trust"].get("partial")) for e in db.values()),
             "note": "checked = разметка сверена с заводским образом и КС сошлась",
         }
     }

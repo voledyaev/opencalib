@@ -85,6 +85,17 @@ class Layout:
         self.count = count
         self.trust = trust_level
 
+    def problems(self, data: bytes) -> List[str]:
+        out = []
+        if self.count <= 0 or len(self.tables) != 4:
+            return ["не установлены число мониторов и четыре таблицы кодов"]
+        if self.mask < 0 or self.mask + self.count > len(data):
+            out.append(f"маска 0x{self.mask:X} на {self.count} мониторов вне образа")
+        for table in self.tables:
+            if table < 0 or table + 2 * self.count > len(data):
+                out.append(f"таблица кодов 0x{table:X} на {self.count} мониторов вне образа")
+        return out
+
 
 def _u16(b: bytes) -> int:
     return struct.unpack("<H", b)[0]
@@ -139,9 +150,9 @@ _RE_DISP_C166 = re.compile(
 _RE_TRANS_C166 = re.compile(
     rb"\xf0\x1c\xc0\x2c\xd7\x40(.)\x00\xf4\x4c(..)"
     rb"\x9a\xf2.\x00\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\x0d."
-    rb"\x9a\xf2.\x10\xc0\x2d\x5c\x1d\xd7\x40.\x00\xd4\xcd(..)\x0d."
-    rb"\x9a\xf2.\x20\xc0\x2d\x5c\x1d\xd7\x40.\x00\xd4\xcd(..)\x0d."
-    rb"\xc0\x2d\x5c\x1d\xd7\x40.\x00\xd4\xcd(..)\xf0\x4c\xdb\x00", re.S)
+    rb"\x9a\xf2.\x10\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\x0d."
+    rb"\x9a\xf2.\x20\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\x0d."
+    rb"\xc0\x2d\x5c\x1d\xd7\x40(.)\x00\xd4\xcd(..)\xf0\x4c\xdb\x00", re.S)
 
 
 def _find_layout_c166(data: bytes) -> Optional[Layout]:
@@ -159,11 +170,13 @@ def _find_layout_c166(data: bytes) -> Optional[Layout]:
     if not e or len(tr) != 1:
         return None
     count = e.group(1)[0] + 1
-    pg = tr[0].group(3)[0]
-    tables = [_phys(pg, _u16(tr[0].group(i))) for i in (4, 5, 6, 7)]
+    tables = [_phys(tr[0].group(page)[0], _u16(tr[0].group(address)))
+              for page, address in ((3, 4), (5, 6), (7, 8), (9, 10))]
     lay = Layout(mask, tables, count, trust.VERIFIED)
+    if lay.problems(data):
+        return None
     idx601 = [i for i in range(count) if P0601 in _codes_at(data, lay, i)]
-    lay.trust = trust.VERIFIED if idx601 else trust.EXPERIMENTAL
+    lay.trust = trust.VERIFIED if len(idx601) == 1 else trust.EXPERIMENTAL
     return lay
 
 
@@ -198,17 +211,21 @@ def find_layout(data: bytes, sw_id: Optional[str] = None) -> Optional[Layout]:
     # одном индексе в пределах числа мониторов. Если да -- раскладка выверена
     # кодом и подтверждена; если структура нашлась, а якоря нет -- гипотеза.
     lay = Layout(mask, tables, count, trust.VERIFIED)
+    if lay.problems(data):
+        return None
     idx601 = [i for i in range(count) if P0601 in _codes_at(data, lay, i)]
-    lay.trust = trust.VERIFIED if idx601 else trust.EXPERIMENTAL
+    lay.trust = trust.VERIFIED if len(idx601) == 1 else trust.EXPERIMENTAL
     return lay
 
 
 def _codes_at(data: bytes, layout: Layout, idx: int) -> Tuple[int, ...]:
+    if not 0 <= idx < layout.count:
+        raise ValueError(f"индекс монитора {idx} вне 0..{layout.count - 1}")
     out = []
     for t in layout.tables:
         off = t + idx * 2
-        if off + 2 > len(data):
-            continue
+        if off < 0 or off + 2 > len(data):
+            raise ValueError(f"код монитора {idx} по 0x{off:X} вне образа")
         v = _u16(data[off:off + 2])
         if v != NO_CODE and v not in out:
             out.append(v)
@@ -216,13 +233,16 @@ def _codes_at(data: bytes, layout: Layout, idx: int) -> Tuple[int, ...]:
 
 
 def read(data: bytes, layout: Layout) -> List[Monitor]:
+    problems = layout.problems(data)
+    if problems:
+        raise ValueError("неполная раскладка мониторов: " + "; ".join(problems))
     out = []
     for i in range(layout.count):
         codes = _codes_at(data, layout, i)
         if not codes:
             continue
         addr = layout.mask + i
-        out.append(Monitor(i, addr, data[addr] if addr < len(data) else 0, codes))
+        out.append(Monitor(i, addr, data[addr], codes))
     return out
 
 

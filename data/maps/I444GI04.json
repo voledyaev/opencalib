@@ -11,9 +11,28 @@
    "DPP3": "0x3"
   },
   "count_2d": 25,
-  "count_1d": 187,
+  "count_1d": 184,
   "complete": false,
-  "note": "структура подтверждена кодом; назначение -- purpose_trust"
+  "note": "структура подтверждена кодом; назначение -- purpose_trust",
+  "coolant_guards": [
+   {
+    "addr": 0,
+    "size": 458752,
+    "sha256": "a83e9ee665a73231e095fdf878bdca3c33934f54bfa91d2863b3e8dcb1e3ffcb"
+   },
+   {
+    "addr": 533704,
+    "size": 6,
+    "sha256": "6851579e2491e6809bb9c70a186e6756977a8bd7643f3b33d1467416ae680a61"
+   },
+   {
+    "addr": 545486,
+    "size": 99,
+    "sha256": "6797fc7f8103f43b2dbcca6ca4038c0d0dd2619f0113b744a8152c17522002ff"
+   }
+  ],
+  "count_factory_2d": 6,
+  "count_factory_1d": 5
  },
  "maps": [
   {
@@ -341,6 +360,22 @@
    "callers": [
     "0xC1E4E4",
     "0xC3A1C4"
+   ],
+   "caller_descriptors": [
+    532388,
+    534044
+   ],
+   "code_guards": [
+    {
+     "addr": 124112,
+     "size": 24,
+     "sha256": "f4e8a7845777150199bb535f37bbcd712afbd77f408ee9b9f077728928703b64"
+    },
+    {
+     "addr": 238000,
+     "size": 24,
+     "sha256": "f6323a50e8713a2a0c991af3a734186d3e1258b816b9e991220216b32cbf0349"
+    }
    ]
   },
   {
@@ -668,6 +703,22 @@
    "callers": [
     "0xC1E4C8",
     "0xC3A1A8"
+   ],
+   "caller_descriptors": [
+    532378,
+    534034
+   ],
+   "code_guards": [
+    {
+     "addr": 124084,
+     "size": 24,
+     "sha256": "fe9400b023da3e2757e5f0f268bd7fdc9f1cf036986af8f1adf54ef73a5dbe8b"
+    },
+    {
+     "addr": 237972,
+     "size": 24,
+     "sha256": "8e910e913bb186543e292e09840033f3a112fc156c43f3d00825e593512b9a26"
+    }
    ]
   },
   {
@@ -993,6 +1044,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23E4A"
+   ],
+   "caller_descriptors": [
+    533040
+   ],
+   "code_guards": [
+    {
+     "addr": 146998,
+     "size": 24,
+     "sha256": "031a1211f941f43d4988cae6dd9e64397c489194040e82ca28200518cfd4b9aa"
+    }
    ]
   },
   {
@@ -1318,6 +1379,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23D76"
+   ],
+   "caller_descriptors": [
+    533068
+   ],
+   "code_guards": [
+    {
+     "addr": 146786,
+     "size": 24,
+     "sha256": "e7b860ba9901d5504182c3468d886c1dc7bee9104fcb681a9fda3a1b74a61c26"
+    }
    ]
   },
   {
@@ -1643,6 +1714,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2917C"
+   ],
+   "caller_descriptors": [
+    533174
+   ],
+   "code_guards": [
+    {
+     "addr": 168296,
+     "size": 24,
+     "sha256": "25721a6c266b834ccf8331faa930712a3ce80bf1e3d5867f563a5a8adc613436"
+    }
    ]
   },
   {
@@ -1968,6 +2049,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23AB2"
+   ],
+   "caller_descriptors": [
+    533012
+   ],
+   "code_guards": [
+    {
+     "addr": 146078,
+     "size": 24,
+     "sha256": "f68ec57524252f9c715cbcec377c436fdc1d96477db22461cf276474eca20c30"
+    }
    ]
   },
   {
@@ -2293,6 +2384,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC26CF4"
+   ],
+   "caller_descriptors": [
+    533152
+   ],
+   "code_guards": [
+    {
+     "addr": 158944,
+     "size": 24,
+     "sha256": "37015bcb5d6737bbda178a7bdc3d489a7c2a968f773344015d3f76a39d5f00c3"
+    }
    ]
   },
   {
@@ -2618,6 +2719,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC24116"
+   ],
+   "caller_descriptors": [
+    532984
+   ],
+   "code_guards": [
+    {
+     "addr": 147714,
+     "size": 24,
+     "sha256": "41e935bd774b724e24e278f1181d3b5619603b6a1c1ee050e41e3818de261f17"
+    }
    ]
   },
   {
@@ -2943,6 +3054,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23A18"
+   ],
+   "caller_descriptors": [
+    532950
+   ],
+   "code_guards": [
+    {
+     "addr": 145924,
+     "size": 24,
+     "sha256": "635b601a0abe473fd70dd8d28f44a540596b332c01026484a87f34805412fdbe"
+    }
    ]
   },
   {
@@ -3200,6 +3321,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2DDFE"
+   ],
+   "caller_descriptors": [
+    533594
+   ],
+   "code_guards": [
+    {
+     "addr": 187882,
+     "size": 24,
+     "sha256": "f6479ef45b922d21df9339fa761200ff731427f35aef27c3bbf7aa8cd33b50ac"
+    }
    ]
   },
   {
@@ -3457,6 +3588,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2DA94"
+   ],
+   "caller_descriptors": [
+    533578
+   ],
+   "code_guards": [
+    {
+     "addr": 187008,
+     "size": 24,
+     "sha256": "eb5133a2fd8b2bdac1a8a9fca5fa37495c1df1294b39031520dd5cc92b2c8bc6"
+    }
    ]
   },
   {
@@ -3663,6 +3804,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1E176"
+   ],
+   "caller_descriptors": [
+    532346
+   ],
+   "code_guards": [
+    {
+     "addr": 123234,
+     "size": 24,
+     "sha256": "7f9605ed98d4d6d15567cab2c37af5cbaa8ef69bf04744dfe4f21582915fee86"
+    }
    ]
   },
   {
@@ -3781,6 +3932,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC21F82"
+   ],
+   "caller_descriptors": [
+    532774
+   ],
+   "code_guards": [
+    {
+     "addr": 139118,
+     "size": 24,
+     "sha256": "09e35cb5d2001f4d1b683abbde157354f8906becc9460c4cfd753202a62cb422"
+    }
    ]
   },
   {
@@ -3899,6 +4060,22 @@
    "callers": [
     "0xC15A86",
     "0xC15C38"
+   ],
+   "caller_descriptors": [
+    531608,
+    531646
+   ],
+   "code_guards": [
+    {
+     "addr": 88690,
+     "size": 24,
+     "sha256": "bb9592a572f3b64e200360a14cbc7897dfd405ca77550f006c3539d999d15dac"
+    },
+    {
+     "addr": 89124,
+     "size": 24,
+     "sha256": "f54483773bcfba10346fcecf28344286b30c87d49ce39df21d29579abf14973e"
+    }
    ]
   },
   {
@@ -4016,6 +4193,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A786"
+   ],
+   "caller_descriptors": [
+    533308
+   ],
+   "code_guards": [
+    {
+     "addr": 173938,
+     "size": 24,
+     "sha256": "f1d608de73f82a6875b7abca489336910a42181aaea5f868d12a55300dc2df36"
+    }
    ]
   },
   {
@@ -4136,6 +4323,28 @@
     "0xC14258",
     "0xC159C0",
     "0xC15B36"
+   ],
+   "caller_descriptors": [
+    531582,
+    531618,
+    531656
+   ],
+   "code_guards": [
+    {
+     "addr": 82500,
+     "size": 24,
+     "sha256": "51576a0aaba60b89fceba3be46f8c5559517bed6b7d5c5ea607b0d1db9c5ac87"
+    },
+    {
+     "addr": 88492,
+     "size": 24,
+     "sha256": "843b6ae32e3a8e150510727ebc9d96f5858af649a6eb42ac08a197cf759feafe"
+    },
+    {
+     "addr": 88866,
+     "size": 24,
+     "sha256": "6d6098f40b9b1ea5c5cf3cae9a5148dbd7014d9bbc21c4944aa0ee179c35242f"
+    }
    ]
   },
   {
@@ -4254,6 +4463,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC15B52"
+   ],
+   "caller_descriptors": [
+    531666
+   ],
+   "code_guards": [
+    {
+     "addr": 88894,
+     "size": 24,
+     "sha256": "468a14c4871d5f7a65d1b920d98efb453fc8d60951de963f4517e43f2122102c"
+    }
    ]
   },
   {
@@ -4372,6 +4591,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2BDE0"
+   ],
+   "caller_descriptors": [
+    533418
+   ],
+   "code_guards": [
+    {
+     "addr": 179660,
+     "size": 24,
+     "sha256": "b76644715009be769cf3d3c5875e14858bfba0ed43069fa73c3b97033016a821"
+    }
    ]
   },
   {
@@ -4489,6 +4718,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1DE40"
+   ],
+   "caller_descriptors": [
+    532304
+   ],
+   "code_guards": [
+    {
+     "addr": 122412,
+     "size": 24,
+     "sha256": "5ad9096251ed5ff60b4ea5ad589d55b177a8dbfc6c22ed120435e9ef81bf657b"
+    }
    ]
   },
   {
@@ -4606,6 +4845,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D894"
+   ],
+   "caller_descriptors": [
+    533558
+   ],
+   "code_guards": [
+    {
+     "addr": 186502,
+     "size": 18,
+     "sha256": "e7034d9badf770412346016f9182dbdcba991ea9b1ec9460ad6e18c67f650efb"
+    }
    ]
   },
   {
@@ -4724,6 +4973,22 @@
    "callers": [
     "0xC14552",
     "0xC158FE"
+   ],
+   "caller_descriptors": [
+    531676,
+    531892
+   ],
+   "code_guards": [
+    {
+     "addr": 83262,
+     "size": 24,
+     "sha256": "59c3aee979cbfcd6322feddb0db7bc99a0d33bd7bdc53f27828eaea0bafece72"
+    },
+    {
+     "addr": 88298,
+     "size": 24,
+     "sha256": "7a942e3d9fba56bd6b826497aa7e09d3e9f30660af8bdf386edddb866dfac031"
+    }
    ]
   },
   {
@@ -4832,6 +5097,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC24E18"
+   ],
+   "caller_descriptors": [
+    533100
+   ],
+   "code_guards": [
+    {
+     "addr": 151044,
+     "size": 24,
+     "sha256": "b38414656935d0e7d833ce899c9cb8511167d158a7310c2b3f14e5944c916e11"
+    }
    ]
   },
   {
@@ -4924,6 +5199,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1EFEC"
+   ],
+   "caller_descriptors": [
+    532476
+   ],
+   "code_guards": [
+    {
+     "addr": 126932,
+     "size": 28,
+     "sha256": "e6eeabcbf828f0408d2b38362c575803b1a5896e9542858e1c01dd7e8f6dac82"
+    }
    ]
   },
   {
@@ -5016,6 +5301,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1EDDC"
+   ],
+   "caller_descriptors": [
+    532486
+   ],
+   "code_guards": [
+    {
+     "addr": 126408,
+     "size": 24,
+     "sha256": "2b928f5f03a0003221f9afbac2b23b18d0b4d078099a178ab31a0d39e4e04db4"
+    }
    ]
   },
   {
@@ -5077,102 +5372,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D8C2"
-   ]
-  },
-  {
-   "kind": "1D",
-   "desc": 560423,
-   "data": 549410,
-   "dtype": "u8",
-   "shape": [
-    34
    ],
-   "x": {
-    "addr": 542214,
-    "n": 34,
-    "dtype": "u8",
-    "unit": "",
-    "stock": [
-     100,
-     5,
-     114,
-     6,
-     158,
-     7,
-     6,
-     9,
-     170,
-     10,
-     138,
-     12,
-     0,
-     15,
-     178,
-     17,
-     250,
-     20,
-     216,
-     24,
-     76,
-     29,
-     16,
-     0,
-     5,
-     10,
-     15,
-     21,
-     28,
-     36,
-     46,
-     59,
-     74,
-     95
-    ]
-   },
-   "stock": [
-    76,
-    23,
-    201,
-    22,
-    35,
-    27,
-    58,
-    28,
-    179,
-    29,
-    148,
-    32,
-    9,
-    36,
-    103,
-    38,
-    103,
-    46,
-    226,
-    26,
-    11,
-    23,
-    135,
-    22,
-    160,
-    26,
-    199,
-    27,
-    80,
-    29,
-    66,
-    32,
-    215,
-    35
+   "caller_descriptors": [
+    533568
    ],
-   "interp": "FUN_c1fa64",
-   "interp_note": "ось u8, данные u8, сравнение знаковое",
-   "name": null,
-   "unit": "",
-   "trust": "verified",
-   "purpose_trust": "unknown",
-   "callers": [
-    "0xC40260"
+   "code_guards": [
+    {
+     "addr": 186548,
+     "size": 18,
+     "sha256": "2893ecae7471b1e503580276477ec00fc4bcbd3203bff73e0358249c6898689a"
+    }
    ]
   },
   {
@@ -5268,6 +5477,22 @@
    "callers": [
     "0xC2F004",
     "0xC2F700"
+   ],
+   "caller_descriptors": [
+    533698,
+    533704
+   ],
+   "code_guards": [
+    {
+     "addr": 192504,
+     "size": 16,
+     "sha256": "a57ff5c2abf7f73a4002ff1e8cea9e3cd766d73aa79fbbbdc13b84b237b0e30a"
+    },
+    {
+     "addr": 194292,
+     "size": 16,
+     "sha256": "a03c2feafb7a14a2ac43b59aa36360a30bf4afbf645d28f5fea68283d984e529"
+    }
    ]
   },
   {
@@ -5363,6 +5588,22 @@
    "callers": [
     "0xC2A0C4",
     "0xC2F74A"
+   ],
+   "caller_descriptors": [
+    533272,
+    533710
+   ],
+   "code_guards": [
+    {
+     "addr": 172216,
+     "size": 16,
+     "sha256": "4690fe2c69f85a88a26b3998c5cb9ba1c46bf9902c442aa00a2424b0c0c379d6"
+    },
+    {
+     "addr": 194366,
+     "size": 16,
+     "sha256": "cdec6988418e1fbe9a4b910a00d7a8c0ec0f2a50bf76b8ea4a70b6de00b79797"
+    }
    ]
   },
   {
@@ -5453,6 +5694,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC3C80E"
+   ],
+   "caller_descriptors": [
+    534334
+   ],
+   "code_guards": [
+    {
+     "addr": 247816,
+     "size": 10,
+     "sha256": "5e56f95a2e765361352a99dc8d81cc18b937188092b2739ffa56a79e732985d3"
+    }
    ]
   },
   {
@@ -5543,6 +5794,22 @@
    "callers": [
     "0xC16B62",
     "0xC3BC14"
+   ],
+   "caller_descriptors": [
+    531986,
+    534236
+   ],
+   "code_guards": [
+    {
+     "addr": 93014,
+     "size": 16,
+     "sha256": "5f66f63a27dea823542c3512e8a77ec583ced7d538b9f45613f877e78f1cd0d9"
+    },
+    {
+     "addr": 244744,
+     "size": 16,
+     "sha256": "413aba030b26b2598e469a42077399265df3bd120d26860b0b49af0e701a9da8"
+    }
    ]
   },
   {
@@ -5633,6 +5900,22 @@
    "callers": [
     "0xC16B7C",
     "0xC3BC30"
+   ],
+   "caller_descriptors": [
+    531992,
+    534242
+   ],
+   "code_guards": [
+    {
+     "addr": 93040,
+     "size": 16,
+     "sha256": "c75d5583690eb93b4012889f70251a2a7eda8d8dc073486bb51ba509975a8b20"
+    },
+    {
+     "addr": 244772,
+     "size": 16,
+     "sha256": "82113c5653f2e9024d6ff61d388970a2ea68017d781bf6a64681cb432747db42"
+    }
    ]
   },
   {
@@ -5714,6 +5997,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC297C0"
+   ],
+   "caller_descriptors": [
+    533236
+   ],
+   "code_guards": [
+    {
+     "addr": 169914,
+     "size": 10,
+     "sha256": "2fd767c6a4653a177dfce1fdbc96020df0ec44108282ce61f35a2b356ae8e3f9"
+    }
    ]
   },
   {
@@ -5796,6 +6089,22 @@
    "callers": [
     "0xC1869C",
     "0xC43CFA"
+   ],
+   "caller_descriptors": [
+    532148,
+    535074
+   ],
+   "code_guards": [
+    {
+     "addr": 99990,
+     "size": 10,
+     "sha256": "548fed05cd095340610bc06ed60f697c16577df58a34c30827fab4b47d2fb5a1"
+    },
+    {
+     "addr": 277742,
+     "size": 16,
+     "sha256": "998542d29a4869c2245c6d2a8ac253d467ed2d002b1939400590f12664c9eeb0"
+    }
    ]
   },
   {
@@ -5858,6 +6167,28 @@
     "0xC175CE",
     "0xC176BE",
     "0xC3D27A"
+   ],
+   "caller_descriptors": [
+    532054,
+    532066,
+    534420
+   ],
+   "code_guards": [
+    {
+     "addr": 95682,
+     "size": 16,
+     "sha256": "ba6f9f2ff5a765fb3fbcbe67c7345b6b39983f3c4637497bb131cf1c46e861d6"
+    },
+    {
+     "addr": 95922,
+     "size": 16,
+     "sha256": "d2dede512fc4e2b5ec2c36570ff7fe659598c580e361be41b8025aa8df7e5539"
+    },
+    {
+     "addr": 250478,
+     "size": 16,
+     "sha256": "a0c93e3db3eaeb287373a0dca160eca78c01b15c147a5b86a25e9eb2fe9b84e8"
+    }
    ]
   },
   {
@@ -5872,7 +6203,7 @@
     "addr": 545090,
     "n": 16,
     "dtype": "u8",
-    "unit": "°C+40",
+    "unit": "",
     "stock": [
      5,
      15,
@@ -5918,6 +6249,19 @@
    "purpose_trust": "experimental",
    "callers": [
     "0xC1475E"
+   ],
+   "caller_descriptors": [
+    531760
+   ],
+   "code_guards": [
+    {
+     "addr": 83794,
+     "size": 16,
+     "sha256": "79241dd16b85722db1706100d33c61832926b01b04b4f7dccb6cd4e973aca153"
+    }
+   ],
+   "coolant_descriptors": [
+    531760
    ]
   },
   {
@@ -5980,6 +6324,28 @@
     "0xC140FA",
     "0xC178CA",
     "0xC3D580"
+   ],
+   "caller_descriptors": [
+    531838,
+    532038,
+    534364
+   ],
+   "code_guards": [
+    {
+     "addr": 82158,
+     "size": 16,
+     "sha256": "834128d33ec9eb6c6a9ee3fdf9a0619afd765735ea75a0f94f715978c99df0bc"
+    },
+    {
+     "addr": 96446,
+     "size": 16,
+     "sha256": "41a36d345d0457478a24e0618962b2bc424cbdf518d44f91781f86acf160579b"
+    },
+    {
+     "addr": 251252,
+     "size": 16,
+     "sha256": "ea8c9431833b4d902bb1962509d34f2ecb7329d48a68f2952debdbc64bf305a4"
+    }
    ]
   },
   {
@@ -6040,9 +6406,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC17588",
-    "0xC1759C",
-    "0xC3D238",
-    "0xC3D24C"
+    "0xC3D238"
+   ],
+   "caller_descriptors": [
+    532072,
+    534442
+   ],
+   "code_guards": [
+    {
+     "addr": 95612,
+     "size": 16,
+     "sha256": "f508bcd5b7b9fb84869c3225ddfccab476bf0a3189ee0b66c5924174a8a73c38"
+    },
+    {
+     "addr": 250412,
+     "size": 16,
+     "sha256": "d6dd6d64eb1b9164a33baaf76881ab930ef29fa287048e754c7e3ff0e6cb96ab"
+    }
    ]
   },
   {
@@ -6057,7 +6437,7 @@
     "addr": 545090,
     "n": 16,
     "dtype": "u8",
-    "unit": "°C+40",
+    "unit": "",
     "stock": [
      5,
      15,
@@ -6103,11 +6483,24 @@
    "purpose_trust": "experimental",
    "callers": [
     "0xC14772"
+   ],
+   "caller_descriptors": [
+    531754
+   ],
+   "code_guards": [
+    {
+     "addr": 83814,
+     "size": 16,
+     "sha256": "d8ef753c09464bcdfae4ce4ce2fadbd570985428687db3a77b81a3029f571bd1"
+    }
+   ],
+   "coolant_descriptors": [
+    531754
    ]
   },
   {
    "kind": "1D",
-   "desc": 531886,
+   "desc": 531814,
    "data": 545271,
    "dtype": "u8",
    "shape": [
@@ -6162,7 +6555,41 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
+    "0xC1550A",
+    "0xC1574C",
     "0xC15852"
+   ],
+   "caller_descriptors": [
+    531814,
+    531868,
+    531886
+   ],
+   "code_guards": [
+    {
+     "addr": 87302,
+     "size": 8,
+     "sha256": "58ed821e0fefcef0badedc02692870290fb6a81e2f871243d65cf3771ccf571e"
+    },
+    {
+     "addr": 87880,
+     "size": 8,
+     "sha256": "6f0f4a6b73278ff8e0841fbb9a8e94dabf61eda53a7add21ed89b57a6f862b28"
+    },
+    {
+     "addr": 88134,
+     "size": 16,
+     "sha256": "34fa3cac9a093865ba16199c64ad333b8e2d4dedebdcde7f7be2a1beaf7fe268"
+    },
+    {
+     "addr": 87324,
+     "size": 14,
+     "sha256": "9b938e464a712c73c60ef58ff86422f17f7e5e3f09ebf8dcd75131b364279e81"
+    }
+   ],
+   "coolant_descriptors": [
+    531814,
+    531868,
+    531886
    ]
   },
   {
@@ -6223,6 +6650,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC140B0"
+   ],
+   "caller_descriptors": [
+    531856
+   ],
+   "code_guards": [
+    {
+     "addr": 82084,
+     "size": 16,
+     "sha256": "d8f97ee0afc040cf3c7ca89d3069eb57d96e87b67ce609d499717e3b73a922a7"
+    }
+   ],
+   "coolant_descriptors": [
+    531856
    ]
   },
   {
@@ -6284,6 +6724,26 @@
    "callers": [
     "0xC1759C",
     "0xC3D24C"
+   ],
+   "caller_descriptors": [
+    532078,
+    534448
+   ],
+   "code_guards": [
+    {
+     "addr": 95632,
+     "size": 16,
+     "sha256": "6b33746f492b06b894c5ad5add522961b5ed2ed1e9c7ef4a8d69ef5b984acd68"
+    },
+    {
+     "addr": 250432,
+     "size": 16,
+     "sha256": "55a5ef904ca48617efe60472c27b532cc9a1afa6d1ec46f088ce241bc629462a"
+    }
+   ],
+   "coolant_descriptors": [
+    532078,
+    534448
    ]
   },
   {
@@ -6345,6 +6805,22 @@
    "callers": [
     "0xC1D942",
     "0xC1DC68"
+   ],
+   "caller_descriptors": [
+    532272,
+    532288
+   ],
+   "code_guards": [
+    {
+     "addr": 121142,
+     "size": 16,
+     "sha256": "ff0f6104566dd2c7b52440a8acb04d6a670d9759c5b2fe6d007c5e3215867f99"
+    },
+    {
+     "addr": 121948,
+     "size": 16,
+     "sha256": "cbfca4b2dd2915c57d9a8f78bd1e33def67fd0406f8ed6e1beeb7d7029c0dd4a"
+    }
    ]
   },
   {
@@ -6405,6 +6881,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC14628"
+   ],
+   "caller_descriptors": [
+    531736
+   ],
+   "code_guards": [
+    {
+     "addr": 83484,
+     "size": 16,
+     "sha256": "8412be24b0098cd12ca585f172ed2d6b07e6d24c9d86bc654c3dcb1b65f7d51a"
+    }
+   ],
+   "coolant_descriptors": [
+    531736
    ]
   },
   {
@@ -6465,9 +6954,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC175BC",
-    "0xC175CE",
-    "0xC3D268",
-    "0xC3D27A"
+    "0xC3D268"
+   ],
+   "caller_descriptors": [
+    532060,
+    534426
+   ],
+   "code_guards": [
+    {
+     "addr": 95664,
+     "size": 16,
+     "sha256": "12bb9400883146b64957ff72b305cdd06756536d744be5ed1a50a102db49bd44"
+    },
+    {
+     "addr": 250460,
+     "size": 16,
+     "sha256": "ea736769d6cea6c19b5da7ba10f3deb27e144c170a8f5771c072056d7803ed30"
+    }
    ]
   },
   {
@@ -6529,6 +7032,26 @@
    "callers": [
     "0xC176A6",
     "0xC3D33C"
+   ],
+   "caller_descriptors": [
+    532090,
+    534460
+   ],
+   "code_guards": [
+    {
+     "addr": 95898,
+     "size": 16,
+     "sha256": "436927756de4d75816975b380757730af407acd71db1677a8e6910ce7f75bb0d"
+    },
+    {
+     "addr": 250672,
+     "size": 16,
+     "sha256": "ae60414ca581a6f282974291427cc193b20d56bdc55259a5d76f480299bd3267"
+    }
+   ],
+   "coolant_descriptors": [
+    532090,
+    534460
    ]
   },
   {
@@ -6590,6 +7113,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23292"
+   ],
+   "caller_descriptors": [
+    532884
+   ],
+   "code_guards": [
+    {
+     "addr": 144006,
+     "size": 16,
+     "sha256": "1701e165cc1dc75bf8dd93019020635748f8452c0d16aa3cd29a65e4600e27a0"
+    }
    ]
   },
   {
@@ -6651,6 +7184,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2324C"
+   ],
+   "caller_descriptors": [
+    532878
+   ],
+   "code_guards": [
+    {
+     "addr": 143936,
+     "size": 16,
+     "sha256": "a4936091b391f57e793c4b556bd467545b552726f762d5e45bfc3ae4f54e4d05"
+    }
    ]
   },
   {
@@ -6713,6 +7256,22 @@
    "callers": [
     "0xC264DE",
     "0xC31280"
+   ],
+   "caller_descriptors": [
+    533110,
+    533718
+   ],
+   "code_guards": [
+    {
+     "addr": 156882,
+     "size": 16,
+     "sha256": "68525d2310905bdd2f6e3bfb807735b72117ba62ffdd35672f9cea6de7c3269d"
+    },
+    {
+     "addr": 201332,
+     "size": 16,
+     "sha256": "2e11222509fe0d810f0ce9e72f6ca221a1d5d5a09d6275681531e26a6b5a637c"
+    }
    ]
   },
   {
@@ -6774,6 +7333,22 @@
    "callers": [
     "0xC167F2",
     "0xC3B93A"
+   ],
+   "caller_descriptors": [
+    532112,
+    534482
+   ],
+   "code_guards": [
+    {
+     "addr": 92134,
+     "size": 16,
+     "sha256": "f7f904c8bec48c774a54493019cf10b297ef86870ecf952977db84c11b93956a"
+    },
+    {
+     "addr": 244014,
+     "size": 16,
+     "sha256": "3b8d3c46358c249f4c03c0dd781e8a224fafd0db72ab79472f1b74e2a5470df4"
+    }
    ]
   },
   {
@@ -6833,8 +7408,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC23D20",
-    "0xC23D32"
+    "0xC23D20"
+   ],
+   "caller_descriptors": [
+    533050
+   ],
+   "code_guards": [
+    {
+     "addr": 146708,
+     "size": 16,
+     "sha256": "c617a2fac7b8eaf5ddee0f0e5a27f748a0ade4b1c07e4845158d27997f114344"
+    }
    ]
   },
   {
@@ -6895,6 +7479,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23D32"
+   ],
+   "caller_descriptors": [
+    533078
+   ],
+   "code_guards": [
+    {
+     "addr": 146726,
+     "size": 16,
+     "sha256": "d3a64361137b1793db905bb714e329fcd1da63ceb9344846f973a6e4fdbba41c"
+    }
    ]
   },
   {
@@ -6954,8 +7548,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC23FF4",
-    "0xC24006"
+    "0xC23FF4"
+   ],
+   "caller_descriptors": [
+    533000
+   ],
+   "code_guards": [
+    {
+     "addr": 147432,
+     "size": 16,
+     "sha256": "d8f397d2439132d4a8709c087888d61910379c73de7ac87fc393677792e7b9dd"
+    }
    ]
   },
   {
@@ -7016,6 +7619,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC24006"
+   ],
+   "caller_descriptors": [
+    533028
+   ],
+   "code_guards": [
+    {
+     "addr": 147450,
+     "size": 16,
+     "sha256": "96d72f00e5fbfc0002f092c2e364502c59d84873983b39b82bae128aceeaf92d"
+    }
    ]
   },
   {
@@ -7076,6 +7689,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23A44"
+   ],
+   "caller_descriptors": [
+    533006
+   ],
+   "code_guards": [
+    {
+     "addr": 145976,
+     "size": 16,
+     "sha256": "47bfcc22dd4db9cf8a56b15edd1c7260d003db5668e0e9ff3fb832b6383fdb6a"
+    }
+   ],
+   "coolant_descriptors": [
+    533006
    ]
   },
   {
@@ -7136,6 +7762,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2416E"
+   ],
+   "caller_descriptors": [
+    532994
+   ],
+   "code_guards": [
+    {
+     "addr": 147810,
+     "size": 16,
+     "sha256": "d5a292809347542969d314e7ab26267b20af8842d254b9137bb8c61f71b7a662"
+    }
    ]
   },
   {
@@ -7196,6 +7832,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC240E6"
+   ],
+   "caller_descriptors": [
+    532972
+   ],
+   "code_guards": [
+    {
+     "addr": 147674,
+     "size": 16,
+     "sha256": "f0fbe72e8bd39b1c3fe9e5bc5a709563f1fceaa1365a8db26dd506cbaae3f318"
+    }
    ]
   },
   {
@@ -7257,6 +7903,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC25F9A"
+   ],
+   "caller_descriptors": [
+    533126
+   ],
+   "code_guards": [
+    {
+     "addr": 155534,
+     "size": 16,
+     "sha256": "b9d227fc4114d6d82c98c2c96d138c2e537e5a7e782df907c9d32c909afef4a2"
+    }
    ]
   },
   {
@@ -7317,6 +7973,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23E9A"
+   ],
+   "caller_descriptors": [
+    532938
+   ],
+   "code_guards": [
+    {
+     "addr": 147086,
+     "size": 16,
+     "sha256": "56558a9555a7b8192df932b456b4f6e4845b32ba7b4689c1beefc371287e23b9"
+    }
    ]
   },
   {
@@ -7377,6 +8043,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23F80"
+   ],
+   "caller_descriptors": [
+    532960
+   ],
+   "code_guards": [
+    {
+     "addr": 147316,
+     "size": 16,
+     "sha256": "5f28d7e28540ffc7073d6f8e9615ba23ad23a9d398110f79195f267eeb052be7"
+    }
    ]
   },
   {
@@ -7437,6 +8113,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23DAA"
+   ],
+   "caller_descriptors": [
+    533062
+   ],
+   "code_guards": [
+    {
+     "addr": 146846,
+     "size": 16,
+     "sha256": "60c638df82932e9b383a4f504b830f7c1e05f194e0814db28a7606e6417f6678"
+    }
    ]
   },
   {
@@ -7497,6 +8183,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23A80"
+   ],
+   "caller_descriptors": [
+    533034
+   ],
+   "code_guards": [
+    {
+     "addr": 146036,
+     "size": 16,
+     "sha256": "29ebdd1c78ca778f241a11531be0555c1f3b3afb3820a2f2cacb557e92f27c2e"
+    }
    ]
   },
   {
@@ -7558,6 +8254,26 @@
    "callers": [
     "0xC1685A",
     "0xC3BA1A"
+   ],
+   "caller_descriptors": [
+    532106,
+    534476
+   ],
+   "code_guards": [
+    {
+     "addr": 92238,
+     "size": 16,
+     "sha256": "1abfdd2d9765a196ca0a1c6df837bb8f2b1e80e94b893e6726297e890d4a0ece"
+    },
+    {
+     "addr": 244238,
+     "size": 16,
+     "sha256": "6f9aa0fd49a378946349ee7c7087d23f5cf203a7450cdd7f8240ca1591e6c292"
+    }
+   ],
+   "coolant_descriptors": [
+    532106,
+    534476
    ]
   },
   {
@@ -7620,6 +8336,33 @@
     "0xC1407A",
     "0xC1768E",
     "0xC3D324"
+   ],
+   "caller_descriptors": [
+    531862,
+    532084,
+    534454
+   ],
+   "code_guards": [
+    {
+     "addr": 82030,
+     "size": 16,
+     "sha256": "1e35f300180b1d676a7c096a17a6d0279e4942e4274489c5a30fef9161909434"
+    },
+    {
+     "addr": 95874,
+     "size": 16,
+     "sha256": "a0ee6066d8d69af22f9839560a6944452a57a5a8510dbcf120fca084fd158df5"
+    },
+    {
+     "addr": 250648,
+     "size": 16,
+     "sha256": "25f1a39ad640565d72df9b292c94fb6b3d4b30000666b34d215451281815c7d6"
+    }
+   ],
+   "coolant_descriptors": [
+    531862,
+    532084,
+    534454
    ]
   },
   {
@@ -7680,6 +8423,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23A5E"
+   ],
+   "caller_descriptors": [
+    533022
+   ],
+   "code_guards": [
+    {
+     "addr": 146002,
+     "size": 16,
+     "sha256": "62f44e69ab2e680556e2d17aabfd11c98f4c449828956a806644ecc546107d34"
+    }
+   ],
+   "coolant_descriptors": [
+    533022
    ]
   },
   {
@@ -7740,6 +8496,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23DCA"
+   ],
+   "caller_descriptors": [
+    533056
+   ],
+   "code_guards": [
+    {
+     "addr": 146878,
+     "size": 16,
+     "sha256": "7fae3a38499f653e8dc1b60250d2738d568eaac53d9f1abe1e4c32ac8e3edb4f"
+    }
+   ],
+   "coolant_descriptors": [
+    533056
    ]
   },
   {
@@ -7799,8 +8568,20 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2415C",
-    "0xC2416E"
+    "0xC2415C"
+   ],
+   "caller_descriptors": [
+    532966
+   ],
+   "code_guards": [
+    {
+     "addr": 147792,
+     "size": 16,
+     "sha256": "02a078652e7934c26764503311f12b81606884fbbcfad88ab37b16fc3deead7e"
+    }
+   ],
+   "coolant_descriptors": [
+    532966
    ]
   },
   {
@@ -7861,6 +8642,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC24196"
+   ],
+   "caller_descriptors": [
+    532978
+   ],
+   "code_guards": [
+    {
+     "addr": 147850,
+     "size": 16,
+     "sha256": "37f4ec60e39a7bddb2ed4fb4dddf36882056d0bbfdda211cbaaaa010a0ab44b2"
+    }
+   ],
+   "coolant_descriptors": [
+    532978
    ]
   },
   {
@@ -7923,6 +8717,33 @@
     "0xC156B0",
     "0xC18C64",
     "0xC444E8"
+   ],
+   "caller_descriptors": [
+    531874,
+    532180,
+    535108
+   ],
+   "code_guards": [
+    {
+     "addr": 87716,
+     "size": 16,
+     "sha256": "32b216818603e813313f9f98912351c0766361c4034653ce827b660eaf20b1dc"
+    },
+    {
+     "addr": 101464,
+     "size": 16,
+     "sha256": "2c52dbf60266cdcdc1444cfd76026a00971e113bba2726825971ac55e87cc54f"
+    },
+    {
+     "addr": 279772,
+     "size": 16,
+     "sha256": "64469bc97f97a27fcabfaf8294624f9ea4b8e36364621df950bebdcbaccd53a1"
+    }
+   ],
+   "coolant_descriptors": [
+    531874,
+    532180,
+    535108
    ]
   },
   {
@@ -7983,6 +8804,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC23CDE"
+   ],
+   "caller_descriptors": [
+    532944
+   ],
+   "code_guards": [
+    {
+     "addr": 146642,
+     "size": 16,
+     "sha256": "b60811e7b3c96330e077a1f6f0c14fb0e0c14c649c9c938f1345a394ca77ce0e"
+    }
    ]
   },
   {
@@ -8044,6 +8875,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC3BD62"
+   ],
+   "caller_descriptors": [
+    534266
+   ],
+   "code_guards": [
+    {
+     "addr": 245066,
+     "size": 28,
+     "sha256": "5cee5600dcbd6b6ef143730b7dfd3af9a422599753afa9f579ba928ef315a328"
+    }
    ]
   },
   {
@@ -8104,6 +8945,22 @@
    "callers": [
     "0xC20350",
     "0xC3BCE4"
+   ],
+   "caller_descriptors": [
+    532618,
+    534254
+   ],
+   "code_guards": [
+    {
+     "addr": 131908,
+     "size": 16,
+     "sha256": "f294d3afb2688efc45db2f6639b5a09ceef4a7b2c2ece103039a87ad8667d240"
+    },
+    {
+     "addr": 244952,
+     "size": 16,
+     "sha256": "0ff1fa1b185346914c73d350690f67e562bd95b707bbb58aa12466d05b786138"
+    }
    ]
   },
   {
@@ -8164,6 +9021,22 @@
    "callers": [
     "0xC2033C",
     "0xC3BCD0"
+   ],
+   "caller_descriptors": [
+    532624,
+    534260
+   ],
+   "code_guards": [
+    {
+     "addr": 131888,
+     "size": 16,
+     "sha256": "a86a831abb50c88395f8f14c36d995ae4eb7ca867159ef587cb9a0480b312ae6"
+    },
+    {
+     "addr": 244932,
+     "size": 16,
+     "sha256": "2ccce6b3619209ad26a7d0325cc26dfcff2aa1d81918c87a6463f44f40aff11e"
+    }
    ]
   },
   {
@@ -8220,6 +9093,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2ED3A"
+   ],
+   "caller_descriptors": [
+    533660
+   ],
+   "code_guards": [
+    {
+     "addr": 191796,
+     "size": 10,
+     "sha256": "bb5da2e493320d72ad79b4127bbd8416adc0ad70b14d1279bd2cf6b8445b6403"
+    }
    ]
   },
   {
@@ -8273,6 +9156,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC15B06"
+   ],
+   "caller_descriptors": [
+    531634
+   ],
+   "code_guards": [
+    {
+     "addr": 88826,
+     "size": 16,
+     "sha256": "3fc71836e9c8d35b5372a3eef32561eb963db4278f993b389bb83d67a088f5df"
+    }
    ]
   },
   {
@@ -8325,6 +9218,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1E1C4"
+   ],
+   "caller_descriptors": [
+    532314
+   ],
+   "code_guards": [
+    {
+     "addr": 123320,
+     "size": 16,
+     "sha256": "49fb66722f517e8b709586b31bd80a10300d46a0c38a94f6236794bc222fbdfd"
+    }
    ]
   },
   {
@@ -8378,6 +9281,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2330E"
+   ],
+   "caller_descriptors": [
+    532920
+   ],
+   "code_guards": [
+    {
+     "addr": 144130,
+     "size": 16,
+     "sha256": "b008c9240eb4cff30e1f2b840319dafea2eedb3e05a613652acfae805a096205"
+    }
    ]
   },
   {
@@ -8430,6 +9343,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2ED08"
+   ],
+   "caller_descriptors": [
+    533654
+   ],
+   "code_guards": [
+    {
+     "addr": 191748,
+     "size": 8,
+     "sha256": "fb146f3f27dcb0ba843259b11f0a4b7e358829636104ece08d33a06262767390"
+    }
    ]
   },
   {
@@ -8481,8 +9404,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC1EC22",
-    "0xC1EC34"
+    "0xC1EC22"
+   ],
+   "caller_descriptors": [
+    532460
+   ],
+   "code_guards": [
+    {
+     "addr": 125982,
+     "size": 8,
+     "sha256": "baac7335e23e57d972482584b882ac9fdd44b150328ccf178f6b76e0b997985d"
+    }
    ]
   },
   {
@@ -8535,6 +9467,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A4EE"
+   ],
+   "caller_descriptors": [
+    533284
+   ],
+   "code_guards": [
+    {
+     "addr": 173282,
+     "size": 16,
+     "sha256": "7ac686947ce02d92ff3058855f085a2ffa39cbd8c510daccf210d49075015337"
+    }
+   ],
+   "coolant_descriptors": [
+    533284
    ]
   },
   {
@@ -8589,6 +9534,22 @@
    "callers": [
     "0xC1E5EA",
     "0xC3A20C"
+   ],
+   "caller_descriptors": [
+    532410,
+    534066
+   ],
+   "code_guards": [
+    {
+     "addr": 124382,
+     "size": 16,
+     "sha256": "ca51213bffe995b56502ff792726488c2b12437f5fd4f890e48629c0fbdb0572"
+    },
+    {
+     "addr": 238080,
+     "size": 16,
+     "sha256": "042eb04d7e2b9b566a310c9d1b0bdc8eb6a75cf58e6cb38c65ca7faafc50b495"
+    }
    ]
   },
   {
@@ -8641,6 +9602,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC403B6"
+   ],
+   "caller_descriptors": [
+    534626
+   ],
+   "code_guards": [
+    {
+     "addr": 263088,
+     "size": 10,
+     "sha256": "a71dfc13ca6394570d8086db668d332ab32a81a7453c97beafdcf1bb6e0cdee6"
+    }
    ]
   },
   {
@@ -8692,6 +9663,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC20720"
+   ],
+   "caller_descriptors": [
+    532708
+   ],
+   "code_guards": [
+    {
+     "addr": 132884,
+     "size": 16,
+     "sha256": "4b06c1cfae37e375759c8c2ef00b5daa3f74939f4e38cacf7f193f2c8ef62100"
+    }
    ]
   },
   {
@@ -8743,6 +9724,22 @@
    "callers": [
     "0xC177F6",
     "0xC3D4AC"
+   ],
+   "caller_descriptors": [
+    532014,
+    534340
+   ],
+   "code_guards": [
+    {
+     "addr": 96242,
+     "size": 8,
+     "sha256": "5d99b15b397db4be4aef6d2b037b7fa7e4fb9e041f13b583334fd43f87895ca4"
+    },
+    {
+     "addr": 251048,
+     "size": 8,
+     "sha256": "34d6e0dca4efe025f0d3d14270ce31c31638aa34e47e54560c155888725ae12f"
+    }
    ]
   },
   {
@@ -8793,6 +9790,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1D62C"
+   ],
+   "caller_descriptors": [
+    532244
+   ],
+   "code_guards": [
+    {
+     "addr": 120352,
+     "size": 16,
+     "sha256": "3af59b5fd8d6089281812f33b93781bd38614cbb64a3d6015755dabd2b49f596"
+    }
+   ],
+   "coolant_descriptors": [
+    532244
    ]
   },
   {
@@ -8844,6 +9854,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC3B652"
+   ],
+   "caller_descriptors": [
+    534198
+   ],
+   "code_guards": [
+    {
+     "addr": 243270,
+     "size": 16,
+     "sha256": "cd8d6cf3203051995e95b81bfab79c60a4b9d6b3f51ae35d562e7c8383bdff5e"
+    }
    ]
   },
   {
@@ -8893,6 +9913,22 @@
    "callers": [
     "0xC1E510",
     "0xC3A1F0"
+   ],
+   "caller_descriptors": [
+    532404,
+    534060
+   ],
+   "code_guards": [
+    {
+     "addr": 124164,
+     "size": 16,
+     "sha256": "df04386aacc538ee9120a3eb3e06d021e78206dcb9dafb326f65c9e26efa05d8"
+    },
+    {
+     "addr": 238052,
+     "size": 16,
+     "sha256": "335f82a6704a74f425a6b3069debb36cdab182efea45e425c327844530218e18"
+    }
    ]
   },
   {
@@ -8942,6 +9978,26 @@
    "callers": [
     "0xC206A2",
     "0xC40830"
+   ],
+   "caller_descriptors": [
+    532680,
+    534812
+   ],
+   "code_guards": [
+    {
+     "addr": 132758,
+     "size": 16,
+     "sha256": "f65928528ee780df1ee32c74c30bc7c41629a176673b22ac3096b395c7b43e81"
+    },
+    {
+     "addr": 264228,
+     "size": 16,
+     "sha256": "a6492c9249a1825736aed103ce305b633a7e195a7343ee89e3b3869875e8dc3f"
+    }
+   ],
+   "coolant_descriptors": [
+    532680,
+    534812
    ]
   },
   {
@@ -8991,6 +10047,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2AC16"
+   ],
+   "caller_descriptors": [
+    533336
+   ],
+   "code_guards": [
+    {
+     "addr": 175114,
+     "size": 16,
+     "sha256": "00b8709247c80a10cda0ee732250bf3dfb0b8ae20059e2d80c9114a73edfeec9"
+    }
    ]
   },
   {
@@ -9041,6 +10107,22 @@
    "callers": [
     "0xC1E79A",
     "0xC3A44C"
+   ],
+   "caller_descriptors": [
+    532372,
+    534028
+   ],
+   "code_guards": [
+    {
+     "addr": 124814,
+     "size": 16,
+     "sha256": "4ee910406e3d282f93138a95a522d90d328b49334852c082123b9ab8fd304910"
+    },
+    {
+     "addr": 238656,
+     "size": 16,
+     "sha256": "d8c700f0747692bfe722b30e581c25f70fa158dfe8725bca8506296d74411b42"
+    }
    ]
   },
   {
@@ -9091,6 +10173,22 @@
    "callers": [
     "0xC1E766",
     "0xC3A41C"
+   ],
+   "caller_descriptors": [
+    532366,
+    534022
+   ],
+   "code_guards": [
+    {
+     "addr": 124762,
+     "size": 16,
+     "sha256": "e16d3180df095b0ba793aebf389d3b22e8ee3c2a60baa219454655c91689c9af"
+    },
+    {
+     "addr": 238608,
+     "size": 16,
+     "sha256": "fc74ebd555d4a2fd7a007c12917d01a4da659dace9c10aa57b0e4c7ffc1ea146"
+    }
    ]
   },
   {
@@ -9141,6 +10239,22 @@
    "callers": [
     "0xC17880",
     "0xC3D536"
+   ],
+   "caller_descriptors": [
+    532026,
+    534352
+   ],
+   "code_guards": [
+    {
+     "addr": 96372,
+     "size": 16,
+     "sha256": "8ec299c8143f5cc3b0207f66dc8577f0e0ed91dc619ac92ce67e4e98da6f8f57"
+    },
+    {
+     "addr": 251178,
+     "size": 16,
+     "sha256": "dc5dfde0e6fe851916ab7c5e5488feaf0a7f047471c05cfaecf0136cad838523"
+    }
    ]
   },
   {
@@ -9189,9 +10303,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1786C",
-    "0xC17880",
-    "0xC3D522",
-    "0xC3D536"
+    "0xC3D522"
+   ],
+   "caller_descriptors": [
+    532020,
+    534346
+   ],
+   "code_guards": [
+    {
+     "addr": 96352,
+     "size": 16,
+     "sha256": "7c3a18fdbfdc5f688bdf79361c0d5c57ad50c893d9ec9936532474bd9583bc2f"
+    },
+    {
+     "addr": 251158,
+     "size": 16,
+     "sha256": "df2711c8dfd445f32e07a030bfa0d4ae95f193b68734406d1e9522043c507016"
+    }
    ]
   },
   {
@@ -9238,6 +10366,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC299A2"
+   ],
+   "caller_descriptors": [
+    533210
+   ],
+   "code_guards": [
+    {
+     "addr": 170390,
+     "size": 16,
+     "sha256": "86889ccc98a9c57ce29fbfcf45667b476bc9c7df766c540f6b2ccec691865e90"
+    }
+   ],
+   "coolant_descriptors": [
+    533210
    ]
   },
   {
@@ -9284,6 +10425,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC299BA"
+   ],
+   "caller_descriptors": [
+    533204
+   ],
+   "code_guards": [
+    {
+     "addr": 170414,
+     "size": 16,
+     "sha256": "789f308ec05ecfa330af87d2726af73d23f0d42b4f36c175692ed3d9b3e72841"
+    }
+   ],
+   "coolant_descriptors": [
+    533204
    ]
   },
   {
@@ -9330,6 +10484,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2E7EA"
+   ],
+   "caller_descriptors": [
+    533616
+   ],
+   "code_guards": [
+    {
+     "addr": 190430,
+     "size": 16,
+     "sha256": "70a8b431e0074364500354c4647f22e33f3dfe6df895f98f68bf3b2189d2b3f7"
+    }
    ]
   },
   {
@@ -9374,6 +10538,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F310"
+   ],
+   "caller_descriptors": [
+    536650
+   ],
+   "code_guards": [
+    {
+     "addr": 324356,
+     "size": 16,
+     "sha256": "31ff5d3df8d93c71193d07247400911e8e16431800bf98a1b3e0b827d0298b3b"
+    }
    ]
   },
   {
@@ -9418,6 +10592,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F324"
+   ],
+   "caller_descriptors": [
+    536656
+   ],
+   "code_guards": [
+    {
+     "addr": 324376,
+     "size": 16,
+     "sha256": "4e78e754add494d47eb182ad0239e040818d7b785f745bf47158503815e3fafb"
+    }
    ]
   },
   {
@@ -9462,6 +10646,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F338"
+   ],
+   "caller_descriptors": [
+    536662
+   ],
+   "code_guards": [
+    {
+     "addr": 324396,
+     "size": 16,
+     "sha256": "7857b47710da8f45b15af157a7a20871c08704713cfb60c71cf477df4254df46"
+    }
    ]
   },
   {
@@ -9506,6 +10700,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F34C"
+   ],
+   "caller_descriptors": [
+    536668
+   ],
+   "code_guards": [
+    {
+     "addr": 324416,
+     "size": 16,
+     "sha256": "63f05264655320a39d3a5f7fff0adb82e4f76ecaaacbd558c7529fc8e3bf8daa"
+    }
    ]
   },
   {
@@ -9550,6 +10754,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F2E2"
+   ],
+   "caller_descriptors": [
+    536626
+   ],
+   "code_guards": [
+    {
+     "addr": 324310,
+     "size": 16,
+     "sha256": "c80eff37ac885d78bc001666bb1c5f94df0b7c7f6ea0e7fc02d02aaa50343029"
+    }
    ]
   },
   {
@@ -9594,6 +10808,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F2A0"
+   ],
+   "caller_descriptors": [
+    536632
+   ],
+   "code_guards": [
+    {
+     "addr": 324244,
+     "size": 16,
+     "sha256": "117cfc803c57a4e6aca516b107b6f1609cfe20d2268c486f22f8c39ccadd8f16"
+    }
    ]
   },
   {
@@ -9638,6 +10862,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F2B4"
+   ],
+   "caller_descriptors": [
+    536638
+   ],
+   "code_guards": [
+    {
+     "addr": 324264,
+     "size": 16,
+     "sha256": "570573bc31c67d68d5130d14771368d18e056999221079f77fbde2078e65bdc4"
+    }
    ]
   },
   {
@@ -9682,6 +10916,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4F2C8"
+   ],
+   "caller_descriptors": [
+    536644
+   ],
+   "code_guards": [
+    {
+     "addr": 324284,
+     "size": 16,
+     "sha256": "b2cdc31388454f316e7afa9590ebd3007f15e99d8c8b1b79dcf657f1a9954396"
+    }
    ]
   },
   {
@@ -9726,6 +10970,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2B978"
+   ],
+   "caller_descriptors": [
+    533368
+   ],
+   "code_guards": [
+    {
+     "addr": 178540,
+     "size": 16,
+     "sha256": "0dd8b08fecb920f5cf5be1df211afb55811175b765c902dad796ff54e05545f6"
+    }
    ]
   },
   {
@@ -9770,6 +11024,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC29D96"
+   ],
+   "caller_descriptors": [
+    533248
+   ],
+   "code_guards": [
+    {
+     "addr": 171402,
+     "size": 16,
+     "sha256": "d5f3eb5eadc33bfcd0cb435a8f6f99cc0b88f8423f453cda7e5a45df4084bcc3"
+    }
+   ],
+   "coolant_descriptors": [
+    533248
    ]
   },
   {
@@ -9815,6 +11082,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC29F9A"
+   ],
+   "caller_descriptors": [
+    533254
+   ],
+   "code_guards": [
+    {
+     "addr": 171918,
+     "size": 16,
+     "sha256": "b7db28a94b08cc194903be810fe95946e7b04b2c5673fe383be8c51f5718ee87"
+    }
    ]
   },
   {
@@ -9859,6 +11136,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D826"
+   ],
+   "caller_descriptors": [
+    533552
+   ],
+   "code_guards": [
+    {
+     "addr": 186394,
+     "size": 16,
+     "sha256": "d50f7f45e2ced7001796a768e58e9a3b41e993c3813aafe068c947b205428d22"
+    }
+   ],
+   "coolant_descriptors": [
+    533552
    ]
   },
   {
@@ -9903,6 +11193,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A41A"
+   ],
+   "caller_descriptors": [
+    533278
+   ],
+   "code_guards": [
+    {
+     "addr": 173070,
+     "size": 16,
+     "sha256": "11db04fbc3e35ede20e0db036bac89e5176961eb6b6a14c4b9b2fa4e1190a92b"
+    }
    ]
   },
   {
@@ -9948,6 +11248,22 @@
    "callers": [
     "0xC20706",
     "0xC40886"
+   ],
+   "caller_descriptors": [
+    532714,
+    534840
+   ],
+   "code_guards": [
+    {
+     "addr": 132858,
+     "size": 16,
+     "sha256": "f364a5365f4f1f3609f7788b2a7719b8acf17c79c17853ec6e608450f963d2bc"
+    },
+    {
+     "addr": 264314,
+     "size": 16,
+     "sha256": "ca2d01211e0f7d6122937bf91c732a962a863df77ef4107b04623892c9fbf4f9"
+    }
    ]
   },
   {
@@ -9993,6 +11309,26 @@
    "callers": [
     "0xC20880",
     "0xC40A70"
+   ],
+   "caller_descriptors": [
+    532686,
+    534818
+   ],
+   "code_guards": [
+    {
+     "addr": 133236,
+     "size": 16,
+     "sha256": "f9c2c6451b3742bc5eef96daa6307aeb4fc7fe0b747b78922cb0320bf195a386"
+    },
+    {
+     "addr": 264804,
+     "size": 16,
+     "sha256": "d346a2594f6adb43dbb2c353fe5db815253eb3f8f7a932b4930448e4941fd177"
+    }
+   ],
+   "coolant_descriptors": [
+    532686,
+    534818
    ]
   },
   {
@@ -10038,6 +11374,26 @@
    "callers": [
     "0xC20866",
     "0xC40A56"
+   ],
+   "caller_descriptors": [
+    532674,
+    534806
+   ],
+   "code_guards": [
+    {
+     "addr": 133210,
+     "size": 16,
+     "sha256": "d7f3f86414cea1d8e8a66ee8d21758c585949ac0d558cd46fdc97f10c610dbc9"
+    },
+    {
+     "addr": 264778,
+     "size": 16,
+     "sha256": "09519f9b0f8a93c00b3885c2667307a81ff69ecdcaa205605713699de81e247d"
+    }
+   ],
+   "coolant_descriptors": [
+    532674,
+    534806
    ]
   },
   {
@@ -10082,6 +11438,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2215C"
+   ],
+   "caller_descriptors": [
+    532800
+   ],
+   "code_guards": [
+    {
+     "addr": 139600,
+     "size": 16,
+     "sha256": "7170fa420cb6f058dc792ed856dd74b06cf4bdb3813da0ed67b34b97cc9f8e34"
+    }
    ]
   },
   {
@@ -10127,6 +11493,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC35614"
+   ],
+   "caller_descriptors": [
+    533730
+   ],
+   "code_guards": [
+    {
+     "addr": 218632,
+     "size": 16,
+     "sha256": "1c01efb13134df86ad3c99a3b8ab165a72a1a0175b088ef98eab49ef598c4e36"
+    }
    ]
   },
   {
@@ -10172,6 +11548,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC355FA"
+   ],
+   "caller_descriptors": [
+    533736
+   ],
+   "code_guards": [
+    {
+     "addr": 218606,
+     "size": 16,
+     "sha256": "5438fd041699e6efe52af55249678ed548b89cf463f15785b0fee4335268517d"
+    }
    ]
   },
   {
@@ -10216,6 +11602,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2B9D6"
+   ],
+   "caller_descriptors": [
+    533362
+   ],
+   "code_guards": [
+    {
+     "addr": 178634,
+     "size": 16,
+     "sha256": "7f2daf2c82fd1972e7ced1f853d795a0858f43b13effafaaa54e1bff73d630ae"
+    }
    ]
   },
   {
@@ -10261,6 +11657,22 @@
    "callers": [
     "0xC2EA1A",
     "0xC3FE5E"
+   ],
+   "caller_descriptors": [
+    533628,
+    534976
+   ],
+   "code_guards": [
+    {
+     "addr": 190998,
+     "size": 8,
+     "sha256": "8a6e0562d9765eb1548e18bf7c95b5a8e798a47de2ef77cc21eea5fc9aebd0c9"
+    },
+    {
+     "addr": 261720,
+     "size": 10,
+     "sha256": "97d87f6b8baf177d0e75692ca3084cede24079037f9f3a50127bc17d97f30d7e"
+    }
    ]
   },
   {
@@ -10304,8 +11716,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2A734",
-    "0xC2A748"
+    "0xC2A734"
+   ],
+   "caller_descriptors": [
+    533324
+   ],
+   "code_guards": [
+    {
+     "addr": 173870,
+     "size": 10,
+     "sha256": "4afdea8f26d0d5a271909a0fd843d95887cbd0c9a232240bd01c350eb49ea107"
+    }
    ]
   },
   {
@@ -10350,6 +11771,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A92A"
+   ],
+   "caller_descriptors": [
+    533296
+   ],
+   "code_guards": [
+    {
+     "addr": 174366,
+     "size": 16,
+     "sha256": "208e968a85ac740d0e426638a32f33bfd417999c513d9e1aa3e6ef9e51b5bf90"
+    }
+   ],
+   "coolant_descriptors": [
+    533296
    ]
   },
   {
@@ -10394,6 +11828,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A7CA"
+   ],
+   "caller_descriptors": [
+    533302
+   ],
+   "code_guards": [
+    {
+     "addr": 174014,
+     "size": 16,
+     "sha256": "02c8f936de82ef38727da5d1281248ed6d1bd37659bad1eb9fb906c89d8fcd10"
+    }
    ]
   },
   {
@@ -10439,6 +11883,22 @@
    "callers": [
     "0xC3937A",
     "0xC42782"
+   ],
+   "caller_descriptors": [
+    533902,
+    534680
+   ],
+   "code_guards": [
+    {
+     "addr": 234350,
+     "size": 16,
+     "sha256": "cac6c9453ad9ae27083142c9ad71000a3ec11a5e6a490e68dbf7fd68928c9677"
+    },
+    {
+     "addr": 272246,
+     "size": 16,
+     "sha256": "91e7619efabbc743e04505afdc7491276ce39973edef5c1ba1619fb78d963493"
+    }
    ]
   },
   {
@@ -10484,6 +11944,22 @@
    "callers": [
     "0xC393B4",
     "0xC427B8"
+   ],
+   "caller_descriptors": [
+    533896,
+    534674
+   ],
+   "code_guards": [
+    {
+     "addr": 234408,
+     "size": 16,
+     "sha256": "995b0746ca2560945b1f1a0f42f0201ad23eef651741608e7cfb2fc7d5aab9d1"
+    },
+    {
+     "addr": 272300,
+     "size": 16,
+     "sha256": "45fa09e46ced32bee339b690ffc6f692e9194ab1da118d0fb982a5584cae89c4"
+    }
    ]
   },
   {
@@ -10529,6 +12005,22 @@
    "callers": [
     "0xC3916C",
     "0xC42566"
+   ],
+   "caller_descriptors": [
+    534004,
+    534776
+   ],
+   "code_guards": [
+    {
+     "addr": 233824,
+     "size": 16,
+     "sha256": "f54bdc89437ad3493f1cf21db2c2436c95bf99b49524a6b86b46125026e6cf79"
+    },
+    {
+     "addr": 271706,
+     "size": 16,
+     "sha256": "45b0d77259b7df3d3bc60b637687858123773912a68f9cb732737f43e7ce9379"
+    }
    ]
   },
   {
@@ -10574,6 +12066,22 @@
    "callers": [
     "0xC391A6",
     "0xC4259C"
+   ],
+   "caller_descriptors": [
+    533998,
+    534770
+   ],
+   "code_guards": [
+    {
+     "addr": 233882,
+     "size": 16,
+     "sha256": "1309f7dbf2966817812ab654d5c048a75847972293003bd5c7c1d0be8a88191f"
+    },
+    {
+     "addr": 271760,
+     "size": 16,
+     "sha256": "aa8c9d24801a4260a7f1a9e1fce2ddb1bfd9a888cb1b5cdcd2054a8b03d22e26"
+    }
    ]
   },
   {
@@ -10619,6 +12127,22 @@
    "callers": [
     "0xC392B2",
     "0xC42690"
+   ],
+   "caller_descriptors": [
+    533940,
+    534712
+   ],
+   "code_guards": [
+    {
+     "addr": 234150,
+     "size": 16,
+     "sha256": "7e9620846c0dfb57a6e60fc3ba70f53da7a615218a33c27cde3ba76b91f71fc0"
+    },
+    {
+     "addr": 272004,
+     "size": 16,
+     "sha256": "f3838e8c1153081cd37fc0ca8846d5f4244eb1aa088affb33ad42e4f819db28c"
+    }
    ]
   },
   {
@@ -10664,6 +12188,22 @@
    "callers": [
     "0xC392EC",
     "0xC426CA"
+   ],
+   "caller_descriptors": [
+    533934,
+    534706
+   ],
+   "code_guards": [
+    {
+     "addr": 234208,
+     "size": 16,
+     "sha256": "3a9186c23277a2cfe3c16b8d2b03566a39ab66d69e5ae8ca345b86f74ce39f51"
+    },
+    {
+     "addr": 272062,
+     "size": 16,
+     "sha256": "404ca73c3564022e67012582a774e90fa9c71a1075b8cffe8f5bddda64816bd7"
+    }
    ]
   },
   {
@@ -10709,6 +12249,22 @@
    "callers": [
     "0xC391F6",
     "0xC425D4"
+   ],
+   "caller_descriptors": [
+    533972,
+    534744
+   ],
+   "code_guards": [
+    {
+     "addr": 233962,
+     "size": 16,
+     "sha256": "f82ea8ae6e996af862f6a21eea33a9fbdfb76d8cf28c0bff7f45a53e957b6b57"
+    },
+    {
+     "addr": 271816,
+     "size": 16,
+     "sha256": "7fff57945f6c0a9fa434c5ecb2fb4e51c0638f3284e4e8e179ca21389bb08ffe"
+    }
    ]
   },
   {
@@ -10754,6 +12310,22 @@
    "callers": [
     "0xC3923E",
     "0xC4261C"
+   ],
+   "caller_descriptors": [
+    533966,
+    534738
+   ],
+   "code_guards": [
+    {
+     "addr": 234034,
+     "size": 16,
+     "sha256": "e0edc848852934a79dce3272f1862566992e99f4ca401afc386e6577a0877d98"
+    },
+    {
+     "addr": 271888,
+     "size": 16,
+     "sha256": "a96b1b53d9b0f0a480c5cc46c33fa44371887a0f90e1c2aca00375dafef389db"
+    }
    ]
   },
   {
@@ -10799,6 +12371,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC405AA"
+   ],
+   "caller_descriptors": [
+    534782
+   ],
+   "code_guards": [
+    {
+     "addr": 263582,
+     "size": 16,
+     "sha256": "69f59c9b7538cb92642ba949c185bc2a7bdbb2084a9ee2f2a000fbee0b0df0f6"
+    }
    ]
   },
   {
@@ -10841,6 +12423,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC166A0"
+   ],
+   "caller_descriptors": [
+    531942
+   ],
+   "code_guards": [
+    {
+     "addr": 91802,
+     "size": 10,
+     "sha256": "28941a59bba9418c083932c6fae0680f2006c660fa01ffba4d668b257067bca1"
+    }
    ]
   },
   {
@@ -10882,8 +12474,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2BF96",
-    "0xC2BFA8"
+    "0xC2BF96"
+   ],
+   "caller_descriptors": [
+    533458
+   ],
+   "code_guards": [
+    {
+     "addr": 180106,
+     "size": 16,
+     "sha256": "77ac8745241b477d98830a36963e9bdb1bc58e77dacecd3229792777145ecc53"
+    }
    ]
   },
   {
@@ -10926,6 +12527,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2BFCE"
+   ],
+   "caller_descriptors": [
+    533476
+   ],
+   "code_guards": [
+    {
+     "addr": 180162,
+     "size": 16,
+     "sha256": "0cb7f5a035c2039974dfaf6cc3a87b16d1451831a9c26bf6582da8f68ddb8491"
+    }
    ]
   },
   {
@@ -10967,8 +12578,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2BFBA",
-    "0xC2BFCE"
+    "0xC2BFBA"
+   ],
+   "caller_descriptors": [
+    533470
+   ],
+   "code_guards": [
+    {
+     "addr": 180142,
+     "size": 16,
+     "sha256": "d1c3c3055c9f82e5c6b99739bcc2e2133d1a92e8e006b10c955d533aabc51ecc"
+    }
    ]
   },
   {
@@ -11010,8 +12630,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2BFA8",
-    "0xC2BFBA"
+    "0xC2BFA8"
+   ],
+   "caller_descriptors": [
+    533464
+   ],
+   "code_guards": [
+    {
+     "addr": 180124,
+     "size": 16,
+     "sha256": "d2d3cecdb3bda6427eb21979e798863a1a03890dca0be979a03b3afc1c292438"
+    }
    ]
   },
   {
@@ -11053,8 +12682,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2BF82",
-    "0xC2BF96"
+    "0xC2BF82"
+   ],
+   "caller_descriptors": [
+    533452
+   ],
+   "code_guards": [
+    {
+     "addr": 180086,
+     "size": 16,
+     "sha256": "df9af2f8a32777cf3ed169ce76d900ce0dbf1b26a0af7e777183659c9cfba86a"
+    }
    ]
   },
   {
@@ -11097,6 +12735,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C3D8"
+   ],
+   "caller_descriptors": [
+    533446
+   ],
+   "code_guards": [
+    {
+     "addr": 181196,
+     "size": 16,
+     "sha256": "b4cdb93e72cc4d7696f00936efdcf018b51c641c194cf34c0146d3ad7a91ca64"
+    }
    ]
   },
   {
@@ -11139,6 +12787,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1F698"
+   ],
+   "caller_descriptors": [
+    532528
+   ],
+   "code_guards": [
+    {
+     "addr": 128652,
+     "size": 16,
+     "sha256": "62af73f2a7f33db0869507e1682bf2d090a65d5efabf5c27a806e40f634f0521"
+    }
    ]
   },
   {
@@ -11181,6 +12839,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A700"
+   ],
+   "caller_descriptors": [
+    533318
+   ],
+   "code_guards": [
+    {
+     "addr": 173818,
+     "size": 10,
+     "sha256": "b07283e72bd33fd7c93e7683ce950009c88c24f13f4b7422bc50451a4eb960c4"
+    }
    ]
   },
   {
@@ -11223,6 +12891,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C5A8"
+   ],
+   "caller_descriptors": [
+    533434
+   ],
+   "code_guards": [
+    {
+     "addr": 181660,
+     "size": 16,
+     "sha256": "b758724031f9c1a06e538e76e627fe24272b6703c2628ae59ae6b94d08a9cf16"
+    }
    ]
   },
   {
@@ -11265,9 +12943,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC178B6",
-    "0xC178CA",
-    "0xC3D56C",
-    "0xC3D580"
+    "0xC3D56C"
+   ],
+   "caller_descriptors": [
+    532032,
+    534358
+   ],
+   "code_guards": [
+    {
+     "addr": 96426,
+     "size": 16,
+     "sha256": "af83520232e15f7245fc33653a48e2756a0a01e14818f36fdda1fa1f6dae00b9"
+    },
+    {
+     "addr": 251232,
+     "size": 16,
+     "sha256": "968787ea190dfe0ac982119c2f5d3f48c328509e4ee323e13ee374cc23fe77b4"
+    }
    ]
   },
   {
@@ -11308,6 +13000,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C3B6"
+   ],
+   "caller_descriptors": [
+    533380
+   ],
+   "code_guards": [
+    {
+     "addr": 181164,
+     "size": 14,
+     "sha256": "04ba7347f16e7ee59bbd19aa34a20b325a090e75e13289edd779dfe95f4ca32f"
+    }
    ]
   },
   {
@@ -11348,6 +13050,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C3A4"
+   ],
+   "caller_descriptors": [
+    533440
+   ],
+   "code_guards": [
+    {
+     "addr": 181144,
+     "size": 16,
+     "sha256": "1302fbf9877f61c9b52637ae1d077b84c911eff3f5baf5805bfb31df53480e78"
+    }
    ]
   },
   {
@@ -11390,6 +13102,33 @@
     "0xC14812",
     "0xC206DC",
     "0xC40860"
+   ],
+   "caller_descriptors": [
+    531778,
+    532702,
+    534834
+   ],
+   "code_guards": [
+    {
+     "addr": 83974,
+     "size": 16,
+     "sha256": "ee9231e9b98c38ef708b80f2d7461117c5f8db06c90b9a9867f920d445b5f4fb"
+    },
+    {
+     "addr": 132816,
+     "size": 16,
+     "sha256": "410183f94c70c8b759fd5b9d08a6bc289e72f8456121e0d612ecd855331d9ac1"
+    },
+    {
+     "addr": 264276,
+     "size": 16,
+     "sha256": "bc649eb8016989de9851025b5ef21587237e8799e368141f637cd8c3377729b3"
+    }
+   ],
+   "coolant_descriptors": [
+    531778,
+    532702,
+    534834
    ]
   },
   {
@@ -11431,6 +13170,22 @@
    "callers": [
     "0xC20274",
     "0xC4125E"
+   ],
+   "caller_descriptors": [
+    532594,
+    534554
+   ],
+   "code_guards": [
+    {
+     "addr": 131694,
+     "size": 10,
+     "sha256": "8e770ea212d22688a608092d6e401811b2264d51dff3b01c7d7b6383d8a756b6"
+    },
+    {
+     "addr": 266836,
+     "size": 14,
+     "sha256": "7bb03c07e7f828f26800e72504ddd584c15b6dc9288e30634ec104142fc26ba8"
+    }
    ]
   },
   {
@@ -11471,8 +13226,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC20264",
-    "0xC20274",
     "0xC40260"
+   ],
+   "caller_descriptors": [
+    532600,
+    534560
+   ],
+   "code_guards": [
+    {
+     "addr": 131678,
+     "size": 10,
+     "sha256": "7991a44a4125fb4ae37a4cd4244dd3a1b7546851a60dcc4ff9e4b5abc37463f0"
+    },
+    {
+     "addr": 262742,
+     "size": 14,
+     "sha256": "3b115b78c1f4a838ff8d1801fb054186cf93d2062cb2f711a318c3096a07a1bf"
+    }
    ]
   },
   {
@@ -11514,47 +13284,22 @@
    "callers": [
     "0xC20A22",
     "0xC40BD8"
-   ]
-  },
-  {
-   "kind": "1D",
-   "desc": 532736,
-   "data": 550728,
-   "dtype": "u8",
-   "shape": [
-    6
    ],
-   "x": {
-    "addr": 550710,
-    "n": 6,
-    "dtype": "u8",
-    "unit": "",
-    "stock": [
-     0,
-     250,
-     128,
-     254,
-     153,
-     255
-    ]
-   },
-   "stock": [
-    62,
-    62,
-    62,
-    62,
-    62,
-    62
+   "caller_descriptors": [
+    532576,
+    534536
    ],
-   "interp": "FUN_c1fa64",
-   "interp_note": "ось u8, данные u8, сравнение знаковое",
-   "name": null,
-   "unit": "",
-   "trust": "verified",
-   "purpose_trust": "unknown",
-   "callers": [
-    "0xC20A22",
-    "0xC40BD8"
+   "code_guards": [
+    {
+     "addr": 133656,
+     "size": 14,
+     "sha256": "0e648dfab1bb6e78baf06cb1088c554cd835fb5b7f09bb99be1eff5d5eaf0fee"
+    },
+    {
+     "addr": 265166,
+     "size": 14,
+     "sha256": "e13397235bd51d3e328e75b8be09a290099127a9cacaccd89af66ef0079fe084"
+    }
    ]
   },
   {
@@ -11595,6 +13340,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC14828"
+   ],
+   "caller_descriptors": [
+    531784
+   ],
+   "code_guards": [
+    {
+     "addr": 83996,
+     "size": 16,
+     "sha256": "7cbf9d5265b78ba9f93a5e060a383cbb2f4ddd6c7ee87bc1e9d72e9c77391953"
+    }
+   ],
+   "coolant_descriptors": [
+    531784
    ]
   },
   {
@@ -11635,6 +13393,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1519E"
+   ],
+   "caller_descriptors": [
+    531772
+   ],
+   "code_guards": [
+    {
+     "addr": 86418,
+     "size": 16,
+     "sha256": "d69319edb658c35fcf7b81a80c93416d04ae748a5439817fe9be8e7bc5a10946"
+    }
+   ],
+   "coolant_descriptors": [
+    531772
    ]
   },
   {
@@ -11676,6 +13447,22 @@
    "callers": [
     "0xC17098",
     "0xC3C9D8"
+   ],
+   "caller_descriptors": [
+    531954,
+    534278
+   ],
+   "code_guards": [
+    {
+     "addr": 94348,
+     "size": 16,
+     "sha256": "6f9ead676cc2420cd427d09f41c76ff7e39bf21ebd7c3024938b10a6126a2e05"
+    },
+    {
+     "addr": 248268,
+     "size": 16,
+     "sha256": "46be242fac119577b0558f43a3f0a7bb287fd56ba31281ea8a78f0c52fab5cdc"
+    }
    ]
   },
   {
@@ -11718,6 +13505,22 @@
    "callers": [
     "0xC16BA0",
     "0xC3BC56"
+   ],
+   "caller_descriptors": [
+    531998,
+    534248
+   ],
+   "code_guards": [
+    {
+     "addr": 93076,
+     "size": 16,
+     "sha256": "fc19ed1c9de294ec3a7ddf4775c2fd042c90aac6542d16f4018647d1d5388006"
+    },
+    {
+     "addr": 244810,
+     "size": 16,
+     "sha256": "b75393ed44b38c228b20b58c7b9830b2955562ffa08ddfddd9af4c09903bd1a0"
+    }
    ]
   },
   {
@@ -11758,6 +13561,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C0D4"
+   ],
+   "caller_descriptors": [
+    533386
+   ],
+   "code_guards": [
+    {
+     "addr": 180424,
+     "size": 16,
+     "sha256": "54e20a85ba2eab2eb058d05939d3188482313d25b4acb1308576b0afbfb0663c"
+    }
    ]
   },
   {
@@ -11798,6 +13611,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2C156"
+   ],
+   "caller_descriptors": [
+    533392
+   ],
+   "code_guards": [
+    {
+     "addr": 180554,
+     "size": 16,
+     "sha256": "61d8a1f347c353e1ce0b4c207f19fbab1686ba2023779ae0a2a76d5b7fadaa9b"
+    }
    ]
   },
   {
@@ -11839,6 +13662,26 @@
    "callers": [
     "0xC2003C",
     "0xC40090"
+   ],
+   "caller_descriptors": [
+    532546,
+    534500
+   ],
+   "code_guards": [
+    {
+     "addr": 131120,
+     "size": 16,
+     "sha256": "392bbb8a4bde530faaec685900e20edd6a2e1d2dbd7c58d45cd35353d014a629"
+    },
+    {
+     "addr": 262276,
+     "size": 16,
+     "sha256": "3ffe612cdabd583d81492269dc638a2d3ed90ca53eefa0ba3c429768d8d997b9"
+    }
+   ],
+   "coolant_descriptors": [
+    532546,
+    534500
    ]
   },
   {
@@ -11880,6 +13723,22 @@
    "callers": [
     "0xC200D6",
     "0xC40042"
+   ],
+   "caller_descriptors": [
+    532534,
+    534488
+   ],
+   "code_guards": [
+    {
+     "addr": 131274,
+     "size": 16,
+     "sha256": "87ccc79ae4efad6c37e05da0153977ab12b6f76929ab1efb633ddc60dfacb69f"
+    },
+    {
+     "addr": 262198,
+     "size": 16,
+     "sha256": "5949214166a0d918f54f585ed5a06b1aa4a38c7b4a3fa3947210c5aaf7ea64f4"
+    }
    ]
   },
   {
@@ -11921,6 +13780,22 @@
    "callers": [
     "0xC200C2",
     "0xC4002E"
+   ],
+   "caller_descriptors": [
+    532540,
+    534494
+   ],
+   "code_guards": [
+    {
+     "addr": 131254,
+     "size": 16,
+     "sha256": "2a75d11ceecfc83e6ebfec33680b29bc1637646406d70e081a78a3d23ef08600"
+    },
+    {
+     "addr": 262178,
+     "size": 16,
+     "sha256": "d0a966c51b77aafec8998335036fddb5faabe2a2e734e8e2609e169f5895a5b7"
+    }
    ]
   },
   {
@@ -11962,6 +13837,22 @@
    "callers": [
     "0xC201F4",
     "0xC402F6"
+   ],
+   "caller_descriptors": [
+    532582,
+    534542
+   ],
+   "code_guards": [
+    {
+     "addr": 131566,
+     "size": 10,
+     "sha256": "c1a06261a62ad011f5fd14234bb2ed4d7c51ec6e3f7770f33712ef10bd9bd278"
+    },
+    {
+     "addr": 262892,
+     "size": 14,
+     "sha256": "17eb2bdc3e64967ec4c4252fe615c80e59df9a16d2ba10b00543b837dee7a0c1"
+    }
    ]
   },
   {
@@ -12002,8 +13893,23 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC201E4",
-    "0xC201F4",
     "0xC402E2"
+   ],
+   "caller_descriptors": [
+    532588,
+    534548
+   ],
+   "code_guards": [
+    {
+     "addr": 131550,
+     "size": 10,
+     "sha256": "8f7e1bde89bcc79fdb9c5e52578dbfd7c4d813580c2fb094c8742a4900c2e963"
+    },
+    {
+     "addr": 262872,
+     "size": 14,
+     "sha256": "0af8b817f78bc77a8647a35331bea58c3aa56aebec12227957756c0a78be5818"
+    }
    ]
   },
   {
@@ -12045,46 +13951,22 @@
    "callers": [
     "0xC20F00",
     "0xC41318"
-   ]
-  },
-  {
-   "kind": "1D",
-   "desc": 534882,
-   "data": 560500,
-   "dtype": "u8",
-   "shape": [
-    6
    ],
-   "x": {
-    "addr": 560488,
-    "n": 6,
-    "dtype": "u8",
-    "unit": "",
-    "stock": [
-     0,
-     248,
-     0,
-     255,
-     217,
-     255
-    ]
-   },
-   "stock": [
-    72,
-    1,
-    0,
-    0,
-    0,
-    0
+   "caller_descriptors": [
+    532570,
+    534530
    ],
-   "interp": "FUN_c1fa64",
-   "interp_note": "ось u8, данные u8, сравнение знаковое",
-   "name": null,
-   "unit": "",
-   "trust": "verified",
-   "purpose_trust": "unknown",
-   "callers": [
-    "0xC41318"
+   "code_guards": [
+    {
+     "addr": 134902,
+     "size": 14,
+     "sha256": "81fa6f98c93d082b4d6d2c3ad88c3d77f9af527193ce3927656a229ed3f1dc41"
+    },
+    {
+     "addr": 267022,
+     "size": 14,
+     "sha256": "b570c19d02bbdecc279ba2d891c5ddf9f9e2a1deaea836c69cb913b446632607"
+    }
    ]
   },
   {
@@ -12126,6 +14008,22 @@
    "callers": [
     "0xC202C2",
     "0xC402C8"
+   ],
+   "caller_descriptors": [
+    532612,
+    534578
+   ],
+   "code_guards": [
+    {
+     "addr": 131766,
+     "size": 16,
+     "sha256": "a3a86813cad2d478459dbb04e8195f41445d6dad1821c2d2858b69b603cd993a"
+    },
+    {
+     "addr": 262844,
+     "size": 16,
+     "sha256": "d3ef62103d96fca4d8d3236be4e0224d2cc1f55ac75bb59b8474e2f8c1506add"
+    }
    ]
   },
   {
@@ -12167,6 +14065,22 @@
    "callers": [
     "0xC20064",
     "0xC400B8"
+   ],
+   "caller_descriptors": [
+    532552,
+    534506
+   ],
+   "code_guards": [
+    {
+     "addr": 131160,
+     "size": 16,
+     "sha256": "cb850553eacb51007e2bee0aba3e791e911a07d7c36415332b445884d2fbadfb"
+    },
+    {
+     "addr": 262316,
+     "size": 16,
+     "sha256": "d5da932a1c86d39cf4bb35a13d090546ec1c02ba20da4f7008e884afd8bdff48"
+    }
    ]
   },
   {
@@ -12207,6 +14121,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC195BC"
+   ],
+   "caller_descriptors": [
+    532208
+   ],
+   "code_guards": [
+    {
+     "addr": 103862,
+     "size": 10,
+     "sha256": "b775120232a16092cf7c6a5ceab84007916da9c3f30860b2e818d9016edd3db1"
+    }
    ]
   },
   {
@@ -12248,6 +14172,26 @@
    "callers": [
     "0xC3881A",
     "0xC3ABB4"
+   ],
+   "caller_descriptors": [
+    533828,
+    534156
+   ],
+   "code_guards": [
+    {
+     "addr": 231438,
+     "size": 16,
+     "sha256": "266b4e9eb860e858c83c79fc8fd0474921fcda03655c891c765c4d0688dfdcea"
+    },
+    {
+     "addr": 240552,
+     "size": 16,
+     "sha256": "ed7c2f3e35cb4e48b83ec2e05432df37757cb0f18e5759bf61350e454091e7ab"
+    }
+   ],
+   "coolant_descriptors": [
+    533828,
+    534156
    ]
   },
   {
@@ -12289,6 +14233,22 @@
    "callers": [
     "0xC20846",
     "0xC40A32"
+   ],
+   "caller_descriptors": [
+    532730,
+    534852
+   ],
+   "code_guards": [
+    {
+     "addr": 133186,
+     "size": 8,
+     "sha256": "f0b00ba3e8a88e06046f1841b341f7a66cbe4d79eeb7a91a2fc9acf665ddff08"
+    },
+    {
+     "addr": 264748,
+     "size": 10,
+     "sha256": "1aa490dd8d780a1e4a8dbee698f4da4635e8b5bfd98eed1d5c7072e7fe9111b7"
+    }
    ]
   },
   {
@@ -12330,6 +14290,26 @@
    "callers": [
     "0xC38922",
     "0xC3B028"
+   ],
+   "caller_descriptors": [
+    533822,
+    534150
+   ],
+   "code_guards": [
+    {
+     "addr": 231702,
+     "size": 16,
+     "sha256": "8b9b1aa4fcab218f644918c1a3f651f69cfc8f8935bc3145dc33e0d1118a39f3"
+    },
+    {
+     "addr": 241692,
+     "size": 16,
+     "sha256": "617ca98fde72f4eb10f6029c3f37d27c22881ee9874014559b6c294d11123710"
+    }
+   ],
+   "coolant_descriptors": [
+    533822,
+    534150
    ]
   },
   {
@@ -12371,6 +14351,22 @@
    "callers": [
     "0xC20402",
     "0xC404E0"
+   ],
+   "caller_descriptors": [
+    532630,
+    534632
+   ],
+   "code_guards": [
+    {
+     "addr": 132086,
+     "size": 16,
+     "sha256": "b61dc6aea9918f1c9fc907b052e0988b9467c6c0c9fa48077e91f59e07ff847f"
+    },
+    {
+     "addr": 263380,
+     "size": 16,
+     "sha256": "95264dbdbf8d34c5714e3e68ff3e1c5d5527e2b7176524143d68f1b9ca32b317"
+    }
    ]
   },
   {
@@ -12411,6 +14407,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC3B678"
+   ],
+   "caller_descriptors": [
+    534210
+   ],
+   "code_guards": [
+    {
+     "addr": 243308,
+     "size": 16,
+     "sha256": "c17bb1151eb0ef23ffc080b64b5cf37f14831b168dcd7e3f0c58eadd4fa30045"
+    }
    ]
   },
   {
@@ -12450,8 +14456,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC3B666",
-    "0xC3B678"
+    "0xC3B666"
+   ],
+   "caller_descriptors": [
+    534204
+   ],
+   "code_guards": [
+    {
+     "addr": 243290,
+     "size": 16,
+     "sha256": "dabf751db1006c3db2d35cd42878865aa87e80cc5878172d7140a3dfb427c8dc"
+    }
    ]
   },
   {
@@ -12492,6 +14507,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC3977A"
+   ],
+   "caller_descriptors": [
+    534016
+   ],
+   "code_guards": [
+    {
+     "addr": 235374,
+     "size": 16,
+     "sha256": "2d749a6796d3251c8a1f8f4d3c865f0972f65d7753e6e4c657b35b4b927ac246"
+    }
    ]
   },
   {
@@ -12532,6 +14557,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4097E"
+   ],
+   "caller_descriptors": [
+    534846
+   ],
+   "code_guards": [
+    {
+     "addr": 264568,
+     "size": 10,
+     "sha256": "5ae0bf86d736d5c4a5dd972402fe008dbf27f3cda4ad91c40424ab4b45424e18"
+    }
    ]
   },
   {
@@ -12572,6 +14607,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC409A0"
+   ],
+   "caller_descriptors": [
+    534858
+   ],
+   "code_guards": [
+    {
+     "addr": 264602,
+     "size": 10,
+     "sha256": "34eca709b4c5aed0ad7052f38d6c2cfef740aff19fd27b4c524098b8251a1c9c"
+    }
    ]
   },
   {
@@ -12612,6 +14657,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC411DC"
+   ],
+   "caller_descriptors": [
+    534566
+   ],
+   "code_guards": [
+    {
+     "addr": 266706,
+     "size": 14,
+     "sha256": "11b603b57062253d9b717eab661408cf7d3ff339e2dce87ce51d30c93bc8d9a1"
+    }
    ]
   },
   {
@@ -12652,6 +14707,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC40396"
+   ],
+   "caller_descriptors": [
+    534614
+   ],
+   "code_guards": [
+    {
+     "addr": 263050,
+     "size": 16,
+     "sha256": "5b30b5ccb26a42d1cb7c774f3c4b339aa0cd21562f2235987f3887265abee9bc"
+    }
    ]
   },
   {
@@ -12691,8 +14756,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC403AA",
-    "0xC403B6"
+    "0xC403AA"
+   ],
+   "caller_descriptors": [
+    534620
+   ],
+   "code_guards": [
+    {
+     "addr": 263070,
+     "size": 16,
+     "sha256": "d64aea47b92a352f014b18c923ab6dd0e145be9526f8879c21844659a55474c4"
+    }
    ]
   },
   {
@@ -12733,6 +14807,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4217C"
+   ],
+   "caller_descriptors": [
+    534596
+   ],
+   "code_guards": [
+    {
+     "addr": 270704,
+     "size": 16,
+     "sha256": "7777e7674b03ffaa251e5ea33b2e86c679e9164af9299a776714dd951894bfa8"
+    }
    ]
   },
   {
@@ -12773,6 +14857,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC42168"
+   ],
+   "caller_descriptors": [
+    534590
+   ],
+   "code_guards": [
+    {
+     "addr": 270684,
+     "size": 16,
+     "sha256": "3bff47c7f7ea746538fb98ad4d0d8ba67541609bd1d217d6592f79f1e0201f23"
+    }
    ]
   },
   {
@@ -12813,6 +14907,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC421C8"
+   ],
+   "caller_descriptors": [
+    534608
+   ],
+   "code_guards": [
+    {
+     "addr": 270780,
+     "size": 16,
+     "sha256": "99ceada4ed05bba60cc9e502c49eaa9069ae1ee53b9e9a1bf63c0a5c67f68d5f"
+    }
    ]
   },
   {
@@ -12853,6 +14957,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC421B4"
+   ],
+   "caller_descriptors": [
+    534602
+   ],
+   "code_guards": [
+    {
+     "addr": 270760,
+     "size": 16,
+     "sha256": "724495fbc499e874c0bc3836c9a29b5328ca9f1adf7da0dd4e2284bfae536867"
+    }
    ]
   },
   {
@@ -12893,6 +15007,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC4223A"
+   ],
+   "caller_descriptors": [
+    534584
+   ],
+   "code_guards": [
+    {
+     "addr": 270894,
+     "size": 16,
+     "sha256": "a625455dcaa08254f7a804600d549a04def4a8ee72cc0a63421c2c2080a4980c"
+    }
    ]
   },
   {
@@ -12933,6 +15057,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1E224"
+   ],
+   "caller_descriptors": [
+    532340
+   ],
+   "code_guards": [
+    {
+     "addr": 123416,
+     "size": 16,
+     "sha256": "6016f5c5e69ac426ccc7b52679215b233d8badba8dc490b8c483d6b8877afdf2"
+    }
    ]
   },
   {
@@ -12971,6 +15105,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1EFC6"
+   ],
+   "caller_descriptors": [
+    532496
+   ],
+   "code_guards": [
+    {
+     "addr": 126906,
+     "size": 16,
+     "sha256": "089d1a5fb77f5af446acccc600acf350e3c23d4aa785a12209844359d76208c2"
+    }
+   ],
+   "coolant_descriptors": [
+    532496
    ]
   },
   {
@@ -13009,6 +15156,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC29E58"
+   ],
+   "caller_descriptors": [
+    533266
+   ],
+   "code_guards": [
+    {
+     "addr": 171596,
+     "size": 16,
+     "sha256": "fc6bd22d69ea7620b1c53404d25b3077384aa0459a49525b1c24a5076003c035"
+    }
    ]
   },
   {
@@ -13047,6 +15204,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC29F3C"
+   ],
+   "caller_descriptors": [
+    533260
+   ],
+   "code_guards": [
+    {
+     "addr": 171824,
+     "size": 16,
+     "sha256": "be5bab316eb1dffb760046f3fb937aa5efc88e0357774b2c8096041efb690c7f"
+    }
    ]
   },
   {
@@ -13084,8 +15251,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC2D814",
-    "0xC2D826"
+    "0xC2D814"
+   ],
+   "caller_descriptors": [
+    533546
+   ],
+   "code_guards": [
+    {
+     "addr": 186376,
+     "size": 16,
+     "sha256": "c970ef9ea0b9a7fcf0da67e33b1206e70923189eb9ea74a05ead2f804acaf4a5"
+    }
    ]
   },
   {
@@ -13124,6 +15300,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D4A2"
+   ],
+   "caller_descriptors": [
+    533524
+   ],
+   "code_guards": [
+    {
+     "addr": 185494,
+     "size": 16,
+     "sha256": "52c7ede4ce0b16afa1f0662b597f462f4de18c76e4fc1c05359db9f1981a315c"
+    }
    ]
   },
   {
@@ -13162,6 +15348,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D29A"
+   ],
+   "caller_descriptors": [
+    533502
+   ],
+   "code_guards": [
+    {
+     "addr": 184974,
+     "size": 16,
+     "sha256": "69618d7706d4109afca00c7378be2a81fc4154455c0f17c53a6c56d42677e9ea"
+    }
    ]
   },
   {
@@ -13200,6 +15396,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D584"
+   ],
+   "caller_descriptors": [
+    533530
+   ],
+   "code_guards": [
+    {
+     "addr": 185726,
+     "size": 10,
+     "sha256": "d0961e40acde1c4353faa6eff0e89bbf37a72fae5b239607f2b6cad2f169b8a8"
+    }
    ]
   },
   {
@@ -13238,6 +15444,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2D37C"
+   ],
+   "caller_descriptors": [
+    533508
+   ],
+   "code_guards": [
+    {
+     "addr": 185206,
+     "size": 10,
+     "sha256": "c0f2b5285366e1e21db79b5b3bea539fcf90ab426594eebd6caf365ec067416c"
+    }
    ]
   },
   {
@@ -13277,6 +15493,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC28DE0"
+   ],
+   "caller_descriptors": [
+    533168
+   ],
+   "code_guards": [
+    {
+     "addr": 167380,
+     "size": 16,
+     "sha256": "24f2a670a08520244eeb6f3bdc476ccc7171e669af0e6340c59b5b93a52e97ea"
+    }
    ]
   },
   {
@@ -13315,8 +15541,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC28DCE",
-    "0xC28DE0"
+    "0xC28DCE"
+   ],
+   "caller_descriptors": [
+    533162
+   ],
+   "code_guards": [
+    {
+     "addr": 167362,
+     "size": 16,
+     "sha256": "1dea63fe87c88b966c64ee3b1f5dc91ab612603526dc9e3601aa887c72cbd833"
+    }
    ]
   },
   {
@@ -13355,6 +15590,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A93A"
+   ],
+   "caller_descriptors": [
+    533330
+   ],
+   "code_guards": [
+    {
+     "addr": 174388,
+     "size": 10,
+     "sha256": "c8d358d198ef49effe4a11f47a064a9d6c770f9b51b9a6517284996ab5c5428e"
+    }
    ]
   },
   {
@@ -13393,6 +15638,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC24310"
+   ],
+   "caller_descriptors": [
+    533084
+   ],
+   "code_guards": [
+    {
+     "addr": 148228,
+     "size": 16,
+     "sha256": "aeec183c1e6d636a3198ab0ac0a2ee9c1dd88e998e3bd2ed90686d19f2889535"
+    }
    ]
   },
   {
@@ -13431,6 +15686,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2E65C"
+   ],
+   "caller_descriptors": [
+    533610
+   ],
+   "code_guards": [
+    {
+     "addr": 190032,
+     "size": 16,
+     "sha256": "d08a7ec41a852afbf044cfabe94a84a09d689a296b10eb977ca7c6fc0811fad0"
+    }
    ]
   },
   {
@@ -13470,6 +15735,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1D350"
+   ],
+   "caller_descriptors": [
+    532256
+   ],
+   "code_guards": [
+    {
+     "addr": 119620,
+     "size": 16,
+     "sha256": "49d720e41cf14431d050a107c82a3c488d09c11484e9b50632a3a441a0c8b6e0"
+    }
    ]
   },
   {
@@ -13509,6 +15784,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1D374"
+   ],
+   "caller_descriptors": [
+    532250
+   ],
+   "code_guards": [
+    {
+     "addr": 119656,
+     "size": 16,
+     "sha256": "e88d2ba13b229508e6cfa54f2088e73d15d8a1070091e42277506ef9b01de486"
+    }
    ]
   },
   {
@@ -13547,6 +15832,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2BF64"
+   ],
+   "caller_descriptors": [
+    533428
+   ],
+   "code_guards": [
+    {
+     "addr": 180052,
+     "size": 20,
+     "sha256": "626b201985fcdbb429ac3374c20b57d27501411187ae5ca89de420189d83965b"
+    }
    ]
   },
   {
@@ -13584,7 +15879,24 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC3E1F2"
+    "0xC3E1F2",
+    "0xC43B18"
+   ],
+   "caller_descriptors": [
+    534900,
+    535028
+   ],
+   "code_guards": [
+    {
+     "addr": 254438,
+     "size": 16,
+     "sha256": "d43afe95e888460f4a87d63fb1801363d1d11ded80dbb6e702e4fdeff77ff32f"
+    },
+    {
+     "addr": 277260,
+     "size": 16,
+     "sha256": "8a3d41f52da0b1d399bfe5f5c48f4e1b7f4ef9e8a3085b60aecba75ee2859052"
+    }
    ]
   },
   {
@@ -13624,6 +15936,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1BFB6"
+   ],
+   "caller_descriptors": [
+    532232
+   ],
+   "code_guards": [
+    {
+     "addr": 114602,
+     "size": 16,
+     "sha256": "0a56976ac23032e0a1b767b376bb90a5bef37e8f81cd1812e5933a2c60b5e42c"
+    }
    ]
   },
   {
@@ -13660,6 +15982,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1EF5C"
+   ],
+   "caller_descriptors": [
+    532502
+   ],
+   "code_guards": [
+    {
+     "addr": 126800,
+     "size": 16,
+     "sha256": "c888ef6a37776b292020c0bd7e1b7fa95abae3f1ee3c3da01660efa5a3911454"
+    }
    ]
   },
   {
@@ -13696,6 +16028,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC29E24"
+   ],
+   "caller_descriptors": [
+    533242
+   ],
+   "code_guards": [
+    {
+     "addr": 171544,
+     "size": 16,
+     "sha256": "25e520ccf2270d60b505519f99bb11cbd3dd7d31426ae298a3f807d7976f21eb"
+    }
    ]
   },
   {
@@ -13732,6 +16074,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2EEF8"
+   ],
+   "caller_descriptors": [
+    533666
+   ],
+   "code_guards": [
+    {
+     "addr": 192236,
+     "size": 16,
+     "sha256": "ae4760151e215f7f29150f8eabcc1d15cf23a971c07a2f7190a46b48975943d5"
+    }
    ]
   },
   {
@@ -13768,6 +16120,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1EC34"
+   ],
+   "caller_descriptors": [
+    532454
+   ],
+   "code_guards": [
+    {
+     "addr": 125992,
+     "size": 16,
+     "sha256": "bb54a8910ab6f13c7ecc4062bf7fc887d02655c3ca8b9689d8a95a0cca7ec3ee"
+    }
    ]
   },
   {
@@ -13804,6 +16166,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1ACEA"
+   ],
+   "caller_descriptors": [
+    532226
+   ],
+   "code_guards": [
+    {
+     "addr": 109790,
+     "size": 16,
+     "sha256": "773f41df7734f7672e47f8515d3bb94bbd7d2a0be23f2cada012c04860ccb712"
+    }
+   ],
+   "coolant_descriptors": [
+    532226
    ]
   },
   {
@@ -13840,6 +16215,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1AC70"
+   ],
+   "caller_descriptors": [
+    532220
+   ],
+   "code_guards": [
+    {
+     "addr": 109668,
+     "size": 16,
+     "sha256": "a54ac8278f0c915b7316634d76cf9e830fb3c58b3c5b1762934f0684e501a615"
+    }
+   ],
+   "coolant_descriptors": [
+    532220
    ]
   },
   {
@@ -13876,6 +16264,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC1AC8A"
+   ],
+   "caller_descriptors": [
+    532214
+   ],
+   "code_guards": [
+    {
+     "addr": 109694,
+     "size": 16,
+     "sha256": "b20015e42657d1a061c2c26a6fdc908fde19d3dc5da78133f4eb42bbd6667480"
+    }
+   ],
+   "coolant_descriptors": [
+    532214
    ]
   },
   {
@@ -13912,6 +16313,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2A748"
+   ],
+   "caller_descriptors": [
+    533290
+   ],
+   "code_guards": [
+    {
+     "addr": 173884,
+     "size": 16,
+     "sha256": "f9d318c855e578eed056be5e34cd3ee42234677b3a5d3a2f3adf56c4d27149e0"
+    }
+   ],
+   "coolant_descriptors": [
+    533290
    ]
   },
   {
@@ -13948,6 +16362,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC38418"
+   ],
+   "caller_descriptors": [
+    533804
+   ],
+   "code_guards": [
+    {
+     "addr": 230412,
+     "size": 16,
+     "sha256": "30b31113f6ef82a61c1936b0e4bf2dbc2debae99722fcc77b5a1f43caa368a10"
+    }
    ]
   },
   {
@@ -13983,8 +16407,17 @@
    "trust": "verified",
    "purpose_trust": "unknown",
    "callers": [
-    "0xC3854E",
-    "0xC38560"
+    "0xC3854E"
+   ],
+   "caller_descriptors": [
+    533816
+   ],
+   "code_guards": [
+    {
+     "addr": 230722,
+     "size": 16,
+     "sha256": "a0a1fd1d7bbee3968e0b99beac9598bbc14185ef50a6260b44894534886f2898"
+    }
    ]
   },
   {
@@ -14021,6 +16454,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC38560"
+   ],
+   "caller_descriptors": [
+    533810
+   ],
+   "code_guards": [
+    {
+     "addr": 230740,
+     "size": 16,
+     "sha256": "9d4de9d8caa74622ed98ceb479c701deff8dcb53e0c6eb0badc094ee632df51b"
+    }
    ]
   },
   {
@@ -14057,6 +16500,19 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC19226"
+   ],
+   "caller_descriptors": [
+    532202
+   ],
+   "code_guards": [
+    {
+     "addr": 102938,
+     "size": 16,
+     "sha256": "270ad3aea31ac5325114738ffe72c1ce45965db7b9b535406ec32851bb8777da"
+    }
+   ],
+   "coolant_descriptors": [
+    532202
    ]
   },
   {
@@ -14093,6 +16549,16 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC159F4"
+   ],
+   "caller_descriptors": [
+    531628
+   ],
+   "code_guards": [
+    {
+     "addr": 88552,
+     "size": 16,
+     "sha256": "6ec897af1896167a38192ccbf9abab1b31b175e5d96f3d59c13d9f7f65dd2730"
+    }
    ]
   },
   {
@@ -14127,7 +16593,1966 @@
    "purpose_trust": "unknown",
    "callers": [
     "0xC2BDEC"
+   ],
+   "caller_descriptors": [
+    533374
+   ],
+   "code_guards": [
+    {
+     "addr": 179686,
+     "size": 10,
+     "sha256": "d5914d8a4673f33447906568b1fd6cf97886eb4177aba40f16451eaf57976855"
+    }
    ]
+  }
+ ],
+ "factory_maps": [
+  {
+   "data": 542578,
+   "shape": [
+    16,
+    16
+   ],
+   "dtype": "s8",
+   "x": {
+    "addr": 543842,
+    "stock": [
+     450,
+     600,
+     750,
+     900,
+     1050,
+     1200,
+     1350,
+     1500,
+     1650,
+     1800,
+     1950,
+     2100,
+     2250,
+     2400,
+     2550,
+     2700
+    ],
+    "dtype": "u16",
+    "unit": "",
+    "n": 16
+   },
+   "y": {
+    "addr": 543808,
+    "stock": [
+     640,
+     800,
+     1000,
+     1240,
+     1520,
+     1760,
+     2000,
+     2240,
+     2520,
+     3000,
+     3520,
+     4000,
+     4520,
+     5000,
+     5520,
+     6000
+    ],
+    "dtype": "u16",
+    "unit": "об/мин",
+    "n": 16
+   },
+   "stock": [
+    32,
+    34,
+    36,
+    39,
+    41,
+    42,
+    43,
+    43,
+    44,
+    45,
+    45,
+    45,
+    43,
+    43,
+    39,
+    43,
+    31,
+    33,
+    35,
+    37,
+    40,
+    41,
+    42,
+    42,
+    42,
+    43,
+    42,
+    41,
+    40,
+    39,
+    37,
+    40,
+    28,
+    30,
+    32,
+    34,
+    37,
+    38,
+    39,
+    39,
+    40,
+    39,
+    38,
+    39,
+    37,
+    37,
+    34,
+    37,
+    26,
+    27,
+    29,
+    32,
+    35,
+    36,
+    36,
+    36,
+    37,
+    36,
+    35,
+    36,
+    34,
+    34,
+    31,
+    34,
+    23,
+    24,
+    27,
+    30,
+    33,
+    34,
+    34,
+    35,
+    36,
+    34,
+    34,
+    34,
+    32,
+    32,
+    29,
+    34,
+    20,
+    22,
+    25,
+    28,
+    31,
+    32,
+    32,
+    33,
+    34,
+    32,
+    32,
+    32,
+    32,
+    32,
+    29,
+    34,
+    16,
+    19,
+    22,
+    26,
+    29,
+    30,
+    31,
+    32,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    12,
+    16,
+    19,
+    24,
+    27,
+    28,
+    29,
+    30,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    7,
+    13,
+    17,
+    21,
+    25,
+    27,
+    28,
+    29,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    1,
+    8,
+    12,
+    17,
+    23,
+    27,
+    28,
+    29,
+    32,
+    32,
+    32,
+    31,
+    32,
+    30,
+    29,
+    34,
+    -2,
+    6,
+    9,
+    15,
+    21,
+    23,
+    25,
+    27,
+    31,
+    32,
+    32,
+    31,
+    30,
+    28,
+    29,
+    30,
+    -14,
+    -5,
+    3,
+    13,
+    17,
+    18,
+    20,
+    23,
+    29,
+    31,
+    30,
+    29,
+    27,
+    26,
+    27,
+    27,
+    -20,
+    -13,
+    -4,
+    8,
+    15,
+    16,
+    17,
+    20,
+    26,
+    29,
+    27,
+    27,
+    26,
+    24,
+    24,
+    24,
+    -24,
+    -18,
+    -11,
+    2,
+    10,
+    12,
+    14,
+    17,
+    24,
+    26,
+    26,
+    26,
+    23,
+    21,
+    21,
+    21,
+    -28,
+    -23,
+    -17,
+    -4,
+    6,
+    8,
+    10,
+    13,
+    21,
+    23,
+    24,
+    24,
+    20,
+    17,
+    17,
+    17,
+    -28,
+    -26,
+    -20,
+    -9,
+    2,
+    4,
+    6,
+    9,
+    18,
+    20,
+    21,
+    21,
+    17,
+    14,
+    14,
+    14
+   ],
+   "kind": "2D",
+   "descriptor_format": "factory_m74_signed_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "desc": 531716,
+   "interp": "FUN_c16022",
+   "callers": [
+    "0xC14538"
+   ],
+   "caller_descriptors": [
+    531716
+   ],
+   "name": "Расчёт фазы события · 0x84772",
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "data": 542902,
+   "shape": [
+    16,
+    16
+   ],
+   "dtype": "s8",
+   "x": {
+    "addr": 543842,
+    "stock": [
+     450,
+     600,
+     750,
+     900,
+     1050,
+     1200,
+     1350,
+     1500,
+     1650,
+     1800,
+     1950,
+     2100,
+     2250,
+     2400,
+     2550,
+     2700
+    ],
+    "dtype": "u16",
+    "unit": "",
+    "n": 16
+   },
+   "y": {
+    "addr": 543808,
+    "stock": [
+     640,
+     800,
+     1000,
+     1240,
+     1520,
+     1760,
+     2000,
+     2240,
+     2520,
+     3000,
+     3520,
+     4000,
+     4520,
+     5000,
+     5520,
+     6000
+    ],
+    "dtype": "u16",
+    "unit": "об/мин",
+    "n": 16
+   },
+   "stock": [
+    32,
+    34,
+    36,
+    39,
+    41,
+    42,
+    43,
+    43,
+    44,
+    45,
+    45,
+    45,
+    43,
+    43,
+    39,
+    43,
+    31,
+    33,
+    35,
+    37,
+    40,
+    41,
+    42,
+    42,
+    42,
+    43,
+    42,
+    41,
+    40,
+    39,
+    37,
+    40,
+    28,
+    30,
+    32,
+    34,
+    37,
+    38,
+    39,
+    39,
+    40,
+    39,
+    38,
+    39,
+    37,
+    37,
+    34,
+    37,
+    26,
+    27,
+    29,
+    32,
+    35,
+    36,
+    36,
+    36,
+    37,
+    36,
+    35,
+    36,
+    34,
+    34,
+    31,
+    34,
+    23,
+    24,
+    27,
+    30,
+    33,
+    34,
+    34,
+    35,
+    36,
+    34,
+    34,
+    34,
+    32,
+    32,
+    29,
+    34,
+    20,
+    22,
+    25,
+    28,
+    31,
+    32,
+    32,
+    33,
+    34,
+    32,
+    32,
+    32,
+    32,
+    32,
+    29,
+    34,
+    16,
+    19,
+    22,
+    26,
+    29,
+    30,
+    31,
+    32,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    12,
+    16,
+    19,
+    24,
+    27,
+    28,
+    29,
+    30,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    7,
+    13,
+    17,
+    22,
+    25,
+    27,
+    28,
+    29,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    1,
+    8,
+    12,
+    20,
+    25,
+    27,
+    28,
+    29,
+    32,
+    32,
+    32,
+    31,
+    32,
+    30,
+    29,
+    34,
+    -2,
+    6,
+    9,
+    15,
+    21,
+    23,
+    25,
+    27,
+    31,
+    32,
+    32,
+    31,
+    30,
+    28,
+    29,
+    30,
+    -14,
+    -5,
+    3,
+    13,
+    17,
+    18,
+    20,
+    23,
+    29,
+    31,
+    30,
+    29,
+    27,
+    26,
+    27,
+    27,
+    -20,
+    -13,
+    -4,
+    8,
+    15,
+    16,
+    17,
+    20,
+    26,
+    29,
+    27,
+    27,
+    26,
+    24,
+    24,
+    24,
+    -24,
+    -18,
+    -11,
+    2,
+    10,
+    12,
+    14,
+    17,
+    24,
+    26,
+    26,
+    26,
+    23,
+    21,
+    21,
+    21,
+    -28,
+    -23,
+    -17,
+    -4,
+    6,
+    8,
+    10,
+    13,
+    21,
+    23,
+    24,
+    24,
+    20,
+    17,
+    17,
+    17,
+    -28,
+    -26,
+    -20,
+    -9,
+    2,
+    4,
+    6,
+    9,
+    18,
+    20,
+    21,
+    21,
+    17,
+    14,
+    14,
+    14
+   ],
+   "kind": "2D",
+   "descriptor_format": "factory_m74_signed_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "desc": 531706,
+   "interp": "FUN_c16022",
+   "callers": [
+    "0xC14500",
+    "0xC158C8"
+   ],
+   "caller_descriptors": [
+    531706,
+    531922
+   ],
+   "name": "Расчёт фазы события · 0x848B6",
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "data": 543226,
+   "shape": [
+    16,
+    16
+   ],
+   "dtype": "s8",
+   "x": {
+    "addr": 543194,
+    "stock": [
+     450,
+     600,
+     750,
+     900,
+     1050,
+     1200,
+     1350,
+     1500,
+     1650,
+     1800,
+     1950,
+     2100,
+     2250,
+     2400,
+     2550,
+     2700
+    ],
+    "dtype": "u16",
+    "unit": "",
+    "n": 16
+   },
+   "y": {
+    "addr": 543160,
+    "stock": [
+     640,
+     800,
+     1000,
+     1240,
+     1520,
+     1760,
+     2000,
+     2240,
+     2520,
+     3000,
+     3520,
+     4000,
+     4520,
+     5000,
+     5520,
+     6000
+    ],
+    "dtype": "u16",
+    "unit": "об/мин",
+    "n": 16
+   },
+   "stock": [
+    23,
+    24,
+    27,
+    28,
+    31,
+    30,
+    31,
+    33,
+    36,
+    36,
+    35,
+    39,
+    39,
+    36,
+    37,
+    38,
+    23,
+    24,
+    27,
+    28,
+    31,
+    30,
+    31,
+    33,
+    36,
+    36,
+    35,
+    39,
+    39,
+    36,
+    37,
+    38,
+    23,
+    24,
+    27,
+    28,
+    31,
+    30,
+    31,
+    33,
+    36,
+    36,
+    35,
+    39,
+    39,
+    36,
+    36,
+    37,
+    22,
+    24,
+    26,
+    28,
+    31,
+    30,
+    31,
+    33,
+    36,
+    35,
+    35,
+    36,
+    37,
+    34,
+    34,
+    36,
+    20,
+    22,
+    23,
+    27,
+    31,
+    30,
+    31,
+    33,
+    36,
+    34,
+    34,
+    34,
+    34,
+    32,
+    32,
+    32,
+    18,
+    20,
+    21,
+    25,
+    30,
+    30,
+    31,
+    32,
+    34,
+    32,
+    32,
+    32,
+    32,
+    31,
+    31,
+    31,
+    16,
+    19,
+    21,
+    25,
+    29,
+    30,
+    31,
+    31,
+    33,
+    31,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    14,
+    16,
+    19,
+    25,
+    28,
+    28,
+    31,
+    31,
+    32,
+    31,
+    29,
+    30,
+    30,
+    30,
+    30,
+    30,
+    8,
+    13,
+    17,
+    22,
+    27,
+    28,
+    30,
+    31,
+    31,
+    31,
+    29,
+    30,
+    30,
+    30,
+    30,
+    30,
+    1,
+    6,
+    13,
+    17,
+    22,
+    25,
+    28,
+    29,
+    30,
+    28,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    -5,
+    -2,
+    2,
+    12,
+    18,
+    23,
+    26,
+    27,
+    26,
+    26,
+    28,
+    28,
+    28,
+    28,
+    30,
+    30,
+    -12,
+    -8,
+    -5,
+    3,
+    13,
+    17,
+    19,
+    20,
+    25,
+    26,
+    28,
+    27,
+    27,
+    27,
+    29,
+    29,
+    -20,
+    -15,
+    -10,
+    -3,
+    9,
+    14,
+    16,
+    18,
+    22,
+    24,
+    26,
+    26,
+    26,
+    24,
+    24,
+    26,
+    -20,
+    -20,
+    -16,
+    -9,
+    5,
+    10,
+    13,
+    15,
+    18,
+    21,
+    24,
+    24,
+    22,
+    19,
+    20,
+    22,
+    -20,
+    -20,
+    -20,
+    -13,
+    1,
+    6,
+    9,
+    11,
+    14,
+    17,
+    19,
+    20,
+    16,
+    15,
+    16,
+    19,
+    -20,
+    -20,
+    -20,
+    -16,
+    -2,
+    3,
+    6,
+    8,
+    11,
+    14,
+    16,
+    17,
+    13,
+    12,
+    13,
+    16
+   ],
+   "kind": "2D",
+   "descriptor_format": "factory_m74_signed_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "desc": 531696,
+   "interp": "FUN_c16022",
+   "callers": [
+    "0xC144D8",
+    "0xC158A4"
+   ],
+   "caller_descriptors": [
+    531696,
+    531912
+   ],
+   "name": "Расчёт фазы события · 0x849FA",
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "data": 543874,
+   "shape": [
+    16,
+    16
+   ],
+   "dtype": "s8",
+   "x": {
+    "addr": 543842,
+    "stock": [
+     450,
+     600,
+     750,
+     900,
+     1050,
+     1200,
+     1350,
+     1500,
+     1650,
+     1800,
+     1950,
+     2100,
+     2250,
+     2400,
+     2550,
+     2700
+    ],
+    "dtype": "u16",
+    "unit": "",
+    "n": 16
+   },
+   "y": {
+    "addr": 543808,
+    "stock": [
+     640,
+     800,
+     1000,
+     1240,
+     1520,
+     1760,
+     2000,
+     2240,
+     2520,
+     3000,
+     3520,
+     4000,
+     4520,
+     5000,
+     5520,
+     6000
+    ],
+    "dtype": "u16",
+    "unit": "об/мин",
+    "n": 16
+   },
+   "stock": [
+    32,
+    34,
+    36,
+    39,
+    41,
+    42,
+    43,
+    43,
+    44,
+    45,
+    45,
+    45,
+    43,
+    43,
+    39,
+    43,
+    31,
+    33,
+    35,
+    37,
+    40,
+    41,
+    42,
+    42,
+    42,
+    43,
+    42,
+    41,
+    40,
+    39,
+    37,
+    40,
+    28,
+    30,
+    32,
+    34,
+    37,
+    38,
+    39,
+    39,
+    40,
+    39,
+    38,
+    39,
+    37,
+    37,
+    34,
+    37,
+    26,
+    27,
+    29,
+    32,
+    35,
+    36,
+    36,
+    36,
+    37,
+    36,
+    35,
+    36,
+    34,
+    34,
+    31,
+    34,
+    23,
+    24,
+    27,
+    30,
+    33,
+    34,
+    34,
+    35,
+    36,
+    34,
+    34,
+    34,
+    32,
+    32,
+    29,
+    34,
+    20,
+    22,
+    25,
+    28,
+    31,
+    32,
+    32,
+    33,
+    34,
+    32,
+    32,
+    32,
+    32,
+    32,
+    29,
+    34,
+    16,
+    19,
+    22,
+    26,
+    29,
+    30,
+    31,
+    32,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    12,
+    16,
+    19,
+    24,
+    27,
+    28,
+    29,
+    30,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    7,
+    13,
+    17,
+    22,
+    25,
+    27,
+    28,
+    29,
+    33,
+    32,
+    32,
+    31,
+    32,
+    32,
+    29,
+    34,
+    1,
+    8,
+    12,
+    20,
+    25,
+    27,
+    28,
+    29,
+    32,
+    32,
+    32,
+    31,
+    32,
+    30,
+    29,
+    34,
+    -2,
+    6,
+    9,
+    15,
+    21,
+    23,
+    25,
+    27,
+    31,
+    32,
+    32,
+    31,
+    30,
+    28,
+    29,
+    30,
+    -14,
+    -5,
+    3,
+    13,
+    17,
+    18,
+    20,
+    23,
+    29,
+    31,
+    30,
+    29,
+    27,
+    26,
+    27,
+    27,
+    -20,
+    -13,
+    -4,
+    8,
+    15,
+    16,
+    17,
+    20,
+    26,
+    29,
+    27,
+    27,
+    26,
+    24,
+    24,
+    24,
+    -24,
+    -18,
+    -11,
+    2,
+    10,
+    12,
+    14,
+    17,
+    24,
+    26,
+    26,
+    26,
+    23,
+    21,
+    21,
+    21,
+    -28,
+    -23,
+    -17,
+    -4,
+    6,
+    8,
+    10,
+    13,
+    21,
+    23,
+    24,
+    24,
+    20,
+    17,
+    17,
+    17,
+    -28,
+    -26,
+    -20,
+    -9,
+    2,
+    4,
+    6,
+    9,
+    18,
+    20,
+    21,
+    21,
+    17,
+    14,
+    14,
+    14
+   ],
+   "kind": "2D",
+   "descriptor_format": "factory_m74_signed_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "desc": 531686,
+   "interp": "FUN_c16022",
+   "callers": [
+    "0xC1451C",
+    "0xC158E4"
+   ],
+   "caller_descriptors": [
+    531686,
+    531902
+   ],
+   "name": "Расчёт фазы события · 0x84C82",
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "data": 566210,
+   "shape": [
+    8,
+    8
+   ],
+   "dtype": "s8",
+   "x": {
+    "addr": 566202,
+    "stock": [
+     10,
+     40,
+     70,
+     80,
+     90,
+     100,
+     120,
+     130
+    ],
+    "dtype": "u8",
+    "unit": "",
+    "n": 8
+   },
+   "y": {
+    "addr": 566193,
+    "stock": [
+     10,
+     40,
+     105,
+     130,
+     135,
+     140,
+     145,
+     155
+    ],
+    "dtype": "u8",
+    "unit": "",
+    "n": 8
+   },
+   "stock": [
+    27,
+    22,
+    7,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    20,
+    14,
+    2,
+    0,
+    0,
+    -1,
+    -2,
+    -3,
+    20,
+    14,
+    2,
+    0,
+    0,
+    -1,
+    -2,
+    -3,
+    0,
+    0,
+    0,
+    -1,
+    -2,
+    -2,
+    -3,
+    -5,
+    0,
+    0,
+    0,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    0,
+    0,
+    0,
+    -3,
+    -4,
+    -5,
+    -6,
+    -8,
+    0,
+    0,
+    0,
+    -3,
+    -5,
+    -6,
+    -9,
+    -13,
+    0,
+    0,
+    0,
+    -4,
+    -5,
+    -6,
+    -11,
+    -15
+   ],
+   "kind": "2D",
+   "desc": 531726,
+   "interp": "FUN_c162ce",
+   "callers": [
+    "0xC1456E",
+    "0xC1591A"
+   ],
+   "caller_descriptors": [
+    531726,
+    531932
+   ],
+   "descriptor_format": "factory_m74_aux_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "kind": "2D",
+   "desc": 532096,
+   "data": 566548,
+   "dtype": "u8",
+   "shape": [
+    8,
+    8
+   ],
+   "x": {
+    "addr": 566540,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     0,
+     20,
+     40,
+     60,
+     80,
+     100,
+     120,
+     140
+    ]
+   },
+   "y": {
+    "addr": 566531,
+    "n": 8,
+    "dtype": "u8",
+    "unit": "",
+    "stock": [
+     4,
+     5,
+     8,
+     9,
+     12,
+     13,
+     16,
+     37
+    ]
+   },
+   "stock": [
+    154,
+    255,
+    255,
+    154,
+    154,
+    103,
+    103,
+    13,
+    255,
+    255,
+    255,
+    103,
+    103,
+    52,
+    52,
+    13,
+    255,
+    255,
+    255,
+    128,
+    128,
+    64,
+    64,
+    26,
+    255,
+    255,
+    255,
+    128,
+    128,
+    77,
+    77,
+    26,
+    255,
+    255,
+    255,
+    154,
+    154,
+    103,
+    103,
+    52,
+    255,
+    255,
+    255,
+    180,
+    180,
+    103,
+    103,
+    77,
+    255,
+    255,
+    255,
+    255,
+    255,
+    180,
+    180,
+    128,
+    255,
+    255,
+    255,
+    255,
+    255,
+    180,
+    180,
+    128
+   ],
+   "interp": "FUN_c1e272",
+   "callers": [
+    "0xC176DA",
+    "0xC3D376"
+   ],
+   "caller_descriptors": [
+    532096,
+    534466
+   ],
+   "descriptor_format": "factory_m74_aux_grid",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "experimental"
+  },
+  {
+   "kind": "1D",
+   "data": 550722,
+   "desc": 532742,
+   "caller_descriptors": [
+    532742,
+    534876
+   ],
+   "callers": [
+    "0xC20A02",
+    "0xC40BB8"
+   ],
+   "interp": "FUN_c1f9f4",
+   "x": {
+    "addr": 550710,
+    "n": 6,
+    "dtype": "u16",
+    "signed": true,
+    "unit": "",
+    "stock": [
+     -1536,
+     -384,
+     -103,
+     103,
+     384,
+     1536
+    ]
+   },
+   "shape": [
+    6
+   ],
+   "dtype": "u8",
+   "stock": [
+    4,
+    2,
+    0,
+    0,
+    2,
+    4
+   ],
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "descriptor_format": "factory_m74_word_curve",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "unknown"
+  },
+  {
+   "kind": "1D",
+   "data": 550728,
+   "desc": 532736,
+   "caller_descriptors": [
+    532736,
+    534870
+   ],
+   "callers": [
+    "0xC20A10",
+    "0xC40BC8"
+   ],
+   "interp": "FUN_c1f9f4",
+   "x": {
+    "addr": 550710,
+    "n": 6,
+    "dtype": "u16",
+    "signed": true,
+    "unit": "",
+    "stock": [
+     -1536,
+     -384,
+     -103,
+     103,
+     384,
+     1536
+    ]
+   },
+   "shape": [
+    6
+   ],
+   "dtype": "u8",
+   "stock": [
+    62,
+    62,
+    62,
+    62,
+    62,
+    62
+   ],
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "descriptor_format": "factory_m74_word_curve",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "unknown"
+  },
+  {
+   "kind": "1D",
+   "data": 560500,
+   "desc": 532748,
+   "caller_descriptors": [
+    532748,
+    534882
+   ],
+   "callers": [
+    "0xC20EEA",
+    "0xC41308"
+   ],
+   "interp": "FUN_c1f98c",
+   "x": {
+    "addr": 560488,
+    "n": 6,
+    "dtype": "u16",
+    "signed": true,
+    "unit": "",
+    "stock": [
+     -2048,
+     -256,
+     -39,
+     39,
+     256,
+     2048
+    ]
+   },
+   "shape": [
+    6
+   ],
+   "dtype": "s16",
+   "stock": [
+    328,
+    0,
+    0,
+    0,
+    0,
+    -328
+   ],
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "descriptor_format": "factory_m74_word_curve",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "unknown"
+  },
+  {
+   "kind": "1D",
+   "data": 560512,
+   "desc": 532754,
+   "caller_descriptors": [
+    532754,
+    534888
+   ],
+   "callers": [
+    "0xC20ED8",
+    "0xC412FA"
+   ],
+   "interp": "FUN_c1f98c",
+   "x": {
+    "addr": 560488,
+    "n": 6,
+    "dtype": "u16",
+    "signed": true,
+    "unit": "",
+    "stock": [
+     -2048,
+     -256,
+     -39,
+     39,
+     256,
+     2048
+    ]
+   },
+   "shape": [
+    6
+   ],
+   "dtype": "s16",
+   "stock": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b",
+   "descriptor_format": "factory_m74_word_curve",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "unknown"
+  },
+  {
+   "kind": "1D",
+   "desc": 531960,
+   "data": 563674,
+   "dtype": "u16",
+   "shape": [
+    70
+   ],
+   "x": {
+    "addr": 563534,
+    "n": 70,
+    "dtype": "u16",
+    "unit": "",
+    "stock": [
+     1650,
+     1800,
+     1950,
+     2100,
+     2250,
+     2400,
+     2550,
+     2700,
+     2850,
+     3000,
+     3150,
+     3300,
+     3450,
+     3600,
+     3750,
+     3900,
+     4050,
+     4200,
+     4350,
+     4500,
+     4650,
+     4800,
+     4950,
+     5100,
+     5250,
+     5400,
+     5550,
+     5700,
+     5850,
+     6000,
+     6150,
+     6300,
+     6450,
+     6600,
+     6750,
+     6900,
+     7050,
+     7200,
+     7350,
+     7500,
+     7650,
+     7800,
+     7950,
+     8100,
+     8250,
+     8400,
+     8550,
+     8700,
+     8850,
+     9000,
+     9150,
+     9300,
+     9450,
+     9600,
+     9750,
+     9900,
+     10050,
+     10200,
+     10350,
+     10500,
+     10650,
+     10800,
+     10950,
+     11100,
+     11250,
+     11400,
+     11550,
+     11700,
+     11850,
+     12000
+    ]
+   },
+   "stock": [
+    28,
+    29,
+    31,
+    35,
+    41,
+    47,
+    56,
+    65,
+    76,
+    88,
+    101,
+    116,
+    132,
+    150,
+    170,
+    190,
+    210,
+    231,
+    255,
+    282,
+    313,
+    348,
+    388,
+    430,
+    474,
+    519,
+    566,
+    614,
+    662,
+    712,
+    768,
+    832,
+    900,
+    971,
+    1048,
+    1128,
+    1213,
+    1302,
+    1395,
+    1494,
+    1597,
+    1705,
+    1818,
+    1936,
+    2060,
+    2188,
+    2322,
+    2461,
+    2605,
+    2755,
+    2910,
+    3071,
+    3238,
+    3411,
+    3591,
+    3779,
+    3973,
+    4175,
+    4385,
+    4603,
+    4829,
+    5064,
+    5306,
+    5558,
+    5818,
+    6088,
+    6366,
+    6654,
+    6951,
+    7258
+   ],
+   "interp": "FUN_c16552",
+   "interp_note": "ось u16, данные u16",
+   "name": null,
+   "unit": "",
+   "trust": "verified",
+   "purpose_trust": "unknown",
+   "callers": [
+    "0xC16B04"
+   ],
+   "caller_descriptors": [
+    531960
+   ],
+   "code_guards": [
+    {
+     "addr": 92894,
+     "size": 42,
+     "sha256": "1eb9d4ae4b3c1ac4f0017255a37b5b94921ee030554b218b399916bd7e45eec5"
+    }
+   ],
+   "descriptor_format": "factory_m74_word_curve",
+   "read_only": true,
+   "expected_image_sha256": "166bbdd475930e5fc2f15035435505fc999e07d8a2d915595246f45fe0bff59b"
   }
  ]
 }

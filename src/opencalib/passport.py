@@ -105,10 +105,15 @@ def records(data: bytes, block: int) -> List[Tuple[int, int, bool]]:
     return out
 
 
+def _check_eeprom_size(data: bytes) -> None:
+    if len(data) < EEP_END:
+        raise PassportError(
+            f"нет полной области EEPROM: размер образа {len(data)} байт, требуется {EEP_END}")
+
+
 def check_layout(data: bytes) -> None:
     """Отказ, если таблица дескрипторов не та, по которой разобран паспорт."""
-    if len(data) < EEP_END:
-        raise PassportError("в образе нет области EEPROM (файл 768 КБ?)")
+    _check_eeprom_size(data)
     layout = [f[:3] for f in FIELDS] + COUNTERS + [LOCK]
     for i, (ptr, ln, off) in enumerate(layout):
         got = struct.unpack_from("<4H", data, TABLE + 8 * i)
@@ -120,23 +125,30 @@ def check_layout(data: bytes) -> None:
 
 
 def read(data: bytes) -> Dict:
-    """Паспорт по последней записи каждого блока и состояние всех записей."""
+    """Поля из проверенной записи с наибольшим номером и состояние всех записей."""
     check_layout(data)
     out = {}
     for block in BLOCKS:
         recs = records(data, block)
         bad = [hex(o) for o, _, ok in recs if not ok]
         info = {"records": len(recs), "bad": bad}
-        if recs:
-            off = max(recs, key=lambda r: r[1])[0]
-            pl = data[off + HEADER:off + RECORD]
-            info["latest"] = off
-            info["seq"] = max(r[1] for r in recs)
-            info["fields"] = [(name, pl[o:o + n]) for _, n, o, name in FIELDS]
-            info["lock"] = pl[LOCK_OFF]
-            info["counters"] = [(f"0x{ptr:04X}", int.from_bytes(pl[o:o + n], "little"))
-                                for ptr, n, o in COUNTERS]
         out[block] = info
+        valid = [(off, seq) for off, seq, ok in recs if ok]
+        if not valid:
+            continue
+        seq = max(n for _, n in valid)
+        offsets = [off for off, n in valid if n == seq]
+        off = offsets[0]
+        pl = data[off + HEADER:off + RECORD]
+        info["seq"] = seq
+        if any(data[o + HEADER:o + RECORD] != pl for o in offsets[1:]):
+            info["conflicting"] = offsets
+            continue
+        info["latest"] = off
+        info["fields"] = [(name, pl[o:o + n]) for _, n, o, name in FIELDS]
+        info["lock"] = pl[LOCK_OFF]
+        info["counters"] = [(f"0x{ptr:04X}", int.from_bytes(pl[o:o + n], "little"))
+                            for ptr, n, o in COUNTERS]
     return out
 
 
@@ -182,8 +194,9 @@ def all_records_ok(data: bytes) -> Tuple[int, List[str]]:
     Длина записи у разных блоков разная; берётся расстояние между соседними
     заголовками в секторе.
     """
+    _check_eeprom_size(data)
     ok, bad = 0, []
-    for sec in range(EEP_START, min(EEP_END, len(data)), SECTOR):
+    for sec in range(EEP_START, EEP_END, SECTOR):
         s = data[sec:sec + SECTOR]
         offs = [o for o in range(0, SECTOR, RECORD)
                 if s[o] == 0x5A and s[o + 3] == 0x56 and s[o + 1] == s[o + 2]]

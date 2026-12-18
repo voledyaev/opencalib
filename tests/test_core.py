@@ -23,7 +23,9 @@ need_stock = pytest.mark.skipif(not os.path.exists(STOCK), reason="нет зав
 def test_db_loads():
     db = markup.load()
     assert db["_meta"]["ecu_total"] == 106
-    assert db["_meta"]["ecu_checked"] == 53
+    # Two old flags relied on fitted CRC_offset constants; the native
+    # calculation does not match their public reference fields.
+    assert db["_meta"]["ecu_checked"] == 51
 
 
 def test_our_ecu_is_checked():
@@ -153,3 +155,13 @@ def test_block_dump_with_reserved_9b1e_verifies_as_is():
     # предел страницы 0x303 -- 0x2FFF: сектор 0x0F000 вне суммы
     assert (0x303, 0x2FFF) in fw._csum_params().routine
     assert fw.verify_checksum()
+
+
+@pytest.mark.parametrize("addr,expect,value", [(2, 2, 256), (2, 2, -1), (-1, 63, 7), (64, 0, 7), (2, 256, 7)])
+def test_apply_rejects_invalid_edit_before_any_mutation(addr, expect, value):
+    fw = _fw()
+    before = bytes(fw.data)
+    with pytest.raises(ValueError):
+        fw.apply([core.Edit(1, 1, 99), core.Edit(addr, expect, value)])
+    assert bytes(fw.data) == before
+    assert fw.log == []

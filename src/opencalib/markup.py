@@ -5,7 +5,8 @@
 
     checked = True   разметка сверена с заводским образом побайтово
                      и контрольная сумма сошлась
-    checked = False  класс в базе есть, но на реальной прошивке не проверялся
+    checked = False  полной сверки нет; partial и доверие отдельных полей
+                     показывают имеющееся частичное покрытие
 
 Различие существенное: без него вся разметка выглядит одинаково
 достоверной, и отличить проверенное от взятого на веру невозможно.
@@ -18,7 +19,7 @@ import os
 import re
 from typing import Dict, List, Optional
 
-# Идентификатор версии ПО: буква, три цифры, две буквы, две цифры (I444GI04).
+# Типовой формат ПО (I444GI04), но не все имена исторической базы ему следуют.
 RE_SW_ID = re.compile(rb"[A-Z][0-9]{3}[A-Z]{2}[0-9]{2}")
 
 _DB_CACHE: Optional[dict] = None
@@ -41,7 +42,8 @@ def load(path: Optional[str] = None) -> dict:
     global _DB_CACHE
     if path is None and _DB_CACHE is not None:
         return _DB_CACHE
-    data = json.load(open(path or db_path(), encoding="utf-8"))
+    with open(path or db_path(), encoding="utf-8") as stream:
+        data = json.load(stream)
     if path is None:
         _DB_CACHE = data
     return data
@@ -64,25 +66,45 @@ def identify(data: bytes) -> List[str]:
     идентификации лежит по-разному, а промахнуться адресом здесь означает
     предложить пользователю разметку от чужого ЭБУ.
     """
-    known = {k for k in load() if not k.startswith("_")}
+    known = [k for k in load() if not k.startswith("_") and k.isascii()]
+    if not known:
+        return []
+    # B1C02Q05 is a known nonstandard ID. A generic I444GI04-shaped regex
+    # would advertise its database entry while never identifying its image.
+    pattern = re.compile(b"|".join(re.escape(k.encode("ascii"))
+                                  for k in sorted(known, key=lambda s: (-len(s), s))))
     seen = []
-    for m in RE_SW_ID.finditer(data):
+    for m in pattern.finditer(data):
         s = m.group().decode("ascii")
-        if s in known and s not in seen:
+        if s not in seen:
             seen.append(s)
     return seen
+
+
+def trust_description(entry: dict) -> str:
+    """Общий статус не заменяет доверие к отдельному набору или параметру."""
+    t = entry.get("trust", {})
+    if t.get("checked"):
+        return f"сверено с {t.get('against')} ({t.get('markup')}, КС {t.get('checksum')})"
+    issues = []
+    if (t.get("identity") or {}).get("matched") is False:
+        issues.append("ID эталона не сопоставлен однозначно")
+    if t.get("checksum") == "mismatch":
+        issues.append("КС эталона расходится с текущим расчётом")
+    if issues:
+        return "; ".join(issues) + f" ({t.get('against')}); доверие не повышено"
+    if t.get("partial"):
+        return (f"ЧАСТИЧНО СВЕРЕНО с {t.get('against')} "
+                f"({t.get('markup')}, КС {t.get('checksum')}); "
+                "доверие указано у каждого набора и параметра")
+    return "НЕ ПРОВЕРЕНО на реальной прошивке"
 
 
 def describe(sw_id: str) -> str:
     e = get(sw_id)
     if not e:
         return f"{sw_id}: разметки нет"
-    t = e.get("trust", {})
-    status = (
-        f"сверено с {t.get('against')} ({t.get('markup')}, КС {t.get('checksum')})"
-        if t.get("checked")
-        else "НЕ ПРОВЕРЕНО на реальной прошивке"
-    )
+    status = trust_description(e)
     return f"{sw_id}  тип {e.get('type') or '?'}  -- {status}"
 
 

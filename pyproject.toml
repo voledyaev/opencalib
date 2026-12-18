@@ -30,6 +30,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/opencalib"]
 
+[tool.hatch.build.targets.sdist]
+# Local agent instructions contain private continuity paths, not package documentation.
+exclude = ["/AGENTS.md"]
+
 [tool.hatch.build.targets.wheel.force-include]
 # The map catalogue travels with the package.  A tool that edits an ECU by addresses
 # it cannot show you is the thing this project exists to replace.  markup.json needs no

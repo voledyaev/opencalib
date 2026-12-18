@@ -86,3 +86,63 @@ def test_param_edit_touches_only_its_bytes():
     csum = set(fw._csum_params().pos)
     changed = {i for i in range(len(before)) if before[i] != fw.data[i]}
     assert changed - csum == {0x80072, 0x80073}
+
+
+@pytest.mark.parametrize("invalid", [70000, "invalid"])
+def test_set_param_failure_preserves_all_slots(monkeypatch, invalid):
+    fw = core.Firmware(bytes(4))
+    p = params.Param("synthetic", "synthetic", "", [
+        params.Slot(0, 2, "raw"), params.Slot(2, 2, "raw")])
+    monkeypatch.setattr(fw, "read_param", lambda key: (p, p.read(fw.data)))
+    with pytest.raises(ValueError):
+        fw.set_param("synthetic", [100, invalid])
+    assert bytes(fw.data) == bytes(4)
+    assert fw.log == []
+
+
+@need_stock
+@pytest.mark.parametrize("values", [[102, 98], [103, None], [None, 97]])
+def test_i444_fan_rejects_reversed_pair_atomically(values):
+    fw = core.Firmware.load(STOCK)
+    before = bytes(fw.data)
+    with pytest.raises(ValueError, match="отключение.*выше.*включение"):
+        fw.set_param("Ind_Vent", values)
+    assert bytes(fw.data) == before
+    assert fw.log == []
+
+
+@need_stock
+def test_i444_fan_partial_edits_use_current_thresholds():
+    fw = core.Firmware.load(STOCK)
+    fw.set_param("Ind_Vent", [None, 100])
+    fw.set_param("Ind_Vent", [100, None])
+    assert fw.read_param("Ind_Vent")[1] == [100, 100]
+    before, log = bytes(fw.data), list(fw.log)
+    with pytest.raises(ValueError, match="отключение.*выше.*включение"):
+        fw.set_param("Ind_Vent", [101, None])
+    assert bytes(fw.data) == before and fw.log == log
+
+
+@need_stock
+def test_i444_fan_cli_rejection_preserves_destination(tmp_path, capsys):
+    from opencalib import cli
+
+    dest = tmp_path / "output.bin"
+    dest.write_bytes(b"existing output")
+    assert cli.main(["set", STOCK, "Ind_Vent", "103", "-", "-o", str(dest)]) == 1
+    assert "отключение" in capsys.readouterr().out
+    assert dest.read_bytes() == b"existing output"
+
+
+@need_stock
+def test_set_requires_an_unambiguous_parameter():
+    fw = core.Firmware.load(STOCK)
+    original = bytes(fw.data)
+    for key in ("", "   ", "о"):
+        with pytest.raises(KeyError) as error:
+            fw.set_param(key, [6000, 5600])
+        if key == "о":
+            assert all(name in str(error.value) for name in ("Ind_Vent", "Ind_FuelOff"))
+        assert fw.data == original and not fw.log
+    assert fw.read_param(" вентил ")[0].key == "Ind_Vent"
+    assert fw.read_param("ind_fuelOFF")[0].key == "Ind_FuelOff"
