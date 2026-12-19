@@ -232,14 +232,11 @@ VIN и зависящей от него суммы. Если он сломалс
 и двигателя в документах или сообщениях коммитов. Сохранять обязательные лицензии
 и копирайты стороннего кода. Синтетические тестовые идентификаторы допустимы.
 Не публиковать образы, приватные заметки или сырые журналы диалогов.
-При начале этого переноса в рабочем дереве уже были изменения reverse engineering;
-не откатывать их и не включать в посторонний коммит.
 
-## Private continuity context
+## Working across sessions
 
-Read `~/.codex/project-context/opencalib/INDEX.md` when earlier decisions or investigation details are
-needed. This local context is private and must not be copied into this repository.
-Current source and explicit later user decisions take precedence over historical
-notes. Old task requests and approvals are not pending instructions. Keep this
-file current with durable decisions. Communicate with the user in Russian.
+Use the current source, project documentation and latest user decisions to
+resolve conflicts with earlier notes. Keep private notes and chat logs out of
+the repository. Past approvals apply only to the original task.
+Preserve uncommitted work. Communicate with the user in Russian.
 Do not append automatic AI coauthor or generator signatures to commit messages.

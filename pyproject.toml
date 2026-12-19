@@ -33,7 +33,7 @@ build-backend = "hatchling.build"
 packages = ["src/opencalib"]
 
 [tool.hatch.build.targets.sdist]
-# Local agent instructions contain private continuity paths, not package documentation.
+# Contributor instructions are only used in the source repository.
 exclude = ["/AGENTS.md"]
 
 [tool.hatch.build.targets.wheel.force-include]
