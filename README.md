@@ -69,7 +69,8 @@ file. Use `--dry-run` to preview the result or `-o copy.bin` to save a copy.
 
 [Product scope](docs/PRODUCT.md) · [Firmware analysis](docs/REVERSE.md) · [Checksums](docs/CHECKSUM.md)
 
-Run `uv run pytest -rs` to see test results and the reasons for skipped tests.
+Use Python 3.10 or newer for tests. Run `uv run pytest -rs` to see test results
+and the reasons for skipped tests.
 Some tests require locally supplied firmware images. In a checkout without
 images the checksum table comparison is skipped. With M74 files present,
 that comparison requires at least 100 matching file IDs to check coverage.

@@ -22,7 +22,8 @@ opencalib-gui = "opencalib.gui:main"
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
+    # Patched pytest releases require Python 3.10 or newer.
+    "pytest>=9.0.3; python_version >= '3.10'",
 ]
 
 [build-system]
